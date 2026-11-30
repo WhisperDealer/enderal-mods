@@ -56,6 +56,18 @@
         "from": "src/Triumvirate/Scripts/compiled",
         "to": "Scripts"
       }
+    },
+    {
+      "$comment": "New content (Jira epic WD-113): a Light Magic master in a new workshop behind the sealed doors of Ark's Sun Temple (CapitalCityUpperTemple), gated by an endgame quest to the Sunfire in Thalgard, after which they sell Master-tier Light Magic. ESL-flagged and ships no meshes. No FOMOD yet because a single .esp has nothing to ask; it gains one when the Apocalypse and Triumvirate compatibility patches (WD-121 / WD-122) join this release.",
+      "name": "The Sunfire's Light",
+      "archiveName": "The Sunfire's Light",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/SunfiresLight/SunfiresLightESP",
+          "dest": "The Sunfire's Light.esp"
+        }
+      ]
     }
   ]
 }

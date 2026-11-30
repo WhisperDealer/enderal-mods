@@ -57,6 +57,8 @@ Thumbs.db
 !src/ZenTraits/Scripts/compiled/*.pex
 !src/Triumvirate/Scripts/compiled/
 !src/Triumvirate/Scripts/compiled/*.pex
+!src/SunfiresLight/Scripts/compiled/
+!src/SunfiresLight/Scripts/compiled/*.pex
 
 # Reference decompiles — vanilla and third-party plugins serialized ONLY for FormKey lookups.
 # Large, regenerated locally from each machine's own copy of the source mod, never committed.
