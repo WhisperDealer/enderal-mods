@@ -292,11 +292,29 @@ $tpIn = "    TeleportDestination:`n      Door: $exitFk`n      Position: $(F $inX
 $newDoor = $door12965E -replace '(?m)^    Lock:\n(      .*\n)+', ''
 $newDoor = $newDoor -replace '(?m)^(    Scale: )', ($tpIn + '$1')
 if ($newDoor -match 'Lock:' -or $newDoor -notmatch [regex]::Escape("Door: $exitFk")) { throw '12965E rewrite failed' }
-# The other two sealed doors (12965D, 12965F) stay as they are. Disabling them was tried on
-# 2026-12-01 and REVERTED: the temple's single wall mesh (_00E_Ark_Temple_Base 0984CC) has open
-# doorways behind them, so removing the doors leaves holes into the void. The user will choose
-# another treatment later.
-Write-Text (Join-Path $tree 'Worldspaces\CapitalCityUpperTemple - 07BBD0_Skyrim.esm\RecordData.yaml') ($fsW.Substring(0, $cut + 1) + "  Persistent:`n" + $newDoor)
+# The other two sealed doors. The temple's single wall mesh (_00E_Ark_Temple_Base 0984CC) has
+# open doorways behind them, so removing a door shows the void (tried on both and reverted,
+# 2026-12-01). Then, at the user's explicit request:
+#   * 12965F is DISABLED. The user has a plan for the opening.
+#   * 12965D stays exactly as Enderal ships it. The user will treat it separately.
+# Initially Disabled rather than deleted, because both are in MQ17_SC09_DoorsFRMLST and the purge
+# calls BlockActivation on every entry, which is harmless on a disabled ref.
+$disabled = New-Object Text.StringBuilder
+foreach ($id in @('12965F')) {
+  $dm = [regex]::Match($wrldBase, "(?s)  - MutagenObjectType: PlacedObject\n    FormKey: ${id}:Skyrim\.esm\n.*?(?=\n  - MutagenObjectType: )")
+  if (-not $dm.Success) { throw "$id not found in the base WRLD" }
+  $d = $dm.Value + "`n"
+  if ($d -notmatch 'Base: 0368CE:Skyrim\.esm' -or $d -match 'TeleportDestination|InitiallyDisabled|EnableParent|MajorFlags:') { throw "$id changed shape" }
+  if ($fsW -match "FormKey: ${id}:") { throw "FS now overrides $id - build from its copy" }
+  $raw = [int]([regex]::Match($d, '(?m)^    MajorRecordFlagsRaw: (\d+)$').Groups[1].Value)
+  if (($raw -band 0x400) -eq 0) { throw "$id is not persistent" }
+  $d = $d -replace '(?m)^    MajorRecordFlagsRaw: \d+$', "    MajorRecordFlagsRaw: $($raw -bor 0x800)"
+  $d = $d -replace '(?m)^(    - 0x400\n)', "`$1    - InitiallyDisabled`n"
+  $d = $d.TrimEnd("`n") + "`n    MajorFlags:`n    - Persistent`n    - InitiallyDisabled`n"
+  if (([regex]::Matches($d, 'InitiallyDisabled')).Count -ne 2) { throw "$id disable rewrite failed" }
+  [void]$disabled.Append($d)
+}
+Write-Text (Join-Path $tree 'Worldspaces\CapitalCityUpperTemple - 07BBD0_Skyrim.esm\RecordData.yaml') ($fsW.Substring(0, $cut + 1) + "  Persistent:`n" + $newDoor + $disabled.ToString())
 
 # ---------------------------------------------------------------- regression check: the loft-edge fascias
 # Every SMDACeiCon01 (06C96A) must still close the band between the loft floor's underside (216)

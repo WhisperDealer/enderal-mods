@@ -69,3 +69,22 @@ TopCell:
     Placement:
       Position: 279.54736, -2077.897, 8824.036
       Rotation: 0, 0, 2.577993
+  - MutagenObjectType: PlacedObject
+    FormKey: 12965F:Skyrim.esm
+    MajorRecordFlagsRaw: 3072
+    Version2: 3
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0368CE:Skyrim.esm
+    Scale: 0.85
+    Lock:
+      Level: 255
+      Unused: 0x000000
+      Unused2: 0x0000000000000000000000
+    Placement:
+      Position: 75.44094, -1762.8353, 8823.899
+      Rotation: 0, 0, 2.577993
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
