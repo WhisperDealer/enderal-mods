@@ -53,6 +53,15 @@ Persistent:
   Placement:
     Position: -2656, -1048, 376
     Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000802:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0C674C:Skyrim.esm
+  Placement:
+    Position: -1942.495997, -1014.781966, 249.82556
+    Rotation: 0, 0, 3.658947
 - MutagenObjectType: PlacedNpc
   FormKey: 000A04:The Sunfire's Light.esp
   MajorRecordFlagsRaw: 1024
@@ -79,79 +88,79 @@ Persistent:
     Position: -1149.44, -1933.67, -77.15
 Temporary:
 - MutagenObjectType: PlacedObject
-  FormKey: 000802:The Sunfire's Light.esp
+  FormKey: 000803:The Sunfire's Light.esp
   Base: 063E74:Skyrim.esm
   Placement:
     Position: -1416.000111, -2240.000115, -32
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000803:The Sunfire's Light.esp
+  FormKey: 000804:The Sunfire's Light.esp
   Base: 06C96A:Skyrim.esm
   Placement:
     Position: -2168.000047, -1552.000045, 376
     Rotation: 0.349244, 1.570308, 5.064022
 - MutagenObjectType: PlacedObject
-  FormKey: 000804:The Sunfire's Light.esp
+  FormKey: 000805:The Sunfire's Light.esp
   Base: 073C48:Skyrim.esm
   Placement:
     Position: -1560.000071, -1808.000102, -280
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000805:The Sunfire's Light.esp
+  FormKey: 000806:The Sunfire's Light.esp
   Base: 073C56:Skyrim.esm
   Placement:
     Position: -1560.000071, -1808.000102, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000806:The Sunfire's Light.esp
+  FormKey: 000807:The Sunfire's Light.esp
   Base: 073C56:Skyrim.esm
   Placement:
     Position: -1560.000071, -1808.000102, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000807:The Sunfire's Light.esp
+  FormKey: 000808:The Sunfire's Light.esp
   Base: 073C56:Skyrim.esm
   Placement:
     Position: -1560.000071, -1808.000102, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000808:The Sunfire's Light.esp
+  FormKey: 000809:The Sunfire's Light.esp
   Base: 073C54:Skyrim.esm
   Placement:
     Position: -2136.000071, -1808.000048, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000809:The Sunfire's Light.esp
+  FormKey: 00080A:The Sunfire's Light.esp
   Base: 073C54:Skyrim.esm
   Placement:
     Position: -2136.000044, -1520.000048, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00080A:The Sunfire's Light.esp
+  FormKey: 00080B:The Sunfire's Light.esp
   Base: 07219B:Skyrim.esm
   Placement:
     Position: -2008.000084, -1952.00006, 264
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00080B:The Sunfire's Light.esp
+  FormKey: 00080C:The Sunfire's Light.esp
   Base: 072005:Skyrim.esm
   Placement:
     Position: -2152.000071, -1808.000047, 264
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00080C:The Sunfire's Light.esp
+  FormKey: 00080D:The Sunfire's Light.esp
   Base: 07219C:Skyrim.esm
   Placement:
     Position: -2008.000084, -1952.00006, 264
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00080D:The Sunfire's Light.esp
+  FormKey: 00080E:The Sunfire's Light.esp
   Base: 075C3F:Skyrim.esm
   Placement:
     Position: -1992.000057, -1664.000062, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00080E:The Sunfire's Light.esp
+  FormKey: 00080F:The Sunfire's Light.esp
   MajorRecordFlagsRaw: 32768
   SkyrimMajorRecordFlags:
   - VisibleWhenDistant
@@ -161,43 +170,43 @@ Temporary:
     Position: -1848.000057, -1664.000075, 360
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00080F:The Sunfire's Light.esp
+  FormKey: 000810:The Sunfire's Light.esp
   Base: 07219B:Skyrim.esm
   Placement:
     Position: -2008.000057, -1664.00006, 264
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000810:The Sunfire's Light.esp
+  FormKey: 000811:The Sunfire's Light.esp
   Base: 07219B:Skyrim.esm
   Placement:
     Position: -2008.00003, -1376.00006, 264
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000811:The Sunfire's Light.esp
+  FormKey: 000812:The Sunfire's Light.esp
   Base: 072005:Skyrim.esm
   Placement:
     Position: -2152.000044, -1520.000047, 264
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000812:The Sunfire's Light.esp
+  FormKey: 000813:The Sunfire's Light.esp
   Base: 07219B:Skyrim.esm
   Placement:
     Position: -2000.000004, -1088.000061, 264
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000813:The Sunfire's Light.esp
+  FormKey: 000814:The Sunfire's Light.esp
   Base: 072005:Skyrim.esm
   Placement:
     Position: -2144.000017, -1232.000048, 264
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000814:The Sunfire's Light.esp
+  FormKey: 000815:The Sunfire's Light.esp
   Base: 07219C:Skyrim.esm
   Placement:
     Position: -2008.000057, -1664.00006, 264
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000815:The Sunfire's Light.esp
+  FormKey: 000816:The Sunfire's Light.esp
   MajorRecordFlagsRaw: 32768
   SkyrimMajorRecordFlags:
   - VisibleWhenDistant
@@ -207,19 +216,19 @@ Temporary:
     Position: -1848.000084, -1952.000075, 360
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000816:The Sunfire's Light.esp
+  FormKey: 000817:The Sunfire's Light.esp
   Base: 075C3F:Skyrim.esm
   Placement:
     Position: -1992.000084, -1952.000062, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000817:The Sunfire's Light.esp
+  FormKey: 000818:The Sunfire's Light.esp
   Base: 075C3F:Skyrim.esm
   Placement:
     Position: -1992.00003, -1376.000062, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000818:The Sunfire's Light.esp
+  FormKey: 000819:The Sunfire's Light.esp
   MajorRecordFlagsRaw: 32768
   SkyrimMajorRecordFlags:
   - VisibleWhenDistant
@@ -229,25 +238,25 @@ Temporary:
     Position: -1848.00003, -1376.000075, 360
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000819:The Sunfire's Light.esp
+  FormKey: 00081A:The Sunfire's Light.esp
   Base: 07219C:Skyrim.esm
   Placement:
     Position: -2008.00003, -1376.00006, 264
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00081A:The Sunfire's Light.esp
+  FormKey: 00081B:The Sunfire's Light.esp
   Base: 07219C:Skyrim.esm
   Placement:
     Position: -2000.000004, -1088.000061, 264
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00081B:The Sunfire's Light.esp
+  FormKey: 00081C:The Sunfire's Light.esp
   Base: 075C3F:Skyrim.esm
   Placement:
     Position: -1992.000004, -1088.000062, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00081C:The Sunfire's Light.esp
+  FormKey: 00081D:The Sunfire's Light.esp
   MajorRecordFlagsRaw: 32768
   SkyrimMajorRecordFlags:
   - VisibleWhenDistant
@@ -257,1015 +266,1015 @@ Temporary:
     Position: -1840.000004, -1088.000076, 360
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00081D:The Sunfire's Light.esp
+  FormKey: 00081E:The Sunfire's Light.esp
   Base: 073C54:Skyrim.esm
   Placement:
     Position: -2136.000017, -1232.000048, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00081E:The Sunfire's Light.esp
+  FormKey: 00081F:The Sunfire's Light.esp
   Base: 072003:Skyrim.esm
   Placement:
     Position: -1704.000057, -1664.000088, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 00081F:The Sunfire's Light.esp
+  FormKey: 000820:The Sunfire's Light.esp
   Base: 072003:Skyrim.esm
   Placement:
     Position: -1416.000057, -1664.000115, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000820:The Sunfire's Light.esp
+  FormKey: 000821:The Sunfire's Light.esp
   Base: 072002:Skyrim.esm
   Placement:
     Position: -1560.000017, -1232.000102, -416
     Rotation: 0, 0, 3.141593
-- MutagenObjectType: PlacedObject
-  FormKey: 000821:The Sunfire's Light.esp
-  Base: 072002:Skyrim.esm
-  Placement:
-    Position: -1560.000071, -1808.000102, -584
-    Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000822:The Sunfire's Light.esp
   Base: 072002:Skyrim.esm
   Placement:
     Position: -1560.000071, -1808.000102, -584
-    Rotation: 0, 0, 1.570796
+    Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
   FormKey: 000823:The Sunfire's Light.esp
   Base: 072002:Skyrim.esm
   Placement:
     Position: -1560.000071, -1808.000102, -584
-    Rotation: 0, 0, 4.712389
+    Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
   FormKey: 000824:The Sunfire's Light.esp
+  Base: 072002:Skyrim.esm
+  Placement:
+    Position: -1560.000071, -1808.000102, -584
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000825:The Sunfire's Light.esp
   Base: 072003:Skyrim.esm
   Placement:
     Position: -1416.000057, -1664.000115, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000825:The Sunfire's Light.esp
+  FormKey: 000826:The Sunfire's Light.esp
   Base: 072003:Skyrim.esm
   Placement:
     Position: -1416.000084, -1952.000115, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000826:The Sunfire's Light.esp
+  FormKey: 000827:The Sunfire's Light.esp
   Base: 073C56:Skyrim.esm
   Placement:
     Position: -1560.000071, -1808.000102, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000827:The Sunfire's Light.esp
+  FormKey: 000828:The Sunfire's Light.esp
   Base: 072002:Skyrim.esm
   Placement:
     Position: -1560.000071, -1808.000102, -584
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000828:The Sunfire's Light.esp
+  FormKey: 000829:The Sunfire's Light.esp
   Base: 07729E:Skyrim.esm
   Placement:
     Position: -2792, -1047.999987, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000829:The Sunfire's Light.esp
+  FormKey: 00082A:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504, -1048.000014, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00082A:The Sunfire's Light.esp
+  FormKey: 00082B:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2503.999999, -1040.000014, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00082B:The Sunfire's Light.esp
+  FormKey: 00082C:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2247.999999, -1040.000038, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00082C:The Sunfire's Light.esp
+  FormKey: 00082D:The Sunfire's Light.esp
   Base: 073C54:Skyrim.esm
   Placement:
     Position: -2135.99999, -944.000048, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00082D:The Sunfire's Light.esp
+  FormKey: 00082E:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2552.000023, -1296.00001, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00082E:The Sunfire's Light.esp
+  FormKey: 00082F:The Sunfire's Light.esp
   Base: 073C54:Skyrim.esm
   Placement:
     Position: -2136.000097, -2096.000048, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00082F:The Sunfire's Light.esp
+  FormKey: 000830:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2000.000004, -1088.000061, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000830:The Sunfire's Light.esp
+  FormKey: 000831:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2000.000004, -1088.000061, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000831:The Sunfire's Light.esp
+  FormKey: 000832:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2000.000004, -1088.000061, 504
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000832:The Sunfire's Light.esp
+  FormKey: 000833:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2200.000004, -1088.000042, 504
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000833:The Sunfire's Light.esp
+  FormKey: 000834:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2200.000004, -1088.000042, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000834:The Sunfire's Light.esp
+  FormKey: 000835:The Sunfire's Light.esp
   Base: 07494F:Skyrim.esm
   Placement:
     Position: -2200.000004, -1088.000042, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000835:The Sunfire's Light.esp
+  FormKey: 000836:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2095.999988, -920.000052, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000836:The Sunfire's Light.esp
+  FormKey: 000837:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2095.999988, -920.000052, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000837:The Sunfire's Light.esp
+  FormKey: 000838:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2095.999988, -920.000052, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000838:The Sunfire's Light.esp
+  FormKey: 000839:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2408.000004, -1088.000023, 504
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000839:The Sunfire's Light.esp
+  FormKey: 00083A:The Sunfire's Light.esp
   Base: 07494F:Skyrim.esm
   Placement:
     Position: -2408.000004, -1088.000023, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00083A:The Sunfire's Light.esp
+  FormKey: 00083B:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2408.000004, -1088.000023, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00083B:The Sunfire's Light.esp
+  FormKey: 00083C:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2303.999988, -920.000033, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00083C:The Sunfire's Light.esp
+  FormKey: 00083D:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2303.999988, -920.000033, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00083D:The Sunfire's Light.esp
+  FormKey: 00083E:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2303.999988, -920.000033, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00083E:The Sunfire's Light.esp
+  FormKey: 00083F:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2296.000023, -1296.000033, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00083F:The Sunfire's Light.esp
+  FormKey: 000840:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2504.000088, -2000.000014, 104
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000840:The Sunfire's Light.esp
+  FormKey: 000841:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2552.000047, -1552.00001, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000841:The Sunfire's Light.esp
+  FormKey: 000842:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2616.000004, -1088.000004, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000842:The Sunfire's Light.esp
+  FormKey: 000843:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2616.000004, -1088.000004, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000843:The Sunfire's Light.esp
+  FormKey: 000844:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2616.000004, -1088.000004, 504
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000844:The Sunfire's Light.esp
+  FormKey: 000845:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2511.999988, -920.000013, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000845:The Sunfire's Light.esp
+  FormKey: 000846:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2511.999988, -920.000013, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000846:The Sunfire's Light.esp
+  FormKey: 000847:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2511.999988, -920.000013, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000847:The Sunfire's Light.esp
+  FormKey: 000848:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2623.999988, -920.000003, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000848:The Sunfire's Light.esp
+  FormKey: 000849:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2623.999988, -920.000003, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000849:The Sunfire's Light.esp
+  FormKey: 00084A:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2615.999988, -920.000004, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00084A:The Sunfire's Light.esp
+  FormKey: 00084B:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2168.000004, -1088.000045, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00084B:The Sunfire's Light.esp
+  FormKey: 00084C:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2424.000004, -1088.000022, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00084C:The Sunfire's Light.esp
+  FormKey: 00084D:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2680.000004, -1087.999998, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00084D:The Sunfire's Light.esp
+  FormKey: 00084E:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2680.000027, -1343.999998, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00084E:The Sunfire's Light.esp
+  FormKey: 00084F:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2424.000027, -1344.000022, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00084F:The Sunfire's Light.esp
+  FormKey: 000850:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2168.000027, -1344.000045, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000850:The Sunfire's Light.esp
+  FormKey: 000851:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000001, -1056.000014, 536
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000851:The Sunfire's Light.esp
+  FormKey: 000852:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.00001, -1151.999999, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000852:The Sunfire's Light.esp
+  FormKey: 000853:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.00001, -1151.999999, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000853:The Sunfire's Light.esp
+  FormKey: 000854:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.00001, -1151.999999, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000854:The Sunfire's Light.esp
+  FormKey: 000855:The Sunfire's Light.esp
   Base: 05F5B9:Skyrim.esm
   Placement:
     Position: -2528.000068, -1776.000012, 176
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000855:The Sunfire's Light.esp
+  FormKey: 000856:The Sunfire's Light.esp
   Base: 05F5B9:Skyrim.esm
   Placement:
     Position: -2280.000086, -1976.000035, 32
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000856:The Sunfire's Light.esp
+  FormKey: 000857:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -1992.000084, -1952.000062, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000857:The Sunfire's Light.esp
+  FormKey: 000858:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2624.000084, -1952.000003, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000858:The Sunfire's Light.esp
+  FormKey: 000859:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2416.000084, -1952.000022, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000859:The Sunfire's Light.esp
+  FormKey: 00085A:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2208.000084, -1952.000042, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00085A:The Sunfire's Light.esp
+  FormKey: 00085B:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2000.000084, -1952.000061, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00085B:The Sunfire's Light.esp
+  FormKey: 00085C:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2624.000084, -1952.000003, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00085C:The Sunfire's Light.esp
+  FormKey: 00085D:The Sunfire's Light.esp
   Base: 07494F:Skyrim.esm
   Placement:
     Position: -2416.000084, -1952.000022, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00085D:The Sunfire's Light.esp
+  FormKey: 00085E:The Sunfire's Light.esp
   Base: 07494F:Skyrim.esm
   Placement:
     Position: -2208.000084, -1952.000042, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00085E:The Sunfire's Light.esp
+  FormKey: 00085F:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2000.000084, -1952.000061, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00085F:The Sunfire's Light.esp
+  FormKey: 000860:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2000.000084, -1952.000061, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000860:The Sunfire's Light.esp
+  FormKey: 000861:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2208.000084, -1952.000042, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000861:The Sunfire's Light.esp
+  FormKey: 000862:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2416.000084, -1952.000022, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000862:The Sunfire's Light.esp
+  FormKey: 000863:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2624.000084, -1952.000003, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000863:The Sunfire's Light.esp
+  FormKey: 000864:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2520.0001, -2120.000013, 248
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000864:The Sunfire's Light.esp
+  FormKey: 000865:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2520.0001, -2120.000013, 504
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000865:The Sunfire's Light.esp
+  FormKey: 000866:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2312.0001, -2120.000032, 504
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000866:The Sunfire's Light.esp
+  FormKey: 000867:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2312.0001, -2120.000032, 248
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000867:The Sunfire's Light.esp
+  FormKey: 000868:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2104.0001, -2120.000051, 248
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000868:The Sunfire's Light.esp
+  FormKey: 000869:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2104.0001, -2120.000051, 504
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000869:The Sunfire's Light.esp
+  FormKey: 00086A:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2520.0001, -2120.000013, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 00086A:The Sunfire's Light.esp
+  FormKey: 00086B:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2312.0001, -2120.000032, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 00086B:The Sunfire's Light.esp
+  FormKey: 00086C:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2104.0001, -2120.000051, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 00086C:The Sunfire's Light.esp
+  FormKey: 00086D:The Sunfire's Light.esp
   Base: 07494F:Skyrim.esm
   Placement:
     Position: -2504.000039, -1464.000014, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00086D:The Sunfire's Light.esp
+  FormKey: 00086E:The Sunfire's Light.esp
   Base: 07494F:Skyrim.esm
   Placement:
     Position: -2504.000019, -1256.000014, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00086E:The Sunfire's Light.esp
+  FormKey: 00086F:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000029, -1359.999999, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00086F:The Sunfire's Light.esp
+  FormKey: 000870:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000019, -1256.000014, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000870:The Sunfire's Light.esp
+  FormKey: 000871:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000039, -1464.000014, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000871:The Sunfire's Light.esp
+  FormKey: 000872:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000029, -1359.999999, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000872:The Sunfire's Light.esp
+  FormKey: 000873:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000019, -1256.000014, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000873:The Sunfire's Light.esp
+  FormKey: 000874:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000039, -1464.000014, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000874:The Sunfire's Light.esp
+  FormKey: 000875:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000029, -1359.999999, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000875:The Sunfire's Light.esp
+  FormKey: 000876:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000058, -1672.000014, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000876:The Sunfire's Light.esp
+  FormKey: 000877:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000058, -1672.000014, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000877:The Sunfire's Light.esp
+  FormKey: 000878:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000058, -1672.000014, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000878:The Sunfire's Light.esp
+  FormKey: 000879:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000048, -1567.999999, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000879:The Sunfire's Light.esp
+  FormKey: 00087A:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000048, -1567.999999, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00087A:The Sunfire's Light.esp
+  FormKey: 00087B:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000048, -1567.999999, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00087B:The Sunfire's Light.esp
+  FormKey: 00087C:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000068, -1775.999999, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00087C:The Sunfire's Light.esp
+  FormKey: 00087D:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000068, -1775.999999, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00087D:The Sunfire's Light.esp
+  FormKey: 00087E:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000068, -1775.999999, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00087E:The Sunfire's Light.esp
+  FormKey: 00087F:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000077, -1880.000014, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 00087F:The Sunfire's Light.esp
+  FormKey: 000880:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000077, -1880.000014, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000880:The Sunfire's Light.esp
+  FormKey: 000881:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000077, -1880.000014, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000881:The Sunfire's Light.esp
+  FormKey: 000882:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000087, -1983.999999, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000882:The Sunfire's Light.esp
+  FormKey: 000883:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000087, -1983.999999, 248
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000883:The Sunfire's Light.esp
+  FormKey: 000884:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2672.000087, -1983.999999, 504
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000884:The Sunfire's Light.esp
+  FormKey: 000885:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000097, -2088.000014, 504
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000885:The Sunfire's Light.esp
+  FormKey: 000886:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000097, -2088.000014, 248
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000886:The Sunfire's Light.esp
+  FormKey: 000887:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -2504.000097, -2088.000014, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 000887:The Sunfire's Light.esp
+  FormKey: 000888:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2651.505098, -2101.031407, -8
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
-  FormKey: 000888:The Sunfire's Light.esp
+  FormKey: 000889:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2651.505098, -2101.031407, 248
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
-  FormKey: 000889:The Sunfire's Light.esp
+  FormKey: 00088A:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -2651.505098, -2101.031407, 504
     Rotation: 0, 0, 5.497787
 - MutagenObjectType: PlacedObject
-  FormKey: 00088A:The Sunfire's Light.esp
+  FormKey: 00088B:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2248.000084, -1952.000038, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00088B:The Sunfire's Light.esp
+  FormKey: 00088C:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2248.00006, -1696.000038, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00088C:The Sunfire's Light.esp
+  FormKey: 00088D:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -1992.00006, -1696.000062, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00088D:The Sunfire's Light.esp
+  FormKey: 00088E:The Sunfire's Light.esp
   Base: 06C96A:Skyrim.esm
   Placement:
     Position: -2296.000059, -1680.000033, 376
     Rotation: 1.568408, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00088E:The Sunfire's Light.esp
+  FormKey: 00088F:The Sunfire's Light.esp
   Base: 06C96A:Skyrim.esm
   Placement:
     Position: -1912.000023, -1296.000069, 376
     Rotation: 0.349244, 1.570308, 5.064022
 - MutagenObjectType: PlacedObject
-  FormKey: 00088F:The Sunfire's Light.esp
+  FormKey: 000890:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2296.000023, -1296.000033, 216
     Rotation: 3.141593, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000890:The Sunfire's Light.esp
+  FormKey: 000891:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2247.999999, -1040.000038, 216
     Rotation: 3.141593, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000891:The Sunfire's Light.esp
+  FormKey: 000892:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2503.999999, -1040.000014, 216
     Rotation: 3.141593, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000892:The Sunfire's Light.esp
+  FormKey: 000893:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2552.000023, -1296.00001, 216
     Rotation: 3.141593, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000893:The Sunfire's Light.esp
+  FormKey: 000894:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2552.000047, -1552.00001, 216
     Rotation: 3.141593, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000894:The Sunfire's Light.esp
+  FormKey: 000895:The Sunfire's Light.esp
   Base: 05F5B9:Skyrim.esm
   Placement:
     Position: -2528.000068, -1776.000012, 32
     Rotation: 3.141593, 0.000001, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000895:The Sunfire's Light.esp
+  FormKey: 000896:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -2506.000076, -1872.000014, -24
     Rotation: 1.570796, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000896:The Sunfire's Light.esp
+  FormKey: 000897:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2504.00006, -1696.000014, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000897:The Sunfire's Light.esp
+  FormKey: 000898:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2504.000084, -1952.000014, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000898:The Sunfire's Light.esp
+  FormKey: 000899:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2248.000013, -1184.000038, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000899:The Sunfire's Light.esp
+  FormKey: 00089A:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2504.000013, -1184.000014, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00089A:The Sunfire's Light.esp
+  FormKey: 00089B:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -1992.000013, -1184.000062, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00089B:The Sunfire's Light.esp
+  FormKey: 00089C:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2248.000036, -1440.000038, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00089C:The Sunfire's Light.esp
+  FormKey: 00089D:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -1992.000036, -1440.000062, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00089D:The Sunfire's Light.esp
+  FormKey: 00089E:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2504.000036, -1440.000014, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00089E:The Sunfire's Light.esp
+  FormKey: 00089F:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2503.999989, -928.000014, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00089F:The Sunfire's Light.esp
+  FormKey: 0008A0:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -2247.999989, -928.000038, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A0:The Sunfire's Light.esp
+  FormKey: 0008A1:The Sunfire's Light.esp
   Base: 03AC26:Skyrim.esm
   Placement:
     Position: -1991.999989, -928.000062, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A1:The Sunfire's Light.esp
+  FormKey: 0008A2:The Sunfire's Light.esp
   Base: 03E229:Skyrim.esm
   Placement:
     Position: -2183.613833, -1405.702804, 64
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A2:The Sunfire's Light.esp
+  FormKey: 0008A3:The Sunfire's Light.esp
   Base: 03E229:Skyrim.esm
   Placement:
     Position: -2439.825234, -1413.89842, 64
     Rotation: 0, 0, 5.047787
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A3:The Sunfire's Light.esp
+  FormKey: 0008A4:The Sunfire's Light.esp
   Base: 03E229:Skyrim.esm
   Placement:
     Position: -2617.575432, -1392.588704, 64
     Rotation: 0, 0, 3.797787
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A4:The Sunfire's Light.esp
+  FormKey: 0008A5:The Sunfire's Light.esp
   Base: 077FE7:Skyrim.esm
   Placement:
     Position: -2042.959499, -1035.587957, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A5:The Sunfire's Light.esp
+  FormKey: 0008A6:The Sunfire's Light.esp
   Base: 077FE7:Skyrim.esm
   Placement:
     Position: -2299.627722, -1287.966633, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A6:The Sunfire's Light.esp
+  FormKey: 0008A7:The Sunfire's Light.esp
   Base: 077FE7:Skyrim.esm
   Placement:
     Position: -2296.567923, -1291.166233, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A7:The Sunfire's Light.esp
+  FormKey: 0008A8:The Sunfire's Light.esp
   Base: 077FE7:Skyrim.esm
   Placement:
     Position: -2556.652846, -1544.096809, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A8:The Sunfire's Light.esp
+  FormKey: 0008A9:The Sunfire's Light.esp
   Base: 077FE7:Skyrim.esm
   Placement:
     Position: -2299.627722, -1287.966633, 32
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008A9:The Sunfire's Light.esp
+  FormKey: 0008AA:The Sunfire's Light.esp
   Base: 077FE7:Skyrim.esm
   Placement:
     Position: -2042.959499, -1035.587957, 32
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AA:The Sunfire's Light.esp
+  FormKey: 0008AB:The Sunfire's Light.esp
   Base: 077FE7:Skyrim.esm
   Placement:
     Position: -2556.652846, -1544.096809, 32
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AB:The Sunfire's Light.esp
+  FormKey: 0008AC:The Sunfire's Light.esp
   Base: 077FE7:Skyrim.esm
   Placement:
     Position: -2296.567923, -1291.166233, 32
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AC:The Sunfire's Light.esp
+  FormKey: 0008AD:The Sunfire's Light.esp
   Base: 07EE65:Skyrim.esm
   Placement:
     Position: -2176.720234, -1413.219244, 220.08417
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AD:The Sunfire's Light.esp
+  FormKey: 0008AE:The Sunfire's Light.esp
   Base: 07EE65:Skyrim.esm
   Placement:
     Position: -2432.838134, -1415.784421, 220.08417
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AE:The Sunfire's Light.esp
+  FormKey: 0008AF:The Sunfire's Light.esp
   Base: 07EE65:Skyrim.esm
   Placement:
     Position: -2433.792758, -1667.542821, 220.08417
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008AF:The Sunfire's Light.esp
+  FormKey: 0008B0:The Sunfire's Light.esp
   Base: 07EE65:Skyrim.esm
   Placement:
     Position: -2173.88551, -1159.544115, 220.08417
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B0:The Sunfire's Light.esp
+  FormKey: 0008B1:The Sunfire's Light.esp
   Base: 0F13C4:Skyrim.esm
   Placement:
     Position: -2676.749505, -1098.270938, 286.0788
     Rotation: 3.141593, 4.712389, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B1:The Sunfire's Light.esp
+  FormKey: 0008B2:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -1897.882588, -915.85887, 400.57104
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B2:The Sunfire's Light.esp
+  FormKey: 0008B3:The Sunfire's Light.esp
   Base: 03D35F:Skyrim.esm
   Placement:
     Position: -1899.7335, -2122.538751, 397.83557
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B3:The Sunfire's Light.esp
+  FormKey: 0008B4:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2168.000075, -1856.000045, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B4:The Sunfire's Light.esp
+  FormKey: 0008B5:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2168.000051, -1600.000045, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B5:The Sunfire's Light.esp
+  FormKey: 0008B6:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2424.000051, -1600.000022, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B6:The Sunfire's Light.esp
+  FormKey: 0008B7:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2424.000075, -1856.000022, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B7:The Sunfire's Light.esp
+  FormKey: 0008B8:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2680.000075, -1855.999998, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B8:The Sunfire's Light.esp
+  FormKey: 0008B9:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2680.000051, -1599.999998, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008B9:The Sunfire's Light.esp
+  FormKey: 0008BA:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2168.000099, -2112.000045, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BA:The Sunfire's Light.esp
+  FormKey: 0008BB:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2424.000099, -2112.000022, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BB:The Sunfire's Light.esp
+  FormKey: 0008BC:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -2680.000099, -2111.999998, 192
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BC:The Sunfire's Light.esp
+  FormKey: 0008BD:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1704.000081, -1920.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BD:The Sunfire's Light.esp
+  FormKey: 0008BE:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1704.000057, -1664.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BE:The Sunfire's Light.esp
+  FormKey: 0008BF:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1416.000057, -1664.000115, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008BF:The Sunfire's Light.esp
+  FormKey: 0008C0:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1416.000081, -1920.000115, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C0:The Sunfire's Light.esp
+  FormKey: 0008C1:The Sunfire's Light.esp
   Base: 072003:Skyrim.esm
   Placement:
     Position: -1416.000084, -1952.000115, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C1:The Sunfire's Light.esp
+  FormKey: 0008C2:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1704.00003, -1376.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C2:The Sunfire's Light.esp
+  FormKey: 0008C3:The Sunfire's Light.esp
   Base: 072002:Skyrim.esm
   Placement:
     Position: -1560.000017, -1232.000102, -416
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C3:The Sunfire's Light.esp
+  FormKey: 0008C4:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1704.00003, -1376.000088, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C4:The Sunfire's Light.esp
+  FormKey: 0008C5:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1448.00003, -1376.000112, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C5:The Sunfire's Light.esp
+  FormKey: 0008C6:The Sunfire's Light.esp
   Base: 02A459:Skyrim.esm
   Radius: 586.3628
   LightData:
@@ -1274,314 +1283,410 @@ Temporary:
     Position: -2112.000048, -1560.00005, 376
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C6:The Sunfire's Light.esp
+  FormKey: 0008C7:The Sunfire's Light.esp
   Base: 072006:Skyrim.esm
   Placement:
     Position: -1832.000096, -2080.000076, -584
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C7:The Sunfire's Light.esp
+  FormKey: 0008C8:The Sunfire's Light.esp
   Base: 072006:Skyrim.esm
   Placement:
     Position: -1288.000096, -2080.000127, -584
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C8:The Sunfire's Light.esp
+  FormKey: 0008C9:The Sunfire's Light.esp
   Base: 072006:Skyrim.esm
   Placement:
     Position: -1288.000045, -1536.000127, -584
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008C9:The Sunfire's Light.esp
+  FormKey: 0008CA:The Sunfire's Light.esp
   Base: 072006:Skyrim.esm
   Placement:
     Position: -1832.000045, -1536.000076, -584
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CA:The Sunfire's Light.esp
+  FormKey: 0008CB:The Sunfire's Light.esp
   Base: 072006:Skyrim.esm
   Placement:
     Position: -1832.000042, -1504.000076, -418
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CB:The Sunfire's Light.esp
+  FormKey: 0008CC:The Sunfire's Light.esp
   Base: 072006:Skyrim.esm
   Placement:
     Position: -1288.000042, -1504.000127, -418
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CC:The Sunfire's Light.esp
+  FormKey: 0008CD:The Sunfire's Light.esp
   Base: 05EF8F:Skyrim.esm
   Placement:
     Position: -1400.000081, -1920.000117, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CD:The Sunfire's Light.esp
+  FormKey: 0008CE:The Sunfire's Light.esp
   Base: 05EF8F:Skyrim.esm
   Placement:
     Position: -1696.000081, -1920.000089, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CE:The Sunfire's Light.esp
+  FormKey: 0008CF:The Sunfire's Light.esp
   Base: 072003:Skyrim.esm
   Placement:
     Position: -1704.000084, -1952.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008CF:The Sunfire's Light.esp
+  FormKey: 0008D0:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1704.000087, -1984.000088, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D0:The Sunfire's Light.esp
+  FormKey: 0008D1:The Sunfire's Light.esp
   Base: 05EF8F:Skyrim.esm
   Placement:
     Position: -1704.000083, -1944.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D1:The Sunfire's Light.esp
+  FormKey: 0008D2:The Sunfire's Light.esp
   Base: 05EF8F:Skyrim.esm
   Placement:
     Position: -1704.000056, -1656.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D2:The Sunfire's Light.esp
+  FormKey: 0008D3:The Sunfire's Light.esp
   Base: 06D81A:Skyrim.esm
   Placement:
     Position: -1560.00007, -1800.000102, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D3:The Sunfire's Light.esp
+  FormKey: 0008D4:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1376.000107, -2200.000119, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D4:The Sunfire's Light.esp
+  FormKey: 0008D5:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1416.000103, -2160.000115, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D5:The Sunfire's Light.esp
+  FormKey: 0008D6:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1456.000107, -2200.000111, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D6:The Sunfire's Light.esp
+  FormKey: 0008D7:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1704.000007, -1120.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D7:The Sunfire's Light.esp
+  FormKey: 0008D8:The Sunfire's Light.esp
   Base: 072006:Skyrim.esm
   Placement:
     Position: -1831.999992, -960.000076, -418
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D8:The Sunfire's Light.esp
+  FormKey: 0008D9:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1704.000004, -1088.000088, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008D9:The Sunfire's Light.esp
+  FormKey: 0008DA:The Sunfire's Light.esp
   Base: 072002:Skyrim.esm
   Placement:
     Position: -1560.000017, -1232.000102, -417.99997
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DA:The Sunfire's Light.esp
+  FormKey: 0008DB:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1416.000004, -1088.000115, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DB:The Sunfire's Light.esp
+  FormKey: 0008DC:The Sunfire's Light.esp
   Base: 072006:Skyrim.esm
   Placement:
     Position: -1287.999992, -960.000127, -418
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DC:The Sunfire's Light.esp
+  FormKey: 0008DD:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1416.000004, -1088.000115, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DD:The Sunfire's Light.esp
+  FormKey: 0008DE:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1416.00003, -1376.000115, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DE:The Sunfire's Light.esp
+  FormKey: 0008DF:The Sunfire's Light.esp
   Base: 072002:Skyrim.esm
   Placement:
     Position: -1560.000017, -1232.000102, -417.99997
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008DF:The Sunfire's Light.esp
+  FormKey: 0008E0:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1704.000007, -1120.000088, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E0:The Sunfire's Light.esp
+  FormKey: 0008E1:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1448.000007, -1120.000112, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E1:The Sunfire's Light.esp
+  FormKey: 0008E2:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1192.000007, -1120.000136, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E2:The Sunfire's Light.esp
+  FormKey: 0008E3:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1192.00003, -1376.000136, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E3:The Sunfire's Light.esp
-  Base: 07494E:Skyrim.esm
-  Placement:
-    Position: -1416.00003, -1376.000115, 248
-    Rotation: 0, 0, 4.712389
-- MutagenObjectType: PlacedObject
   FormKey: 0008E4:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
-    Position: -1416.000004, -1088.000115, 248
+    Position: -1416.00003, -1376.000115, 248
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 0008E5:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1416.000004, -1088.000115, 248
-    Rotation: 0, 0, 3.141593
+    Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
   FormKey: 0008E6:The Sunfire's Light.esp
+  Base: 07494E:Skyrim.esm
+  Placement:
+    Position: -1416.000004, -1088.000115, 248
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 0008E7:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1704.000004, -1088.000088, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E7:The Sunfire's Light.esp
+  FormKey: 0008E8:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1447.999983, -864.000112, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E8:The Sunfire's Light.esp
+  FormKey: 0008E9:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1703.999983, -864.000088, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008E9:The Sunfire's Light.esp
+  FormKey: 0008EA:The Sunfire's Light.esp
   Base: 05D1AA:Skyrim.esm
   Placement:
     Position: -1191.999983, -864.000136, -232
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008EA:The Sunfire's Light.esp
+  FormKey: 0008EB:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1416.000007, -1120.000115, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008EB:The Sunfire's Light.esp
+  FormKey: 0008EC:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1416.00003, -1376.000115, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008EC:The Sunfire's Light.esp
+  FormKey: 0008ED:The Sunfire's Light.esp
   Base: 05EF8F:Skyrim.esm
   Placement:
     Position: -1704.000004, -1088.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008ED:The Sunfire's Light.esp
+  FormKey: 0008EE:The Sunfire's Light.esp
   Base: 06D81A:Skyrim.esm
   Placement:
     Position: -1560.000017, -1232.000102, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008EE:The Sunfire's Light.esp
+  FormKey: 0008EF:The Sunfire's Light.esp
   Base: 05EF8F:Skyrim.esm
   Placement:
     Position: -1704.00003, -1376.000088, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008EF:The Sunfire's Light.esp
+  FormKey: 0008F0:The Sunfire's Light.esp
   Base: 05EF8F:Skyrim.esm
   Placement:
     Position: -1703.99998, -832.000088, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F0:The Sunfire's Light.esp
+  FormKey: 0008F1:The Sunfire's Light.esp
   Base: 05EF8F:Skyrim.esm
   Placement:
     Position: -1407.99998, -832.000116, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F1:The Sunfire's Light.esp
+  FormKey: 0008F2:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1416.000111, -2240.000115, -8
     Rotation: 0, 0, 1.570796
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F2:The Sunfire's Light.esp
+  FormKey: 0008F3:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -1991.999999, -1040.000062, 248
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F3:The Sunfire's Light.esp
+  FormKey: 0008F4:The Sunfire's Light.esp
   Base: 06C96A:Skyrim.esm
   Placement:
     Position: -1992.000035, -1424.000062, 376
     Rotation: 1.568408, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F4:The Sunfire's Light.esp
+  FormKey: 0008F5:The Sunfire's Light.esp
   Base: 073C5C:Skyrim.esm
   Placement:
     Position: -1991.999999, -1040.000062, 216
     Rotation: 3.141593, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F5:The Sunfire's Light.esp
+  FormKey: 0008F6:The Sunfire's Light.esp
   Base: 06C96A:Skyrim.esm
   Placement:
     Position: -2248.000035, -1424.000038, 376
     Rotation: 1.568408, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F6:The Sunfire's Light.esp
+  FormKey: 0008F7:The Sunfire's Light.esp
   Base: 07EE65:Skyrim.esm
   Placement:
     Position: -1908.97701, -1159.258609, 220.08417
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F7:The Sunfire's Light.esp
+  FormKey: 0008F8:The Sunfire's Light.esp
   Base: 06C96A:Skyrim.esm
   Placement:
     Position: -1608.000001, -1064.000097, 376
     Rotation: 0.349244, 1.570308, 5.064022
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F8:The Sunfire's Light.esp
+  FormKey: 0008F9:The Sunfire's Light.esp
   Base: 09B716:Skyrim.esm
   Radius: 74.87042
   Placement:
     Position: -2080.000005, -1104.000053, 400
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008F9:The Sunfire's Light.esp
+  FormKey: 0008FA:The Sunfire's Light.esp
+  Base: 0C5698:Skyrim.esm
+  Scale: 0.86
+  Placement:
+    Position: -2311.475095, -2071.222532, 407.66415
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FB:The Sunfire's Light.esp
+  Base: 0E3EE6:Skyrim.esm
+  Scale: 0.89
+  Placement:
+    Position: -1973.888057, -1663.976813, 25.935974
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FC:The Sunfire's Light.esp
+  Base: 0B9674:Skyrim.esm
+  Placement:
+    Position: -2022.334001, -1060.056459, 248.42374
+    Rotation: 0, 0, 1.673156
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FD:The Sunfire's Light.esp
+  Base: 0E3EE6:Skyrim.esm
+  Scale: 0.89
+  Placement:
+    Position: -1976.460684, -1953.203083, 25.935974
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FE:The Sunfire's Light.esp
+  Base: 0E3EE6:Skyrim.esm
+  Scale: 0.89
+  Placement:
+    Position: -1980.86873, -1371.310733, 25.935974
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0008FF:The Sunfire's Light.esp
+  Base: 0C5698:Skyrim.esm
+  Scale: 0.86
+  Placement:
+    Position: -2520.600395, -2072.124303, 407.66415
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000900:The Sunfire's Light.esp
+  Base: 0C5698:Skyrim.esm
+  Scale: 0.86
+  Placement:
+    Position: -2104.619495, -2071.998958, 407.66415
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000901:The Sunfire's Light.esp
+  Base: 0C57AA:Skyrim.esm
+  Placement:
+    Position: -1950.665905, -1103.233065, 249.39621
+    Rotation: 0, 0, 0.007472
+- MutagenObjectType: PlacedObject
+  FormKey: 000902:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 1610612736
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  - 0x40000000
+  Base: 02A46D:Skyrim.esm
+  Scale: 1.71
+  Placement:
+    Position: -1973.045305, -1103.648313, 279.3962
+    Rotation: 0, 0, 0.304178
+- MutagenObjectType: PlacedObject
+  FormKey: 000903:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 1073741824
+  SkyrimMajorRecordFlags:
+  - 0x40000000
+  Base: 04C3C8:Skyrim.esm
+  Placement:
+    Position: -1959.046504, -1086.764865, 279.3962
+    Rotation: 1.714986, 4.833177, 4.579961
+- MutagenObjectType: PlacedObject
+  FormKey: 000904:The Sunfire's Light.esp
+  Base: 086015:Skyrim.esm
+  Scale: 0.79
+  Placement:
+    Position: -1947.107006, -1117.513166, 279.3962
+    Rotation: 6.279321, 6.282184, 5.365635
+- MutagenObjectType: PlacedObject
+  FormKey: 000905:The Sunfire's Light.esp
+  Base: 086015:Skyrim.esm
+  Placement:
+    Position: -1933.109005, -1100.630167, 279.3962
+    Rotation: 0.002024, 0.00344, 1.473548
+- MutagenObjectType: PlacedObject
+  FormKey: 000906:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 1073741824
+  SkyrimMajorRecordFlags:
+  - 0x40000000
+  Base: 04C3C6:Skyrim.esm
+  Placement:
+    Position: -1961.806807, -1121.351814, 279.7042
+    Rotation: 6.279348, 6.229262, 1.717461
+- MutagenObjectType: PlacedObject
+  FormKey: 000907:The Sunfire's Light.esp
   Base: 0F9316:Skyrim.esm
   Radius: 231.24243
   LightData:
@@ -1591,7 +1696,13 @@ Temporary:
     Position: -1557.45657, -1801.388862, 253.99146
     Rotation: 3.141593, 4.712389, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008FA:The Sunfire's Light.esp
+  FormKey: 000908:The Sunfire's Light.esp
+  Base: 05F21D:Skyrim.esm
+  Placement:
+    Position: -1559.79287, -1804.641802, 257.45544
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000909:The Sunfire's Light.esp
   Base: 000021:Skyrim.esm
   Primitive:
     Bounds: 204.47559, 2, 255
@@ -1602,172 +1713,199 @@ Temporary:
     Position: -1420.471096, -2084.24119, 121.181015
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 0008FB:The Sunfire's Light.esp
+  FormKey: 00090A:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1128.000084, -1952.000142, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008FC:The Sunfire's Light.esp
+  FormKey: 00090B:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1168.00008, -1912.000138, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008FD:The Sunfire's Light.esp
+  FormKey: 00090C:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1208.000084, -1952.000134, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 0008FE:The Sunfire's Light.esp
+  FormKey: 00090D:The Sunfire's Light.esp
   Base: 063E74:Skyrim.esm
   Placement:
     Position: -1128.000084, -1952.000142, -32
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 0008FF:The Sunfire's Light.esp
+  FormKey: 00090E:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1168.000088, -1992.000138, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000900:The Sunfire's Light.esp
+  FormKey: 00090F:The Sunfire's Light.esp
   Base: 03867A:Skyrim.esm
   Placement:
     Position: -1128.000057, -1664.000142, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000901:The Sunfire's Light.esp
+  FormKey: 000910:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1168.000053, -1624.000138, -8
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000902:The Sunfire's Light.esp
+  FormKey: 000911:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1272.000057, -1664.000128, -8
     Rotation: 0, 0, 4.712389
 - MutagenObjectType: PlacedObject
-  FormKey: 000903:The Sunfire's Light.esp
+  FormKey: 000912:The Sunfire's Light.esp
   Base: 063E74:Skyrim.esm
   Placement:
     Position: -1128.000057, -1664.000142, -32
     Rotation: 0, 0, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000904:The Sunfire's Light.esp
+  FormKey: 000913:The Sunfire's Light.esp
   Base: 07494E:Skyrim.esm
   Placement:
     Position: -1168.000061, -1704.000138, -8
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000905:The Sunfire's Light.esp
+  FormKey: 000914:The Sunfire's Light.esp
+  Base: 06A0C3:Skyrim.esm
+  Scale: 0.61
+  Placement:
+    Position: -2597.74682, -1264.433845, 247.99985
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000915:The Sunfire's Light.esp
+  Base: 06A0C5:Skyrim.esm
+  Scale: 0.7
+  Placement:
+    Position: -2580.119691, -2026.043567, 103.99971
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000916:The Sunfire's Light.esp
+  Base: 0B9675:Skyrim.esm
+  Scale: 0.67
+  Placement:
+    Position: -2488.129487, -1981.528641, 104.00006
+    Rotation: 0, 0, 2.191593
+- MutagenObjectType: PlacedObject
+  FormKey: 000917:The Sunfire's Light.esp
+  Base: 0B9645:Skyrim.esm
+  Placement:
+    Position: -2536.512244, -1519.723761, 248.42374
+    Rotation: 0, 0, 3.241592
+- MutagenObjectType: PlacedObject
+  FormKey: 000918:The Sunfire's Light.esp
   Base: 06D691:Skyrim.esm
   Scale: 0.66
   Placement:
     Position: -2107.467344, -1520.923151, 579.62244
     Rotation: 0, 4.712389, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000906:The Sunfire's Light.esp
+  FormKey: 000919:The Sunfire's Light.esp
   Base: 06D691:Skyrim.esm
   Scale: 0.66
   Placement:
     Position: -2106.951417, -1233.137011, 579.62244
     Rotation: 0, 4.712389, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000907:The Sunfire's Light.esp
+  FormKey: 00091A:The Sunfire's Light.esp
   Base: 06D691:Skyrim.esm
   Scale: 0.66
   Placement:
     Position: -2100.306991, -948.565252, 579.62244
     Rotation: 0, 4.712389, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000908:The Sunfire's Light.esp
+  FormKey: 00091B:The Sunfire's Light.esp
   Base: 06D691:Skyrim.esm
   Scale: 0.66
   Placement:
     Position: -2107.107271, -1811.534321, 579.62244
     Rotation: 0, 4.712389, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 000909:The Sunfire's Light.esp
+  FormKey: 00091C:The Sunfire's Light.esp
   Base: 06D691:Skyrim.esm
   Scale: 0.66
   Placement:
     Position: -2101.193697, -2098.324392, 579.62244
     Rotation: 0, 4.712389, 0
 - MutagenObjectType: PlacedObject
-  FormKey: 00090A:The Sunfire's Light.esp
+  FormKey: 00091D:The Sunfire's Light.esp
   Base: 065121:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1754.700358, -1667.704304, 431.92157
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00090B:The Sunfire's Light.esp
+  FormKey: 00091E:The Sunfire's Light.esp
   Base: 06ED53:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1560.874455, -1638.049972, 554.7037
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00090C:The Sunfire's Light.esp
+  FormKey: 00091F:The Sunfire's Light.esp
   Base: 06ED53:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1593.246831, -1384.868399, 489.35107
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00090D:The Sunfire's Light.esp
+  FormKey: 000920:The Sunfire's Light.esp
   Base: 06ED53:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1564.221204, -1089.904701, 555.9177
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00090E:The Sunfire's Light.esp
+  FormKey: 000921:The Sunfire's Light.esp
   Base: 06ED53:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1498.325302, -1069.848707, 544.95593
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 00090F:The Sunfire's Light.esp
+  FormKey: 000922:The Sunfire's Light.esp
   Base: 06ED53:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1538.890106, -1112.415904, 577.10895
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000910:The Sunfire's Light.esp
+  FormKey: 000923:The Sunfire's Light.esp
   Base: 065121:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1784.101628, -1349.901021, 453.95856
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000911:The Sunfire's Light.esp
+  FormKey: 000924:The Sunfire's Light.esp
   Base: 06ED53:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1568.799381, -1920.487901, 577.10895
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000912:The Sunfire's Light.esp
+  FormKey: 000925:The Sunfire's Light.esp
   Base: 06ED53:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -1643.584786, -1979.012894, 441.82803
     Rotation: 0, 5.233185, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000913:The Sunfire's Light.esp
+  FormKey: 000926:The Sunfire's Light.esp
   Base: 0DCA19:Skyrim.esm
   Emittance: 0C65CA:Skyrim.esm
   Placement:
     Position: -2238.417254, -1626.662739, 106.15669
     Rotation: 0, 0, 3.141593
 - MutagenObjectType: PlacedObject
-  FormKey: 000914:The Sunfire's Light.esp
+  FormKey: 000927:The Sunfire's Light.esp
   Base: 000021:Skyrim.esm
   Primitive:
     Bounds: 1199.6304, 2, 280.3186
@@ -1777,3 +1915,947 @@ Temporary:
   Placement:
     Position: -1863.905047, -1551.770334, 409.24707
     Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000940:The Sunfire's Light.esp
+  Base: 042D44:Skyrim.esm
+  Placement:
+    Position: -2408, -990, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000941:The Sunfire's Light.esp
+  Base: 056505:Skyrim.esm
+  Placement:
+    Position: -2370.8657, -993.1392, 100.91348
+    Rotation: 0, 0, 3.403192
+- MutagenObjectType: PlacedObject
+  FormKey: 000942:The Sunfire's Light.esp
+  Base: 056505:Skyrim.esm
+  Placement:
+    Position: -2378.0305, -992.7014, 55.91348
+    Rotation: 0, 0, 5.473188
+- MutagenObjectType: PlacedObject
+  FormKey: 000943:The Sunfire's Light.esp
+  Base: 056515:Skyrim.esm
+  Placement:
+    Position: -2427.228, -1001.0989, -6.23483
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000944:The Sunfire's Light.esp
+  Base: 056513:Skyrim.esm
+  Placement:
+    Position: -2414.1914, -998.91, 83.52618
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000945:The Sunfire's Light.esp
+  Base: 05650E:Skyrim.esm
+  Placement:
+    Position: -2422.659, -997.5208, 38.69772
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000946:The Sunfire's Light.esp
+  Base: 042D44:Skyrim.esm
+  Placement:
+    Position: -2200, -990, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000947:The Sunfire's Light.esp
+  Base: 056505:Skyrim.esm
+  Placement:
+    Position: -2174.932899, -997.806998, 10.8865
+    Rotation: 0, 0, 5.582389
+- MutagenObjectType: PlacedObject
+  FormKey: 000948:The Sunfire's Light.esp
+  Base: 05650B:Skyrim.esm
+  Placement:
+    Position: -2243.987299, -999.890903, -6.41342
+    Rotation: 0, 0, 6.182389
+- MutagenObjectType: PlacedObject
+  FormKey: 000949:The Sunfire's Light.esp
+  Base: 056507:Skyrim.esm
+  Placement:
+    Position: -2161.603999, -1006.347697, 130.24
+    Rotation: 0, 0, 6.242389
+- MutagenObjectType: PlacedObject
+  FormKey: 00094A:The Sunfire's Light.esp
+  Base: 056508:Skyrim.esm
+  Placement:
+    Position: -2154.766399, -996.870597, 38.48688
+    Rotation: 0, 0, 0.019204
+- MutagenObjectType: PlacedObject
+  FormKey: 00094B:The Sunfire's Light.esp
+  Base: 05650A:Skyrim.esm
+  Placement:
+    Position: -2220.035999, -999.641001, 38.3314
+    Rotation: 0, 0, 6.272389
+- MutagenObjectType: PlacedObject
+  FormKey: 00094C:The Sunfire's Light.esp
+  Base: 056514:Skyrim.esm
+  Placement:
+    Position: -2176.6548, -995.230498, 83.61353
+    Rotation: 0, 0, 0.049204
+- MutagenObjectType: PlacedObject
+  FormKey: 00094D:The Sunfire's Light.esp
+  Base: 042D44:Skyrim.esm
+  Placement:
+    Position: -2000, -990, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00094E:The Sunfire's Light.esp
+  Base: 056505:Skyrim.esm
+  Placement:
+    Position: -1968.978, -1000.3147, 10.8865
+    Rotation: 0, 0, 5.623187
+- MutagenObjectType: PlacedObject
+  FormKey: 00094F:The Sunfire's Light.esp
+  Base: 056513:Skyrim.esm
+  Placement:
+    Position: -2007.968, -995.8545, 83.52618
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000950:The Sunfire's Light.esp
+  Base: 056508:Skyrim.esm
+  Placement:
+    Position: -1951.526, -999.1108, 83.48688
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000951:The Sunfire's Light.esp
+  Base: 056511:Skyrim.esm
+  Placement:
+    Position: -2020.7405, -1004.2244, 38.70618
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000952:The Sunfire's Light.esp
+  Base: 0D70ED:Skyrim.esm
+  Placement:
+    Position: -2580, -1050, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000953:The Sunfire's Light.esp
+  Base: 02D847:Skyrim.esm
+  Placement:
+    Position: -2604.511703, -1010.373802, 56.97949
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000954:The Sunfire's Light.esp
+  Base: 0C29D8:Skyrim.esm
+  Placement:
+    Position: -2633.5243, -1053.134004, -8.00012
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000955:The Sunfire's Light.esp
+  Base: 082458:Skyrim.esm
+  Placement:
+    Position: -2614.259805, -984.020003, 55.31945
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000956:The Sunfire's Light.esp
+  Base: 082454:Skyrim.esm
+  Placement:
+    Position: -2590.878197, -1085.915001, 55.31945
+    Rotation: 0, 0, 2.356194
+- MutagenObjectType: PlacedObject
+  FormKey: 000957:The Sunfire's Light.esp
+  Base: 08245B:Skyrim.esm
+  Placement:
+    Position: -2613.038096, -1109.944602, 55.31933
+    Rotation: 0, 0, 4.703193
+- MutagenObjectType: PlacedObject
+  FormKey: 000958:The Sunfire's Light.esp
+  Base: 0C842B:Skyrim.esm
+  Placement:
+    Position: -2585.773396, -1100.2502, 50.24389
+    Rotation: 0, 0, 3.926991
+- MutagenObjectType: PlacedObject
+  FormKey: 000959:The Sunfire's Light.esp
+  Base: 056514:Skyrim.esm
+  Placement:
+    Position: -2605.9658, -1054.394802, 39.93298
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00095A:The Sunfire's Light.esp
+  Base: 024CB9:Skyrim.esm
+  Placement:
+    Position: -2170, -1560, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00095B:The Sunfire's Light.esp
+  Base: 08B2D4:Skyrim.esm
+  Placement:
+    Position: -2113.316688, -1643.437311, -6.73233
+    Rotation: 0, 0, 6.278406
+- MutagenObjectType: PlacedObject
+  FormKey: 00095C:The Sunfire's Light.esp
+  Base: 098623:Skyrim.esm
+  Placement:
+    Position: -2078.086853, -1520.608858, 56.27423
+    Rotation: 0, 0, 0.158405
+- MutagenObjectType: PlacedObject
+  FormKey: 00095D:The Sunfire's Light.esp
+  Base: 086016:Skyrim.esm
+  Placement:
+    Position: -2087.449232, -1558.525756, 55.00657
+    Rotation: 0, 0, 5.031591
+- MutagenObjectType: PlacedObject
+  FormKey: 00095E:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0905A0:Skyrim.esm
+  Placement:
+    Position: -2255.452228, -1565.647322, 56.92007
+    Rotation: 0, 0, 5.57159
+- MutagenObjectType: PlacedObject
+  FormKey: 00095F:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 0672AC:Skyrim.esm
+  Placement:
+    Position: -2136.880123, -1575.92294, 57.01277
+    Rotation: 0, 0, 0.818403
+- MutagenObjectType: PlacedObject
+  FormKey: 000960:The Sunfire's Light.esp
+  Base: 04C3C6:Skyrim.esm
+  Placement:
+    Position: -2130.205215, -1552.578404, 55.00657
+    Rotation: 0, 0, 0.248405
+- MutagenObjectType: PlacedObject
+  FormKey: 000961:The Sunfire's Light.esp
+  Base: 082454:Skyrim.esm
+  Placement:
+    Position: -2120.100713, -1554.5383, 55.00657
+    Rotation: 0, 0, 0.611412
+- MutagenObjectType: PlacedObject
+  FormKey: 000962:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 02A46D:Skyrim.esm
+  Scale: 1.37
+  Placement:
+    Position: -2232.589883, -1540.651466, 55.34924
+    Rotation: 0, 0, 4.434794
+- MutagenObjectType: PlacedObject
+  FormKey: 000963:The Sunfire's Light.esp
+  Base: 08B2D4:Skyrim.esm
+  Placement:
+    Position: -2121.440504, -1479.846789, -6.73233
+    Rotation: 0, 0, 3.158405
+- MutagenObjectType: PlacedObject
+  FormKey: 000964:The Sunfire's Light.esp
+  Base: 0C29DB:Skyrim.esm
+  Placement:
+    Position: -2613, -1625, -8
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000965:The Sunfire's Light.esp
+  Base: 027F03:Skyrim.esm
+  Placement:
+    Position: -2609.883499, -1666.05894, 193.764515
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000966:The Sunfire's Light.esp
+  Base: 06A040:Skyrim.esm
+  Scale: 0.85
+  Placement:
+    Position: -2618.7837, -1637.66507, 138.474255
+    Rotation: 0, 0, 4.400001
+- MutagenObjectType: PlacedObject
+  FormKey: 000967:The Sunfire's Light.esp
+  Base: 06A041:Skyrim.esm
+  Placement:
+    Position: -2616.8848, -1609.02741, 138.412295
+    Rotation: 0, 0, 1.383197
+- MutagenObjectType: PlacedObject
+  FormKey: 000968:The Sunfire's Light.esp
+  Base: 0B9BDC:Skyrim.esm
+  Placement:
+    Position: -2619.699, -1619.62448, 95.945095
+    Rotation: 6.28074, 0.004524, 5.583157
+- MutagenObjectType: PlacedObject
+  FormKey: 000969:The Sunfire's Light.esp
+  Base: 098620:Skyrim.esm
+  Placement:
+    Position: -2615.1862, -1602.19202, 95.983845
+    Rotation: 6.281772, 0.001497, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00096A:The Sunfire's Light.esp
+  Base: 06A04F:Skyrim.esm
+  Placement:
+    Position: -2615.2639, -1610.31264, 53.578675
+    Rotation: 0, 0, 3.48319
+- MutagenObjectType: PlacedObject
+  FormKey: 00096B:The Sunfire's Light.esp
+  Base: 06A04E:Skyrim.esm
+  Placement:
+    Position: -2613.5698, -1643.71008, 53.181545
+    Rotation: 0, 0, 5.583188
+- MutagenObjectType: PlacedObject
+  FormKey: 00096C:The Sunfire's Light.esp
+  Base: 06A047:Skyrim.esm
+  Placement:
+    Position: -2613.0222, -1608.74961, 8.801105
+    Rotation: 0, 0, 5.383188
+- MutagenObjectType: PlacedObject
+  FormKey: 00096D:The Sunfire's Light.esp
+  Base: 0C29F5:Skyrim.esm
+  Placement:
+    Position: -1307, -1420, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 00096E:The Sunfire's Light.esp
+  Base: 098623:Skyrim.esm
+  Placement:
+    Position: -1304.1885, -1438.2019, 109.12448
+    Rotation: 0, 0, 4.941594
+- MutagenObjectType: PlacedObject
+  FormKey: 00096F:The Sunfire's Light.esp
+  Base: 056508:Skyrim.esm
+  Placement:
+    Position: -1306.5679, -1420.0347, 37.52722
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000970:The Sunfire's Light.esp
+  Base: 0C29DF:Skyrim.esm
+  Placement:
+    Position: -1460, -1690, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000971:The Sunfire's Light.esp
+  Base: 0368C4:Skyrim.esm
+  Placement:
+    Position: -1484.9304, -1746.4695, 56
+    Rotation: 0, 0, 0.785399
+- MutagenObjectType: PlacedObject
+  FormKey: 000972:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 02A46D:Skyrim.esm
+  Scale: 1.24
+  Placement:
+    Position: -1440.9304, -1710.4695, 56
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000973:The Sunfire's Light.esp
+  Base: 0319E3:Skyrim.esm
+  Placement:
+    Position: -1436.9304, -1638.4695, 56
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000974:The Sunfire's Light.esp
+  Base: 04C3C6:Skyrim.esm
+  Placement:
+    Position: -1432.9304, -1730.4695, 55.3198
+    Rotation: 0, 0, 0.784
+- MutagenObjectType: PlacedObject
+  FormKey: 000975:The Sunfire's Light.esp
+  Base: 034CD4:Skyrim.esm
+  Placement:
+    Position: -1436.9304, -1746.4695, 56.9581
+    Rotation: 0, 0, 3.395796
+- MutagenObjectType: PlacedObject
+  FormKey: 000976:The Sunfire's Light.esp
+  Base: 04C3C8:Skyrim.esm
+  Placement:
+    Position: -1452.9304, -1726.4695, 56
+    Rotation: 1.637795, 1.1455, 1.61112
+- MutagenObjectType: PlacedObject
+  FormKey: 000977:The Sunfire's Light.esp
+  Base: 067184:Skyrim.esm
+  Placement:
+    Position: -1472.9304, -1718.4695, 57.17755
+    Rotation: 0, 0, 6.178987
+- MutagenObjectType: PlacedObject
+  FormKey: 000978:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 02A46D:Skyrim.esm
+  Scale: 1.21
+  Placement:
+    Position: -1445.323, -1665.6111, 55.62204
+    Rotation: 0, 0, 0.495801
+- MutagenObjectType: PlacedObject
+  FormKey: 000979:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 02A46D:Skyrim.esm
+  Scale: 1.24
+  Placement:
+    Position: -1425.907, -1663.9519, 55.62955
+    Rotation: 0, 0, 0.9958
+- MutagenObjectType: PlacedObject
+  FormKey: 00097A:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 02A46D:Skyrim.esm
+  Scale: 1.04
+  Placement:
+    Position: -1434.3369, -1683.1013, 55.57953
+    Rotation: 0, 0, 5.528987
+- MutagenObjectType: PlacedObject
+  FormKey: 00097B:The Sunfire's Light.esp
+  Base: 05649D:Skyrim.esm
+  Placement:
+    Position: -1488.9304, -1638.4695, 56
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 00097C:The Sunfire's Light.esp
+  Base: 0C8DB9:Skyrim.esm
+  Placement:
+    Position: -1374.4531, -1695.2361, -7.99994
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 00097D:The Sunfire's Light.esp
+  Base: 042D44:Skyrim.esm
+  Placement:
+    Position: -1704, -2022, -8
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 00097E:The Sunfire's Light.esp
+  Base: 05650F:Skyrim.esm
+  Placement:
+    Position: -1726.018801, -2013.669702, -6.43082
+    Rotation: 0, 0, 3.220796
+- MutagenObjectType: PlacedObject
+  FormKey: 00097F:The Sunfire's Light.esp
+  Base: 056515:Skyrim.esm
+  Placement:
+    Position: -1721.1003, -2015.457301, 83.7921
+    Rotation: 0, 0, 3.160796
+- MutagenObjectType: PlacedObject
+  FormKey: 000980:The Sunfire's Light.esp
+  Base: 056517:Skyrim.esm
+  Placement:
+    Position: -1684.6526, -2019.796999, 38.69775
+    Rotation: 0, 0, 3.233988
+- MutagenObjectType: PlacedObject
+  FormKey: 000981:The Sunfire's Light.esp
+  Base: 0F4B4B:Skyrim.esm
+  Placement:
+    Position: -1225, -1933, -8
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000982:The Sunfire's Light.esp
+  MajorRecordFlagsRaw: 536870912
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  Base: 029056:Skyrim.esm
+  Placement:
+    Position: -1225, -1933, 93.62171
+    Rotation: 0, 5.783187, 4.717095
+- MutagenObjectType: PlacedObject
+  FormKey: 000983:The Sunfire's Light.esp
+  Base: 0C29DB:Skyrim.esm
+  Placement:
+    Position: -1099, -1909, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000984:The Sunfire's Light.esp
+  Base: 090892:Skyrim.esm
+  Placement:
+    Position: -1096.60655, -1879.5866, 7.508265
+    Rotation: 0, 0, 6.157788
+- MutagenObjectType: PlacedObject
+  FormKey: 000985:The Sunfire's Light.esp
+  Base: 05649E:Skyrim.esm
+  Placement:
+    Position: -1096.84271, -1894.506, 95.726315
+    Rotation: 0, 0, 6.153985
+- MutagenObjectType: PlacedObject
+  FormKey: 000986:The Sunfire's Light.esp
+  Base: 056512:Skyrim.esm
+  Placement:
+    Position: -1098.66741, -1909.3095, 37.407375
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000987:The Sunfire's Light.esp
+  Base: 056505:Skyrim.esm
+  Placement:
+    Position: -1095.97273, -1888.7744, 163.079495
+    Rotation: 0, 0, 6.253992
+- MutagenObjectType: PlacedObject
+  FormKey: 000988:The Sunfire's Light.esp
+  Base: 056509:Skyrim.esm
+  Placement:
+    Position: -1097.69679, -1885.3238, 122.874465
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000989:The Sunfire's Light.esp
+  Base: 056507:Skyrim.esm
+  Placement:
+    Position: -1098.15838, -1880.9746, 178.411545
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 00098A:The Sunfire's Light.esp
+  Base: 0C29DB:Skyrim.esm
+  Placement:
+    Position: -1099, -1995, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 00098B:The Sunfire's Light.esp
+  Base: 056505:Skyrim.esm
+  Placement:
+    Position: -1096.81185, -2012.3615, 54.953885
+    Rotation: 0, 0, 0.370807
+- MutagenObjectType: PlacedObject
+  FormKey: 00098C:The Sunfire's Light.esp
+  Base: 056508:Skyrim.esm
+  Placement:
+    Position: -1100.08123, -1995.0141, 37.362375
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 00098D:The Sunfire's Light.esp
+  Base: 0564A0:Skyrim.esm
+  Placement:
+    Position: -1099.48215, -2013.0728, 95.468125
+    Rotation: 0, 0, 6.253986
+- MutagenObjectType: PlacedObject
+  FormKey: 00098E:The Sunfire's Light.esp
+  Base: 05650F:Skyrim.esm
+  Placement:
+    Position: -1096.48282, -1993.1545, 122.638795
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 00098F:The Sunfire's Light.esp
+  Base: 0BAD0D:Skyrim.esm
+  Placement:
+    Position: -2264, -1770, -8
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000990:The Sunfire's Light.esp
+  Base: 0BAD0C:Skyrim.esm
+  Placement:
+    Position: -2507, -1470, -8
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000991:The Sunfire's Light.esp
+  Base: 147157:Skyrim.esm
+  Placement:
+    Position: -2605, -1256, -8
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 000992:The Sunfire's Light.esp
+  Base: 0B7E3E:Skyrim.esm
+  Placement:
+    Position: -2170, -1560, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 000993:The Sunfire's Light.esp
+  Base: 07BB9F:Skyrim.esm
+  Placement:
+    Position: -2285, -1842, -9
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000994:The Sunfire's Light.esp
+  Base: 10C0E3:Skyrim.esm
+  Placement:
+    Position: -2227, -1840, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000995:The Sunfire's Light.esp
+  Base: 07BB9F:Skyrim.esm
+  Placement:
+    Position: -2148, -2044, -9
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000996:The Sunfire's Light.esp
+  Base: 0C4D58:Skyrim.esm
+  Placement:
+    Position: -2004, -2061, -8
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 000997:The Sunfire's Light.esp
+  Base: 025D7C:Skyrim.esm
+  Placement:
+    Position: -2060, -2062, 56
+    Rotation: 0, 0, 0.6
+- MutagenObjectType: PlacedObject
+  FormKey: 000998:The Sunfire's Light.esp
+  Base: 025CFE:Skyrim.esm
+  Placement:
+    Position: -2022, -2064, 56
+    Rotation: 0, 0, 2.2
+- MutagenObjectType: PlacedObject
+  FormKey: 000999:The Sunfire's Light.esp
+  Base: 0CE12D:Skyrim.esm
+  Placement:
+    Position: -1982, -2060, 60
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 00099A:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.18
+  Placement:
+    Position: -1940, -2062, 56.04
+    Rotation: 0, 0, 0.9
+- MutagenObjectType: PlacedObject
+  FormKey: 00099B:The Sunfire's Light.esp
+  Base: 085A4C:Skyrim.esm
+  Scale: 0.62
+  Placement:
+    Position: -2004, -2076.5, 123.3
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 00099C:The Sunfire's Light.esp
+  Base: 143471:Skyrim.esm
+  Scale: 0.62
+  Placement:
+    Position: -2004, -2079, 211.82
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 00099D:The Sunfire's Light.esp
+  Base: 024CB9:Skyrim.esm
+  Placement:
+    Position: -2150, -1300, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 00099E:The Sunfire's Light.esp
+  Base: 15036C:Skyrim.esm
+  Placement:
+    Position: -2180, -1300, 55.5
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 00099F:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.4
+  Placement:
+    Position: -2085, -1300, 56.7
+    Rotation: 0, 0, 2.4
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A0:The Sunfire's Light.esp
+  Base: 025C68:Skyrim.esm
+  Placement:
+    Position: -2232, -1268, 61
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A1:The Sunfire's Light.esp
+  Base: 0AEBF1:Skyrim.esm
+  Placement:
+    Position: -2140, -1326, 61
+    Rotation: 0, 0, 1.1
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A2:The Sunfire's Light.esp
+  Base: 0EEE93:Skyrim.esm
+  Placement:
+    Position: -1982, -1232, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A3:The Sunfire's Light.esp
+  Base: 040BAE:Skyrim.esm
+  Placement:
+    Position: -2056.5, -1087.5, 109
+    Rotation: 1.570796, 4.712389, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A4:The Sunfire's Light.esp
+  Base: 040BAE:Skyrim.esm
+  Placement:
+    Position: -2056.5, -1375.5, 109
+    Rotation: 1.570796, 4.712389, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A5:The Sunfire's Light.esp
+  Base: 0C84BE:Skyrim.esm
+  Placement:
+    Position: -1775, -1048, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A6:The Sunfire's Light.esp
+  Base: 0C84BE:Skyrim.esm
+  Placement:
+    Position: -1775, -1336, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A7:The Sunfire's Light.esp
+  Base: 0F50FB:Skyrim.esm
+  Placement:
+    Position: -1433, -1101, -8
+    Rotation: 0, 0, 4.712389
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A8:The Sunfire's Light.esp
+  Base: 0D5AD1:Skyrim.esm
+  Placement:
+    Position: -1368, -990, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009A9:The Sunfire's Light.esp
+  Base: 06B303:Skyrim.esm
+  Placement:
+    Position: -1704, -975, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AA:The Sunfire's Light.esp
+  Base: 0C4D4E:Skyrim.esm
+  Placement:
+    Position: -1301, -1335, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AB:The Sunfire's Light.esp
+  Base: 0B7E40:Skyrim.esm
+  Placement:
+    Position: -1620, -1230, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AC:The Sunfire's Light.esp
+  Base: 093D43:Skyrim.esm
+  Scale: 1.12
+  Placement:
+    Position: -1640, -1850, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AD:The Sunfire's Light.esp
+  Base: 0D5AD1:Skyrim.esm
+  Placement:
+    Position: -1640, -1850, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AE:The Sunfire's Light.esp
+  Base: 086711:Skyrim.esm
+  Placement:
+    Position: -1640, -1850, 34
+    Rotation: 0, 0, 0.6
+- MutagenObjectType: PlacedObject
+  FormKey: 0009AF:The Sunfire's Light.esp
+  Base: 056506:Skyrim.esm
+  Placement:
+    Position: -1596, -1878, 1
+    Rotation: 0, 0, 0.3
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B0:The Sunfire's Light.esp
+  Base: 056505:Skyrim.esm
+  Placement:
+    Position: -1588, -1842, -7
+    Rotation: 0, 0, 1.9
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B1:The Sunfire's Light.esp
+  Base: 033CF5:Skyrim.esm
+  Placement:
+    Position: -1560, -1992, -8
+    Rotation: 0, 0, 3.141593
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B2:The Sunfire's Light.esp
+  Base: 06B303:Skyrim.esm
+  Placement:
+    Position: -1159, -1620, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B3:The Sunfire's Light.esp
+  Base: 0C4D4E:Skyrim.esm
+  Placement:
+    Position: -1157, -1706, -8
+    Rotation: 0, 0, 1.570796
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B4:The Sunfire's Light.esp
+  Base: 07BB9F:Skyrim.esm
+  Placement:
+    Position: -1222, -1612, -9
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B5:The Sunfire's Light.esp
+  Base: 10C0E3:Skyrim.esm
+  Placement:
+    Position: -1466, -2252, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B6:The Sunfire's Light.esp
+  Base: 07BB9F:Skyrim.esm
+  Placement:
+    Position: -1404, -2256, -9
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B7:The Sunfire's Light.esp
+  Base: 10C0E3:Skyrim.esm
+  Placement:
+    Position: -1362, -2196, -8
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B8:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.1379
+  Placement:
+    Position: -2182.69578, -1553.117495, 59.49716
+    Rotation: 0, 0, 0.6
+- MutagenObjectType: PlacedObject
+  FormKey: 0009B9:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.1519
+  Placement:
+    Position: -2195.27688, -1557.228945, 59.68763
+    Rotation: 0.245598, 0.306079, 5.406256
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BA:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.1162
+  Placement:
+    Position: -2189.78258, -1545.088145, 63.21514
+    Rotation: 0.492066, 0.256539, 4.631405
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BB:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.1148
+  Placement:
+    Position: -2179.00139, -1563.015845, 60.65741
+    Rotation: 0.081247, -0.125443, 5.395194
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BC:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.1148
+  Placement:
+    Position: -2184.43927, -1574.670355, 56.96694
+    Rotation: -0.351865, -0.122526, 5.960722
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BD:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.1148
+  Placement:
+    Position: -2164.98648, -1558.968795, 55.67278
+    Rotation: -0.351865, -0.122526, 0.292534
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BE:The Sunfire's Light.esp
+  Base: 0813C2:Skyrim.esm
+  Scale: 0.07
+  Placement:
+    Position: -2158.60213, -1570.120145, 54.5
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009BF:The Sunfire's Light.esp
+  Base: 0813C2:Skyrim.esm
+  Scale: 0.07
+  Placement:
+    Position: -2173.19167, -1546.642145, 56.93397
+    Rotation: 0, 0, 1.245
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C0:The Sunfire's Light.esp
+  Base: 0813C2:Skyrim.esm
+  Scale: 0.0574
+  Placement:
+    Position: -2182.21292, -1542.476655, 65.81634
+    Rotation: 0, 0, 2.43
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C1:The Sunfire's Light.esp
+  Base: 0813C2:Skyrim.esm
+  Scale: 0.0798
+  Placement:
+    Position: -2200.16778, -1571.443845, 60.36824
+    Rotation: 0, 0, 1.245
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C2:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.1148
+  Placement:
+    Position: -2203.64853, -1571.342065, 59.69673
+    Rotation: 0.028994, 0.352002, 3.326001
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C3:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.1281
+  Placement:
+    Position: -2207.39787, -1577.523345, 55.54979
+    Rotation: -0.314704, 0.391965, 2.393136
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C4:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.0826
+  Placement:
+    Position: -2205.63408, -1554.729245, 58.05418
+    Rotation: 0.155477, 0.22863, 6.035093
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C5:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.0826
+  Placement:
+    Position: -2202.58978, -1562.818445, 60.9624
+    Rotation: 0.155477, 0.22863, 1.446908
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C6:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.0826
+  Placement:
+    Position: -2198.18412, -1547.898925, 57.47801
+    Rotation: 0.155477, 0.22863, 2.181908
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C7:The Sunfire's Light.esp
+  Base: 085A56:Skyrim.esm
+  Scale: 0.0826
+  Placement:
+    Position: -2194.12398, -1577.362345, 59.79683
+    Rotation: -0.391783, 0.060143, 1.120956
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C8:The Sunfire's Light.esp
+  Base: 05ADE3:Skyrim.esm
+  Scale: 0.2492
+  Placement:
+    Position: -2175.19388, -1572.503925, 143.4861
+    Rotation: 3.096662, -0.025367, 2.362162
+- MutagenObjectType: PlacedObject
+  FormKey: 0009C9:The Sunfire's Light.esp
+  Base: 05ADE3:Skyrim.esm
+  Scale: 0.1617
+  Placement:
+    Position: -2189.89038, -1570.337145, 128.84777
+    Rotation: 3.096662, -0.025367, 1.057162
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CA:The Sunfire's Light.esp
+  Base: 01F7D1:Skyrim.esm
+  Scale: 0.0203
+  Placement:
+    Position: -2188.19568, -1560.544285, 90.466
+    Rotation: 0, 0, 2.130003
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CB:The Sunfire's Light.esp
+  Base: 01F7D1:Skyrim.esm
+  Scale: 0.0322
+  Placement:
+    Position: -2184.42198, -1559.112295, 90.43086
+    Rotation: 0, 0, 3.720003
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CC:The Sunfire's Light.esp
+  Base: 01F7D1:Skyrim.esm
+  Scale: 0.0322
+  Placement:
+    Position: -2187.68328, -1560.587545, 109.04659
+    Rotation: 0, 0, 2.055003
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CD:The Sunfire's Light.esp
+  Base: 01F7D1:Skyrim.esm
+  Scale: 0.0322
+  Placement:
+    Position: -2188.18784, -1564.817295, 70.03307
+    Rotation: 0, 0, 0.585002
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CE:The Sunfire's Light.esp
+  Base: 01F7D1:Skyrim.esm
+  Scale: 0.0224
+  Placement:
+    Position: -2187.91463, -1564.266745, 88.65923
+    Rotation: 0, 0, 0.645002
+- MutagenObjectType: PlacedObject
+  FormKey: 0009CF:The Sunfire's Light.esp
+  Base: 01F7D1:Skyrim.esm
+  Scale: 0.0399
+  Placement:
+    Position: -2186.47662, -1560.714665, 72.09821
+    Rotation: 0, 0, 2.205
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D0:The Sunfire's Light.esp
+  Base: 036AC2:Skyrim.esm
+  Scale: 0.0343
+  Placement:
+    Position: -2190.72828, -1564.561935, 60.28396
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D1:The Sunfire's Light.esp
+  Base: 036AC5:Skyrim.esm
+  Scale: 0.0595
+  Placement:
+    Position: -2197.38157, -1545.818945, 59.84254
+    Rotation: 0, 0, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 0009D2:The Sunfire's Light.esp
+  Base: 058FF9:Skyrim.esm
+  Scale: 0.07
+  Placement:
+    Position: -2185.66203, -1561.588335, 60.62731
+    Rotation: 0, 0, 5.293188

@@ -110,6 +110,24 @@ $KEEP_REFS = @{
   '03D9ED:Skyrim.esm' = 'WHIntWoodLogVerticalThinShort01'
 }
 
+# The warehouse's own dressing that the user asked to have mirrored across (2026-12-01): the
+# window drapery, the tall banners, the chandelier, and what stands on the loft and the stair
+# landing. These are mirrored with a local-x flip (furniture is left-right symmetric by design;
+# choosing the flip from the bounds could turn a chair to face backwards) and are left out of
+# the box invariant, which is about kit pieces.
+$CLUTTER_REFS = @{
+  '03D9FC:Skyrim.esm' = 'Statics/WRIntCastleWallStrWin01Drapery01A'; '03D9F7:Skyrim.esm' = 'Statics/WRIntCastleWallStrWin01Drapery01A'; '03D9FA:Skyrim.esm' = 'Statics/WRIntCastleWallStrWin01Drapery01A'
+  '03D9F6:Skyrim.esm' = 'Statics/SBannerlTall01'; '03D9FD:Skyrim.esm' = 'Statics/SBannerlTall01'; '03D9FE:Skyrim.esm' = 'Statics/SBannerlTall01'
+  '03DA32:Skyrim.esm' = 'Statics/ImpChandellierCandle01'
+  # loft: the low table by the rail with its chair, rug, candles and writing things
+  '03DA22:Skyrim.esm' = 'Statics/NobleTableLow02'; '03DA27:Skyrim.esm' = 'Furniture/NobleChair02R'; '03D9F8:Skyrim.esm' = 'Statics/WRRugSmall03'
+  '03DA24:Skyrim.esm' = 'MiscItems/Quill01'; '03DA25:Skyrim.esm' = 'Statics/SilverCandleStick03'; '03DA26:Skyrim.esm' = 'Statics/SilverCandleStick03'
+  '03DA23:Skyrim.esm' = 'Books/_00E_Notizblatt'; '03DA28:Skyrim.esm' = 'MiscItems/Inkwell01'
+  # loft and landing: planters and rugs
+  '03DA61:Skyrim.esm' = 'Statics/_00E_Planter03Lavender'; '03DA64:Skyrim.esm' = 'Statics/WRRugSmall02'
+  '03DA62:Skyrim.esm' = 'Statics/_00E_Planter01Vinemaple'; '03DA63:Skyrim.esm' = 'Statics/WRRugSmall04'
+}
+
 # ---------------------------------------------------------------- source
 $srcPath = Join-Path $ref 'Skyrim\Cells\1\4\SuntempleStorage - 03D825_Skyrim.esm\RecordData.yaml'
 $fsPath  = Join-Path $ref 'EnderalFS\Cells\1\4\SuntempleStorage - 03D825_Skyrim.esm\RecordData.yaml'
@@ -233,7 +251,7 @@ $next = 0x802; $exitFk = Fk 0x801
 $persist = New-Object Text.StringBuilder; $temp = New-Object Text.StringBuilder
 $stats = @{ Kept = 0; Dropped = 0; Tilted = 0 }; $asym = @{}; $dropped = @{}
 $boxPairs = New-Object System.Collections.ArrayList
-$keptByName = 0
+$keptByName = 0; $keptClutter = 0
 $ordered = @($doorRef) + @($all | Where-Object { $_ -ne $doorRef })
 foreach ($r in $ordered) {
   $srcRef = $r
@@ -241,10 +259,12 @@ foreach ($r in $ordered) {
   $name = if ($recIndex[$baseFk]) { $recIndex[$baseFk].Name } else { "?/$baseFk" }
   $srcFk = [regex]::Match($r, '(?m)^  FormKey: (.+)$').Groups[1].Value
   $byName = $KEEP_REFS.ContainsKey($srcFk)
+  $isClutter = $CLUTTER_REFS.ContainsKey($srcFk)
   if ($byName) {
     if ($name -ne "Statics/$($KEEP_REFS[$srcFk])") { throw "kept-by-name ref $srcFk is $name, expected $($KEEP_REFS[$srcFk])" }
     $keptByName++
   }
+  elseif ($isClutter) { if ($name -ne $CLUTTER_REFS[$srcFk]) { throw "clutter ref $srcFk is $name, expected $($CLUTTER_REFS[$srcFk])" }; $keptClutter++ }
   elseif ($name -notmatch $KEEP) { $stats.Dropped++; $dropped[$name]++; continue }
   if ($r -match '(?m)^  (VirtualMachineAdapter|LinkedReferences|EnableParent|LocationReference|ActivateParents):' ) { throw "kept ref $baseFk ($name) carries $($matches[1])" }
   $isDoor = ($r -eq $doorRef)
@@ -259,7 +279,7 @@ foreach ($r in $ordered) {
   if ([Math]::Abs($rx) -gt 1e-3 -or [Math]::Abs($ry) -gt 1e-3) { $stats.Tilted++ }
   if ($isDoor) { $rot = @($rx, $ry, $rz) }   # on the mirror plane: the door stays exactly where it is
   else {
-    $pf = Pick-Flip $baseFk; if ($pf.Asym) { $asym[$name]++ }
+    $pf = if ($isClutter) { @{ Flip = 'X'; Asym = $false } } else { Pick-Flip $baseFk }; if ($pf.Asym) { $asym[$name]++ }
     $rot = From-Matrix (MatMul (MatMul $M (To-Matrix $rx $ry $rz)) $FLIPS[$pf.Flip])
   }
   $place = "  Placement:`n    Position: $(F $xy[0]), $(F $xy[1]), $($pm.Groups[3].Value)`n    Rotation: $(F $rot[0]), $(F $rot[1]), $(F $rot[2])`n"
@@ -273,10 +293,11 @@ foreach ($r in $ordered) {
   }
   $isPersistent = $r -match '(?m)^  - 0x400$'
   if ($isPersistent) { [void]$persist.Append($r) } else { [void]$temp.Append($r) }
-  if (-not $isDoor) { [void]$boxPairs.Add(@{ Fk = $fk; Src = $srcRef; Name = $name; Bounds = (Get-Bounds $baseFk) }) }
+  if (-not $isDoor -and -not $isClutter) { [void]$boxPairs.Add(@{ Fk = $fk; Src = $srcRef; Name = $name; Bounds = (Get-Bounds $baseFk) }) }
   $stats.Kept++
 }
-if ($next - 1 -gt 0x9FF) { throw 'workshop overflowed its 800-9FF block' }
+if ($next - 1 -gt 0x93F) { throw 'the room overflowed 801-93F and would run into the dressing refs (940..)' }
+if ($keptClutter -ne $CLUTTER_REFS.Count) { throw "kept $keptClutter of the $($CLUTTER_REFS.Count) refs named in CLUTTER_REFS - one moved or vanished" }
 if ($keptByName -ne $KEEP_REFS.Count) { throw "kept $keptByName of the $($KEEP_REFS.Count) refs named in KEEP_REFS - one moved or vanished" }
 if ($stats.Kept -lt 250) { throw "only $($stats.Kept) structural refs kept - the KEEP list is probably wrong" }
 
@@ -361,7 +382,7 @@ foreach ($pair in $boxPairs) {
 if ([Math]::Abs($nY) -lt 0.999) { throw 'the box invariant assumes the mirror plane runs along x' }
 if ($checked -lt 200) { throw "box invariant only covered $checked refs" }
 
-"kept $($stats.Kept) structural refs (000801-$('{0:X6}' -f ($next-1))), dropped $($stats.Dropped) clutter refs, $($stats.Tilted) tilted"
+"kept $($stats.Kept) refs, $keptClutter of them the warehouse's own dressing (000801-$('{0:X6}' -f ($next-1))), dropped $($stats.Dropped) clutter refs, $($stats.Tilted) tilted"
 "exit door $exitFk -> temple ($(F $outX), $(F $outY), $(F $outZ)); 12965E -> workshop ($(F $inXY[0]), $(F $inXY[1]), $(F $inZ)) facing $(F $inR)"
 "loft-edge fascias: all $nFascia in the 216..249 band; mirror-image box invariant holds for $checked refs (worst deviation $([Math]::Round($worst,3)) units)"
 if ($ReportFlips) {
