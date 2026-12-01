@@ -1,0 +1,21 @@
+FormKey: 000A01:The Sunfire's Light.esp
+EditorID: _SFL_SunwrightVendorFaction
+Relations:
+- Target: 0F76BD:Skyrim.esm
+  Reaction: Ally
+Flags:
+- Vendor
+- CanBeOwner
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorBuySellList: 0937A1:Skyrim.esm
+MerchantContainer: 000A05:The Sunfire's Light.esp
+VendorValues:
+  StartHour: 8
+  EndHour: 20
+  Radius: 1500
+VendorLocation:
+  Target:
+    MutagenObjectType: LocationCell
+    Link: 000800:The Sunfire's Light.esp

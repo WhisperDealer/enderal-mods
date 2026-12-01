@@ -1,0 +1,71 @@
+FormKey: 07BBD0:Skyrim.esm
+EditorID: CapitalCityUpperTemple
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: Chinese
+    String: 方舟城，太阳神殿
+  - Language: Czech
+    String: Chrám slunce v Arku
+  - Language: English
+    String: Ark, Sun Temple
+  - Language: French
+    String: Ark - Temple du Soleil
+  - Language: German
+    String: Ark, Sonnentempel
+  - Language: Italian
+    String: Ark - Tempio del Sole
+  - Language: Japanese
+    String: 'アーク: 太陽の聖堂'
+  - Language: Korean
+    String: 아크, 태양 신전
+  - Language: Polish
+    String: Arka, Świątynia Słońca
+  - Language: Russian
+    String: Арк, Храм Солнца
+  - Language: Spanish
+    String: Ark, Templo del Sol
+Location: 0CE2CF:Skyrim.esm
+Parent:
+  Worldspace: 001D3C:Skyrim.esm
+  Flags:
+  - UseLandData
+  - UseLodData
+  - UseMapData
+  - UseWaterData
+  - UseClimateData
+WorldMapOffsetScale: 1
+WorldMapCellOffset: 0, 0, 100000.16
+DistantLodMultiplier: 1
+Flags:
+- SmallWorld
+- CannotFastTravel
+ObjectBoundsMin: -5, -5
+ObjectBoundsMax: 5, 7
+Music: 03785C:Skyrim.esm
+TopCell:
+  FormKey: 07BBD1:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Flags:
+  - HasWater
+  Grid:
+    Flags: -1119863296
+  WaterHeight: 3.4028235E+38
+  Persistent:
+  - MutagenObjectType: PlacedObject
+    FormKey: 12965E:Skyrim.esm
+    MajorRecordFlagsRaw: 1024
+    Version2: 3
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 0368CE:Skyrim.esm
+    TeleportDestination:
+      Door: 000801:The Sunfire's Light.esp
+      Position: -2601.3982, -1052.594205, 248.00002
+      Rotation: 0, 0, 1.553343
+    Scale: 0.85
+    Placement:
+      Position: 279.54736, -2077.897, 8824.036
+      Rotation: 0, 0, 2.577993
