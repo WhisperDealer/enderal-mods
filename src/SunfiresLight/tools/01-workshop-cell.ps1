@@ -316,10 +316,20 @@ if ($newDoor -match 'Lock:' -or $newDoor -notmatch [regex]::Escape("Door: $exitF
 # The other two sealed doors. The temple's single wall mesh (_00E_Ark_Temple_Base 0984CC) has
 # open doorways behind them, so removing a door shows the void (tried on both and reverted,
 # 2026-12-01). Then, at the user's explicit request:
-#   * 12965F is DISABLED. The user has a plan for the opening.
-#   * 12965D stays exactly as Enderal ships it. The user will treat it separately.
+#   * 12965F is DISABLED, and 04-temple-doorway.ps1 leans planks over the opening.
+#   * 12965D opens onto a very small, narrow, empty room (user, 2026-12-01). The room itself is
+#     built by 05-closet-cell.ps1, which checks that the link written here matches its door.
 # Initially Disabled rather than deleted, because both are in MQ17_SC09_DoorsFRMLST and the purge
 # calls BlockActivation on every entry, which is harmless on a disabled ref.
+$CLOSET_DOOR = Fk 0xD41; $CLOSET_ARRIVE = '-1416, -1998, -8'; $CLOSET_FACING = [Math]::PI     # must match 05-closet-cell.ps1
+$cm = [regex]::Match($wrldBase, '(?s)  - MutagenObjectType: PlacedObject\n    FormKey: 12965D:Skyrim\.esm\n.*?(?=\n  - MutagenObjectType: )')
+if (-not $cm.Success) { throw '12965D not found in the base WRLD' }
+$closetDoor = $cm.Value + "`n"
+if ($closetDoor -notmatch 'Base: 0368CE:Skyrim\.esm' -or $closetDoor -notmatch 'Position: 372\.8541, -2457\.624, 8824\.302' -or $closetDoor -notmatch 'Rotation: 0, 0, 3\.3633914' -or $closetDoor -match 'TeleportDestination|EnableParent') { throw '12965D changed shape' }
+if ($fsW -match 'FormKey: 12965D:') { throw 'FS now overrides 12965D - build from its copy' }
+$closetDoor = $closetDoor -replace '(?m)^    Lock:\n(      .*\n)+', ''
+$closetDoor = $closetDoor -replace '(?m)^(    Scale: )', ("    TeleportDestination:`n      Door: $CLOSET_DOOR`n      Position: $CLOSET_ARRIVE`n      Rotation: 0, 0, $(F $CLOSET_FACING)`n" + '$1')
+if ($closetDoor -match 'Lock:' -or $closetDoor -notmatch [regex]::Escape("Door: $CLOSET_DOOR")) { throw '12965D rewrite failed' }
 $disabled = New-Object Text.StringBuilder
 foreach ($id in @('12965F')) {
   $dm = [regex]::Match($wrldBase, "(?s)  - MutagenObjectType: PlacedObject\n    FormKey: ${id}:Skyrim\.esm\n.*?(?=\n  - MutagenObjectType: )")
@@ -335,7 +345,7 @@ foreach ($id in @('12965F')) {
   if (([regex]::Matches($d, 'InitiallyDisabled')).Count -ne 2) { throw "$id disable rewrite failed" }
   [void]$disabled.Append($d)
 }
-Write-Text (Join-Path $tree 'Worldspaces\CapitalCityUpperTemple - 07BBD0_Skyrim.esm\RecordData.yaml') ($fsW.Substring(0, $cut + 1) + "  Persistent:`n" + $newDoor + $disabled.ToString())
+Write-Text (Join-Path $tree 'Worldspaces\CapitalCityUpperTemple - 07BBD0_Skyrim.esm\RecordData.yaml') ($fsW.Substring(0, $cut + 1) + "  Persistent:`n" + $newDoor + $closetDoor + $disabled.ToString())
 
 # ---------------------------------------------------------------- regression check: the loft-edge fascias
 # Every SMDACeiCon01 (06C96A) must still close the band between the loft floor's underside (216)

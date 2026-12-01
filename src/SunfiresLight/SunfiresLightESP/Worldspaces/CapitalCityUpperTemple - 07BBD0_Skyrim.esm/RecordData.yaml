@@ -70,6 +70,22 @@ TopCell:
       Position: 279.54736, -2077.897, 8824.036
       Rotation: 0, 0, 2.577993
   - MutagenObjectType: PlacedObject
+    FormKey: 12965D:Skyrim.esm
+    MajorRecordFlagsRaw: 1088
+    Version2: 3
+    SkyrimMajorRecordFlags:
+    - 0x40
+    - 0x400
+    Base: 0368CE:Skyrim.esm
+    TeleportDestination:
+      Door: 000D41:The Sunfire's Light.esp
+      Position: -1416, -1998, -8
+      Rotation: 0, 0, 3.141593
+    Scale: 0.85
+    Placement:
+      Position: 372.8541, -2457.624, 8824.302
+      Rotation: 0, 0, 3.3633914
+  - MutagenObjectType: PlacedObject
     FormKey: 12965F:Skyrim.esm
     MajorRecordFlagsRaw: 3072
     Version2: 3

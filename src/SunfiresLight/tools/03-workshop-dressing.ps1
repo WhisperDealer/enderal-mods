@@ -48,7 +48,7 @@ $tree = Join-Path $repo 'src\SunfiresLight\SunfiresLightESP'
 $enc  = New-Object System.Text.UTF8Encoding($false)
 $ESP  = "The Sunfire's Light.esp"
 $inv  = [Globalization.CultureInfo]::InvariantCulture
-$FIRST = 0x940; $LAST = 0x9FF
+$FIRST = 0x940; $LAST = 0x9DF      # 9E0-9FF belong to 04-temple-doorway.ps1
 $FLOOR = -8.0
 $PI = [Math]::PI
 $N = 0.0; $E = $PI / 2; $S = $PI; $W = 3 * $PI / 2      # the wall a piece backs onto
@@ -266,7 +266,7 @@ function Check-Box([string]$what, $box, [double]$slack, [bool]$flat) {
 $next = $FIRST; $out = New-Object Text.StringBuilder; $count = @{ Clusters = 0; Members = 0; Singles = 0 }
 function Emit([string]$base, $P, $A, [double]$sc, [long]$raw) {
   $script:next++
-  if ($script:next - 1 -gt $LAST) { throw 'the dressing overflowed the 940-9FF block' }
+  if ($script:next - 1 -gt $LAST) { throw 'the dressing overflowed the 940-9DF block' }
   $t = "- MutagenObjectType: PlacedObject`n  FormKey: $(Fk ($script:next - 1))`n"
   if ($raw -band 0x20000000) { $t += "  MajorRecordFlagsRaw: 536870912`n  SkyrimMajorRecordFlags:`n  - 0x20000000`n" }   # don't-havok-settle: tilted books stay put
   $t += "  Base: $base`n"
