@@ -42,7 +42,7 @@ $enc  = New-Object System.Text.UTF8Encoding($false)
 $ESP  = "The Sunfire's Light.esp"
 $inv  = [Globalization.CultureInfo]::InvariantCulture
 $PI = [Math]::PI
-$CELL = 0xD40; $DOOR = 0xD41; $FIRST = 0xD42; $LAST = 0xD5F
+$CELL = 0xD40; $DOOR = 0xD41; $FIRST = 0xD42; $LAST = 0xD5E      # D5F is the navmesh (06-navmesh.ps1)
 $WS = 'Worldspaces\CapitalCityUpperTemple - 07BBD0_Skyrim.esm'
 $MODULE = 176.0
 $X0 = -1504.0; $X1 = -1328.0; $Y0 = -2288.0; $FLOOR = -8.0      # the alcove; the closet runs one module further north
@@ -62,8 +62,9 @@ function Bounds([string]$rel) {
 
 # ---------------------------------------------------------------- the alcove's pieces, from the built workshop
 $shop = Read-Text (Join-Path $tree "Cells\8\4\_SFL_SunwrightWorkshop - 000800_$ESP\RecordData.yaml")
-$hEnd = $shop.IndexOf("`nPersistent:`n"); if ($hEnd -lt 0) { throw 'workshop cell: no Persistent group - run 01-workshop-cell.ps1 first' }
-$header = $shop.Substring(0, $hEnd + 1)
+# the header ends where the child groups start (the workshop may already carry its navmesh)
+$hEndM = [regex]::Match($shop, '(?m)^(NavigationMeshes|Persistent):\n'); if (-not $hEndM.Success) { throw 'workshop cell: no Persistent group - run 01-workshop-cell.ps1 first' }
+$header = $shop.Substring(0, $hEndM.Index)
 $WALL = '07494E:Skyrim.esm'; $TILE = '03867A:Skyrim.esm'; $CEIL = '063E74:Skyrim.esm'
 $wb = Bounds 'Statics\SMdFWalSol02 - 07494E_Skyrim.esm.yaml'
 if ($wb[1] -ne -128 -or $wb[4] -ne -127 -or ($wb[3] - $wb[0]) -ne $MODULE -or $wb[5] -lt 250) { throw 'SMdFWalSol02 is no longer a 176-wide wall plane at local y = -128' }

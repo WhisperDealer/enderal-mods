@@ -296,7 +296,7 @@ foreach ($r in $ordered) {
   if (-not $isDoor -and -not $isClutter) { [void]$boxPairs.Add(@{ Fk = $fk; Src = $srcRef; Name = $name; Bounds = (Get-Bounds $baseFk) }) }
   $stats.Kept++
 }
-if ($next - 1 -gt 0x93F) { throw 'the room overflowed 801-93F and would run into the dressing refs (940..)' }
+if ($next - 1 -gt 0x93E) { throw 'the room overflowed 801-93E (93F is its navmesh, 940.. the dressing refs)' }
 if ($keptClutter -ne $CLUTTER_REFS.Count) { throw "kept $keptClutter of the $($CLUTTER_REFS.Count) refs named in CLUTTER_REFS - one moved or vanished" }
 if ($keptByName -ne $KEEP_REFS.Count) { throw "kept $keptByName of the $($KEEP_REFS.Count) refs named in KEEP_REFS - one moved or vanished" }
 if ($stats.Kept -lt 250) { throw "only $($stats.Kept) structural refs kept - the KEEP list is probably wrong" }
