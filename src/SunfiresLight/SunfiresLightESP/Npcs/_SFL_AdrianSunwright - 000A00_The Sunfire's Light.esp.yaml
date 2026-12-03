@@ -1,5 +1,8 @@
 FormKey: 000A00:The Sunfire's Light.esp
 EditorID: _SFL_AdrianSunwright
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _SFL_AdrianBusy
 ObjectBounds:
   First: -22, -14, 0
   Second: 22, 14, 128
@@ -39,6 +42,10 @@ AIData:
   EnergyLevel: 50
   Responsibility: NoCrime
   Assistance: HelpsAllies
+Packages:
+- 000A0B:The Sunfire's Light.esp
+- 000A0A:The Sunfire's Light.esp
+- 000A09:The Sunfire's Light.esp
 Class: 047FA4:Skyrim.esm
 Name:
   TargetLanguage: English

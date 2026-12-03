@@ -33,11 +33,39 @@
   THE HAND-IN. A second top-level branch, shown at stage 20:
     000A51 DLBR  _SFL_Sunfire_HandIn
     000A52 DIAL  _SFL_Sunfire_HandInTopic
-    000A53 INFO  fragment `_SFL_TIF_SunfireHandIn` takes the lantern and sets stage 30
+    000A53 INFO  fragment `_SFL_TIF_SunfireHandIn` takes the lantern, sets stage 25 and starts
+                 `_SFL_SunfireExperiment`, a second script on the quest
+  THE EXPERIMENT (stage 25). Adrian works at the arcane enchanter (02-sunwright-npc.ps1). His
+  package switches off at stage 25, so he steps back from the bench, walks to the miniature
+  Sunfire on the reading table, and at stage 26 really casts a ritual spell at it (package
+  `_SFL_SunwrightCastAtModel` in 02): the two-handed charge and release that the keyword
+  RitualSpellEffect gives. Played idles (`IdleMagic_01`, `_00E_IdleCastMagicTwoHanded`,
+  `IdleRitualStart`) did not look like a cast in game. Then the model lights up, stage 28
+  follows, and he greets the player with "Remarkable!" (000A64 DIAL, 000A65 INFO).
+    000C00 MGEF  _SFL_SunfireBindingME   000C01 SPEL  _SFL_SunfireBinding
+    000A66 REFR  the spell's target, an XMarker inside the model
+    000A56 REFR  the light, initially disabled: the real Sunfire's own light base
+                 `_00E_GatesOfThalgardRed 063204`
+    000A54 REFR  the Sunfire's sky beam at 1:14, enabled with the light (its enable parent).
+                 A light alone lit the table and showed nothing over the model (seen in game).
+    000A55 REFR  where he stands to cast, south of the table (XMarkerHeading)
+  THE WALK is his travel package `_SFL_SunwrightWalkToTable` (02), on at stage 25. The script
+  only waits for him to arrive, up to 30 seconds, then places him on the marker. Earlier
+  versions drove him with PathToReference: from his old alcove it never returned (a navmesh
+  island), and from the enchanter he sat back down at the bench and was then teleported. While
+  it runs his activation is blocked ("This person is busy.", script `_SFL_AdrianBusy` on the
+  NPC). At stage 28 the script has the player activate him, so his dialogue opens by itself,
+  and his other topics are hidden from stage 25 to 29, leaving "Did it work?".
+  THE REWARD (stage 28). "Did it work?" links to five choices, one per Master tome of Light
+  Magic. Each gives that tome, adds the Master tomes to his merchant chest at once (a chest only
+  rolls its lists when it restocks), and sets `_SFL_MasterStockChanceNone` to 0 so his shelf carries the
+  Master tomes from the next restock, and sets stage 30 (fragment `_SFL_TIF_SunfireReward`).
+    000A57 DLBR, 000A58 DIAL, 000A59 INFO   "Did it work?"
+    000A5A-000A63                            five topic + info pairs, one per tome
   Stage 30 completes the quest and gives 300 experience (FS's side quests give 150 to 300).
-  Objective 20 points at Adrian through alias 1.
+  Objectives 20 and 28 point at Adrian through alias 1.
 
-  NOT BUILT YET: the Master tome unlock (WD-119) and the MQ14 deadline.
+  NOT BUILT YET: the MQ14 deadline.
 
   The SEQ file lists both StartGameEnabled quests (A40 and A47); this script rewrites it.
 
@@ -71,7 +99,8 @@ $fkNpc = Fk 0xA00; $fkQuest = Fk 0xA47; $fkBranch = Fk 0xA48; $fkTopic = Fk 0xA4
 $MQ06 = '02EBA4:Skyrim.esm'
 $ref = Join-Path $repo 'reference\base'
 $fkLantern = Fk 0xD00; $fkFilled = Fk 0xD01; $fkCrystalAct = Fk 0xA4F; $fkCrystalRef = Fk 0xA50; $fkAdrianRef = Fk 0xA04
-foreach ($s in '_SFL_QF_SunfiresLight', '_SFL_TIF_SunfireAccept', '_SFL_TIF_SunfireHandIn', '_SFL_SunfireCrystal') {
+$fkBeam = Fk 0xA54; $fkStand = Fk 0xA55; $fkLight = Fk 0xA56; $fkMasterGlob = Fk 0xA08
+foreach ($s in '_SFL_QF_SunfiresLight', '_SFL_TIF_SunfireAccept', '_SFL_TIF_SunfireHandIn', '_SFL_SunfireCrystal', '_SFL_SunfireExperiment', '_SFL_TIF_SunfireReward') {
   if (-not (Test-Path -LiteralPath (Join-Path $repo "src\SunfiresLight\Scripts\compiled\$s.pex"))) { throw "compile $s.psc first" }
 }
 
@@ -81,7 +110,27 @@ $journal10 = "Magister Adrian Sunwright studies the Sunfire, the Pyrean device t
 $objective10 = "Fill the lantern at a crystal of the Sunfire, east of Thalgard"
 $journal20 = "I held Magister Sunwright's lantern to one of the crystals at the Sunfire, and it filled with a light that does not flicker. I should bring it back to him in the Sun Temple."
 $objective20 = "Bring the lantern to Magister Sunwright"
-$journal30 = "I brought Magister Sunwright a sample of the Sunfire's light. He means to write down what no Magister has written before, and promised I would be the first to read it."
+$journal28 = "Magister Sunwright turned the Sunfire's light on the model in his workshop, and the model lit up. I should ask him whether that is what he hoped for."
+$objective28 = "Speak to Magister Sunwright"
+$journal30 = "I brought Magister Sunwright a sample of the Sunfire's light, and his experiment worked. He gave me a Master tome of Light Magic as thanks, and from now on he sells the others."
+$resultPrompt = "Did it work?"
+$resultLines = @(
+  "It worked. Look at it. The model burns with the same light as the Sunfire itself, and it burns steadily."
+  "That is what I could never prove. The light can be bound, and what can be bound can be written down. The Master tomes of Light Magic are no longer beyond me."
+  "I will have them on my shelf from now on, for you and for no one else. But the first one is yours, and it costs you nothing."
+  "So. Which will it be?"
+)
+$rewardLines = @(
+  "Then it is yours. Use it well."
+  "Come back when you want the others. And thank you. I did not expect to see you again."
+)
+$rewards = @(
+  @{ Tome = '12E16E:Skyrim.esm'; Prompt = 'Boon (Rank VI).';             Edid = 'Boon' }
+  @{ Tome = '12E179:Skyrim.esm'; Prompt = 'Life Absorption (Rank VI).';  Edid = 'LifeAbsorption' }
+  @{ Tome = '12E171:Skyrim.esm'; Prompt = 'Flash Heal (Rank V).';        Edid = 'FlashHeal' }
+  @{ Tome = '01F0DB:Enderal - Forgotten Stories.esm'; Prompt = 'Second Breath (Rank V).'; Edid = 'SecondBreath' }
+  @{ Tome = '04623C:Skyrim.esm'; Prompt = 'Blessing of Life (Rank V).';  Edid = 'BlessingOfLife' }
+)
 $lanternName = "Sunwright's Lantern"
 $filledName = "Lantern of Sunfire Light"
 $crystalName = "Sunfire Crystal"
@@ -90,8 +139,7 @@ $handInPrompt = "I have your sample of the Sunfire's light."
 $handInLines = @(
   "You have... Give it here. Carefully."
   "Look at it. Two thousand years, and it has not dimmed by a breath. Every text I own says this cannot be carried."
-  "I have more work now than I have had in years. Whatever I write from this, you will read it first. You have my word."
-  "And thank you. I did not expect to see you again."
+  "Now stand back. I have waited years to try this."
 )
 $askPrompt = "I'm looking for more powerful Light Magic."
 $askLines = @(
@@ -118,6 +166,17 @@ EditorID: _SFL_SunfiresLight
 VirtualMachineAdapter:
   Scripts:
   - Name: _SFL_QF_SunfiresLight
+  - Name: _SFL_SunfireExperiment
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AdrianRef
+      Object: $fkAdrianRef
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MiniLight
+      Object: $fkLight
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StandMarker
+      Object: $fkStand
   FileName: _SFL_QF_SunfiresLight
   Fragments:
   - Stage: 10
@@ -128,6 +187,14 @@ VirtualMachineAdapter:
     Unknown2: 1
     ScriptName: _SFL_QF_SunfiresLight
     FragmentName: Fragment_1
+  - Stage: 25
+    Unknown2: 1
+    ScriptName: _SFL_QF_SunfiresLight
+    FragmentName: Fragment_3
+  - Stage: 28
+    Unknown2: 1
+    ScriptName: _SFL_QF_SunfiresLight
+    FragmentName: Fragment_4
   - Stage: 30
     Unknown2: 1
     ScriptName: _SFL_QF_SunfiresLight
@@ -147,7 +214,13 @@ $(English $journal10 '      ')- Index: 20
   LogEntries:
   - Flags: []
     Entry:
-$(English $journal20 '      ')- Index: 30
+$(English $journal20 '      ')- Index: 25
+- Index: 26
+- Index: 28
+  LogEntries:
+  - Flags: []
+    Entry:
+$(English $journal28 '      ')- Index: 30
   LogEntries:
   - Flags:
     - CompleteQuest
@@ -162,6 +235,11 @@ $(English $objective10 '    ')  Targets:
   Flags: []
   DisplayText:
 $(English $objective20 '    ')  Targets:
+  - AliasID: 1
+- Index: 28
+  Flags: []
+  DisplayText:
+$(English $objective28 '    ')  Targets:
   - AliasID: 1
 NextAliasID: 2
 Aliases:
@@ -337,6 +415,171 @@ $hi = Sub $hi '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block $handInLin
 $hi = Sub $hi '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $fkQuest`n  ComparisonValue: 20`n"
 Write-Text (Join-Path $hdir "Responses\000A53_$ESP.yaml") $hi
 
+# ---------------------------------------------------------------- "Did it work?" and the five tomes
+function Linked-Topic([int]$topicId, [int]$infoId, [string]$edid, [string]$prompt, [string]$infoText) {
+  $lt = Sub $topic '^FormKey: 000A49:' ('FormKey: {0:X6}:' -f $topicId)
+  $lt = Sub $lt '^EditorID: _SFL_Sunfire_AskTopic$' "EditorID: $edid"
+  $lt = Sub $lt '^Branch: 000A48:' 'Branch: 000A57:'
+  $lt = Sub $lt '^    String: .*$' "    String: `"$prompt`""
+  $ldir = Join-Path $tree ('DialogTopics\{0} - {1:X6}_{2}' -f $edid, $topicId, $ESP)
+  Write-Text (Join-Path $ldir 'RecordData.yaml') $lt
+  Write-Text (Join-Path $ldir ('Responses\{0:X6}_{1}.yaml' -f $infoId, $ESP)) $infoText
+}
+function Stage-Cond([int]$stage) { "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $fkQuest`n  ComparisonValue: $stage`n" }
+$rb = Sub $branch '^FormKey: 000A48:' 'FormKey: 000A57:'
+$rb = Sub $rb '^EditorID: _SFL_Sunfire_Ask$' 'EditorID: _SFL_Sunfire_Result'
+$rb = Sub $rb '^StartingTopic: 000A49:' 'StartingTopic: 000A58:'
+Write-Text (Join-Path $tree "DialogBranches\_SFL_Sunfire_Result - 000A57_$ESP.yaml") $rb
+if ($rewards.Count -ne 5) { throw 'five Master tomes expected' }
+$links = ''; for ($ri = 0; $ri -lt $rewards.Count; $ri++) { $links += "- $(Fk (0xA5A + 2 * $ri))`n" }
+$ri0 = Sub $barterInfo '^FormKey: 000A4A:' 'FormKey: 000A59:'
+$ri0 = Sub $ri0 '(?s)^VirtualMachineAdapter:\n.*?(?=^Flags:)' ''
+$ri0 = Sub $ri0 '^(FavorLevel: None\n)' "`$1LinkTo:`n$links"
+$ri0 = Sub $ri0 '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block $resultLines)
+$ri0 = Sub $ri0 '(?s)^Conditions:\n.*\z' (Stage-Cond 28)
+Linked-Topic 0xA58 0xA59 '_SFL_Sunfire_ResultTopic' $resultPrompt $ri0
+for ($ri = 0; $ri -lt $rewards.Count; $ri++) {
+  $rw = $rewards[$ri]
+  if (-not (Get-ChildItem (Join-Path $ref 'Skyrim\Books'), (Join-Path $ref 'EnderalFS\Books') -Filter "* - $($rw.Tome.Substring(0, 6))_$($rw.Tome.Substring(7)).yaml")) { throw "no Book $($rw.Tome)" }
+  $ci = Sub $barterInfo '^FormKey: 000A4A:' ('FormKey: {0:X6}:' -f (0xA5B + 2 * $ri))
+  $ci = Sub $ci '_SFL_TIF_SunwrightBarter' '_SFL_TIF_SunfireReward' 3
+  $ci = Sub $ci '^(  - Name: _SFL_TIF_SunfireReward\n)' "`$1    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: MasterStockChanceNone`n      Object: $fkMasterGlob`n    - MutagenObjectType: ScriptObjectProperty`n      Name: MasterTomes`n      Object: $(Fk 0xA07)`n    - MutagenObjectType: ScriptObjectProperty`n      Name: MerchantChest`n      Object: $(Fk 0xA05)`n    - MutagenObjectType: ScriptObjectProperty`n      Name: Tome`n      Object: $($rw.Tome)`n"
+  $ci = Sub $ci '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block $rewardLines)
+  $ci = Sub $ci '(?s)^Conditions:\n.*\z' (Stage-Cond 28)
+  Linked-Topic (0xA5A + 2 * $ri) (0xA5B + 2 * $ri) "_SFL_Sunfire_Reward$($rw.Edid)" $rw.Prompt $ci
+}
+
+# ---------------------------------------------------------------- the ritual spell he casts at the model
+# What makes an NPC cast with both hands is the keyword RitualSpellEffect 0806E1 on the spell's
+# effect, and only a real cast plays that animation: a UseMagic package (02, stage 26).
+# The effect is SureAI's harmless scene effect _00E_MQ11a_DalGalarRitual 0EAD88 (Script archetype
+# with no script, an empty projectile), dressed in the hand art, casting light and body effect of
+# the Light Magic ritual TurnUndeadFFMassSelfArea 08C1AA. The spell is Dal'Galar's 0EAECD with a
+# three-second charge.
+$look = Read-Text (Join-Path $ref 'Skyrim\MagicEffects\TurnUndeadFFMassSelfArea - 08C1AA_Skyrim.esm.yaml')
+$mgef = Read-Text (Join-Path $ref 'Skyrim\MagicEffects\_00E_MQ11a_DalGalarRitual - 0EAD88_Skyrim.esm.yaml')
+if ($mgef -notmatch '(?m)^- 0806E1:Skyrim\.esm$' -or $mgef -match '(?m)^VirtualMachineAdapter:' -or $mgef -notmatch '(?m)^Projectile: 06F793:Skyrim\.esm$') { throw '_00E_MQ11a_DalGalarRitual is no longer a scriptless ritual effect with the empty projectile' }
+$mgef = Sub $mgef '^FormKey: 0EAD88:Skyrim\.esm$' "FormKey: $(Fk 0xC00)"
+$mgef = Sub $mgef '^EditorID: _00E_MQ11a_DalGalarRitual$' 'EditorID: _SFL_SunfireBindingME'
+$mgef = [regex]::Replace($mgef, '(?m)^Version2: \d+\n', '')
+$mgef = Sub $mgef '(?s)^Name:\n(?:  [^\n]*\n)*' "Name:`n$(English 'Sunfire Binding' '  ')"
+$mgef = Sub $mgef '^MagicSkill: Destruction$' 'MagicSkill: Restoration'
+foreach ($key in 'CastingArt', 'CastingLight', 'EquipAbility') {
+  $lm = [regex]::Match($look, "(?m)^${key}: ([0-9A-F]{6}:Skyrim\.esm)$"); if (-not $lm.Success) { throw "TurnUndeadFFMassSelfArea has no $key" }
+  $mgef = Sub $mgef "^${key}: [0-9A-F]{6}:Skyrim\.esm$" "${key}: $($lm.Groups[1].Value)"
+}
+Write-Text (Join-Path $tree "MagicEffects\_SFL_SunfireBindingME - 000C00_$ESP.yaml") $mgef
+$spell = Read-Text (Join-Path $ref 'Skyrim\Spells\_00E_MQ11a_DalGalarRitualSpell - 0EAECD_Skyrim.esm.yaml')
+$spell = Sub $spell '^FormKey: 0EAECD:Skyrim\.esm$' "FormKey: $(Fk 0xC01)"
+$spell = Sub $spell '^EditorID: _00E_MQ11a_DalGalarRitualSpell$' 'EditorID: _SFL_SunfireBinding'
+$spell = [regex]::Replace($spell, '(?m)^Version2: \d+\n', '')
+$spell = Sub $spell '^ChargeTime: 6$' 'ChargeTime: 3'
+$spell = Sub $spell '^- BaseEffect: 0EAD88:Skyrim\.esm$' "- BaseEffect: $(Fk 0xC00)"
+Write-Text (Join-Path $tree "Spells\_SFL_SunfireBinding - 000C01_$ESP.yaml") $spell
+
+# ---------------------------------------------------------------- "Remarkable!": his hello at stage 28
+# When the script has the player activate him, he speaks a Hello before the menu opens. This one
+# sits in the Sunfire quest (priority 50; GenericDialogue, whose Magister hellos he otherwise
+# uses, has none), so it wins while its conditions hold. The topic has the shape of
+# GenericDialogueHello 0727A6: no branch, no prompt, Category Misc, Subtype Hello.
+$helloLine = "Remarkable!"
+$hello = "FormKey: $(Fk 0xA64)`nEditorID: _SFL_Sunfire_ResultHello`nQuest: $fkQuest`nCategory: Misc`nSubtype: Hello`nSubtypeName: HELO`n"
+$gh = Read-Text (Join-Path $ref 'Skyrim\DialogTopics\GenericDialogueHello - 0727A6_Skyrim.esm\RecordData.yaml')
+if (($gh -replace '(?m)^(FormKey|EditorID|Version2|Quest): .*\n', '') -ne "Category: Misc`nSubtype: Hello`nSubtypeName: HELO`n") { throw 'GenericDialogueHello changed shape' }
+$hdir2 = Join-Path $tree "DialogTopics\_SFL_Sunfire_ResultHello - 000A64_$ESP"
+Write-Text (Join-Path $hdir2 'RecordData.yaml') $hello
+$hinfo = Sub $barterInfo '^FormKey: 000A4A:' 'FormKey: 000A65:'
+$hinfo = Sub $hinfo '(?s)^VirtualMachineAdapter:\n.*?(?=^Flags:)' ''
+$hinfo = Sub $hinfo '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block @($helloLine))
+$hinfo = Sub $hinfo '(?s)^Conditions:\n.*\z' (Stage-Cond 28)
+Write-Text (Join-Path $hdir2 "Responses\000A65_$ESP.yaml") $hinfo
+
+# ---------------------------------------------------------------- markers and the light, in the workshop
+$shopPath = Join-Path $tree "Cells\8\4\_SFL_SunwrightWorkshop - 000800_$ESP\RecordData.yaml"
+$shop = Read-Text $shopPath
+foreach ($k in $fkBeam, $fkStand, $fkLight, (Fk 0xA66)) { $shop = [regex]::Replace($shop, "(?ms)^- MutagenObjectType: \w+\n  FormKey: $([regex]::Escape($k))\n.*?(?=^- MutagenObjectType: |^Temporary:)", '') }
+# the miniature: refs 9B8-9D2 from 03-workshop-dressing.ps1
+$mxs = @(); $mys = @(); $mzs = @()
+foreach ($mm in [regex]::Matches($shop, '(?m)^  FormKey: 0009(B[89A-F]|C[0-9A-F]|D[0-2]):[^\n]*\n(?:  (?!FormKey)[^\n]*\n|    [^\n]*\n)*?    Position: ([^,]+), ([^,]+), ([^\n]+)\n')) { $mxs += [double]::Parse($mm.Groups[2].Value, $inv); $mys += [double]::Parse($mm.Groups[3].Value, $inv); $mzs += [double]::Parse($mm.Groups[4].Value, $inv) }
+if ($mxs.Count -ne 27) { throw "expected the miniature's 27 refs, found $($mxs.Count)" }
+$miniX = ($mxs | Measure-Object -Average).Average; $miniY = ($mys | Measure-Object -Average).Average; $miniTop = ($mzs | Measure-Object -Maximum).Maximum
+$miniBase = ($mzs | Measure-Object -Minimum).Minimum
+# The beam: the real Sunfire's sky beam FXDweCenterLightBeamObservatory 105D2C (ref 1048D4, scale
+# 2.79, its origin about 1760 below the crystals), at the miniature's 1:14. It is switched on
+# with the light, through its enable parent.
+$sunCell = Read-Text (Join-Path $ref 'Skyrim\Worldspaces\Vyn - 001D3C_Skyrim.esm\0, 0\1, 1\M - 001E1A_Skyrim.esm\RecordData.yaml')
+$bm = [regex]::Match($sunCell, '(?m)^  FormKey: 1048D4:Skyrim\.esm\n(?:  Version2: \d+\n)?  Base: 105D2C:Skyrim\.esm\n  Scale: ([^\n]+)\n  Placement:\n    Position: [^,]+, [^,]+, ([^\n]+)\n')
+if (-not $bm.Success) { throw 'the Sunfire beam 1048D4 changed shape' }
+$MINI = 14.0
+$beamScale = [double]::Parse($bm.Groups[1].Value, $inv) / $MINI
+$beamZ = $miniBase - ([double]::Parse($sm.Groups[2].Value.Split(',')[2], $inv) - [double]::Parse($bm.Groups[2].Value, $inv)) / $MINI
+# Where he stands to cast: south of the table, 88 from the model's centre, facing it. The point
+# must be surrounded by the ground navmesh that 06-navmesh.ps1 wrote.
+$FLOOR = -8.0; $standX = $miniX; $standY = $miniY - 88
+$nvt = [regex]::Match($shop, '(?s)\n    Vertices:\n(.*?)\n    Triangles:').Groups[1].Value
+$nv = @([regex]::Matches($nvt, '(?m)^    - ([^,]+), ([^,]+), ([^\n]+)$') | ForEach-Object { ,@([double]::Parse($_.Groups[1].Value, $inv), [double]::Parse($_.Groups[2].Value, $inv), [double]::Parse($_.Groups[3].Value, $inv)) })
+if ($nv.Count -lt 100) { throw 'the workshop has no navmesh: run 06-navmesh.ps1 first' }
+$near = @($nv | Where-Object { [Math]::Abs($_[2] - $FLOOR) -lt 1 -and [Math]::Abs($_[0] - $standX) -le 32 -and [Math]::Abs($_[1] - $standY) -le 32 })
+$qs = @($near | ForEach-Object { '{0}{1}' -f [int]($_[0] -gt $standX), [int]($_[1] -gt $standY) } | Sort-Object -Unique)
+if ($qs.Count -lt 4) { throw "the stand point ($standX, $standY) is not surrounded by ground navmesh" }
+function F([double]$v) { $v.ToString('0.####', $inv) }
+$markers = @"
+- MutagenObjectType: PlacedObject
+  FormKey: $(Fk 0xA66)
+  MajorRecordFlagsRaw: 1024
+  EditorID: _SFL_MiniSunfireTarget
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: $(F $miniX), $(F $miniY), $(F (($miniBase + $miniTop) / 2))
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: $fkStand
+  MajorRecordFlagsRaw: 1024
+  EditorID: _SFL_AdrianStandMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: $(F $standX), $(F $standY), $(F $FLOOR)
+    Rotation: 0, 0, 0
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: $fkBeam
+  MajorRecordFlagsRaw: 1024
+  EditorID: _SFL_MiniSunfireBeam
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 105D2C:Skyrim.esm
+  Scale: $(F $beamScale)
+  EnableParent:
+    Reference: $fkLight
+  Placement:
+    Position: $(F $miniX), $(F $miniY), $(F $beamZ)
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: $fkLight
+  MajorRecordFlagsRaw: 3072
+  EditorID: _SFL_MiniSunfireLight
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 063204:Skyrim.esm
+  Radius: 420
+  Placement:
+    Position: $(F $miniX), $(F $miniY), $(F ($miniTop + 12))
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+
+"@ -replace "`r`n", "`n"
+$si = $shop.IndexOf("`nTemporary:`n"); if ($si -lt 0) { throw 'no Temporary: in the workshop' }
+Write-Text $shopPath ($shop.Insert($si + 1, $markers.TrimEnd("`n") + "`n"))
+
 # ---------------------------------------------------------------- SEQ: both StartGameEnabled quests
 $masters = ([regex]::Matches((Read-Text (Join-Path $tree 'RecordData.yaml')), '(?m)^  - Master: ')).Count
 if ($masters -ne 2) { throw "expected 2 masters in the header, found $masters" }
@@ -347,4 +590,7 @@ $bytes = @(); foreach ($id in 0xA40, 0xA47) { $bytes += [BitConverter]::GetBytes
 ""; "PLAYER: $askPrompt"; foreach ($line in $askLines) { "ADRIAN: $line" }
 foreach ($c in $choices) { ""; "PLAYER: $($c.Prompt)"; foreach ($line in $c.Lines) { "ADRIAN: $line" } }
 ""; "PLAYER: $handInPrompt"; foreach ($line in $handInLines) { "ADRIAN: $line" }
+""; "ADRIAN: $helloLine"; "PLAYER: $resultPrompt"; foreach ($line in $resultLines) { "ADRIAN: $line" }
+foreach ($rw in $rewards) { "PLAYER: $($rw.Prompt)" }; foreach ($line in $rewardLines) { "ADRIAN: $line" }
+"miniature at ($(F $miniX), $(F $miniY)), z $(F $miniBase)..$(F $miniTop); beam scale $(F $beamScale) from z $(F $beamZ)"
 "crystal $fkCrystalRef over 1048E6 at ($($sm.Groups[2].Value)), scale $scale"

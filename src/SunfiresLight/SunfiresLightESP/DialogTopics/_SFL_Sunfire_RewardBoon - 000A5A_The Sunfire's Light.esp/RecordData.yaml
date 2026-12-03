@@ -1,0 +1,10 @@
+FormKey: 000A5A:The Sunfire's Light.esp
+EditorID: _SFL_Sunfire_RewardBoon
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Boon (Rank VI)."
+Branch: 000A57:The Sunfire's Light.esp
+Quest: 000A47:The Sunfire's Light.esp
+SubtypeName: CUST

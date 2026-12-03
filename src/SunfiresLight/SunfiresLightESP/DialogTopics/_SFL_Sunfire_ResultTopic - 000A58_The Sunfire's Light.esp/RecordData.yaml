@@ -1,0 +1,10 @@
+FormKey: 000A58:The Sunfire's Light.esp
+EditorID: _SFL_Sunfire_ResultTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Did it work?"
+Branch: 000A57:The Sunfire's Light.esp
+Quest: 000A47:The Sunfire's Light.esp
+SubtypeName: CUST

@@ -14,9 +14,8 @@
     * a new FormKey, EditorID and name
     * TemplateFlags [Traits] and Template 0FE20E
     * his vendor faction added
-    * the MQ17 dump package 14BD8B removed, leaving NO packages, so he stands where he is placed.
-      The workshop is a bare shell for now, with no furniture to sit in and no navmesh to walk
-      (WD-116). Give him a package once the room is dressed and navmeshed in the Creation Kit.
+    * the MQ17 dump package 14BD8B replaced by one of his own, `_SFL_SunwrightUseEnchanter`
+      (000A09): he works at the arcane enchanter, where his ref is also placed.
 
   THE SHOP. A copy of Torius Flamedrink's vendor faction `SuntempleAlchemyFaction 0F76C8`. It sells
   through `VendorItemsSpells 0937A1` instead of the alchemy list, and its VendorLocation is his
@@ -40,10 +39,16 @@
     000A01 FACT  _SFL_SunwrightVendorFaction
     000A02 CONT  _SFL_Merchant_Sunwright
     000A03 LVLI  _SFL_Sunwright_CustomMerchandise
-    000A04 ACHR  Adrian, persistent, in _SFL_SunwrightWorkshop, at the user's chosen spot
-                 (-1149.44, -1933.67, -11.15), facing the entrance
+    000A04 ACHR  Adrian, persistent, in _SFL_SunwrightWorkshop, at the arcane enchanter 00098F
     000A05 REFR  the merchant chest, persistent, under the floor below him
     000A06 LVLI  _SFL_Sunwright_LightMagicTomes
+    000A07 LVLI  _SFL_Sunwright_MasterTomes   the five Master tomes, behind the Global below
+    000A08 GLOB  _SFL_MasterStockChanceNone   100 until the quest is done, then 0
+    000A09 PACK  _SFL_SunwrightUseEnchanter   his routine (off during quest stages 25 to 29)
+    000A0A PACK  _SFL_SunwrightWalkToTable    stages 25 to 29: walk to the marker by the reading table, and stay
+    000A0B PACK  _SFL_SunwrightCastAtModel    stage 26 only: cast the ritual spell at the miniature
+  The NPC carries the script `_SFL_AdrianBusy`: while the experiment blocks his activation, a
+  player who tries to talk to him is told "This person is busy."
   RECORDS (block A40-BFF):
     000A40 QUST  _SFL_SunwrightDialogue
     000A41 DLBR  _SFL_Sunwright_Barter
@@ -87,7 +92,7 @@ function Name-Block([string]$t, [string]$s) {
 # NB: PowerShell variable names are case-insensitive, so these must not share a name with the
 # record-text variables below ($npc, $fac, $chest, $cell).
 $fkNpc = Fk 0xA00; $fkFac = Fk 0xA01; $fkChest = Fk 0xA02; $HOOK_FK = Fk 0xA03; $NPCREF_FK = Fk 0xA04; $CHESTREF_FK = Fk 0xA05
-$fkCell = Fk 0x800
+$fkCell = Fk 0x800; $PACKAGE_FK = Fk 0xA09; $TRAVEL_FK = Fk 0xA0A; $CAST_FK = Fk 0xA0B
 $STOCK_FK = Fk 0xA06; $QUEST_FK = Fk 0xA40; $BRANCH_FK = Fk 0xA41; $TOPIC_FK = Fk 0xA42; $INFO_FK = Fk 0xA43
 
 # ---------------------------------------------------------------- NPC
@@ -101,7 +106,53 @@ $npc = Sub $npc '^Version2: \d+\n' ''
 $npc = Sub $npc '^(  DispositionBase: \d+\n)' "`$1  TemplateFlags:`n  - Traits`n"
 $npc = Sub $npc '^(- Faction: 14863D:Skyrim\.esm\n  Fluff: 0x000000\n)' "`$1- Faction: $fkFac`n  Fluff: 0x000000`n"
 $npc = Sub $npc '^(Voice: 14861B:Skyrim\.esm\n)' "`$1Template: 0FE20E:Skyrim.esm`n"
-$npc = Sub $npc '^Packages:\n- 14BD8B:Skyrim\.esm\n' ''   # an empty collection is DELETED, never left bare
+$npc = Sub $npc '^Packages:\n- 14BD8B:Skyrim\.esm\n' "Packages:`n- $CAST_FK`n- $TRAVEL_FK`n- $PACKAGE_FK`n"
+
+# Stage 26: cast the ritual spell 000C01 at the miniature (marker 000A66), both from
+# 07-sunfire-quest.ps1. A copy of SureAI's UseMagic package MQ11a_SC25_DalGalarUseSpell 0EADC3,
+# which has Dal'Galar cast a ritual spell at one reference. First in the list, so it wins over
+# the travel package while its condition holds.
+$cst = Read-Text (Join-Path $ref 'Skyrim\Packages\MQ11a_SC25_DalGalarUseSpell - 0EADC3_Skyrim.esm.yaml')
+$cst = Sub $cst '^FormKey: 0EADC3:Skyrim\.esm$' "FormKey: $CAST_FK"
+$cst = Sub $cst '^EditorID: MQ11a_SC25_DalGalarUseSpell$' 'EditorID: _SFL_SunwrightCastAtModel'
+$cst = [regex]::Replace($cst, '(?m)^Version2: \d+\n', '')
+$cst = Sub $cst '^OwnerQuest: 02EBA2:Skyrim\.esm\n' ''
+$cst = Sub $cst '^      Reference: 0EAECD:Skyrim\.esm$' "      Reference: $(Fk 0xC01)"
+$cst = Sub $cst '^      Reference: 0EAE01:Skyrim\.esm$' "      Reference: $(Fk 0xA66)"
+if ($cst -match '(?m)^Conditions:') { throw 'MQ11a_SC25_DalGalarUseSpell now has conditions of its own' }
+$cst = $cst.TrimEnd("`n") + "`nConditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 26`n"
+Write-Text (Join-Path $tree "Packages\_SFL_SunwrightCastAtModel - 000A0B_$ESP.yaml") $cst
+if ($npc -match '(?m)^VirtualMachineAdapter:') { throw 'the template NPC now carries scripts of its own' }
+$npc = Sub $npc '^(EditorID: _SFL_AdrianSunwright\n)' "`$1VirtualMachineAdapter:`n  Scripts:`n  - Name: _SFL_AdrianBusy`n"
+
+# During the experiment (stage 25): walk to the marker by the reading table. A copy of SureAI's
+# _00E_DijaamWalkToDesk_Pkg 13C401 (a Travel package to one reference). It comes first in his
+# list, so it wins while its condition holds. The marker 000A55 is placed by 07-sunfire-quest.ps1.
+$trv = Read-Text (Join-Path $ref 'Skyrim\Packages\_00E_DijaamWalkToDesk_Pkg - 13C401_Skyrim.esm.yaml')
+$trv = Sub $trv '^FormKey: 13C401:Skyrim\.esm$' "FormKey: $TRAVEL_FK"
+$trv = Sub $trv '^EditorID: _00E_DijaamWalkToDesk_Pkg$' 'EditorID: _SFL_SunwrightWalkToTable'
+$trv = [regex]::Replace($trv, '(?m)^Version2: \d+\n', '')
+$trv = Sub $trv '^OwnerQuest: 139DE0:Skyrim\.esm\n' ''      # he is in no alias of any quest
+$trv = Sub $trv '^        Link: 13C3FE:Skyrim\.esm$' "        Link: $(Fk 0xA55)"
+if ($trv -match '(?m)^Conditions:') { throw '_00E_DijaamWalkToDesk_Pkg now has conditions of its own' }
+# On for stages 25 to 29, the exact complement of the enchanter package. He must never be without
+# a valid package: with the enchanter package as his only one and its conditions false, he went
+# and used the enchanter all the same (seen in game 2026-12-03).
+$trv = $trv.TrimEnd("`n") + "`nConditions:`n- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 25`n- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 30`n"
+Write-Text (Join-Path $tree "Packages\_SFL_SunwrightWalkToTable - 000A0A_$ESP.yaml") $trv
+
+# His one package: work at the arcane enchanter. A copy of SureAI's UseFurnitureNoIdleChatter
+# 141D7B, aimed at the workshop's enchanter 00098F. It is switched off while his experiment runs
+# (quest stages 25 and 28), so that he can step back from the bench and cast.
+$pkg = Read-Text (Join-Path $ref 'Skyrim\Packages\UseFurnitureNoIdleChatter - 141D7B_Skyrim.esm.yaml')
+$pkg = Sub $pkg '^FormKey: 141D7B:Skyrim\.esm$' "FormKey: $PACKAGE_FK"
+$pkg = Sub $pkg '^EditorID: UseFurnitureNoIdleChatter$' 'EditorID: _SFL_SunwrightUseEnchanter'
+$pkg = Sub $pkg '^Version2: \d+\n' ''
+$pkg = Sub $pkg '^PreferredSpeed: Run$' 'PreferredSpeed: Walk'
+$pkg = Sub $pkg '^      Reference: 141D86:Skyrim\.esm$' "      Reference: $(Fk 0x98F)"
+if ($pkg -match '(?m)^Conditions:') { throw 'UseFurnitureNoIdleChatter now has conditions of its own' }
+$pkg = $pkg.TrimEnd("`n") + "`nConditions:`n- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Flags:`n  - OR`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 25`n- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 30`n"
+Write-Text (Join-Path $tree "Packages\_SFL_SunwrightUseEnchanter - 000A09_$ESP.yaml") $pkg
 $npc = Name-Block $npc 'Magister Adrian Sunwright'
 if ($npc -notmatch '(?m)^  - Essential$') { throw 'template lost Essential' }
 Write-Text (Join-Path $tree "Npcs\_SFL_AdrianSunwright - 000A00_$ESP.yaml") $npc
@@ -147,7 +198,24 @@ if ($tomes.Count -ne 37) { throw "expected 37 non-Master Light Magic tomes, foun
 $stockT = "FormKey: $STOCK_FK`nEditorID: _SFL_Sunwright_LightMagicTomes`nFlags:`n- CalculateFromAllLevelsLessThanOrEqualPlayer`n- UseAll`nEntries:`n"
 foreach ($one in $tomes) { $stockT += "- Data:`n    Level: $($one.Level)`n    Reference: $($one.Key)`n    Count: 1`n" }
 Write-Text (Join-Path $tree "LeveledItems\_SFL_Sunwright_LightMagicTomes - 000A06_$ESP.yaml") $stockT
-$hookT += "Entries:`n- Data:`n    Level: 1`n    Reference: $STOCK_FK`n    Count: 1`n"
+# The five Master tomes (Panacea is Mythical, not Master, and stays out). They sit behind a
+# Global, and a leveled list that names a Global takes its VALUE as the chance of yielding
+# nothing: 100 until the quest's reward line sets it to 0 (07-sunfire-quest.ps1).
+$MASTER_FK = Fk 0xA07; $MASTERGLOB_FK = Fk 0xA08
+$masterTomes = @('12E16E:Skyrim.esm', '12E179:Skyrim.esm', '12E171:Skyrim.esm', '01F0DB:Enderal - Forgotten Stories.esm', '04623C:Skyrim.esm')
+$masterPerk = @([IO.Directory]::GetFiles((Join-Path $ref 'Skyrim\Perks'), 'RestorationMaster100 - *'))
+if ($masterPerk.Count -ne 1) { throw 'RestorationMaster100 not found' }
+$masterPerkFk = [regex]::Match([IO.Path]::GetFileName($masterPerk[0]), ' - ([0-9A-F]{6})_').Groups[1].Value + ':Skyrim.esm'
+$masterT = "FormKey: $MASTER_FK`nEditorID: _SFL_Sunwright_MasterTomes`nGlobal: $MASTERGLOB_FK`nFlags:`n- UseAll`nEntries:`n"
+foreach ($mk in $masterTomes) {
+  if (-not $bookFiles.ContainsKey($mk)) { throw "no Book $mk" }
+  $ms = [regex]::Match((Read-Text $bookFiles[$mk].File), '(?m)^\s*Spell: ([0-9A-F]{6}:.+)$')
+  if (-not $ms.Success -or (Read-Text $spellFiles[$ms.Groups[1].Value]) -notmatch [regex]::Escape("HalfCostPerk: $masterPerkFk")) { throw "$mk does not teach a Master Light Magic spell" }
+  $masterT += "- Data:`n    Level: 1`n    Reference: $mk`n    Count: 1`n"
+}
+Write-Text (Join-Path $tree "LeveledItems\_SFL_Sunwright_MasterTomes - 000A07_$ESP.yaml") $masterT
+Write-Text (Join-Path $tree "Globals\_SFL_MasterStockChanceNone - 000A08_$ESP.yaml") "MutagenObjectType: GlobalShort`nFormKey: $MASTERGLOB_FK`nEditorID: _SFL_MasterStockChanceNone`nData: 100`n"
+$hookT += "Entries:`n- Data:`n    Level: 1`n    Reference: $STOCK_FK`n    Count: 1`n- Data:`n    Level: 1`n    Reference: $MASTER_FK`n    Count: 1`n"
 Write-Text (Join-Path $tree "LeveledItems\_SFL_Sunwright_CustomMerchandise - 000A03_$ESP.yaml") $hookT
 
 # ---------------------------------------------------------------- "What do you have for sale?"
@@ -195,7 +263,11 @@ $info = Sub $info '^Version2: \d+\n' ''
 $info = Sub $info 'TIF__0014CB30' '_SFL_TIF_SunwrightBarter' 3
 $info = Sub $info '^Flags:\n  Flags:\n  - Random\n' "Flags: {}`n"
 $info = Sub $info '(?s)^  Text:\n.*?(?=^  ScriptNotes:)' "  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: Tomes of Light Magic, for those the Order trusts with them. Look for yourself.`n"
-$info = Sub $info '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n"
+# Hidden while his experiment runs and until the player has heard its result (the Sunfire quest's
+# stages 25 to 29), so that "Did it work?" is the only thing to say. The "Who are you?" line below
+# is built from this one and inherits the conditions.
+$notExperiment = "- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Flags:`n  - OR`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 25`n- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 30`n"
+$info = Sub $info '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n$notExperiment"
 Write-Text (Join-Path $topicDir "Responses\000A43_$ESP.yaml") $info
 # ---------------------------------------------------------------- "Who are you?"
 # A second top-level branch on the same quest: branch A44, topic A45, one info A46 of several
@@ -250,11 +322,15 @@ if ($cell -notmatch [regex]::Escape("FormKey: $(Fk 0x801)")) { throw 'run 01-wor
 foreach ($k in $NPCREF_FK, $CHESTREF_FK) {
   $cell = [regex]::Replace($cell, "(?ms)^- MutagenObjectType: \w+\n  FormKey: $([regex]::Escape($k))\n.*?(?=^- MutagenObjectType: |^Temporary:)", '')
 }
-# Where he stands: chosen by the user in game (2026-11-30), the first stand point put him inside
-# a pillar. He faces the entrance door (-2656, -1048).
+# Where he stands: at the arcane enchanter 00098F (user, 2026-12-03). Before that he stood in the
+# south-east alcove behind his lectern, which fences that alcove in. A crafting bench's origin is
+# where its user stands, and its heading is the user's.
 $inv = [Globalization.CultureInfo]::InvariantCulture
-$sx = -1149.44; $sy = -1933.67; $sz = -11.15
-$face = [Math]::Atan2(-2656 - $sx, -1048 - $sy); if ($face -lt 0) { $face += 2 * [Math]::PI }   # heading: (sin r, cos r)
+$bench = [regex]::Match($cell, '(?m)^  FormKey: 00098F:[^\n]*\n  Base: ([0-9A-F]{6}):Skyrim\.esm\n  Placement:\n    Position: ([^,]+), ([^,]+), ([^\n]+)\n    Rotation: 0, 0, ([^\n]+)\n')
+if (-not $bench.Success) { throw 'the enchanter 00098F is not in the workshop, or changed shape: run 03-workshop-dressing.ps1 first' }
+if (-not (Test-Path -LiteralPath (Join-Path $ref "Skyrim\Furniture\CraftingEnchantingWorkbench - $($bench.Groups[1].Value)_Skyrim.esm.yaml"))) { throw '00098F is no longer the enchanting workbench' }
+$sx = [double]::Parse($bench.Groups[2].Value, $inv); $sy = [double]::Parse($bench.Groups[3].Value, $inv); $sz = [double]::Parse($bench.Groups[4].Value, $inv)
+$face = [double]::Parse($bench.Groups[5].Value, $inv)
 $pos = '{0}, {1}, {2}' -f $sx.ToString($inv), $sy.ToString($inv), $sz.ToString($inv)
 $chestPos = '{0}, {1}, {2}' -f $sx.ToString($inv), $sy.ToString($inv), ($sz - 66).ToString($inv)
 $rot = '0, 0, {0}' -f ([Math]::Round($face, 6)).ToString($inv)

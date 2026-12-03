@@ -53,20 +53,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "I have more work now than I have had in years. Whatever I write from this, you will read it first. You have my word."
-  ScriptNotes: ''
-  Edits: ''
-- EmotionValue: 50
-  ResponseNumber: 4
-  Unknown2: 0x000000
-  Flags:
-  - UseEmotionAnimation
-  Unknown3: 0x000000
-  Text:
-    TargetLanguage: English
-    Values:
-    - Language: English
-      String: "And thank you. I did not expect to see you again."
+      String: "Now stand back. I have waited years to try this."
   ScriptNotes: ''
   Edits: ''
 Conditions:

@@ -1,0 +1,65 @@
+FormKey: 000A5D:The Sunfire's Light.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _SFL_TIF_SunfireReward
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MasterStockChanceNone
+      Object: 000A08:The Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MasterTomes
+      Object: 000A07:The Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantChest
+      Object: 000A05:The Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tome
+      Object: 12E179:Skyrim.esm
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _SFL_TIF_SunfireReward
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: _SFL_TIF_SunfireReward
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Then it is yours. Use it well."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Come back when you want the others. And thank you. I did not expect to see you again."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000A00:The Sunfire's Light.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000A47:The Sunfire's Light.esp
+  ComparisonValue: 28

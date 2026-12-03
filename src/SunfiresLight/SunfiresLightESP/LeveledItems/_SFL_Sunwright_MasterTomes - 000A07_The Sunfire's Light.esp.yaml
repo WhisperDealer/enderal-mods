@@ -1,0 +1,26 @@
+FormKey: 000A07:The Sunfire's Light.esp
+EditorID: _SFL_Sunwright_MasterTomes
+Global: 000A08:The Sunfire's Light.esp
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 12E16E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E179:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E171:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 01F0DB:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04623C:Skyrim.esm
+    Count: 1

@@ -3,6 +3,17 @@ EditorID: _SFL_SunfiresLight
 VirtualMachineAdapter:
   Scripts:
   - Name: _SFL_QF_SunfiresLight
+  - Name: _SFL_SunfireExperiment
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AdrianRef
+      Object: 000A04:The Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MiniLight
+      Object: 000A56:The Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StandMarker
+      Object: 000A55:The Sunfire's Light.esp
   FileName: _SFL_QF_SunfiresLight
   Fragments:
   - Stage: 10
@@ -13,6 +24,14 @@ VirtualMachineAdapter:
     Unknown2: 1
     ScriptName: _SFL_QF_SunfiresLight
     FragmentName: Fragment_1
+  - Stage: 25
+    Unknown2: 1
+    ScriptName: _SFL_QF_SunfiresLight
+    FragmentName: Fragment_3
+  - Stage: 28
+    Unknown2: 1
+    ScriptName: _SFL_QF_SunfiresLight
+    FragmentName: Fragment_4
   - Stage: 30
     Unknown2: 1
     ScriptName: _SFL_QF_SunfiresLight
@@ -44,6 +63,16 @@ Stages:
       Values:
       - Language: English
         String: "I held Magister Sunwright's lantern to one of the crystals at the Sunfire, and it filled with a light that does not flicker. I should bring it back to him in the Sun Temple."
+- Index: 25
+- Index: 26
+- Index: 28
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Magister Sunwright turned the Sunfire's light on the model in his workshop, and the model lit up. I should ask him whether that is what he hoped for."
 - Index: 30
   LogEntries:
   - Flags:
@@ -52,7 +81,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I brought Magister Sunwright a sample of the Sunfire's light. He means to write down what no Magister has written before, and promised I would be the first to read it."
+        String: "I brought Magister Sunwright a sample of the Sunfire's light, and his experiment worked. He gave me a Master tome of Light Magic as thanks, and from now on he sells the others."
 Objectives:
 - Index: 10
   Flags: []
@@ -70,6 +99,15 @@ Objectives:
     Values:
     - Language: English
       String: "Bring the lantern to Magister Sunwright"
+  Targets:
+  - AliasID: 1
+- Index: 28
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Speak to Magister Sunwright"
   Targets:
   - AliasID: 1
 NextAliasID: 2

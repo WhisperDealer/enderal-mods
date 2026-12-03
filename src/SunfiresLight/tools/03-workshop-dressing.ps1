@@ -264,9 +264,18 @@ function Check-Box([string]$what, $box, [double]$slack, [bool]$flat) {
 
 # ---------------------------------------------------------------- emit
 $next = $FIRST; $out = New-Object Text.StringBuilder; $count = @{ Clusters = 0; Members = 0; Singles = 0 }
+# Refs taken out after they were seen in game. The ID stays burnt, so every later ref keeps its
+# FormID (the enchanter 00098F and the miniature 9B8-9D2 are referred to by other generators).
+#   00095B  the reading table's south chair: Adrian sat down in it on his way to cast (2026-12-03)
+$DROPPED = @{ 0x95B = '08B2D4:Skyrim.esm' }
+$script:droppedSeen = 0
 function Emit([string]$base, $P, $A, [double]$sc, [long]$raw) {
   $script:next++
   if ($script:next - 1 -gt $LAST) { throw 'the dressing overflowed the 940-9DF block' }
+  if ($DROPPED.ContainsKey($script:next - 1)) {
+    if ($DROPPED[$script:next - 1] -ne $base) { throw ('dropped ref {0:X6} is now {1}, not {2}: the layout shifted' -f ($script:next - 1), $base, $DROPPED[$script:next - 1]) }
+    $script:droppedSeen++; return
+  }
   $t = "- MutagenObjectType: PlacedObject`n  FormKey: $(Fk ($script:next - 1))`n"
   if ($raw -band 0x20000000) { $t += "  MajorRecordFlagsRaw: 536870912`n  SkyrimMajorRecordFlags:`n  - 0x20000000`n" }   # don't-havok-settle: tilted books stay put
   $t += "  Base: $base`n"

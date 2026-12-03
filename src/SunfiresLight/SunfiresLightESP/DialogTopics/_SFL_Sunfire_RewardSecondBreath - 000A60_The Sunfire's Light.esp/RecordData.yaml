@@ -1,0 +1,10 @@
+FormKey: 000A60:The Sunfire's Light.esp
+EditorID: _SFL_Sunfire_RewardSecondBreath
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Second Breath (Rank V)."
+Branch: 000A57:The Sunfire's Light.esp
+Quest: 000A47:The Sunfire's Light.esp
+SubtypeName: CUST

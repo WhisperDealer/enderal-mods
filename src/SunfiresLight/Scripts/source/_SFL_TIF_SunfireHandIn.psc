@@ -7,7 +7,8 @@ Function Fragment_0(ObjectReference akSpeakerRef)
 Actor akSpeaker = akSpeakerRef as Actor
 ;BEGIN CODE
 Game.GetPlayer().RemoveItem(FilledLantern, 1)
-GetOwningQuest().SetStage(30)
+GetOwningQuest().SetStage(25)
+(GetOwningQuest() as _SFL_SunfireExperiment).Begin()
 ;END CODE
 EndFunction
 ;END FRAGMENT

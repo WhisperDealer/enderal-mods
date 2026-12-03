@@ -1,5 +1,5 @@
 ;BEGIN FRAGMENT CODE - Do not edit anything between this and the end comment
-;NEXT FRAGMENT INDEX 3
+;NEXT FRAGMENT INDEX 5
 Scriptname _SFL_QF_SunfiresLight Extends Quest Hidden
 
 ;BEGIN FRAGMENT Fragment_0
@@ -19,10 +19,26 @@ SetObjectiveDisplayed(20)
 EndFunction
 ;END FRAGMENT
 
+;BEGIN FRAGMENT Fragment_3
+Function Fragment_3()
+;BEGIN CODE
+SetObjectiveCompleted(20)
+;END CODE
+EndFunction
+;END FRAGMENT
+
+;BEGIN FRAGMENT Fragment_4
+Function Fragment_4()
+;BEGIN CODE
+SetObjectiveDisplayed(28)
+;END CODE
+EndFunction
+;END FRAGMENT
+
 ;BEGIN FRAGMENT Fragment_2
 Function Fragment_2()
 ;BEGIN CODE
-SetObjectiveCompleted(20)
+SetObjectiveCompleted(28)
 _00E_EPHandler.GiveEP(300)
 ;END CODE
 EndFunction
