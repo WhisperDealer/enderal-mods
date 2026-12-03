@@ -1,0 +1,7 @@
+FormKey: 000A41:The Sunfire's Light.esp
+EditorID: _SFL_Sunwright_Barter
+Quest: 000A40:The Sunfire's Light.esp
+Category: Player
+Flags:
+- TopLevel
+StartingTopic: 000A42:The Sunfire's Light.esp

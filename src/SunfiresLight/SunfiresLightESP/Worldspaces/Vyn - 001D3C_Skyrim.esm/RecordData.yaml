@@ -1,0 +1,69 @@
+FormKey: 001D3C:Skyrim.esm
+EditorID: Vyn
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: Chinese
+    String: 维恩，恩达瑞尔
+  - Language: Czech
+    String: Enderal
+  - Language: English
+    String: Vyn, Enderal
+  - Language: French
+    String: Vyn - Enderal
+  - Language: German
+    String: Vyn, Enderal
+  - Language: Italian
+    String: Vyn - Enderal
+  - Language: Japanese
+    String: 'ヴィン: エンデラル'
+  - Language: Korean
+    String: 빈, 엔데랄
+  - Language: Polish
+    String: Vyn, Enderal
+  - Language: Russian
+    String: Вин, Эндерал
+  - Language: Spanish
+    String: Vyn, Enderal
+Location: 066859:Skyrim.esm
+Climate: 00015F:Skyrim.esm
+Water: 000018:Skyrim.esm
+LodWater: 000018:Skyrim.esm
+LodWaterHeight: 0
+LandDefaults:
+  DefaultLandHeight: -2048
+MapData:
+  NorthwestCellCoords: -40, 40
+  SoutheastCellCoords: 30, -30
+  CameraMinHeight: 190000
+  CameraMaxHeight: 375000
+  CameraInitialPitch: 90
+WorldMapOffsetScale: 1
+WorldMapCellOffset: 0, 0, 100000.16
+DistantLodMultiplier: 1
+Flags:
+- CannotFastTravel
+ObjectBoundsMin: -69, -55
+ObjectBoundsMax: 67, 134
+HdLodDiffuseTexture: data\textures\landscape\mountains\mountainslab02.dds
+HdLodNormalTexture: data\textures\landscape\mountains\mountainslab02_n.dds
+TopCell:
+  FormKey: 001D40:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Persistent:
+  - MutagenObjectType: PlacedObject
+    FormKey: 000A50:The Sunfire's Light.esp
+    MajorRecordFlagsRaw: 1024
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000A4F:The Sunfire's Light.esp
+    Scale: 1.8849
+    Placement:
+      Position: 58329.133, 37075.38, 11759.957
+      Rotation: -0.31470358, 0.3919648, 2.3931363
+    MajorFlags:
+    - Persistent
+  MajorFlags:
+  - Persistent

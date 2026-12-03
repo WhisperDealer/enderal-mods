@@ -1,0 +1,15 @@
+FormKey: 000A40:The Sunfire's Light.esp
+EditorID: _SFL_SunwrightDialogue
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

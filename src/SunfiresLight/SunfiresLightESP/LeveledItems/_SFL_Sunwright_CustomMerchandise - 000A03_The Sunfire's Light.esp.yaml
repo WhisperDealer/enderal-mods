@@ -2,3 +2,8 @@ FormKey: 000A03:The Sunfire's Light.esp
 EditorID: _SFL_Sunwright_CustomMerchandise
 Flags:
 - UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000A06:The Sunfire's Light.esp
+    Count: 1

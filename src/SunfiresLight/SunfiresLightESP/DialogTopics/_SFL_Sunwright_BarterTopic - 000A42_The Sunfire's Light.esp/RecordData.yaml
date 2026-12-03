@@ -1,0 +1,10 @@
+FormKey: 000A42:The Sunfire's Light.esp
+EditorID: _SFL_Sunwright_BarterTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: What do you have for sale?
+Branch: 000A41:The Sunfire's Light.esp
+Quest: 000A40:The Sunfire's Light.esp
+SubtypeName: CUST

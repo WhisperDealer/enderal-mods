@@ -1,0 +1,18 @@
+FormKey: 000D01:The Sunfire's Light.esp
+EditorID: _SFL_SunfireLanternFilled
+ObjectBounds:
+  First: -9, -8, 0
+  Second: 9, 15, 31
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Lantern of Sunfire Light"
+Model:
+  File: Clutter\Common\CandleLantern01.nif
+  Data: 0x02000000020000000000000010BE3B68646473008EAEA79225E932F1646473008EAEA792
+Keywords:
+- 0914E9:Skyrim.esm
+- 0914EE:Skyrim.esm
+Value: 0
+Weight: 2

@@ -1,0 +1,87 @@
+FormKey: 000A47:The Sunfire's Light.esp
+EditorID: _SFL_SunfiresLight
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _SFL_QF_SunfiresLight
+  FileName: _SFL_QF_SunfiresLight
+  Fragments:
+  - Stage: 10
+    Unknown2: 1
+    ScriptName: _SFL_QF_SunfiresLight
+    FragmentName: Fragment_0
+  - Stage: 20
+    Unknown2: 1
+    ScriptName: _SFL_QF_SunfiresLight
+    FragmentName: Fragment_1
+  - Stage: 30
+    Unknown2: 1
+    ScriptName: _SFL_QF_SunfiresLight
+    FragmentName: Fragment_2
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "The Sunfire's Light"
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Filter: Side Quests\Ark\
+Stages:
+- Index: 10
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Magister Adrian Sunwright studies the Sunfire, the Pyrean device that has burned east of Thalgard since the Keeper Dal'Marak woke it. He believes its light is the key to Light Magic no Magister has yet written down, and I agreed to bring him a sample from the crystals that grow around it. He warned me that the place breeds Arcane Fever and that something lives among the crystals. There is no hurry."
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I held Magister Sunwright's lantern to one of the crystals at the Sunfire, and it filled with a light that does not flicker. I should bring it back to him in the Sun Temple."
+- Index: 30
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I brought Magister Sunwright a sample of the Sunfire's light. He means to write down what no Magister has written before, and promised I would be the first to read it."
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Fill the lantern at a crystal of the Sunfire, east of Thalgard"
+  Targets:
+  - {}
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Bring the lantern to Magister Sunwright"
+  Targets:
+  - AliasID: 1
+NextAliasID: 2
+Aliases:
+- Name: Sunfire
+  Flags:
+  - AllowDisabled
+  ForcedReference: 000A50:The Sunfire's Light.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: Adrian
+  Flags:
+  - AllowDisabled
+  ForcedReference: 000A04:The Sunfire's Light.esp
+  VoiceTypes: Null

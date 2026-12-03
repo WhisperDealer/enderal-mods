@@ -22,9 +22,14 @@
   through `VendorItemsSpells 0937A1` instead of the alchemy list, and its VendorLocation is his
   cell. The merchant chest is a copy of Torius's `_00E_Merchant_STTurious 118050`, but holds only
   1500 gold and one entry: his own `_SFL_Sunwright_CustomMerchandise`. That LeveledItem has the
-  same shape as SureAI's 67 empty `*_CustomMerchandise` hooks (UseAll, no entries). WD-118/WD-119
-  fill it once the quest is done, and the compatibility patches add to it. Nothing opens a barter
-  menu yet: that dialogue belongs to the quest (WD-118).
+  shape of SureAI's 67 `*_CustomMerchandise` hooks (UseAll), and the compatibility patches add
+  to it. Its one entry is `_SFL_Sunwright_LightMagicTomes`: the 37 Light Magic tomes below Master,
+  each at the player level SureAI unlocks that rank at. The Master tomes wait for the quest
+  (WD-118/WD-119).
+
+  THE BARTER LINE. "What do you have for sale?" is a top-level topic of his own dialogue quest.
+  Its one line ends in the fragment `_SFL_TIF_SunwrightBarter` (ShowBarterMenu), shipped as a loose
+  .pex. The line is new text, so it has no voice file.
 
   THE PURGE. His ref has enable parent `MQ17_Temple_Destruction_marker 14BDAD` with
   SetEnableStateToOppositeOfParent. The marker is initially disabled, and MQ17 stage 105 enables it,
@@ -38,6 +43,12 @@
     000A04 ACHR  Adrian, persistent, in _SFL_SunwrightWorkshop, at the user's chosen spot
                  (-1149.44, -1933.67, -11.15), facing the entrance
     000A05 REFR  the merchant chest, persistent, under the floor below him
+    000A06 LVLI  _SFL_Sunwright_LightMagicTomes
+  RECORDS (block A40-BFF):
+    000A40 QUST  _SFL_SunwrightDialogue
+    000A41 DLBR  _SFL_Sunwright_Barter
+    000A42 DIAL  _SFL_Sunwright_BarterTopic
+    000A43 INFO  the barter line
 
   Idempotent: rewrites its own four record files, and replaces its two refs in the cell.
 #>
@@ -77,6 +88,7 @@ function Name-Block([string]$t, [string]$s) {
 # record-text variables below ($npc, $fac, $chest, $cell).
 $fkNpc = Fk 0xA00; $fkFac = Fk 0xA01; $fkChest = Fk 0xA02; $HOOK_FK = Fk 0xA03; $NPCREF_FK = Fk 0xA04; $CHESTREF_FK = Fk 0xA05
 $fkCell = Fk 0x800
+$STOCK_FK = Fk 0xA06; $QUEST_FK = Fk 0xA40; $BRANCH_FK = Fk 0xA41; $TOPIC_FK = Fk 0xA42; $INFO_FK = Fk 0xA43
 
 # ---------------------------------------------------------------- NPC
 foreach ($t in 'Npcs','Factions','Containers') {
@@ -109,7 +121,117 @@ Write-Text (Join-Path $tree "Factions\_SFL_SunwrightVendorFaction - 000A01_$ESP.
 $hookT = "FormKey: $HOOK_FK`nEditorID: _SFL_Sunwright_CustomMerchandise`nFlags:`n- UseAll`n"
 $fsHook = Read-Text (Join-Path $ref 'EnderalFS\LeveledItems\TuriousFlammentrunk_CustomMerchandise - 0302FE_Enderal - Forgotten Stories.esm.yaml')
 if (($fsHook -replace '(?m)^(FormKey|EditorID): .*\n', '') -ne ($hookT -replace '(?m)^(FormKey|EditorID): .*\n', '')) { throw 'SureAI hook shape changed' }
+
+# ---------------------------------------------------------------- stock: Light Magic tomes below Master
+# Every Book that teaches a spell whose HalfCostPerk is a Restoration perk other than Master100.
+# Each entry's Level is the number in the tome's EditorID (_22E_ = player level 22), which is
+# SureAI's own unlock level for that rank, so his shelf grows with the player.
+$spellFiles = @{}; $bookFiles = @{}
+foreach ($d in 'Skyrim', 'EnderalFS') {   # FS second, so its overrides win
+  foreach ($f in [IO.Directory]::GetFiles((Join-Path $ref "$d\Spells"))) { $m = [regex]::Match([IO.Path]::GetFileName($f), ' - ([0-9A-F]{6})_(.+?)\.yaml$'); if ($m.Success) { $spellFiles["$($m.Groups[1].Value):$($m.Groups[2].Value)"] = $f } }
+  foreach ($f in [IO.Directory]::GetFiles((Join-Path $ref "$d\Books")))  { $m = [regex]::Match([IO.Path]::GetFileName($f), '^(.*) - ([0-9A-F]{6})_(.+?)\.yaml$'); if ($m.Success) { $bookFiles["$($m.Groups[2].Value):$($m.Groups[3].Value)"] = @{ File = $f; Edid = $m.Groups[1].Value } } }
+}
+$tierPerks = @{}
+foreach ($f in [IO.Directory]::GetFiles((Join-Path $ref 'Skyrim\Perks'), 'Restoration*')) { $m = [regex]::Match([IO.Path]::GetFileName($f), '^(Restoration(?:Novice00|Apprentice25|Adept50|Expert75)) - ([0-9A-F]{6})_Skyrim\.esm\.yaml$'); if ($m.Success) { $tierPerks["$($m.Groups[2].Value):Skyrim.esm"] = $m.Groups[1].Value } }
+if ($tierPerks.Count -ne 4) { throw "expected the 4 non-Master Restoration tier perks, found $($tierPerks.Count)" }
+$tomes = @()
+foreach ($k in $bookFiles.Keys) {
+  $m = [regex]::Match((Read-Text $bookFiles[$k].File), '(?m)^\s*Spell: ([0-9A-F]{6}:.+)$'); if (-not $m.Success) { continue }
+  $sf = $spellFiles[$m.Groups[1].Value]; if (-not $sf) { continue }
+  $hp = [regex]::Match((Read-Text $sf), '(?m)^\s*HalfCostPerk: ([0-9A-F]{6}:.+)$'); if (-not $hp.Success -or -not $tierPerks.ContainsKey($hp.Groups[1].Value)) { continue }
+  $lv = [regex]::Match($bookFiles[$k].Edid, '^_(\d+)E_'); if (-not $lv.Success) { throw "no level prefix on $($bookFiles[$k].Edid)" }
+  $tomes += [pscustomobject]@{ Key = $k; Edid = $bookFiles[$k].Edid; Level = [int]$lv.Groups[1].Value; Tier = $tierPerks[$hp.Groups[1].Value] }
+}
+$tomes = @($tomes | Sort-Object Level, Edid)
+if ($tomes.Count -ne 37) { throw "expected 37 non-Master Light Magic tomes, found $($tomes.Count)" }
+$stockT = "FormKey: $STOCK_FK`nEditorID: _SFL_Sunwright_LightMagicTomes`nFlags:`n- CalculateFromAllLevelsLessThanOrEqualPlayer`n- UseAll`nEntries:`n"
+foreach ($one in $tomes) { $stockT += "- Data:`n    Level: $($one.Level)`n    Reference: $($one.Key)`n    Count: 1`n" }
+Write-Text (Join-Path $tree "LeveledItems\_SFL_Sunwright_LightMagicTomes - 000A06_$ESP.yaml") $stockT
+$hookT += "Entries:`n- Data:`n    Level: 1`n    Reference: $STOCK_FK`n    Count: 1`n"
 Write-Text (Join-Path $tree "LeveledItems\_SFL_Sunwright_CustomMerchandise - 000A03_$ESP.yaml") $hookT
+
+# ---------------------------------------------------------------- "What do you have for sale?"
+# A quest, a top-level branch, a topic and one line whose end fragment opens the barter menu.
+# The quest is FS_MerchantDialogue 02A5C9 plus the flags of Bethesda's DialogueGeneric
+# (StartGameEnabled, 0x10). Copied without flags, as Enderal's own dialogue quests are, the topic
+# never showed in game (2026-12-03). A StartGameEnabled quest in a new plugin also needs a SEQ
+# file or its dialogue stays dead: SEQ\<plugin>.seq, one uint32 per such quest, the FormID as
+# the plugin sees it (high byte = its master count).
+# The line is conditioned on GetIsID alone, as Aaros's barter line 0363DD is.
+$fsQuest = Read-Text (Join-Path $ref 'EnderalFS\Quests\FS_MerchantDialogue - 02A5C9_Enderal - Forgotten Stories.esm.yaml')
+$quest = Sub $fsQuest '^FormKey: 02A5C9:Enderal - Forgotten Stories\.esm$' "FormKey: $QUEST_FK"
+$quest = Sub $quest '^EditorID: FS_MerchantDialogue$' 'EditorID: _SFL_SunwrightDialogue'
+if ($quest -match '(?m)^(Flags|VirtualMachineAdapter|Aliases):') { throw 'FS_MerchantDialogue is no longer a bare dialogue quest' }
+$quest = Sub $quest '^(EditorID: _SFL_SunwrightDialogue\n)' "`$1Flags:`n- StartGameEnabled`n- 0x10`n"
+$masters = ([regex]::Matches((Read-Text (Join-Path $tree 'RecordData.yaml')), '(?m)^  - Master: ')).Count
+if ($masters -ne 2) { throw "expected 2 masters in the header, found $masters" }
+$seqDir = Join-Path $repo 'src\SunfiresLight\SEQ'
+if (-not (Test-Path -LiteralPath $seqDir)) { New-Item -ItemType Directory -Force -Path $seqDir | Out-Null }
+[IO.File]::WriteAllBytes((Join-Path $seqDir ($ESP -replace '\.esp$', '.seq')), [BitConverter]::GetBytes([uint32](($masters -shl 24) -bor 0xA40)))
+Write-Text (Join-Path $tree "Quests\_SFL_SunwrightDialogue - 000A40_$ESP.yaml") $quest
+
+$branch = Read-Text (Join-Path $ref 'Skyrim\DialogBranches\ArkGenericDialogue_Barter - 14CEC1_Skyrim.esm.yaml')
+$branch = Sub $branch '^FormKey: 14CEC1:Skyrim\.esm$' "FormKey: $BRANCH_FK"
+$branch = Sub $branch '^EditorID: ArkGenericDialogue_Barter$' 'EditorID: _SFL_Sunwright_Barter'
+$branch = Sub $branch '^Quest: 127DEF:Skyrim\.esm$' "Quest: $QUEST_FK"
+$branch = Sub $branch '^StartingTopic: 14CA43:Skyrim\.esm$' "StartingTopic: $TOPIC_FK"
+if ($branch -notmatch '(?m)^- TopLevel$') { throw 'branch lost TopLevel' }
+Write-Text (Join-Path $tree "DialogBranches\_SFL_Sunwright_Barter - 000A41_$ESP.yaml") $branch
+
+$srcTopic = Join-Path $ref 'Skyrim\DialogTopics\ArkGenericDialogue_BarterTopic - 14CA43_Skyrim.esm'
+$topic = Read-Text (Join-Path $srcTopic 'RecordData.yaml')
+$topic = Sub $topic '^FormKey: 14CA43:Skyrim\.esm$' "FormKey: $TOPIC_FK"
+$topic = Sub $topic '^EditorID: ArkGenericDialogue_BarterTopic$' 'EditorID: _SFL_Sunwright_BarterTopic'
+$topic = Sub $topic '^Version2: \d+\n' ''
+$topic = Sub $topic '^Branch: 14CEC1:Skyrim\.esm$' "Branch: $BRANCH_FK"
+$topic = Sub $topic '^Quest: 127DEF:Skyrim\.esm$' "Quest: $QUEST_FK"
+$topic = Name-Block $topic 'What do you have for sale?'
+$topicDir = Join-Path $tree "DialogTopics\_SFL_Sunwright_BarterTopic - 000A42_$ESP"
+Write-Text (Join-Path $topicDir 'RecordData.yaml') $topic
+
+$info = Read-Text (Join-Path $srcTopic 'Responses\14CB30_Skyrim.esm.yaml')
+$info = Sub $info '^FormKey: 14CB30:Skyrim\.esm$' "FormKey: $INFO_FK"
+$info = Sub $info '^Version2: \d+\n' ''
+$info = Sub $info 'TIF__0014CB30' '_SFL_TIF_SunwrightBarter' 3
+$info = Sub $info '^Flags:\n  Flags:\n  - Random\n' "Flags: {}`n"
+$info = Sub $info '(?s)^  Text:\n.*?(?=^  ScriptNotes:)' "  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: Tomes of Light Magic, for those the Order trusts with them. Look for yourself.`n"
+$info = Sub $info '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n"
+Write-Text (Join-Path $topicDir "Responses\000A43_$ESP.yaml") $info
+# ---------------------------------------------------------------- "Who are you?"
+# A second top-level branch on the same quest: branch A44, topic A45, one info A46 of several
+# responses and no script. Built from the barter records above.
+$whoLines = @(
+  "Adrian Sunwright, Magister of the Holy Order. Most keepers have forgotten this room exists, and I would thank you not to remind them."
+  "My field is Light Magic. Healing, warding, the mending of flesh. The Order teaches it as a craft. I study where it comes from."
+  "That question led me to the Sunfire. In 6136 a Keeper named Dal'Marak woke a Pyrean device near Thalgard. He called it the Sunwheel, and it was meant to make barren land bear fruit. It has burned ever since."
+  "Everyone agrees it was a catastrophe. Nobody asks what kind of light burns for two thousand years. I do."
+)
+$WHOBRANCH_FK = Fk 0xA44; $WHOTOPIC_FK = Fk 0xA45; $WHOINFO_FK = Fk 0xA46
+$whoBranch = Sub $branch ([regex]::Escape("FormKey: $BRANCH_FK")) "FormKey: $WHOBRANCH_FK"
+$whoBranch = Sub $whoBranch '^EditorID: _SFL_Sunwright_Barter$' 'EditorID: _SFL_Sunwright_Who'
+$whoBranch = Sub $whoBranch ([regex]::Escape("StartingTopic: $TOPIC_FK")) "StartingTopic: $WHOTOPIC_FK"
+Write-Text (Join-Path $tree "DialogBranches\_SFL_Sunwright_Who - 000A44_$ESP.yaml") $whoBranch
+
+$whoTopic = Sub $topic ([regex]::Escape("FormKey: $TOPIC_FK")) "FormKey: $WHOTOPIC_FK"
+$whoTopic = Sub $whoTopic '^EditorID: _SFL_Sunwright_BarterTopic$' 'EditorID: _SFL_Sunwright_WhoTopic'
+$whoTopic = Sub $whoTopic ([regex]::Escape("Branch: $BRANCH_FK")) "Branch: $WHOBRANCH_FK"
+$whoTopic = Name-Block $whoTopic 'Who are you?'
+$whoDir = Join-Path $tree "DialogTopics\_SFL_Sunwright_WhoTopic - 000A45_$ESP"
+Write-Text (Join-Path $whoDir 'RecordData.yaml') $whoTopic
+
+$whoInfo = Sub $info ([regex]::Escape("FormKey: $INFO_FK")) "FormKey: $WHOINFO_FK"
+$whoInfo = Sub $whoInfo '(?s)^VirtualMachineAdapter:\n.*?(?=^Flags:)' ''
+$resp = "Responses:`n"; $num = 0
+foreach ($line in $whoLines) {
+  $num++
+  $resp += "- EmotionValue: 50`n  ResponseNumber: $num`n  Unknown2: 0x000000`n  Flags:`n  - UseEmotionAnimation`n  Unknown3: 0x000000`n  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: `"$line`"`n  ScriptNotes: ''`n  Edits: ''`n"
+}
+$whoInfo = Sub $whoInfo '(?s)^Responses:\n.*?(?=^Conditions:)' $resp
+if ($whoInfo -match 'SunwrightBarter') { throw 'the Who line kept the barter fragment' }
+Write-Text (Join-Path $whoDir "Responses\000A46_$ESP.yaml") $whoInfo
+
+$pex = Join-Path $repo 'src\SunfiresLight\Scripts\compiled\_SFL_TIF_SunwrightBarter.pex'
+if (-not (Test-Path -LiteralPath $pex)) { throw "compile _SFL_TIF_SunwrightBarter.psc first: $pex" }
 
 # ---------------------------------------------------------------- merchant chest
 $chest = Read-Text (Join-Path $ref 'EnderalFS\Containers\_00E_Merchant_STTurious - 118050_Skyrim.esm.yaml')

@@ -1,0 +1,35 @@
+FormKey: 000A43:The Sunfire's Light.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _SFL_TIF_SunwrightBarter
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _SFL_TIF_SunwrightBarter
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: _SFL_TIF_SunwrightBarter
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- Emotion: Happy
+  EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: Tomes of Light Magic, for those the Order trusts with them. Look for yourself.
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000A00:The Sunfire's Light.esp
+  ComparisonValue: 1

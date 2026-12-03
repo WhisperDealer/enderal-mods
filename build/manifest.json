@@ -67,6 +67,13 @@
           "yamlSource": "src/SunfiresLight/SunfiresLightESP",
           "dest": "The Sunfire's Light.esp"
         }
+      ],
+      "scripts": {
+        "from": "src/SunfiresLight/Scripts/compiled",
+        "to": "Scripts"
+      },
+      "assets": [
+        { "from": "src/SunfiresLight/SEQ", "to": "SEQ" }
       ]
     }
   ]

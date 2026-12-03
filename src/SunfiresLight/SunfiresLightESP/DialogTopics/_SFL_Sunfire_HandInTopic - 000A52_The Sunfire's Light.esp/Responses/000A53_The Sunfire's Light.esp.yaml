@@ -1,0 +1,82 @@
+FormKey: 000A53:The Sunfire's Light.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _SFL_TIF_SunfireHandIn
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FilledLantern
+      Object: 000D01:The Sunfire's Light.esp
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _SFL_TIF_SunfireHandIn
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: _SFL_TIF_SunfireHandIn
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "You have... Give it here. Carefully."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Look at it. Two thousand years, and it has not dimmed by a breath. Every text I own says this cannot be carried."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 3
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "I have more work now than I have had in years. Whatever I write from this, you will read it first. You have my word."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 4
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "And thank you. I did not expect to see you again."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000A00:The Sunfire's Light.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000A47:The Sunfire's Light.esp
+  ComparisonValue: 20

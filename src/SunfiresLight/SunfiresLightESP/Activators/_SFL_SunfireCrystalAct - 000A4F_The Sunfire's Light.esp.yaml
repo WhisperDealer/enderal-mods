@@ -1,0 +1,33 @@
+FormKey: 000A4F:The Sunfire's Light.esp
+EditorID: _SFL_SunfireCrystalAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _SFL_SunfireCrystal
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EmptyLantern
+      Object: 000D00:The Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FilledLantern
+      Object: 000D01:The Sunfire's Light.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SunfireQuest
+      Object: 000A47:The Sunfire's Light.esp
+ObjectBounds:
+  First: -86, -43, -3
+  Second: 86, 43, 104
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Sunfire Crystal"
+Model:
+  File: Enderal\Dungeons\crystals\crystal04green.nif
+  Data: 0x020000000000000000000000
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Fill the lantern"
+Flags: []

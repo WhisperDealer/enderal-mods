@@ -1,0 +1,10 @@
+FormKey: 000A4B:The Sunfire's Light.esp
+EditorID: _SFL_Sunfire_AcceptTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I'll bring you your sample."
+Branch: 000A48:The Sunfire's Light.esp
+Quest: 000A47:The Sunfire's Light.esp
+SubtypeName: CUST
