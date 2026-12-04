@@ -523,6 +523,22 @@ $hinfo = Sub $hinfo '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block @($h
 $hinfo = Sub $hinfo '(?s)^Conditions:\n.*\z' (Stage-Cond 28)
 Write-Text (Join-Path $hdir2 "Responses\000A65_$ESP.yaml") $hinfo
 
+# ---------------------------------------------------------------- the reminder: his hello at stages 10-19
+# Between accepting and filling the lantern nothing else he says refers to the quest (WD-124).
+# Same shape as "Remarkable!"; his ordinary Hellos (02) exclude these stages.
+$reminderLine = "Back so soon? The lantern stays empty until it has seen the Sunfire."
+# A second info in the "Remarkable!" topic A64, not a topic of its own: one Hello topic per quest
+# (a second one, A7F, crashed the game at load; A7F is retired).
+$stale = Join-Path $tree "DialogTopics\_SFL_Sunfire_ReminderHello - 000A7F_$ESP"
+if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force }
+$rdir = $hdir2
+$rinfo = Sub $barterInfo '^FormKey: 000A4A:' 'FormKey: 000A80:'
+$rinfo = Sub $rinfo '^PreviousDialog: .*$' 'PreviousDialog: 000A65:The Sunfire''s Light.esp'
+$rinfo = Sub $rinfo '(?s)^VirtualMachineAdapter:\n.*?(?=^Flags:)' ''
+$rinfo = Sub $rinfo '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block @($reminderLine))
+$rinfo = Sub $rinfo '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $fkQuest`n  ComparisonValue: 10`n- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $fkQuest`n  ComparisonValue: 20`n"
+Write-Text (Join-Path $rdir "Responses\000A80_$ESP.yaml") $rinfo
+
 # ---------------------------------------------------------------- markers and the light, in the workshop
 $shopPath = Join-Path $tree "Cells\8\4\_SFL_SunwrightWorkshop - 000800_$ESP\RecordData.yaml"
 $shop = Read-Text $shopPath

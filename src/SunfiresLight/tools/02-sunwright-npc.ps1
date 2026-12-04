@@ -113,7 +113,11 @@ $npc = Sub $npc '^FormKey: 0FE20E:Skyrim\.esm$' "FormKey: $fkNpc"
 $npc = Sub $npc '^EditorID: _00E_MQ06SuntempleArkanist01$' 'EditorID: _SFL_AdrianSunwright'
 $npc = Sub $npc '^Version2: \d+\n' ''
 $npc = Sub $npc '^(  DispositionBase: \d+\n)' "`$1  TemplateFlags:`n  - Traits`n"
-$npc = Sub $npc '^(- Faction: 14863D:Skyrim\.esm\n  Fluff: 0x000000\n)' "`$1- Faction: $fkFac`n  Fluff: 0x000000`n"
+# Out of IsVoiceActorGenericMaleMagister 14863D: every one of SureAI's 26 generic Magister lines
+# (hellos, idles, combat barks) is conditioned on that faction, none on the voice type, so leaving
+# it silences them all and he speaks only his own lines below (WD-124). He keeps the voice type
+# VT_Male_Magister from his template, so recorded lines go under that folder name.
+$npc = Sub $npc '^- Faction: 14863D:Skyrim\.esm\n  Fluff: 0x000000\n' "- Faction: $fkFac`n  Fluff: 0x000000`n"
 $npc = Sub $npc '^(Voice: 14861B:Skyrim\.esm\n)' "`$1Template: 0FE20E:Skyrim.esm`n"
 $npc = Sub $npc '^Packages:\n- 14BD8B:Skyrim\.esm\n' "Packages:`n- $CAST_FK`n- $TRAVEL_FK`n- $PACKAGE_FK`n"
 
@@ -367,6 +371,54 @@ $brush = Sub $brush '(?s)^Responses:\n.*?(?=^Conditions:)' "Responses:`n- Emotio
 $brush = Sub $brush '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $MQ06`n  ComparisonValue: 52`n"
 if ($brush -match 'VirtualMachineAdapter|LinkTo') { throw 'the brush-off kept a script or a link' }
 Write-Text (Join-Path $brushDir "Responses\000A68_$ESP.yaml") $brush
+
+# ---------------------------------------------------------------- his own greetings and idle lines
+# Replacing the generic Magister lines he no longer gets (WD-124). Unvoiced for now. Each topic
+# has the shape of SureAI's GenericDialogueHello / GenericDialogueIdle: no branch or prompt, its
+# infos flagged Random and chained by PreviousDialog. Idles reset after 12 hours, as SureAI's do.
+# The conditions keep every Hello exclusive: brush-off below MQ06 52, the Sunfire quest's own
+# Hellos at stages 10-19 and 28, these at stages below 10 or 20 (ordinary) and 30 (after).
+function Own-Line([string]$dir, [int]$id, [string]$prev, [string]$flags, [string]$line, [string]$conds) {
+  $t = Sub $brush ([regex]::Escape("FormKey: $BRUSHINFO_FK")) ('FormKey: {0}' -f (Fk $id))
+  $t = Sub $t '(?s)^Flags:\n.*?(?=^PreviousDialog:)' $flags
+  $t = Sub $t '^PreviousDialog: .*$' "PreviousDialog: $prev"
+  $t = Sub $t '^      String: .*$' "      String: `"$line`""
+  $t = Sub $t '(?s)^Conditions:\n.*\z' $conds
+  Write-Text (Join-Path $dir ('Responses\{0:X6}_{1}.yaml' -f $id, $ESP)) $t
+}
+function Own-Topic([int]$topicId, [string]$edid, [string]$subtype, [string]$flags, [object[]]$lines) {
+  $dir = Join-Path $tree ('DialogTopics\{0} - {1:X6}_{2}' -f $edid, $topicId, $ESP)
+  if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
+  Write-Text (Join-Path $dir 'RecordData.yaml') "FormKey: $(Fk $topicId)`nEditorID: $edid`nQuest: $QUEST_FK`nCategory: Misc`nSubtype: $subtype`nSubtypeName: $($subtype.Substring(0,4).ToUpper())`n"
+  $prev = 'Null'
+  foreach ($l in $lines) { Own-Line $dir $l.Id $prev $flags $l.Text $l.Cond; $prev = Fk $l.Id }
+}
+$stageCond = { param([string]$op, [int]$v, [bool]$or)
+  $f = ''; if ($or) { $f = "  Flags:`n  - OR`n" }
+  $o = ''; if ($op) { $o = "  CompareOperator: $op`n" }
+  "- MutagenObjectType: ConditionFloat`n$o$f  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: $v`n" }
+$ordinary = "$isAdrian$inducted" + (& $stageCond 'LessThan' 10 $true) + (& $stageCond '' 20 $false)
+$after = "$isAdrian$inducted" + (& $stageCond 'GreaterThanOrEqualTo' 30 $false)
+$helloFlags = "Flags:`n  Flags:`n  - Random`n"
+# ONE Hello topic per quest: no quest in Enderal's plugins has two, and a second Hello topic on
+# this quest (A75) crashed the game at load (2026-12-04). So these greetings are further infos in
+# the brush-off's topic A67, chained after it. A75 is retired.
+$stale = Join-Path $tree "DialogTopics\_SFL_Sunwright_Hello - 000A75_$ESP"
+if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force }
+$prev = $BRUSHINFO_FK
+foreach ($l in @(
+  @{ Id = 0xA76; Cond = $ordinary; Text = "Yes? Be quick." }
+  @{ Id = 0xA77; Cond = $ordinary; Text = "Mind the bench. Some of what is on it bites." }
+  @{ Id = 0xA78; Cond = $ordinary; Text = "Ah. You again." }
+  @{ Id = 0xA79; Cond = $after;    Text = "My friend. The shelf is stocked, if it is the tomes you are after." }
+  @{ Id = 0xA7A; Cond = $after;    Text = "Still burning. I check on it every morning." }
+)) { Own-Line $brushDir $l.Id $prev $helloFlags $l.Text $l.Cond; $prev = Fk $l.Id }
+$idleCond = "$isAdrian$notExperiment"
+Own-Topic 0xA7B '_SFL_Sunwright_Idle' 'Idle' "Flags:`n  Flags:`n  - Random`n  ResetHours: 12`n" @(
+  @{ Id = 0xA7C; Cond = $idleCond; Text = "Binding light... no. The ratio is wrong. Again." }
+  @{ Id = 0xA7D; Cond = $idleCond; Text = "Two thousand years, and not a flicker. How?" }
+  @{ Id = 0xA7E; Cond = $idleCond; Text = "Where did I put the Dal'Marak notes..." }
+)
 
 $pex = Join-Path $repo 'src\SunfiresLight\Scripts\compiled\_SFL_TIF_SunwrightBarter.pex'
 if (-not (Test-Path -LiteralPath $pex)) { throw "compile _SFL_TIF_SunwrightBarter.psc first: $pex" }

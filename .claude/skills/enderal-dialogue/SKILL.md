@@ -39,6 +39,20 @@ A topic with **no branch**: `Category: Misc`, `Subtype: Hello`, `SubtypeName: HE
 Condition its info on the stage. To make him open the conversation himself, call
 `NpcRef.Activate(Game.GetPlayer())` from a script; the Hello plays first.
 
+**ONE Hello topic per quest (and one Idle topic) — more lines are more INFOS in it, never a
+second topic.** **[verified in game 2026-12-04]** A second `Subtype: Hello` topic on the same
+quest crashes the game at load (`EXCEPTION_ACCESS_VIOLATION`, `InitTESThread`, the log naming the
+quest and a `TESTopic*` with a garbage name). No quest in Enderal's `Skyrim.esm` or FS has two.
+Chain the extra infos with `PreviousDialog`, flag them `Random`, and keep their conditions
+mutually exclusive across quests. A `Goodbye` flag on a Hello info ends the conversation on it
+(a brush-off; SureAI's `096836` "Walk blessed." does this). Idle infos: `Random` + `ResetHours: 12`.
+
+**Generic barks come from a VOICE FACTION, not the voice type.** An NPC copied from a SureAI
+generic (e.g. a Magister) inherits `IsVoiceActorGeneric*` membership, and every one of SureAI's
+generic lines for that voice (26 for `IsVoiceActorGenericMaleMagister 14863D`) is conditioned on
+the faction. Drop the faction to silence them; keep the voice type so recorded lines still have a
+folder.
+
 ### Conditions (on the info)
 
 Always start with `GetIsID <NPC base>` == 1, then e.g.:
