@@ -44,3 +44,7 @@ Conditions:
     MutagenObjectType: GetStageConditionData
     Quest: 02EBA4:Skyrim.esm
   ComparisonValue: 52
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000A0C:The Sunfire's Light.esp

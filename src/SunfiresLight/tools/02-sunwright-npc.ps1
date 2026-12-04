@@ -61,7 +61,8 @@
     000A6A INFO  his answer; fragment `_SFL_TIF_SunwrightIntro` sets the Global below to 1
     000A0C GLOB  _SFL_AdrianIntroduced   0 until he has introduced himself
   "Who are you?" needs MQ06 stage 52 (the player inducted into the Order). The shop also needs
-  _SFL_AdrianIntroduced = 1, so at first "Who are you?" is the only thing to ask.
+  _SFL_AdrianIntroduced = 1, so at first "Who are you?" is the only thing to ask; once he has
+  answered "Why's that?" it is hidden for good.
 
   Idempotent: rewrites its own four record files, and replaces its two refs in the cell.
 #>
@@ -318,8 +319,10 @@ foreach ($line in $whoLines) {
   $resp += "- EmotionValue: 50`n  ResponseNumber: $num`n  Unknown2: 0x000000`n  Flags:`n  - UseEmotionAnimation`n  Unknown3: 0x000000`n  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: `"$line`"`n  ScriptNotes: ''`n  Edits: ''`n"
 }
 $whoInfo = Sub $whoInfo '(?s)^Responses:\n.*?(?=^Conditions:)' $resp
-# Shown from the induction on, introduced or not; it leads to "Why's that?".
-$whoInfo = Sub $whoInfo '(?s)^Conditions:\n.*\z' "$isAdrian$notExperiment$inducted"
+# Shown from the induction on, until he has introduced himself; it leads to "Why's that?", which
+# sets _SFL_AdrianIntroduced and so hides this topic for good (user, 2026-12-04).
+$notIntroduced = "- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetGlobalValueConditionData`n    Global: $INTRO_FK`n"
+$whoInfo = Sub $whoInfo '(?s)^Conditions:\n.*\z' "$isAdrian$notExperiment$inducted$notIntroduced"
 $whoInfo = Sub $whoInfo '^(FavorLevel: None\n)' "`$1LinkTo:`n- $(Fk 0xA69)`n"
 if ($whoInfo -match 'SunwrightBarter') { throw 'the Who line kept the barter fragment' }
 Write-Text (Join-Path $whoDir "Responses\000A46_$ESP.yaml") $whoInfo
