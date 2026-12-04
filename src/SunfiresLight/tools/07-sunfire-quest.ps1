@@ -10,15 +10,17 @@
                                       journal entry appears with stage 10. Alias 0 "Sunfire" is
                                       the crystal ref A50, the target of objective 10.
     000A48 DLBR  _SFL_Sunfire_Ask
-    000A49 DIAL  _SFL_Sunfire_AskTopic  "I'm looking for more powerful Light Magic."
-    000A4A INFO  his answer, which links to the two player choices below
-    000A4B DIAL  _SFL_Sunfire_AcceptTopic  "I'll bring you your sample."
-    000A4C INFO  its end fragment `_SFL_TIF_SunfireStart` sets stage 10
-    000A4D DIAL  _SFL_Sunfire_RejectTopic  "That is too dangerous for me."
-    000A4E INFO  nothing changes, so the player can ask again later
+    000A49 DIAL  _SFL_Sunfire_AskTopic  "What are you working on? That device on the table looks ancient."
+    000A4A INFO  his answer, which links to the two story choices below
+    000A6B-000A6E  "I heard the story." / "No, I can't say I have." (topic + info each)
+    000A6F-000A74  "You're studying the Sunwheel?" -> "Why would you want to recreate that?" -> "How so?"
+    000A4B DIAL  _SFL_Sunfire_AcceptTopic  "I'll bring you a sample."
+    000A4C INFO  its end fragment `_SFL_TIF_SunfireAccept` gives the lantern and sets stage 10
+  (A4D/A4E, the old refusal, are retired; leaving the conversation is the refusal.)
 
   The topic shows only on Adrian, once MQ06 has reached stage 52 (the player is inducted into the
-  Holy Order), and only while this quest is below stage 10.
+  Holy Order) and he has introduced himself (`_SFL_AdrianIntroduced` = 1, set in 02), and only
+  while this quest is below stage 10.
 
   THE SAMPLE. Accepting gives the player Adrian's empty lantern (fragment
   `_SFL_TIF_SunfireAccept`). One crystal at the Sunfire is an activator laid exactly over
@@ -117,12 +119,11 @@ $resultPrompt = "Did it work?"
 $resultLines = @(
   "It worked. Look at it. The model burns with the same light as the Sunfire itself, and it burns steadily."
   "That is what I could never prove. The light can be bound, and what can be bound can be written down. The Master tomes of Light Magic are no longer beyond me."
-  "I will have them on my shelf from now on, for you and for no one else. But the first one is yours, and it costs you nothing."
+  "I will have them on my shelf from now on. But the first one is yours, my new friend, and it costs you nothing."
   "So. Which will it be?"
 )
 $rewardLines = @(
-  "Then it is yours. Use it well."
-  "Come back when you want the others. And thank you. I did not expect to see you again."
+  "Then it is yours. Use it well. Come back when you want the others. And thank you."
 )
 $rewards = @(
   @{ Tome = '12E16E:Skyrim.esm'; Prompt = 'Boon (Rank VI).';             Edid = 'Boon' }
@@ -141,22 +142,43 @@ $handInLines = @(
   "Look at it. Two thousand years, and it has not dimmed by a breath. Every text I own says this cannot be carried."
   "Now stand back. I have waited years to try this."
 )
-$askPrompt = "I'm looking for more powerful Light Magic."
+$askPrompt = "What are you working on? That device on the table looks ancient."
 $askLines = @(
-  "Powerful? The tomes on that shelf are everything the Order lets me sell. The rest has not been written yet."
-  "What I lack is the source. I mean the Sunfire. The place east of Thalgard, not the curse. Dal'Marak's Sunwheel still burns there, and the crystals around it have drunk its light for two thousand years."
-  "Bring me a sample of that light and I can finish work no Magister has attempted. You would be the first to read the result."
-  "But understand what I am asking. The air there breeds Arcane Fever with every breath, and something lives among the crystals. Stronger people than you have not come back. So. Will you go?"
+  "Huh, oh that? It is a project of mine, a replica of the Sunwheel but much, much smaller. Do you know the story of it?"
 )
-$acceptPrompt = "I'll bring you your sample."
+$everyoneAgrees = "Everyone agrees it was a catastrophe. Nobody asks what kind of light burns for two thousand years. I do."
+$acceptPrompt = "I'll bring you a sample."
 $acceptLines = @(
-  "Good. Take this lantern. Hold it to one of the crystals and it will drink its fill. Do not ask me how long I spent on it."
-  "Go when you are ready, and not before. Take ambrosia with you, more than you think you need."
-  "I would rather wait a year for that light than hear you died fetching it."
+  "You would? Well, that would be most helpful."
+  "Take this lantern. Hold it to one of the crystals and it will drink its fill."
+  "But understand what I am asking. The air there breeds Arcane Fever with every breath, and something lives among the crystals."
+  "Stronger people than you have not come back. Take ambrosia with you. If the fever doesn't get you, the Sunborn will."
 )
-$rejectPrompt = "That is too dangerous for me."
-$rejectLines = @(
-  "Then you have more sense than most who walk through that door. The offer stands, should you change your mind."
+# The chain from "What are you working on?" to the accept line (WD-124). Each step is a topic in
+# the Ask branch that only the step before links to; the two story choices both lead on to
+# "You're studying the Sunwheel?". There is no refusal: leaving the conversation is one, and
+# the topic stays until stage 10.
+$chain = @(
+  @{ Topic = 0xA6B; Info = 0xA6C; Edid = '_SFL_Sunfire_StoryKnownTopic'; Prompt = "I heard the story."; Links = @(0xA6F)
+     Lines = @($everyoneAgrees) }
+  @{ Topic = 0xA6D; Info = 0xA6E; Edid = '_SFL_Sunfire_StoryTellTopic'; Prompt = "No, I can't say I have."; Links = @(0xA6F)
+     Lines = @(
+       "Hmm. Well, the short version is it's a Pyrean device, originally designed to restore fertility to barren lands."
+       "In 6136 a Keeper named Dal'Marak woke it, hoping to make it suitable for a new settlement."
+       "Instead it malfunctioned, and the land has been permanently contaminated and ruined ever since."
+       $everyoneAgrees) }
+  @{ Topic = 0xA6F; Info = 0xA70; Edid = '_SFL_Sunfire_StudyingTopic'; Prompt = "You're studying the Sunwheel?"; Links = @(0xA71)
+     Lines = @("Yes! Well, actually the region is inaccessible, with Sunborn all over it. That little project there is a rough recreation of it.") }
+  @{ Topic = 0xA71; Info = 0xA72; Edid = '_SFL_Sunfire_RecreateTopic'; Prompt = "Why would you want to recreate that? It caused a catastrophe in Thalgard."; Links = @(0xA73)
+     Lines = @(
+       "I'm not an idiot. My version is significantly smaller in scale."
+       "But if I could get it working, even a smaller version like this one would be a gateway to true power in the light.") }
+  @{ Topic = 0xA73; Info = 0xA74; Edid = '_SFL_Sunfire_HowSoTopic'; Prompt = "How so?"; Links = @(0xA4B)
+     Lines = @(
+       "The tomes on that shelf are everything the Order lets me sell."
+       "They serve the Order well, but my studies suggest that more powerful tomes of Light Magic could be possible with the right source."
+       "Dal'Marak's Sunwheel still burns there, and the crystals around it have drunk its light for two thousand years."
+       "If I could get a sample of that light, I could finish work no Magister has attempted.") }
 )
 
 # ---------------------------------------------------------------- quest
@@ -288,7 +310,7 @@ function Responses-Block([string[]]$lines) {
 }
 $barterInfo = $info
 $info = Sub $info '(?s)^VirtualMachineAdapter:\n.*?(?=^Flags:)' ''
-$info = Sub $info '^(FavorLevel: None\n)' "`$1LinkTo:`n- $(Fk 0xA4B)`n- $(Fk 0xA4D)`n"
+$info = Sub $info '^(FavorLevel: None\n)' "`$1LinkTo:`n- $(Fk 0xA6B)`n- $(Fk 0xA6D)`n"
 $info = Sub $info '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block $askLines)
 $cond = @"
 Conditions:
@@ -304,6 +326,11 @@ Conditions:
     Quest: $MQ06
   ComparisonValue: 52
 - MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: $(Fk 0xA0C)
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
   CompareOperator: LessThan
   Data:
     MutagenObjectType: GetStageConditionData
@@ -314,13 +341,14 @@ Conditions:
 $info = Sub $info '(?s)^Conditions:\n.*\z' ($cond.TrimEnd("`n") + "`n")
 Write-Text (Join-Path $dir "Responses\000A4A_$ESP.yaml") $info
 
-# The two choices: topics in the same branch that only the line above links to. Accepting runs
-# the fragment; refusing changes nothing, so the player can ask again.
-$choices = @(
-  @{ Topic = 0xA4B; Info = 0xA4C; Edid = '_SFL_Sunfire_AcceptTopic'; Prompt = $acceptPrompt; Lines = $acceptLines; Starts = $true }
-  @{ Topic = 0xA4D; Info = 0xA4E; Edid = '_SFL_Sunfire_RejectTopic'; Prompt = $rejectPrompt; Lines = $rejectLines; Starts = $false }
-)
+# The chain and the accept line: topics in the same branch that only the line before links to.
+# Accepting runs the fragment. The old refusal (A4D/A4E) is gone; remove its files from earlier runs.
+$stale = Join-Path $tree "DialogTopics\_SFL_Sunfire_RejectTopic - 000A4D_$ESP"
+if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force }
+$choices = @($chain) + @(@{ Topic = 0xA4B; Info = 0xA4C; Edid = '_SFL_Sunfire_AcceptTopic'; Prompt = $acceptPrompt; Lines = $acceptLines; Starts = $true; Links = @() })
+if ($choices.Count -ne 6) { throw "expected 6 linked steps, found $($choices.Count)" }
 foreach ($c in $choices) {
+  if (-not $c.ContainsKey('Starts')) { $c.Starts = $false }
   $ct = Sub $topic '^FormKey: 000A49:' ('FormKey: {0:X6}:' -f $c.Topic)
   $ct = Sub $ct '^EditorID: _SFL_Sunfire_AskTopic$' "EditorID: $($c.Edid)"
   $ct = Sub $ct '^    String: .*$' "    String: `"$($c.Prompt)`""
@@ -331,6 +359,7 @@ foreach ($c in $choices) {
     $ci = Sub $ci '_SFL_TIF_SunwrightBarter' '_SFL_TIF_SunfireAccept' 3
     $ci = Sub $ci '^(  - Name: _SFL_TIF_SunfireAccept\n)' "`$1    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: EmptyLantern`n      Object: $fkLantern`n"
   } else { $ci = Sub $ci '(?s)^VirtualMachineAdapter:\n.*?(?=^Flags:)' '' }
+  if ($c.Links.Count) { $ci = Sub $ci '^(FavorLevel: None\n)' ("`$1LinkTo:`n" + (($c.Links | ForEach-Object { "- $(Fk $_)`n" }) -join '')) }
   $ci = Sub $ci '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block $c.Lines)
   $ci = Sub $ci '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n"
   Write-Text (Join-Path $cdir ('Responses\{0:X6}_{1}.yaml' -f $c.Info, $ESP)) $ci

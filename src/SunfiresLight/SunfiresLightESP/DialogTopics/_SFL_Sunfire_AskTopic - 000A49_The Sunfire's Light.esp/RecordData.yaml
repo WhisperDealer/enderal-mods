@@ -4,7 +4,7 @@ Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "I'm looking for more powerful Light Magic."
+    String: "What are you working on? That device on the table looks ancient."
 Branch: 000A48:The Sunfire's Light.esp
 Quest: 000A47:The Sunfire's Light.esp
 SubtypeName: CUST

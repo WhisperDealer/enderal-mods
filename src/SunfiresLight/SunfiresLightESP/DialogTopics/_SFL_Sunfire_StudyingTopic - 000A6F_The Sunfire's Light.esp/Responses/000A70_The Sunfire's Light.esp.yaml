@@ -1,0 +1,26 @@
+FormKey: 000A70:The Sunfire's Light.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000A71:The Sunfire's Light.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Yes! Well, actually the region is inaccessible, with Sunborn all over it. That little project there is a rough recreation of it."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000A00:The Sunfire's Light.esp
+  ComparisonValue: 1

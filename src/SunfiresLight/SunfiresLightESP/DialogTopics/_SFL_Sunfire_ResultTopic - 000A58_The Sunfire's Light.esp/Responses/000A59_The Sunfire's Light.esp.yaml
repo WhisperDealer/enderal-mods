@@ -45,7 +45,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "I will have them on my shelf from now on, for you and for no one else. But the first one is yours, and it costs you nothing."
+      String: "I will have them on my shelf from now on. But the first one is yours, my new friend, and it costs you nothing."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50

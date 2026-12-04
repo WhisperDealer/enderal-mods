@@ -24,7 +24,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: Tomes of Light Magic, for those the Order trusts with them. Look for yourself.
+      String: Powerful tomes of Light Magic for the path-abiding Keepers.
   ScriptNotes: ''
   Edits: ''
 Conditions:
@@ -47,3 +47,14 @@ Conditions:
     MutagenObjectType: GetStageConditionData
     Quest: 000A47:The Sunfire's Light.esp
   ComparisonValue: 30
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 02EBA4:Skyrim.esm
+  ComparisonValue: 52
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000A0C:The Sunfire's Light.esp
+  ComparisonValue: 1

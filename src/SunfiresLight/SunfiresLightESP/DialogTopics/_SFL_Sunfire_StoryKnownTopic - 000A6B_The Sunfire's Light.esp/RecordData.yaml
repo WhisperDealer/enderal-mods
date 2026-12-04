@@ -1,10 +1,10 @@
-FormKey: 000A4D:The Sunfire's Light.esp
-EditorID: _SFL_Sunfire_RejectTopic
+FormKey: 000A6B:The Sunfire's Light.esp
+EditorID: _SFL_Sunfire_StoryKnownTopic
 Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "That is too dangerous for me."
+    String: "I heard the story."
 Branch: 000A48:The Sunfire's Light.esp
 Quest: 000A47:The Sunfire's Light.esp
 SubtypeName: CUST

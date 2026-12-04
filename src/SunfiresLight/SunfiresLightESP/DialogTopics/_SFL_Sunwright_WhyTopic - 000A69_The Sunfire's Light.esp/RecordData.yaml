@@ -1,0 +1,10 @@
+FormKey: 000A69:The Sunfire's Light.esp
+EditorID: _SFL_Sunwright_WhyTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Why's that?"
+Branch: 000A44:The Sunfire's Light.esp
+Quest: 000A40:The Sunfire's Light.esp
+SubtypeName: CUST

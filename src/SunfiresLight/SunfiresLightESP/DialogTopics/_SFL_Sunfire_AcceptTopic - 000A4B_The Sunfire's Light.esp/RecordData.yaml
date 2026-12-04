@@ -4,7 +4,7 @@ Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "I'll bring you your sample."
+    String: "I'll bring you a sample."
 Branch: 000A48:The Sunfire's Light.esp
 Quest: 000A47:The Sunfire's Light.esp
 SubtypeName: CUST

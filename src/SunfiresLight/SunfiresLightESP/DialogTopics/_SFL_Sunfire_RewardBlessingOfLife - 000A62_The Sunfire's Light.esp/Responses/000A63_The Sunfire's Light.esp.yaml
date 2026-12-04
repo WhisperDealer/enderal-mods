@@ -36,20 +36,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Then it is yours. Use it well."
-  ScriptNotes: ''
-  Edits: ''
-- EmotionValue: 50
-  ResponseNumber: 2
-  Unknown2: 0x000000
-  Flags:
-  - UseEmotionAnimation
-  Unknown3: 0x000000
-  Text:
-    TargetLanguage: English
-    Values:
-    - Language: English
-      String: "Come back when you want the others. And thank you. I did not expect to see you again."
+      String: "Then it is yours. Use it well. Come back when you want the others. And thank you."
   ScriptNotes: ''
   Edits: ''
 Conditions:

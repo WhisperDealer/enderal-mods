@@ -1,7 +1,9 @@
-FormKey: 000A4E:The Sunfire's Light.esp
+FormKey: 000A6C:The Sunfire's Light.esp
 Flags: {}
 PreviousDialog: Null
 FavorLevel: None
+LinkTo:
+- 000A6F:The Sunfire's Light.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -13,7 +15,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Then you have more sense than most who walk through that door. The offer stands, should you change your mind."
+      String: "Everyone agrees it was a catastrophe. Nobody asks what kind of light burns for two thousand years. I do."
   ScriptNotes: ''
   Edits: ''
 Conditions:

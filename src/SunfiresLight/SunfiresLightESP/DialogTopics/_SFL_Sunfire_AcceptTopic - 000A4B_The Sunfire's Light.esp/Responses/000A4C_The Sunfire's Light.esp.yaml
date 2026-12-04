@@ -27,7 +27,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Good. Take this lantern. Hold it to one of the crystals and it will drink its fill. Do not ask me how long I spent on it."
+      String: "You would? Well, that would be most helpful."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -40,7 +40,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Go when you are ready, and not before. Take ambrosia with you, more than you think you need."
+      String: "Take this lantern. Hold it to one of the crystals and it will drink its fill."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -53,7 +53,20 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "I would rather wait a year for that light than hear you died fetching it."
+      String: "But understand what I am asking. The air there breeds Arcane Fever with every breath, and something lives among the crystals."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 4
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Stronger people than you have not come back. Take ambrosia with you. If the fever doesn't get you, the Sunborn will."
   ScriptNotes: ''
   Edits: ''
 Conditions:

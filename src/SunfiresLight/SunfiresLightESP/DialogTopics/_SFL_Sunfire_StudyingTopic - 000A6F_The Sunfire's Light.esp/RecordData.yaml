@@ -1,0 +1,10 @@
+FormKey: 000A6F:The Sunfire's Light.esp
+EditorID: _SFL_Sunfire_StudyingTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "You're studying the Sunwheel?"
+Branch: 000A48:The Sunfire's Light.esp
+Quest: 000A47:The Sunfire's Light.esp
+SubtypeName: CUST

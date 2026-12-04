@@ -1,0 +1,38 @@
+FormKey: 000A6A:The Sunfire's Light.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _SFL_TIF_SunwrightIntro
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Introduced
+      Object: 000A0C:The Sunfire's Light.esp
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _SFL_TIF_SunwrightIntro
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: _SFL_TIF_SunwrightIntro
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Light Magic. Healing, warding, the mending of flesh. That is my craft, and people mostly keep me from it. I am the Order's foremost authority on the discipline, and its stronger tomes pass through my hands. Come to me if you seek them. Don't waste my time otherwise."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000A00:The Sunfire's Light.esp
+  ComparisonValue: 1

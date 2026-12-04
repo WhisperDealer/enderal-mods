@@ -54,6 +54,14 @@
     000A41 DLBR  _SFL_Sunwright_Barter
     000A42 DIAL  _SFL_Sunwright_BarterTopic
     000A43 INFO  the barter line
+    000A44-46    "Who are you?" branch, topic, line
+    000A67 DIAL  _SFL_Sunwright_BrushOffHello   his Hello before MQ06 stage 52 (Goodbye)
+    000A68 INFO  "I have no time for pathless, go bother the Nehrimese mages."
+    000A69 DIAL  _SFL_Sunwright_WhyTopic  "Why's that?", linked from the Who line
+    000A6A INFO  his answer; fragment `_SFL_TIF_SunwrightIntro` sets the Global below to 1
+    000A0C GLOB  _SFL_AdrianIntroduced   0 until he has introduced himself
+  "Who are you?" needs MQ06 stage 52 (the player inducted into the Order). The shop also needs
+  _SFL_AdrianIntroduced = 1, so at first "Who are you?" is the only thing to ask.
 
   Idempotent: rewrites its own four record files, and replaces its two refs in the cell.
 #>
@@ -262,21 +270,32 @@ $info = Sub $info '^FormKey: 14CB30:Skyrim\.esm$' "FormKey: $INFO_FK"
 $info = Sub $info '^Version2: \d+\n' ''
 $info = Sub $info 'TIF__0014CB30' '_SFL_TIF_SunwrightBarter' 3
 $info = Sub $info '^Flags:\n  Flags:\n  - Random\n' "Flags: {}`n"
-$info = Sub $info '(?s)^  Text:\n.*?(?=^  ScriptNotes:)' "  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: Tomes of Light Magic, for those the Order trusts with them. Look for yourself.`n"
+$info = Sub $info '(?s)^  Text:\n.*?(?=^  ScriptNotes:)' "  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: Powerful tomes of Light Magic for the path-abiding Keepers.`n"
 # Hidden while his experiment runs and until the player has heard its result (the Sunfire quest's
 # stages 25 to 29), so that "Did it work?" is the only thing to say. The "Who are you?" line below
 # is built from this one and inherits the conditions.
 $notExperiment = "- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Flags:`n  - OR`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 25`n- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 30`n"
-$info = Sub $info '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n$notExperiment"
+# Also hidden until the player is inducted into the Order (MQ06 stage 52, the gate the Sunfire
+# quest uses too). Before that he brushes the player off with the Hello below (WD-124).
+$MQ06 = '02EBA4:Skyrim.esm'
+$inducted = "- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $MQ06`n  ComparisonValue: 52`n"
+# And hidden until he has introduced himself: "Who are you?" -> "Why's that?" sets the Global
+# _SFL_AdrianIntroduced (A0C) to 1 (WD-124). The quest's "What are you working on?" waits for it too.
+$INTRO_FK = Fk 0xA0C
+Write-Text (Join-Path $tree "Globals\_SFL_AdrianIntroduced - 000A0C_$ESP.yaml") "MutagenObjectType: GlobalShort`nFormKey: $INTRO_FK`nEditorID: _SFL_AdrianIntroduced`nData: 0`n"
+$introduced = "- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetGlobalValueConditionData`n    Global: $INTRO_FK`n  ComparisonValue: 1`n"
+$isAdrian = "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n"
+$info = Sub $info '(?s)^Conditions:\n.*\z' "$isAdrian$notExperiment$inducted$introduced"
 Write-Text (Join-Path $topicDir "Responses\000A43_$ESP.yaml") $info
 # ---------------------------------------------------------------- "Who are you?"
 # A second top-level branch on the same quest: branch A44, topic A45, one info A46 of several
 # responses and no script. Built from the barter records above.
 $whoLines = @(
   "Adrian Sunwright, Magister of the Holy Order. Most keepers have forgotten this room exists, and I would thank you not to remind them."
-  "My field is Light Magic. Healing, warding, the mending of flesh. The Order teaches it as a craft. I study where it comes from."
-  "That question led me to the Sunfire. In 6136 a Keeper named Dal'Marak woke a Pyrean device near Thalgard. He called it the Sunwheel, and it was meant to make barren land bear fruit. It has burned ever since."
-  "Everyone agrees it was a catastrophe. Nobody asks what kind of light burns for two thousand years. I do."
+)
+$whyPrompt = "Why's that?"
+$whyLines = @(
+  "Light Magic. Healing, warding, the mending of flesh. That is my craft, and people mostly keep me from it. I am the Order's foremost authority on the discipline, and its stronger tomes pass through my hands. Come to me if you seek them. Don't waste my time otherwise."
 )
 $WHOBRANCH_FK = Fk 0xA44; $WHOTOPIC_FK = Fk 0xA45; $WHOINFO_FK = Fk 0xA46
 $whoBranch = Sub $branch ([regex]::Escape("FormKey: $BRANCH_FK")) "FormKey: $WHOBRANCH_FK"
@@ -299,8 +318,52 @@ foreach ($line in $whoLines) {
   $resp += "- EmotionValue: 50`n  ResponseNumber: $num`n  Unknown2: 0x000000`n  Flags:`n  - UseEmotionAnimation`n  Unknown3: 0x000000`n  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: `"$line`"`n  ScriptNotes: ''`n  Edits: ''`n"
 }
 $whoInfo = Sub $whoInfo '(?s)^Responses:\n.*?(?=^Conditions:)' $resp
+# Shown from the induction on, introduced or not; it leads to "Why's that?".
+$whoInfo = Sub $whoInfo '(?s)^Conditions:\n.*\z' "$isAdrian$notExperiment$inducted"
+$whoInfo = Sub $whoInfo '^(FavorLevel: None\n)' "`$1LinkTo:`n- $(Fk 0xA69)`n"
 if ($whoInfo -match 'SunwrightBarter') { throw 'the Who line kept the barter fragment' }
 Write-Text (Join-Path $whoDir "Responses\000A46_$ESP.yaml") $whoInfo
+
+# "Why's that?": a topic in the Who branch that only the Who line links to (A69, info A6A). Its
+# end fragment _SFL_TIF_SunwrightIntro sets _SFL_AdrianIntroduced to 1, which opens his shop and
+# the quest topic. It links nowhere, so the player is back at his top-level topics.
+$whyTopic = Sub $whoTopic ([regex]::Escape("FormKey: $WHOTOPIC_FK")) "FormKey: $(Fk 0xA69)"
+$whyTopic = Sub $whyTopic '^EditorID: _SFL_Sunwright_WhoTopic$' 'EditorID: _SFL_Sunwright_WhyTopic'
+$whyTopic = Name-Block $whyTopic "`"$whyPrompt`""
+$whyDir = Join-Path $tree "DialogTopics\_SFL_Sunwright_WhyTopic - 000A69_$ESP"
+Write-Text (Join-Path $whyDir 'RecordData.yaml') $whyTopic
+$whyInfo = Sub $info ([regex]::Escape("FormKey: $INFO_FK")) "FormKey: $(Fk 0xA6A)"
+$whyInfo = Sub $whyInfo '_SFL_TIF_SunwrightBarter' '_SFL_TIF_SunwrightIntro' 3
+$whyInfo = Sub $whyInfo '^(  - Name: _SFL_TIF_SunwrightIntro\n)' "`$1    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: Introduced`n      Object: $INTRO_FK`n"
+$resp = "Responses:`n"; $num = 0
+foreach ($line in $whyLines) {
+  $num++
+  $resp += "- EmotionValue: 50`n  ResponseNumber: $num`n  Unknown2: 0x000000`n  Flags:`n  - UseEmotionAnimation`n  Unknown3: 0x000000`n  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: `"$line`"`n  ScriptNotes: ''`n  Edits: ''`n"
+}
+$whyInfo = Sub $whyInfo '(?s)^Responses:\n.*?(?=^Conditions:)' $resp
+$whyInfo = Sub $whyInfo '(?s)^Conditions:\n.*\z' $isAdrian
+Write-Text (Join-Path $whyDir "Responses\000A6A_$ESP.yaml") $whyInfo
+$pex = Join-Path $repo 'src\SunfiresLight\Scripts\compiled\_SFL_TIF_SunwrightIntro.pex'
+if (-not (Test-Path -LiteralPath $pex)) { throw "compile _SFL_TIF_SunwrightIntro.psc first: $pex" }
+
+# ---------------------------------------------------------------- the pre-induction brush-off
+# Before MQ06 stage 52 his Hello is a brush-off with the Goodbye flag, so the conversation ends
+# on it. SureAI does the same: GenericDialogueHello's info 096836 ("Walk blessed.") is a Hello
+# with Goodbye. The topic has the shape of GenericDialogueHello 0727A6, as the Sunfire quest's
+# "Remarkable!" does, and sits on this quest (priority 50, above GenericDialogue's Magister hellos).
+$brushLine = "I have no time for pathless, go bother the Nehrimese mages."
+$BRUSHTOPIC_FK = Fk 0xA67; $BRUSHINFO_FK = Fk 0xA68
+$gh = Read-Text (Join-Path $ref 'Skyrim\DialogTopics\GenericDialogueHello - 0727A6_Skyrim.esm\RecordData.yaml')
+if (($gh -replace '(?m)^(FormKey|EditorID|Version2|Quest): .*\n', '') -ne "Category: Misc`nSubtype: Hello`nSubtypeName: HELO`n") { throw 'GenericDialogueHello changed shape' }
+$brushDir = Join-Path $tree "DialogTopics\_SFL_Sunwright_BrushOffHello - 000A67_$ESP"
+Write-Text (Join-Path $brushDir 'RecordData.yaml') "FormKey: $BRUSHTOPIC_FK`nEditorID: _SFL_Sunwright_BrushOffHello`nQuest: $QUEST_FK`nCategory: Misc`nSubtype: Hello`nSubtypeName: HELO`n"
+$brush = Sub $whoInfo ([regex]::Escape("FormKey: $WHOINFO_FK")) "FormKey: $BRUSHINFO_FK"
+$brush = Sub $brush '^Flags: \{\}\n' "Flags:`n  Flags:`n  - Goodbye`n"
+$brush = Sub $brush '^LinkTo:\n(?:- [^\n]*\n)+' ''
+$brush = Sub $brush '(?s)^Responses:\n.*?(?=^Conditions:)' "Responses:`n- EmotionValue: 50`n  ResponseNumber: 1`n  Unknown2: 0x000000`n  Flags:`n  - UseEmotionAnimation`n  Unknown3: 0x000000`n  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: `"$brushLine`"`n  ScriptNotes: ''`n  Edits: ''`n"
+$brush = Sub $brush '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $MQ06`n  ComparisonValue: 52`n"
+if ($brush -match 'VirtualMachineAdapter|LinkTo') { throw 'the brush-off kept a script or a link' }
+Write-Text (Join-Path $brushDir "Responses\000A68_$ESP.yaml") $brush
 
 $pex = Join-Path $repo 'src\SunfiresLight\Scripts\compiled\_SFL_TIF_SunwrightBarter.pex'
 if (-not (Test-Path -LiteralPath $pex)) { throw "compile _SFL_TIF_SunwrightBarter.psc first: $pex" }

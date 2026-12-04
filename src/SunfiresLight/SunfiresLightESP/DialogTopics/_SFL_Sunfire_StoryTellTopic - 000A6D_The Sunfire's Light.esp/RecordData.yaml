@@ -1,0 +1,10 @@
+FormKey: 000A6D:The Sunfire's Light.esp
+EditorID: _SFL_Sunfire_StoryTellTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "No, I can't say I have."
+Branch: 000A48:The Sunfire's Light.esp
+Quest: 000A47:The Sunfire's Light.esp
+SubtypeName: CUST
