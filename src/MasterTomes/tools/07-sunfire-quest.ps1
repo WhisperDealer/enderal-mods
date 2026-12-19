@@ -321,10 +321,17 @@ Conditions:
   ComparisonValue: 1
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo
+  Flags:
+  - OR
   Data:
     MutagenObjectType: GetStageConditionData
     Quest: $MQ06
   ComparisonValue: 52
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: $(Fk 0xA0D)
+  ComparisonValue: 1
 - MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetGlobalValueConditionData
@@ -533,7 +540,7 @@ $stale = Join-Path $tree "DialogTopics\_SFL_Sunfire_ReminderHello - 000A7F_$ESP"
 if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force }
 $rdir = $hdir2
 $rinfo = Sub $barterInfo '^FormKey: 000A4A:' 'FormKey: 000A80:'
-$rinfo = Sub $rinfo '^PreviousDialog: .*$' 'PreviousDialog: 000A65:The Sunfire''s Light.esp'
+$rinfo = Sub $rinfo '^PreviousDialog: .*$' "PreviousDialog: $(Fk 0xA65)"
 $rinfo = Sub $rinfo '(?s)^VirtualMachineAdapter:\n.*?(?=^Flags:)' ''
 $rinfo = Sub $rinfo '(?s)^Responses:\n.*?(?=^Conditions:)' (Responses-Block @($reminderLine))
 $rinfo = Sub $rinfo '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $fkQuest`n  ComparisonValue: 10`n- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $fkQuest`n  ComparisonValue: 20`n"

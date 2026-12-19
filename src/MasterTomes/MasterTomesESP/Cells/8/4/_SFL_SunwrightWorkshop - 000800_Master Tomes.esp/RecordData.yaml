@@ -7,6 +7,7 @@ Name:
     String: Sun Temple, Sunwright's Workshop
 Flags:
 - IsInteriorCell
+- PublicArea
 Lighting:
   AmbientColor: '#00383A47'
   DirectionalColor: '#00000000'

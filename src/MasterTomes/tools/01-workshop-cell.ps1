@@ -145,6 +145,11 @@ if ($header -notmatch "(?m)^FormKey: 000800:" -or $header -notmatch "Sunwright's
 if ($header -match '(?m)^Owner: (.+)$') { $header = $header -replace '(?m)^Owner: .+$', 'Owner: 0F76BD:Skyrim.esm' }
 elseif ($header -match '(?m)^Location: ') { $header = $header -replace '(?m)^(Location: [^\n]+\n)', "`$1Owner: 0F76BD:Skyrim.esm`n" }
 else { throw 'no Location/Owner line to anchor the owner' }
+# An owned cell without PublicArea is a trespass zone: the player is never in SuntempleFaction, so
+# walking in earns a bounty (seen in game 2026-12-19). SureAI's owned temple rooms (Emporium,
+# Chronikum, ...) all carry PublicArea; the storage room we clone has no owner and so no flag.
+$header = $header -replace '(?m)^(Flags:\n- IsInteriorCell\n)', "`$1- PublicArea`n"
+if ($header -notmatch '(?m)^- PublicArea$') { throw 'PublicArea flag not added' }
 
 # Refs: base Enderal's only.
 $iNav = $src.IndexOf("`nNavigationMeshes:`n"); $iP = $src.IndexOf("`nPersistent:`n"); $iT = $src.IndexOf("`nTemporary:`n")

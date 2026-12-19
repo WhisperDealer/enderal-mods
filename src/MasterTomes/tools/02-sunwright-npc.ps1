@@ -283,7 +283,18 @@ $notExperiment = "- MutagenObjectType: ConditionFloat`n  CompareOperator: LessTh
 # Also hidden until the player is inducted into the Order (MQ06 stage 52, the gate the Sunfire
 # quest uses too). Before that he brushes the player off with the Hello below (WD-124).
 $MQ06 = '02EBA4:Skyrim.esm'
-$inducted = "- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $MQ06`n  ComparisonValue: 52`n"
+# TEST SWITCH: the Global _SFL_DebugOrderMember (A0D, 0 by default) stands in for the induction, as
+# "MQ06 >= 52 OR switch == 1". A save that has not played MQ06 cannot reach stage 52 from the
+# console: setstage starts the quest, and its startup stage 1 (_00E_MQ06_Functions.SetUp) moves the
+# player into the vision, holds a fade to black and strips the inventory (seen 2026-12-19).
+# In game: set _SFL_DebugOrderMember to 1. Players never touch it, so it changes nothing for them.
+$DEBUG_FK = Fk 0xA0D
+Write-Text (Join-Path $tree "Globals\_SFL_DebugOrderMember - 000A0D_$ESP.yaml") "MutagenObjectType: GlobalShort`nFormKey: $DEBUG_FK`nEditorID: _SFL_DebugOrderMember`nData: 0`n"
+$inducted = "- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Flags:`n  - OR`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $MQ06`n  ComparisonValue: 52`n" +
+            "- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetGlobalValueConditionData`n    Global: $DEBUG_FK`n  ComparisonValue: 1`n"
+# its inverse, for the brush-off: MQ06 < 52 AND switch == 0 (Spriggit omits a ComparisonValue of 0)
+$notInducted = "- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $MQ06`n  ComparisonValue: 52`n" +
+               "- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetGlobalValueConditionData`n    Global: $DEBUG_FK`n"
 # And hidden until he has introduced himself: "Who are you?" -> "Why's that?" sets the Global
 # _SFL_AdrianIntroduced (A0C) to 1 (WD-124). The quest's "What are you working on?" waits for it too.
 $INTRO_FK = Fk 0xA0C
@@ -368,7 +379,7 @@ $brush = Sub $whoInfo ([regex]::Escape("FormKey: $WHOINFO_FK")) "FormKey: $BRUSH
 $brush = Sub $brush '^Flags: \{\}\n' "Flags:`n  Flags:`n  - Goodbye`n"
 $brush = Sub $brush '^LinkTo:\n(?:- [^\n]*\n)+' ''
 $brush = Sub $brush '(?s)^Responses:\n.*?(?=^Conditions:)' "Responses:`n- EmotionValue: 50`n  ResponseNumber: 1`n  Unknown2: 0x000000`n  Flags:`n  - UseEmotionAnimation`n  Unknown3: 0x000000`n  Text:`n    TargetLanguage: English`n    Values:`n    - Language: English`n      String: `"$brushLine`"`n  ScriptNotes: ''`n  Edits: ''`n"
-$brush = Sub $brush '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $MQ06`n  ComparisonValue: 52`n"
+$brush = Sub $brush '(?s)^Conditions:\n.*\z' "Conditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetIsIDConditionData`n    Object: $fkNpc`n  ComparisonValue: 1`n$notInducted"
 if ($brush -match 'VirtualMachineAdapter|LinkTo') { throw 'the brush-off kept a script or a link' }
 Write-Text (Join-Path $brushDir "Responses\000A68_$ESP.yaml") $brush
 
