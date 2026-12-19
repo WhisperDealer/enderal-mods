@@ -4,7 +4,7 @@ Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "What do you want me to do?"
+    String: "What is it?"
 Branch: 000DB1:Master Tomes.esp
 Quest: 000DB0:Master Tomes.esp
 SubtypeName: CUST

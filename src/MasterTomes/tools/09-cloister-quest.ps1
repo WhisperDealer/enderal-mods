@@ -8,27 +8,40 @@
   THE QUEST `_TSC_SilentCloister` (StartGameEnabled + SEQ, so its script runs from the start and
   its journal entry appears with stage 10). Logic lives in `_TSC_CloisterQuest`, a second script
   on the quest; `_TSC_QF_SilentCloister` holds the stage fragments, which only move objectives.
+  The quest is about finding Talia's sister; the ruins come out of the sister's letter.
 
-    10  Talia sends the player north with paper and charcoal. Objective 10 points at the
-        monastery mod's own map marker (0415E4, persistent, so alias 0 can hold it). The quest
-        script then checks every 5 seconds whether the player is within 6000 units of it.
-    20  Arrived. "Find out what happened." No marker.
-    30  Reading "Dal'Ran's Note" (EAM book 0BA76D, overridden here to add `_TSC_DalRanNote`),
-        or taking either piece. Two objectives: 30 the inscription (alias 2), 31 the tablet (alias 3).
-    40  Both pieces held. Back to Talia (alias 1).
+    --  THE FORCE GREET. Once the player is inducted and back from "All the Dead Souls", Talia
+        walks up in her shop and asks for help (package `_TSC_TaliaForceGreet`, 08). Her opening
+        line is the starting topic of a Blocking branch, as SureAI's Duneville gate guard has it
+        (GuardDialogue_Guard_Blocking 14CF14); as it begins, `_TSC_TaliaAsked` goes to 1, which
+        switches the package off for good and shows "You asked for my help." instead, for a
+        player who declined or walked away.
+    10  "I'll find her." Objective 10 points at the monastery mod's own map marker (0415E4,
+        persistent, so alias 0 can hold it). The quest script then checks every 5 seconds
+        whether the player is within 6000 units of it.
+    20  Arrived. "Find Talia's sister Maren": the marker is on the Unsent Letter beside her body
+        (alias 4).
+    30  The player reads OR takes the letter (script `_TSC_Letter` on the book; at stage 10 this
+        skips 20). A letter read where it lay is put in the inventory, and Maren's paper and
+        charcoal come with it. Objective 30 the inscription (alias 2), 31 the tablet (alias 3).
+    40  Rubbing and tablet held. Back to Talia (alias 1).
     45  Handed in. She walks to her table; 46 she casts; 48 she speaks first.
     50  One Master tome of three; the eleven go on her shelf. 300 experience, quest complete.
 
   WHAT KEEPS IT FROM BREAKING
-    * The wall and the tablet work at any stage from 10, and either moves the quest to 30.
+    * The letter is held by alias 4 as a quest object: it cannot be dropped or sold, so it is
+      there at the hand-in. `GiveLetter` clears the alias before taking it.
+    * The wall gives a rubbing from stage 30 on, whether or not the paper is still held. Before
+      that it says there is nothing to copy it with.
+    * The tablet is our own ref, not loot on the Ancient Lost One. It is disabled until stage 10
+      and can be taken from then; it counts once the letter is found.
+    * A letter taken BEFORE the quest (a player who cleared the monastery earlier) is picked up
+      from the inventory by the update loop once the quest starts: stage 10 goes to 30.
+    * The update loop looks into the inventory every 5 seconds from stage 10 to 39, so the quest
+      moves on even if an OnRead, OnContainerChanged or OnActivate event were lost.
     * The quest never moves backwards: every script path checks the stage it expects.
-    * The note is remembered if read before the quest (arrival then goes straight to 30).
-    * The update loop also looks into the player's inventory, so the quest reaches 40 even if
-      an OnContainerChanged or OnActivate event were lost.
-    * The tablet is our own ref, not loot on the Ancient Lost One, and it is disabled until
-      stage 10, so a player who cleared the monastery earlier cannot have carried it off.
     * The hand-in needs both pieces in the inventory and Talia inside her shop, where the
-      scene with her table plays.
+      scene with her table plays. A player who leaves half way is offered only what is left.
 
   IN THE MONASTERY. Each of EAM's cells is overridden with its own header (EAM is the only
   plugin carrying them), no navmesh, and only our ref:
@@ -38,7 +51,9 @@
                 inscribed face about 10 units TOWARDS the player, in front of EAM's static.
     EAMlongtower  the tablet (the small "Ancient Nation" metal plate, DwarvenPlateMetalSmall),
                 on the altar between the Ancient Note and the candles
-    EAMdockshop the Unsent Letter, on the floor beside the dead Apothecarius 0A228B
+    EAMdockshop the Unsent Letter, persistent, on the floor beside the dead Apothecarius 0A228B
+  EAM's own records are no longer overridden: the first version hung a script on its book
+  "Dal'Ran's Note" 0BA76D, and that override and `_TSC_DalRanNote` are gone.
 
   THE SCENE AT HER TABLE reuses Adrian's machinery (packages in 08, script in the quest):
   blocked activation with "This person is busy.", a travel package, a real cast from a UseMagic
@@ -48,67 +63,63 @@
 
   NOT BUILT: the MQ14 deadline. Light Magic's quest does not have it either (07, "NOT BUILT YET").
 
-  Idempotent: rewrites its own files.
+  Idempotent: rewrites its own files, and removes those of the first version (Remove-Stale).
 #>
 [CmdletBinding()]
 param()
 . (Join-Path $PSScriptRoot 'tsc-common.ps1')
 if (-not (Test-Path -LiteralPath (Join-Path $tree ('Quests\_TSC_TaliaDialogue - {0:X6}_{1}.yaml' -f $ID.DlgQuest, $ESP)))) { throw 'run 08-talia-npc.ps1 first' }
-foreach ($s in '_TSC_QF_SilentCloister', '_TSC_CloisterQuest', '_TSC_DalRanNote', '_TSC_Inscription', '_TSC_Tablet') {
+foreach ($s in '_TSC_QF_SilentCloister', '_TSC_CloisterQuest', '_TSC_Letter', '_TSC_Inscription', '_TSC_Tablet') {
   if (-not (Test-Path -LiteralPath (Join-Path $repo "src\MasterTomes\Scripts\compiled\$s.pex"))) { throw "compile $s.psc first" }
 }
+foreach ($s in '_TSC_DalRanNote', '_TSC_TIF_CloisterSister') {
+  foreach ($f in "source\$s.psc", "compiled\$s.pex") { if (Test-Path -LiteralPath (Join-Path $repo "src\MasterTomes\Scripts\$f")) { throw "retired script still present: $f" } }
+}
 
-# ---------------------------------------------------------------- text (verbatim from the design)
+# ---------------------------------------------------------------- text (verbatim from the user, 2026-12-19)
 $questName = 'The Silent Cloister'
-$journal10 = "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no word from her League's monastery in the Frostcliff Mountains for moons. She asked me to travel there and find out why. Her sister Maren is a novice there. She also gave me paper and charcoal, in case I find old writing beneath the cloister."
-$journal20 = "The monastery is dead. I should find out what happened here."
-$journal30 = "A note by a Magister Dal'Ran explains the silence: the Red Madness broke out during the snowstorm. Talia asked for a copy of any writing in the older halls beneath the monastery."
-$journal40 = "I have a rubbing of the ancient inscription and the tablet that completes it. I should bring both to Talia in the Sun Temple."
+$journal10 = "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
+$journal20 = "The monastery is dead. I should look for Maren."
+$journal30 = "I found Maren dead in the dock storage, with a letter to her sister. She and Adila Dal'Varek had been copying an inscription in ruins beneath the monastery, older than anything known. Maren asked that her work be finished: the inscription is in the deepest chamber, and its missing piece lies in the old halls under the dock tower."
+$journal40 = "I have a rubbing of the inscription and the tablet that completes it. I should bring them and Maren's letter to Talia in the Sun Temple."
 $journal50 = "Talia read the inscription as an older people's record of how a dragon makes fire, frost and storm. She gave me a Master tome and now sells the others."
-# The design gives the journal, not the objectives; these are ours.
 $objective10 = "Travel to the monastery of the Apothecarii in the Frostcliff Mountains"
-$objective20 = "Find out what happened at the monastery"
-$objective30 = "Take a rubbing of the inscription in the Ancient Chamber"
-$objective31 = "Find the missing part of the inscription"
-$objective40 = "Bring the rubbing and the tablet to Talia Flamedrink"
+$objective20 = "Find Talia's sister Maren"
+$objective30 = "Copy the inscription in the Ancient Chamber"
+$objective31 = "Find the missing part of the inscription beneath the Dock Tower"
+$objective40 = "Bring Maren's letter and her work to Talia Flamedrink"
 $objective48 = "Speak to Talia Flamedrink"
 
-$askPrompt = "Has there been any word from the monastery?"
-$askLines = @(
-  "None. The traders say the north road is open again, and still nothing comes down it."
-  "You have just come back from those mountains. You know how to stay alive up there."
-)
-$wantPrompt = "What do you want me to do?"
+$greetLines = @("Prophet. A moment, please. I need your help, and I do not ask that lightly.")
+$wantPrompt = "What is it?"
+$reaskPrompt = "You asked for my help."
 $wantLines = @(
-  "Go to the monastery. Find out why they are silent."
-  "And if you meet a novice with my face and worse manners, tell Maren she owes me a letter."
-  "One more thing. The cloister is built on something older. Older than the Pyreans, the Abbot once wrote to me."
-  "The Magisters never let me copy what is carved down there. Take this paper and charcoal. If you find writing, bring me a rubbing of it."
+  "My sister Maren is a novice at our monastery, in the north of the Frostcliff Mountains. I have not had a letter from her in three moons."
+  "The road was snowed in, so I told myself that was the reason. Now the traders say it is open again, and still nothing comes down it."
+  "Will you go there and find her for me?"
 )
-$acceptPrompt = "I'll go."
-$acceptLines = @("Then walk blessed. And dress warmly.")
+$acceptPrompt = "I'll find her."
+$acceptLines = @(
+  "Thank you. She has my face and worse manners. You will know her."
+  "Walk blessed. And dress warmly."
+)
+$declinePrompt = "I can't promise that now."
+$declineLines = @("Then I will ask again.")
 $helloAway = "Back already? It is a long road north. I can wait."
 $handInPrompt = "I've been to the monastery."
-$handInLines = @("And? Tell me plainly.")
-$madnessPrompt = "The Red Madness took them during the storm. Almost everyone is dead."
-$madnessLines = @(
-  "Almost everyone."
-  "The Order asked us to take the sick in, and the Abbot never could refuse the Order."
-)
-$sisterYesPrompt = "I found your sister. She was writing this to you."
+$handInLines = @("You are back. And you are not smiling. Tell me plainly.")
+$sisterYesPrompt = "Maren is dead. The Red Madness broke out during the storm. She wrote you this."
 $sisterYesLines = @(
   "Give it here."
   "She was always the one who ran towards things. I told her the north would cure her of it."
   "Thank you for bringing it. I would rather know."
 )
-$sisterNoPrompt = "I didn't find your sister."
-$sisterNoLines = @("Then I will keep writing to her.")
-$piecesPrompt = "I made the rubbing. And this tablet was lying with the dead."
+$piecesPrompt = "She asked for her work to be finished. This is the inscription, and the piece that was missing."
 $piecesLines = @(
   "Let me see."
-  "These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open."
+  "She was right. These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open."
   "Legend says that dragons linger in the Frostcliff Mountains. These people did not think it a legend. They watched one breathe, and wrote down what the air did."
-  "An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table."
+  "An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table. Maren would not forgive me if I left it unread."
 )
 $helloDone = "There. Did you see how little that cost me?"
 $resultPrompt = "Did it work?"
@@ -126,21 +137,29 @@ $letterName = 'Unsent Letter'
 $letterParagraphs = @(
   "Talia,"
   "You were right about the cold and wrong about everything else. I like it here. Or I did."
+  "I never told you what I was working on. The monastery stands on ruins older than anything in your books. Another novice, Adila Dal'Varek, found the way down, and for a year the two of us copied what is carved there. In the deepest chamber there is a wall of writing, with a beast beside every line, its jaws open. Adila believed it was a record of how they made fire and frost. Then she left without a word, and I went on alone."
+  "I never finished. The wall is broken, and the piece that is missing lies in the old halls under the dock tower, where something still breathes frost. My paper and charcoal are with me. Whoever finds this: finish the copy and take it to my sister in the Sun Temple. She will know what to do with it."
   "The sick ones the Order sent us broke loose in the storm. Magister Dal'Ran got four of us down the tower to the docks. We barred the door. He stopped answering me this morning."
-  "There are halls under the tower older than anything in your books, with beasts carved on the walls. You would have loved them. Something down there still breathes frost."
   "I am cold, and I am writing badly. Do not come north."
   "Maren"
 )
+$paperName = "Maren's Paper and Charcoal"
 # Names the design leaves open.
-$paperName = 'Paper and Charcoal'
 $rubbingName = 'Rubbing of an Ancient Inscription'
 $tabletName = 'Inscribed Tablet'
 $wallName = 'Ancient Inscription'
 $wallVerb = 'Take a rubbing'
 
-# No Elder Scrolls term may reach the player (the wall is "the inscription").
-$allText = @($questName, $journal10, $journal20, $journal30, $journal40, $journal50, $objective10, $objective20, $objective30, $objective31, $objective40, $objective48, $askPrompt, $wantPrompt, $acceptPrompt, $helloAway, $handInPrompt, $madnessPrompt, $sisterYesPrompt, $sisterNoPrompt, $piecesPrompt, $helloDone, $resultPrompt, $letterName, $paperName, $rubbingName, $tabletName, $wallName, $wallVerb) + $askLines + $wantLines + $acceptLines + $handInLines + $madnessLines + $sisterYesLines + $sisterNoLines + $piecesLines + $resultLines + $rewardLines + $letterParagraphs
+# No Elder Scrolls term may reach the player (the wall is "the inscription" or "a wall of writing").
+$allText = @($questName, $journal10, $journal20, $journal30, $journal40, $journal50, $objective10, $objective20, $objective30, $objective31, $objective40, $objective48, $wantPrompt, $reaskPrompt, $acceptPrompt, $declinePrompt, $helloAway, $handInPrompt, $sisterYesPrompt, $piecesPrompt, $helloDone, $resultPrompt, $letterName, $paperName, $rubbingName, $tabletName, $wallName, $wallVerb) + $greetLines + $wantLines + $acceptLines + $declineLines + $handInLines + $sisterYesLines + $piecesLines + $resultLines + $rewardLines + $letterParagraphs
 foreach ($s in $allText) { if ($s -match "(?i)\b(shout|thu'?um|draugr|dragon priest|word wall|dovah|nord|dwemer|daedr|tamriel|skyrim)") { throw "Elder Scrolls term in: $s" } }
+
+# What the first version wrote and this one does not.
+Remove-Stale 'DialogTopics' '_TSC_Cloister_MadnessTopic - *'
+Remove-Stale 'DialogTopics' '_TSC_Cloister_SisterFoundTopic - *'
+Remove-Stale 'DialogTopics' '_TSC_Cloister_SisterNotFoundTopic - *'
+Remove-Stale 'Globals' '_TSC_SisterBeatDone - *'
+Remove-Stale 'Books' "_00E_Notizblatt_EAMdocksnote - 0BA76D_*"
 
 $tsc = Fk $ID.Quest; $q = $ID.Quest
 
@@ -166,8 +185,18 @@ VirtualMachineAdapter:
       Name: CastTarget
       Object: $(Fk $ID.CastTarget)
     - MutagenObjectType: ScriptObjectProperty
+      Name: Letter
+      Object: $(Fk $ID.Letter)
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LetterAlias
+      Object: $tsc
+      Alias: 4
+    - MutagenObjectType: ScriptObjectProperty
       Name: MonasteryMarker
       Object: $fkMonastery
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Paper
+      Object: $(Fk $ID.Paper)
     - MutagenObjectType: ScriptObjectProperty
       Name: Rubbing
       Object: $(Fk $ID.Rubbing)
@@ -260,7 +289,9 @@ $(English $objective10 '    ')  Targets:
 - Index: 20
   Flags: []
   DisplayText:
-$(English $objective20 '    ')- Index: 30
+$(English $objective20 '    ')  Targets:
+  - AliasID: 4
+- Index: 30
   Flags: []
   DisplayText:
 $(English $objective30 '    ')  Targets:
@@ -280,7 +311,7 @@ $(English $objective40 '    ')  Targets:
   DisplayText:
 $(English $objective48 '    ')  Targets:
   - AliasID: 1
-NextAliasID: 4
+NextAliasID: 5
 Aliases:
 - Name: Monastery
   Flags:
@@ -305,8 +336,17 @@ Aliases:
   - AllowDisabled
   ForcedReference: $(Fk $ID.TabletRef)
   VoiceTypes: Null
+- ID: 4
+  Name: Letter
+  Flags:
+  - QuestObject
+  ForcedReference: $(Fk $ID.LetterRef)
+  VoiceTypes: Null
 
 "@ -replace "`r`n", "`n"
+# The alias property and the quest-object alias have the shape SureAI's MQ11b uses.
+$mq11b = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Quests' '02EBAB')
+if ($mq11b -notmatch '(?m)^      Object: 02EBAB:Skyrim\.esm\n      Alias: \d+$' -or $mq11b -notmatch '(?m)^  Flags:\n  - QuestObject$') { throw 'MQ11b no longer shows the alias property or QuestObject shape' }
 # Same skeleton as Light Magic's quest, which is the one seen working in game.
 $sfl = Read-Text (Join-Path $tree "Quests\_SFL_SunfiresLight - 000A47_$ESP.yaml")
 foreach ($key in 'VirtualMachineAdapter', 'Name', 'Flags', 'Priority', 'Filter', 'Stages', 'Objectives', 'NextAliasID', 'Aliases') {
@@ -314,14 +354,31 @@ foreach ($key in 'VirtualMachineAdapter', 'Name', 'Flags', 'Priority', 'Filter',
 }
 Write-Text (Join-Path $tree ('Quests\_TSC_SilentCloister - {0:X6}_{1}.yaml' -f $q, $ESP)) ($quest.TrimEnd("`n") + "`n")
 
-# ---------------------------------------------------------------- the ask
-# Shown once the player is inducted AND "All the Dead Souls" is done (each with its test switch),
-# while the quest is below stage 10. No refusal: leaving the conversation is one.
+# ---------------------------------------------------------------- the ask: she speaks first
+# SureAI's force-greet archetype (the Duneville gate guard): a Blocking branch whose starting
+# topic has no prompt and is named by the ForceGreet package (08); its infos carry the Global the
+# package is conditioned on and IsInDialogueWithPlayer, and a fragment sets the Global
+# (GuardDialogue_Guard_Blocking 14CF14, topic 14C9EC, infos 14CB63/14CB64, _00E_Duenenhaim_GuardFG_Done).
+# Here the Global goes to 1 as her line BEGINS. From then on the Blocking branch is dead and the
+# top-level "You asked for my help." re-opens the same ask, for a player who walked away or declined.
 $stage = { param([string]$op, [int]$v) Cond-Stage $tsc $op $v }
-Write-Branch $ID.AskBranch '_TSC_Cloister_Ask' $q $ID.AskTopic
-Write-Info (Write-PlayerTopic $ID.AskTopic '_TSC_Cloister_AskTopic' $askPrompt $ID.AskBranch $q) $ID.AskInfo (Info-Text $ID.AskInfo $askLines ($isTalia + $inducted + $mq11bDone + (& $stage 'LessThan' 10)) 'Null' '' @($ID.WantTopic))
-Write-Info (Write-PlayerTopic $ID.WantTopic '_TSC_Cloister_WantTopic' $wantPrompt $ID.AskBranch $q) $ID.WantInfo (Info-Text $ID.WantInfo $wantLines $isTalia 'Null' '' @($ID.AcceptTopic))
-Write-Info (Write-PlayerTopic $ID.AcceptTopic '_TSC_Cloister_AcceptTopic' $acceptPrompt $ID.AskBranch $q) $ID.AcceptInfo (Info-Text $ID.AcceptInfo $acceptLines ($isTalia + (& $stage 'LessThan' 10)) 'Null' '' @() @{ Script = '_TSC_TIF_CloisterAccept'; When = 'OnEnd'; Props = @(@{ Name = 'Paper'; Object = (Fk $ID.Paper) }) })
+$guardBranch = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'DialogBranches' '14CF14')
+if (($guardBranch -replace '(?m)^(FormKey|EditorID|Version2|Quest|StartingTopic): .*\n', '') -ne "Category: Player`nFlags:`n- Blocking`n") { throw 'GuardDialogue_Guard_Blocking changed shape' }
+$guardTopicDir = Join-Path $ref 'Skyrim\DialogTopics\GuardDialogue_Guard_BlockingTopic - 14C9EC_Skyrim.esm'
+if (((Read-Text (Join-Path $guardTopicDir 'RecordData.yaml')) -replace '(?m)^(FormKey|EditorID|Version2|Branch|Quest): .*\n', '') -ne "SubtypeName: CUST`n") { throw 'GuardDialogue_Guard_BlockingTopic changed shape' }
+if ((Read-Text (Join-Path $guardTopicDir 'Responses\14CB63_Skyrim.esm.yaml')) -notmatch 'MutagenObjectType: IsInDialogueWithPlayerConditionData\n  ComparisonValue: 1\n') { throw 'the guard force-greet info no longer checks IsInDialogueWithPlayer' }
+$asked = Fk $ID.AskedGlobal
+$askOpen = $isTalia + $inducted + $mq11bDone + (& $stage 'LessThan' 10)
+$notPurge = Cond 'GetQuestRunningConditionData' @("Quest: $fkMQ17") '' 0
+$inDialogue = Cond 'IsInDialogueWithPlayerConditionData' @() '' 1
+Write-Branch $ID.AskBranch '_TSC_Cloister_Ask' $q $ID.AskTopic 'Blocking'
+Write-Info (Write-PlayerTopic $ID.AskTopic '_TSC_Cloister_AskTopic' '' $ID.AskBranch $q) $ID.AskInfo (Info-Text $ID.AskInfo $greetLines ($askOpen + (Cond-Global $asked 0) + $notPurge + $inDialogue) 'Null' '' @($ID.WantTopic) @{ Script = '_TSC_TIF_CloisterAsked'; When = 'OnBegin'; Props = @(@{ Name = 'Asked'; Object = $asked }) })
+Write-Info (Write-PlayerTopic $ID.WantTopic '_TSC_Cloister_WantTopic' $wantPrompt $ID.AskBranch $q) $ID.WantInfo (Info-Text $ID.WantInfo $wantLines ($isTalia + (& $stage 'LessThan' 10)) 'Null' '' @($ID.AcceptTopic, $ID.DeclineTopic))
+Write-Info (Write-PlayerTopic $ID.AcceptTopic '_TSC_Cloister_AcceptTopic' $acceptPrompt $ID.AskBranch $q) $ID.AcceptInfo (Info-Text $ID.AcceptInfo $acceptLines ($isTalia + (& $stage 'LessThan' 10)) 'Null' '' @() @{ Script = '_TSC_TIF_CloisterAccept'; When = 'OnEnd' })
+Write-Info (Write-PlayerTopic $ID.DeclineTopic '_TSC_Cloister_DeclineTopic' $declinePrompt $ID.AskBranch $q) $ID.DeclineInfo (Info-Text $ID.DeclineInfo $declineLines ($isTalia + (& $stage 'LessThan' 10)))
+# The same three lines under a prompt of their own, once she has asked.
+Write-Branch $ID.ReaskBranch '_TSC_Cloister_Reask' $q $ID.ReaskTopic
+Write-Info (Write-PlayerTopic $ID.ReaskTopic '_TSC_Cloister_ReaskTopic' $reaskPrompt $ID.ReaskBranch $q) $ID.ReaskInfo (Info-Text $ID.ReaskInfo $wantLines ($askOpen + (Cond-Global $asked 1)) 'Null' '' @($ID.AcceptTopic, $ID.DeclineTopic))
 
 # ---------------------------------------------------------------- the quest's Hellos (one topic)
 $qHello = Write-BarkTopic $ID.QuestHello '_TSC_Cloister_Hello' $q 'Misc' 'Hello' 'HELO'
@@ -329,21 +386,17 @@ Write-Info $qHello $ID.HelloAway (Info-Text $ID.HelloAway @($helloAway) ($isTali
 Write-Info $qHello $ID.HelloDone (Info-Text $ID.HelloDone @($helloDone) ($isTalia + (& $stage '' 48)) (Fk $ID.HelloAway))
 
 # ---------------------------------------------------------------- the hand-in (stage 40)
-# "I've been to the monastery." -> "The Red Madness..." -> one of the two lines about her sister
-# -> "I made the rubbing...". The sister lines set _TSC_SisterBeatDone as they BEGIN; from then on
-# only the last choice is offered, also to a player who left the conversation half way.
-Write-Text (Join-Path $tree ('Globals\_TSC_SisterBeatDone - {0:X6}_{1}.yaml' -f $ID.SisterBeat, $ESP)) "MutagenObjectType: GlobalShort`nFormKey: $(Fk $ID.SisterBeat)`nEditorID: _TSC_SisterBeatDone`nData: 0`n"
-$beat = Fk $ID.SisterBeat
+# "I've been to the monastery." -> "Maren is dead. ... She wrote you this." (she takes the letter
+# as the line BEGINS) -> "She asked for her work to be finished. ..." (she takes both pieces; the
+# scene). The two choices are told apart by whether the player still holds the letter, so one who
+# left half way is offered only the second.
 $at40 = $isTalia + (& $stage '' 40)
 $inShop = Cond 'GetInCellConditionData' @("Cell: $fkShopCell") '' 1
 $hasPieces = (Cond-PlayerHas (Fk $ID.Rubbing) 'GreaterThanOrEqualTo' 1) + (Cond-PlayerHas (Fk $ID.Tablet) 'GreaterThanOrEqualTo' 1)
-$sisterProps = @(@{ Name = 'SisterBeatDone'; Object = $beat })
 Write-Branch $ID.HandInBranch '_TSC_Cloister_HandIn' $q $ID.HandInTopic
-Write-Info (Write-PlayerTopic $ID.HandInTopic '_TSC_Cloister_HandInTopic' $handInPrompt $ID.HandInBranch $q) $ID.HandInInfo (Info-Text $ID.HandInInfo $handInLines ($at40 + $inShop + $hasPieces) 'Null' '' @($ID.MadnessTopic))
-Write-Info (Write-PlayerTopic $ID.MadnessTopic '_TSC_Cloister_MadnessTopic' $madnessPrompt $ID.HandInBranch $q) $ID.MadnessInfo (Info-Text $ID.MadnessInfo $madnessLines $at40 'Null' '' @($ID.SisterYesTopic, $ID.SisterNoTopic, $ID.PiecesTopic))
-Write-Info (Write-PlayerTopic $ID.SisterYesTopic '_TSC_Cloister_SisterFoundTopic' $sisterYesPrompt $ID.HandInBranch $q) $ID.SisterYesInfo (Info-Text $ID.SisterYesInfo $sisterYesLines ($at40 + (Cond-Global $beat 0) + (Cond-PlayerHas (Fk $ID.Letter) 'GreaterThanOrEqualTo' 1)) 'Null' '' @($ID.PiecesTopic) @{ Script = '_TSC_TIF_CloisterSister'; When = 'OnBegin'; Props = @(@{ Name = 'Letter'; Object = (Fk $ID.Letter) }) + $sisterProps })
-Write-Info (Write-PlayerTopic $ID.SisterNoTopic '_TSC_Cloister_SisterNotFoundTopic' $sisterNoPrompt $ID.HandInBranch $q) $ID.SisterNoInfo (Info-Text $ID.SisterNoInfo $sisterNoLines ($at40 + (Cond-Global $beat 0) + (Cond-PlayerHas (Fk $ID.Letter) '' 0)) 'Null' '' @($ID.PiecesTopic) @{ Script = '_TSC_TIF_CloisterSister'; When = 'OnBegin'; Props = $sisterProps })
-Write-Info (Write-PlayerTopic $ID.PiecesTopic '_TSC_Cloister_PiecesTopic' $piecesPrompt $ID.HandInBranch $q) $ID.PiecesInfo (Info-Text $ID.PiecesInfo $piecesLines ($at40 + (Cond-Global $beat 1) + $hasPieces) 'Null' '' @() @{ Script = '_TSC_TIF_CloisterHandIn'; When = 'OnEnd'; Props = @(@{ Name = 'Rubbing'; Object = (Fk $ID.Rubbing) }, @{ Name = 'Tablet'; Object = (Fk $ID.Tablet) }) })
+Write-Info (Write-PlayerTopic $ID.HandInTopic '_TSC_Cloister_HandInTopic' $handInPrompt $ID.HandInBranch $q) $ID.HandInInfo (Info-Text $ID.HandInInfo $handInLines ($at40 + $inShop + $hasPieces) 'Null' '' @($ID.SisterYesTopic, $ID.PiecesTopic))
+Write-Info (Write-PlayerTopic $ID.SisterYesTopic '_TSC_Cloister_LetterTopic' $sisterYesPrompt $ID.HandInBranch $q) $ID.SisterYesInfo (Info-Text $ID.SisterYesInfo $sisterYesLines ($at40 + (Cond-PlayerHas (Fk $ID.Letter) 'GreaterThanOrEqualTo' 1)) 'Null' '' @($ID.PiecesTopic) @{ Script = '_TSC_TIF_CloisterLetter'; When = 'OnBegin' })
+Write-Info (Write-PlayerTopic $ID.PiecesTopic '_TSC_Cloister_PiecesTopic' $piecesPrompt $ID.HandInBranch $q) $ID.PiecesInfo (Info-Text $ID.PiecesInfo $piecesLines ($at40 + (Cond-PlayerHas (Fk $ID.Letter) '' 0) + $hasPieces) 'Null' '' @() @{ Script = '_TSC_TIF_CloisterHandIn'; When = 'OnEnd'; Props = @(@{ Name = 'Rubbing'; Object = (Fk $ID.Rubbing) }, @{ Name = 'Tablet'; Object = (Fk $ID.Tablet) }) })
 
 # ---------------------------------------------------------------- "Did it work?" and the three tomes
 $at48 = $isTalia + (& $stage '' 48)
@@ -372,6 +425,7 @@ function Misc-Item([string]$srcHex, [string]$srcEdid, [int]$id, [string]$edid, [
   if ($t -notmatch '(?m)^Model:\n  File: \S') { throw "$srcEdid has no model" }
   Write-Text (Join-Path $tree ('MiscItems\{0} - {1:X6}_{2}.yaml' -f $edid, $id, $ESP)) $t
 }
+# Given with the letter (the quest script), no longer by Talia.
 Misc-Item '033761' 'PaperRoll' $ID.Paper '_TSC_PaperAndCharcoal' $paperName ''
 # SureAI's own "Old Parchment" of MQ07b: the rubbing model. Its quest-shader script is dropped.
 Misc-Item '0A8E93' '_00E_MQ07AlteSteintafel' $ID.Rubbing '_TSC_InscriptionRubbing' $rubbingName ''
@@ -386,15 +440,11 @@ $letter = Sub $letter '^EditorID: _00E_Notizblatt_EAMdocksnote$' 'EditorID: _TSC
 $letter = Sub $letter "^  Value: Dal'Ran's Note$" "  Value: $letterName"
 foreach ($p in $letterParagraphs) { if ($p -match '["\\]') { throw "quote or backslash in the letter: $p" } }
 $letter = Sub $letter '^  Value: "Magisters and novices went mad[^\n]*"$' ('  Value: "' + ($letterParagraphs -join '\r\n\r\n') + '"')
+# `_TSC_Letter` reports a read or a pick-up to the quest (the archetype is SureAI's
+# _00E_SetStageOnRead, an ObjectReference script on the book itself).
+$letter = Sub $letter '^(EditorID: _TSC_UnsentLetter\n)' "`$1VirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_Letter`n    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: CloisterQuest`n      Object: $tsc`n"
 Write-Text (Join-Path $tree ('Books\_TSC_UnsentLetter - {0:X6}_{1}.yaml' -f $ID.Letter, $ESP)) $letter
-
-# Dal'Ran's Note itself: EAM's record whole, plus the script that tells the quest it was read.
-foreach ($m in (Get-ChildItem (Join-Path $repo 'reference\mods') -Directory | Where-Object { $_.Name -ne 'EAM' })) {
-  if (Get-ChildItem -LiteralPath $m.FullName -Recurse -Filter "*0BA76D_$EAM*" -ErrorAction SilentlyContinue) { throw "$($m.Name) also carries Dal'Ran's Note" }
-}
-$note = Sub $noteSrc '^(EditorID: _00E_Notizblatt_EAMdocksnote\n)' "`$1VirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_DalRanNote`n    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: CloisterQuest`n      Object: $tsc`n"
-if (($note -replace '(?ms)^VirtualMachineAdapter:\n.*?(?=^ObjectBounds:)', '') -ne $noteSrc) { throw "the override changes more of Dal'Ran's Note than its script" }
-Write-Text (Join-Path $tree "Books\_00E_Notizblatt_EAMdocksnote - 0BA76D_$EAM.yaml") $note
+if (Test-Path -LiteralPath (Join-Path $tree "Books\_00E_Notizblatt_EAMdocksnote - 0BA76D_$EAM.yaml")) { throw "the override of Dal'Ran's Note is still in the tree" }
 
 # ---------------------------------------------------------------- the inscription
 $wallBase = Read-Text (Find-Record $eamTree 'Statics' '096F60')
@@ -511,13 +561,19 @@ $lx = $corpse.X - 29; $ly = $corpse.Y + 24
 $lz = Navmesh-Height $dock.File $lx $ly
 if ($null -eq $lz) { throw "the letter's spot ($(F $lx), $(F $ly)) is not open floor (not on the navmesh)" }
 Write-Text $dock.Out ((Cell-Header $dock.File) + @"
-Temporary:
+Persistent:
 - MutagenObjectType: PlacedObject
   FormKey: $(Fk $ID.LetterRef)
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_UnsentLetterREF
+  SkyrimMajorRecordFlags:
+  - 0x400
   Base: $(Fk $ID.Letter)
   Placement:
     Position: $(F $lx), $(F $ly), $(F ($lz + 0.8))
     Rotation: 0, 0, 0.6
+  MajorFlags:
+  - Persistent
 
 "@ -replace "`r`n", "`n")
 
@@ -547,7 +603,8 @@ $spell = Sub $spell '^- BaseEffect: 0EAD88:Skyrim\.esm$' "- BaseEffect: $(Fk $ID
 Write-Text (Join-Path $tree ('Spells\_TSC_WrittenFire - {0:X6}_{1}.yaml' -f $ID.Spell, $ESP)) $spell
 
 Write-Seq
-"quest $tsc; objective 10 points at EAM's map marker $fkMonastery"
+"quest $tsc; objective 10 points at EAM's map marker $fkMonastery, objective 20 at the letter"
+"force greet: package $(Fk $ID.GreetPackage) names topic $(Fk $ID.AskTopic), spent by Global $asked"
 "wall activator $(Fk $ID.WallRef) over 08C8BC at ($($wall.Pos)), scale $WALLSCALE"
 "tablet $(Fk $ID.TabletRef) at ($(F $tx), $(F $ty), $(F $tz)): $(F $noteDist) from the Ancient Note, $(F ([Math]::Sqrt([Math]::Pow($lostOne.X - $tx, 2) + [Math]::Pow($lostOne.Y - $ty, 2)))) from the Ancient Lost One"
 "letter $(Fk $ID.LetterRef) at ($(F $lx), $(F $ly), $(F ($lz + 0.8))), beside the corpse at ($($corpse.Pos))"

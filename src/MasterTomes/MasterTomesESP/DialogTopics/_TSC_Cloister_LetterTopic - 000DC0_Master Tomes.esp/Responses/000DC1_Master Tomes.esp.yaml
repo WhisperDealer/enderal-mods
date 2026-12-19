@@ -1,17 +1,13 @@
-FormKey: 000DC3:Master Tomes.esp
+FormKey: 000DC1:Master Tomes.esp
 VirtualMachineAdapter:
   Scripts:
-  - Name: _TSC_TIF_CloisterSister
-    Properties:
-    - MutagenObjectType: ScriptObjectProperty
-      Name: SisterBeatDone
-      Object: 000D6D:Master Tomes.esp
+  - Name: _TSC_TIF_CloisterLetter
   ScriptFragments:
     MutagenObjectType: ScriptFragments
-    FileName: _TSC_TIF_CloisterSister
+    FileName: _TSC_TIF_CloisterLetter
     OnBegin:
       ExtraBindDataVersion: 1
-      ScriptName: _TSC_TIF_CloisterSister
+      ScriptName: _TSC_TIF_CloisterLetter
       FragmentName: Fragment_0
 Flags: {}
 PreviousDialog: Null
@@ -29,7 +25,33 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Then I will keep writing to her."
+      String: "Give it here."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "She was always the one who ran towards things. I told her the north would cure her of it."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 3
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Thank you for bringing it. I would rather know."
   ScriptNotes: ''
   Edits: ''
 Conditions:
@@ -44,12 +66,10 @@ Conditions:
     Quest: 000DB0:Master Tomes.esp
   ComparisonValue: 40
 - MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: GetGlobalValueConditionData
-    Global: 000D6D:Master Tomes.esp
-- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
   Data:
     MutagenObjectType: GetItemCountConditionData
     RunOnType: Reference
     Reference: 000014:Skyrim.esm
     ItemOrList: 000D73:Master Tomes.esp
+  ComparisonValue: 1

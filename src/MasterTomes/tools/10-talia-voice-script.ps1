@@ -89,8 +89,7 @@ The new recording replaces it, so it need not match it; she should sound educate
 **Delivery:** all lines are neutral unless a direction says otherwise. Record each response as a
 separate file named by its **Line ID** (e.g. ``$(& $x 'WantInfo')_2.wav``), 44.1 kHz mono WAV, with ~0.2 s of silence at each end.
 
-**Pronunciation to agree first:** *Apothecarius*, *Maren*, *Myrad*, *Pyreans*, *Frostcliff*, *Dal'Ran* (she never
-says it; it is in the letter), *Torius*.
+**Pronunciation to agree first:** *Apothecarius*, *Maren*, *Myrad*, *Frostcliff*, *Torius*.
 
 **Where the game looks for the files.** Talia has a voice type of her own, ``$voiceType``. Each
 finished line goes, as a ``.fuz`` (or ``.wav`` + ``.lip``), into
@@ -120,7 +119,7 @@ one who has, and the last for one who has finished her quest:
 
 $(Rows @($ID.HelloTopic) @{})
 Direction: ``$(& $x 'HelloOld1')_1`` is cool and puzzled, looking the Outlander up and down. ``$(& $x 'HelloOld2')_1`` is a curt dismissal.
-``$(& $x 'HelloNew1')_1`` and ``$(& $x 'HelloNew2')_1`` are busy but civil, to a fellow Keeper. ``$(& $x 'HelloAfter')_1`` is warm: the player is a friend now.
+``$(& $x 'HelloNew1')_1`` and ``$(& $x 'HelloNew2')_1`` are busy but civil, to the Prophet. ``$(& $x 'HelloAfter')_1`` is warm: the player is a friend now.
 
 Crime and combat:
 
@@ -143,11 +142,15 @@ Direction: ``$(& $x 'WhoInfo')`` is dry, with a healer's humour. ``$(& $x 'Teach
 
 ## 4. The quest offer
 
-Available once the player has returned from the mountains with the Black Stone.
+Once the player has returned from the mountains with the Black Stone, Talia walks up to them in
+her shop and speaks first (``$(& $x 'AskInfo')_1``). A player who walked away or said no can raise it again
+with *You asked for my help.*, which gets the same three lines as *What is it?*.
 
-$(Rows @($ID.AskTopic, $ID.WantTopic, $ID.AcceptTopic) @{})
-Direction: ``$(& $x 'AskInfo')`` is flat worry kept under control. ``$(& $x 'WantInfo')_1`` is a plain request; ``_2`` is the nearest
-she comes to tenderness, hidden in a joke; ``_3`` and ``_4`` are the scholar taking over. ``$(& $x 'AcceptInfo')_1`` is relief.
+$(Rows @($ID.AskTopic, $ID.WantTopic, $ID.ReaskTopic, $ID.AcceptTopic, $ID.DeclineTopic) @{ "$(& $x 'ReaskInfo')_1" = $same; "$(& $x 'ReaskInfo')_2" = $same; "$(& $x 'ReaskInfo')_3" = $same })
+Direction: ``$(& $x 'AskInfo')_1`` costs her something: she is not used to asking. In ``$(& $x 'WantInfo')`` the worry is kept under
+control in ``_1``, she admits she has been fooling herself in ``_2``, and ``_3`` is a plain request.
+``$(& $x 'AcceptInfo')_1`` is relief, with dry affection for her sister; ``_2`` is brisk again. ``$(& $x 'DeclineInfo')_1`` is level, without reproach.
+**Record ``$(& $x 'WantInfo')`` once**; the same audio is used for ``$(& $x 'ReaskInfo')``, saved under both sets of file names.
 
 ## 5. While the player is away
 
@@ -156,14 +159,13 @@ Direction: ``$(& $x 'HelloAway')_1`` is patient, a little wry. ``$(& $x 'HelloDo
 
 ## 6. The hand-in
 
-The player answers with one of two lines about her sister (``$(& $x 'SisterYesInfo')`` if they carry Maren's
-letter, ``$(& $x 'SisterNoInfo')`` if not), and the conversation goes on from either.
+The player has found Maren dead and brings her letter, then the rubbing and the tablet.
 
-$(Rows @($ID.HandInTopic, $ID.MadnessTopic, $ID.SisterYesTopic, $ID.SisterNoTopic, $ID.PiecesTopic) @{})
-Direction: ``$(& $x 'HandInInfo')_1`` is braced for bad news. ``$(& $x 'MadnessInfo')_1`` repeats the player's words very quietly; ``_2`` is bitter.
-``$(& $x 'SisterYesInfo')_1`` is abrupt; ``_2`` is read from far away, the grief held down; ``_3`` is steady and sincere.
-``$(& $x 'SisterNoInfo')_1`` is stubborn hope. In ``$(& $x 'PiecesInfo')`` she turns to the work with relief: ``_2`` is curiosity,
-``_3`` is growing wonder, ``_4`` is decision.
+$(Rows @($ID.HandInTopic, $ID.SisterYesTopic, $ID.PiecesTopic) @{})
+Direction: ``$(& $x 'HandInInfo')_1`` reads the player's face and braces for it.
+``$(& $x 'SisterYesInfo')_1`` is abrupt; ``_2`` is said from far away, the grief held down; ``_3`` is steady and sincere.
+In ``$(& $x 'PiecesInfo')`` she turns to the work as something to hold on to: ``_2`` is pride in her sister under the curiosity,
+``_3`` is growing wonder, and ``_4`` ends quietly on Maren's name.
 
 ## 7. The result
 
@@ -181,7 +183,9 @@ foreach ($tid in $topics.Keys) { if (-not $usedTopics.ContainsKey($tid)) { throw
 $count = ([regex]::Matches($md, '(?m)^\| `[0-9A-F]{3}_\d+`')).Count
 $expected = 0; foreach ($tp in $topics.Values) { foreach ($info in $tp.Infos) { $expected += $info.Lines.Count } }
 if ($count -ne $expected) { throw "the script lists $count responses, the tree has $expected" }
-$md = $md.Replace('<!-- TALIA:END -->', "**$count recordings** for Talia in total ($($count - 2) once the reward line is read only once).`n`n<!-- TALIA:END -->")
+$reused = ([regex]::Matches($md, '(?m)^\| `[0-9A-F]{3}_\d+` \*\(reused\)\*')).Count
+if ($reused -ne 5) { throw "expected 5 reused rows (2 reward, 3 re-ask), found $reused" }
+$md = $md.Replace('<!-- TALIA:END -->', "**$count responses** for Talia in total, **$($count - $reused) recordings**: the $reused rows marked *(reused)* share another row's audio.`n`n<!-- TALIA:END -->")
 
 $path = Join-Path $repo 'src\MasterTomes\VOICE-SCRIPT.md'
 $doc = Read-Text $path

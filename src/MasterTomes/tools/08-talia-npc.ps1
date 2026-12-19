@@ -16,7 +16,8 @@
     * out of `IsVoiceActorGenericFemaleNoblewoman01 1485C9`. All 13 lines she says today are
       conditioned on that faction, so she then says only what this plugin gives her
     * into `_TSC_TaliaVendorFaction`, listed FIRST (see THE SHOP)
-    * two packages ahead of her own five, both off except during the quest's stages 45 to 49
+    * three packages ahead of her own five: two for the quest's stages 45 to 49, and the force
+      greet with which she asks for the player's help (see THE FORCE GREET in the code)
     * the script `_TSC_TaliaBusy` ("This person is busy." while her activation is blocked)
   Her own packages, inventory, outfit and face are untouched.
 
@@ -59,7 +60,7 @@ param()
 
 # ---------------------------------------------------------------- text
 $helloNew = @(
-  "Walk blessed, Keeper. Mind the retorts, they're hot."
+  "Walk blessed, Prophet. Mind the retorts, they're hot."
   "If it's potions you want, Torius keeps the ledger. If it's fire, ask me."
 )
 $helloAfter = "Walk blessed. The shelf is full, if you have the coin."
@@ -117,10 +118,12 @@ $npc = Sub $npc '^- Faction: 1485C9:Skyrim\.esm\n  Fluff: 0x000000\n' ''
 $npc = Sub $npc '^Factions:\n' "Factions:`n- Faction: $(Fk $ID.VendorFaction)`n  Fluff: 0x000000`n"
 if ($npc -notmatch '(?m)^- Faction: 0F76C8:Skyrim\.esm$') { throw 'Talia is no longer in SuntempleAlchemyFaction' }
 $npc = Sub $npc '^Voice: 1485C4:Skyrim\.esm$' "Voice: $(Fk $ID.VoiceType)"
-$npc = Sub $npc '^Packages:\n' "Packages:`n- $(Fk $ID.CastPackage)`n- $(Fk $ID.WalkPackage)`n"
+$npc = Sub $npc '^Packages:\n' "Packages:`n- $(Fk $ID.CastPackage)`n- $(Fk $ID.WalkPackage)`n- $(Fk $ID.GreetPackage)`n"
 if (-not $npc.Contains($packagesBefore) -or -not $npc.Contains($itemsBefore)) { throw 'her own packages or inventory changed' }
 if (-not (Test-Path -LiteralPath (Join-Path $repo 'src\MasterTomes\Scripts\compiled\_TSC_TaliaBusy.pex'))) { throw 'compile _TSC_TaliaBusy.psc first' }
 Write-Text (Join-Path $tree 'Npcs\_00E_Suntemple_TaliaFlammentrunk - 0F770C_Skyrim.esm.yaml') $npc
+
+function Write-Global([int]$id, [string]$edid, [int]$value) { Write-Text (Join-Path $tree ('Globals\{0} - {1:X6}_{2}.yaml' -f $edid, $id, $ESP)) "MutagenObjectType: GlobalShort`nFormKey: $(Fk $id)`nEditorID: $edid`nData: $value`n" }
 
 # ---------------------------------------------------------------- packages (copies of SureAI's, as Adrian's are)
 # Stage 46: cast the ritual spell (09) at the marker on her table. First in her list.
@@ -145,6 +148,29 @@ $trv = Sub $trv '^        Link: 13C3FE:Skyrim\.esm$' "        Link: $(Fk $ID.Sta
 if ($trv -match '(?m)^Conditions:') { throw '_00E_DijaamWalkToDesk_Pkg now has conditions of its own' }
 $trv = $trv.TrimEnd("`n") + "`nConditions:`n" + (Cond-Stage (Fk $ID.Quest) 'GreaterThanOrEqualTo' 45) + (Cond-Stage (Fk $ID.Quest) 'LessThan' 50)
 Write-Text (Join-Path $tree ('Packages\_TSC_TaliaWalkToTable - {0:X6}_{1}.yaml' -f $ID.WalkPackage, $ESP)) $trv
+
+# THE FORCE GREET. SureAI's own archetype, the Duneville gate guard: package
+# _00E_Duenenhaim_Guard_Entrance_Forcegreet 03672E (template ForceGreet 03C1C4, no OwnerQuest),
+# conditioned on a Global that the greeting's info sets, with its topic the starting topic of a
+# Blocking branch (GuardDialogue_Guard_Blocking 14CF14). Ours: the topic is the quest's ask (09),
+# the Global is _TSC_TaliaAsked, and the trigger area is 800 around her alchemy table. Without
+# OncePerDay (most of SureAI's force greets have none): the Global is what makes it fire once.
+# It runs only while she is awake in her shop with the player there, the quest has not begun, the
+# player is inducted and back from "All the Dead Souls", and the purge (MQ17) is not running.
+$fg = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Packages' '03672E')
+if ($fg -notmatch '(?m)^PackageTemplate: 03C1C4:Skyrim\.esm$' -or $fg -match '(?m)^OwnerQuest:') { throw '03672E is no longer an ownerless ForceGreet package' }
+$fg = Sub $fg '^FormKey: 03672E:Skyrim\.esm$' "FormKey: $(Fk $ID.GreetPackage)"
+$fg = Sub $fg '^EditorID: _00E_Duenenhaim_Guard_Entrance_Forcegreet$' 'EditorID: _TSC_TaliaForceGreet'
+$fg = Sub $fg '^Version2: \d+\n' ''
+$fg = Sub $fg '^- OncePerDay\n' ''
+$fg = Sub $fg '^      Reference: 14C9EC:Skyrim\.esm$' "      Reference: $(Fk $ID.AskTopic)"
+$fg = Sub $fg '^        Link: 14CF17:Skyrim\.esm\n      Radius: 500$' "        Link: 0F83FE:Skyrim.esm`n      Radius: 800"
+$playerInShop = Cond 'GetInCellConditionData' @('RunOnType: Reference', "Reference: $fkPlayer", "Cell: $fkShopCell") '' 1
+$greetConds = $inducted + $mq11bDone + (Cond-Stage (Fk $ID.Quest) 'LessThan' 10) + (Cond-Global (Fk $ID.AskedGlobal) 0) +
+              (Cond 'GetQuestRunningConditionData' @("Quest: $fkMQ17") '' 0) + (Cond 'GetInCellConditionData' @("Cell: $fkShopCell") '' 1) + $playerInShop + (Cond 'GetSleepingConditionData' @() '' 0)
+$fg = Sub $fg '(?s)^Conditions:\n.*?(?=^PackageTemplate:)' ("Conditions:`n" + $greetConds)
+Write-Text (Join-Path $tree ('Packages\_TSC_TaliaForceGreet - {0:X6}_{1}.yaml' -f $ID.GreetPackage, $ESP)) $fg
+Write-Global $ID.AskedGlobal '_TSC_TaliaAsked' 0
 
 # ---------------------------------------------------------------- vendor faction, chest, hook, stock
 Assert-NotOverridden '0F76C8' 'Skyrim.esm'
@@ -189,7 +215,7 @@ Write-Text (Join-Path $tree ('LeveledItems\_TSC_Talia_ElementalismTomes - {0:X6}
 $masterT = "FormKey: $(Fk $ID.MasterStock)`nEditorID: _TSC_Talia_MasterTomes`nGlobal: $(Fk $ID.MasterGlobal)`nFlags:`n- UseAll`nEntries:`n"
 foreach ($one in $masterTomes) { $masterT += "- Data:`n    Level: 1`n    Reference: $($one.Key)`n    Count: 1`n" }
 Write-Text (Join-Path $tree ('LeveledItems\_TSC_Talia_MasterTomes - {0:X6}_{1}.yaml' -f $ID.MasterStock, $ESP)) $masterT
-function Write-Global([int]$id, [string]$edid, [int]$value) { Write-Text (Join-Path $tree ('Globals\{0} - {1:X6}_{2}.yaml' -f $edid, $id, $ESP)) "MutagenObjectType: GlobalShort`nFormKey: $(Fk $id)`nEditorID: $edid`nData: $value`n" }
+
 Write-Global $ID.MasterGlobal '_TSC_MasterStockChanceNone' 100
 # TEST SWITCH for "All the Dead Souls", like _SFL_DebugOrderMember for the induction: never
 # setstage a main quest the save has not reached (CLAUDE.md). In game: set _TSC_DebugMQ11bDone to 1.
@@ -308,7 +334,7 @@ Write-Info (Write-PlayerTopic $ID.WhoTopic '_TSC_Talia_WhoTopic' $whoPrompt $ID.
 Write-Info (Write-PlayerTopic $ID.TeachTopic '_TSC_Talia_TeachTopic' $teachPrompt $ID.WhoBranch $dlg) $ID.TeachInfo (Info-Text $ID.TeachInfo $teachLines $isTalia)
 Write-Branch $ID.BarterBranch '_TSC_Talia_Barter' $dlg $ID.BarterTopic
 Write-Info (Write-PlayerTopic $ID.BarterTopic '_TSC_Talia_BarterTopic' $barterPrompt $ID.BarterBranch $dlg) $ID.BarterInfo $mine
-# Until "All the Dead Souls" is done; from then on the quest's "Has there been any word...?" (09).
+# Until "All the Dead Souls" is done; from then on she asks for help herself (the force greet, 09).
 Write-Branch $ID.MonasteryBranch '_TSC_Talia_Monastery' $dlg $ID.MonasteryTopic
 Write-Info (Write-PlayerTopic $ID.MonasteryTopic '_TSC_Talia_MonasteryTopic' $monasteryPrompt $ID.MonasteryBranch $dlg) $ID.MonasteryInfo (Info-Text $ID.MonasteryInfo $monasteryLines ($common + $mq11bOpen + (Cond-Stage $tsc 'LessThan' 10)))
 

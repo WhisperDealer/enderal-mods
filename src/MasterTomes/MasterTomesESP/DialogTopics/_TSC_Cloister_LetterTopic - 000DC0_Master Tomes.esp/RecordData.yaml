@@ -1,10 +1,10 @@
 FormKey: 000DC0:Master Tomes.esp
-EditorID: _TSC_Cloister_SisterFoundTopic
+EditorID: _TSC_Cloister_LetterTopic
 Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "I found your sister. She was writing this to you."
+    String: "Maren is dead. The Red Madness broke out during the storm. She wrote you this."
 Branch: 000DBB:Master Tomes.esp
 Quest: 000DB0:Master Tomes.esp
 SubtypeName: CUST

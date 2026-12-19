@@ -1,5 +1,12 @@
 FormKey: 000D73:Master Tomes.esp
 EditorID: _TSC_UnsentLetter
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_Letter
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CloisterQuest
+      Object: 000DB0:Master Tomes.esp
 ObjectBounds:
   First: -8, -5, 0
   Second: 8, 5, 0
@@ -11,7 +18,7 @@ Model:
   Data: 0x020000000000000000000000
 BookText:
   TargetLanguage: English
-  Value: "Talia,\r\n\r\nYou were right about the cold and wrong about everything else. I like it here. Or I did.\r\n\r\nThe sick ones the Order sent us broke loose in the storm. Magister Dal'Ran got four of us down the tower to the docks. We barred the door. He stopped answering me this morning.\r\n\r\nThere are halls under the tower older than anything in your books, with beasts carved on the walls. You would have loved them. Something down there still breathes frost.\r\n\r\nI am cold, and I am writing badly. Do not come north.\r\n\r\nMaren"
+  Value: "Talia,\r\n\r\nYou were right about the cold and wrong about everything else. I like it here. Or I did.\r\n\r\nI never told you what I was working on. The monastery stands on ruins older than anything in your books. Another novice, Adila Dal'Varek, found the way down, and for a year the two of us copied what is carved there. In the deepest chamber there is a wall of writing, with a beast beside every line, its jaws open. Adila believed it was a record of how they made fire and frost. Then she left without a word, and I went on alone.\r\n\r\nI never finished. The wall is broken, and the piece that is missing lies in the old halls under the dock tower, where something still breathes frost. My paper and charcoal are with me. Whoever finds this: finish the copy and take it to my sister in the Sun Temple. She will know what to do with it.\r\n\r\nThe sick ones the Order sent us broke loose in the storm. Magister Dal'Ran got four of us down the tower to the docks. We barred the door. He stopped answering me this morning.\r\n\r\nI am cold, and I am writing badly. Do not come north.\r\n\r\nMaren"
 PickUpSound: 0C7A54:Skyrim.esm
 PutDownSound: 0C7A56:Skyrim.esm
 Keywords:

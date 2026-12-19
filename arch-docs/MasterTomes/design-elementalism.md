@@ -3,23 +3,29 @@
 The **Elementalism** discipline of **Master Tomes** (see [`README.md`](README.md)). Jira epic
 **WD-113**. Same plugin, `Master Tomes.esp` (ESL), FormID block `D60–FFF`.
 
-Written 2026-12-19. The premise and the four story hooks are the user's decision. Everything
-under "Proposed" is a draft that the user has not yet confirmed. Facts marked **[read]** were
-read from the serialized trees this session; **[agent]** were reported by a research agent from
-the same trees and not re-checked by hand. **Nothing here has been built or seen in game.**
+Written 2026-12-19, reworked the same day after the user's first playthrough. Facts marked
+**[read]** were read from the serialized trees; **[agent]** were reported by a research agent
+from the same trees and not re-checked by hand. **State:** the first version (quest about the
+silent monastery, Dal'Ran's note as the turning point) was built and played through once by the
+user. The version described under "As built" (the quest is about finding her sister; force
+greet; the ruins come out of the sister's letter) is built and deployed, and **has not been seen
+in game yet**.
 
 ## Premise
 
 **Talia Flamedrink**, an Apothecarius who works in the Sun Temple's alchemy shop, becomes the
-Elementalism master. The League's monastery in the Frostcliff Mountains has been silent for
-moons. After the player has brought the Black Stone back from Adila (MQ11b), Talia asks them to
-go and find out why. The monastery is the one added by **EAM SE - Enderal Apothecarii
-Monastery** (Nexus Enderal SE mod 34, v1.5.2), which becomes a required master.
+Elementalism master. Her sister Maren is a novice at the League's monastery in the Frostcliff
+Mountains and has not written in three moons. After the player has brought the Black Stone back
+from Adila (MQ11b), Talia walks up to them and asks them to go and find her. The monastery is
+the one added by **EAM SE - Enderal Apothecarii Monastery** (Nexus Enderal SE mod 34, v1.5.2),
+which is a required master.
 
-The monastery stands on ruins older than the Pyreans. In them the player finds a broken wall of
-writing and the tablet that completes it. Talia reads them as an earlier people's record of the
-elements, written by a people who learned them from the dragons of these mountains. From that
-she produces Master-tier Elementalism, and from then on sells it.
+The player finds Maren dead in the dock storage with an unsent letter. She and Adila Dal'Varek
+had been copying an inscription in ruins under the monastery, older than the Pyreans, and she
+asks whoever finds the letter to finish the copy. The player takes a rubbing of the broken wall
+and finds the tablet that completes it. Talia reads them as an earlier people's record of the
+elements, written by a people who watched the dragons of these mountains. From that she
+produces Master-tier Elementalism, and from then on sells it.
 
 ## Decided (user, 2026-12-19)
 
@@ -27,11 +33,11 @@ she produces Master-tier Elementalism, and from then on sells it.
 |---|---|
 | The master is **Talia Flamedrink** | Existing NPC. She is revoiced, and keeps her present lines until the player joins the Order |
 | New dialogue opens **after induction** | Same gate as Adrian: `GetStage MQ06 >= 52` |
-| The quest opens **after MQ11b**, "All the Dead Souls" | She asks the player to investigate the monastery |
+| The quest opens **after MQ11b**, "All the Dead Souls" | She **force-greets** the player in her shop and asks them to find her sister (user, round 3) |
 | **EAM is a hard dependency** | `Master Tomes.esp` masters it. No second plugin |
-| Hooks to use | The word wall as the source; the frost-breathing Lost One as the proof; Adila's trail as the route down; Magister Dal'Ran's existing note as the answer to "why did they go silent" |
-| **Dal'Ran gets no new lines** | The player learns what happened by reading "Dal'Ran's Note" (user, round 2) |
-| **The dead Apothecarius with Talia's face is her sister** | It gives her a personal reason to ask, and a beat at the hand-in (user, round 2) |
+| Hooks to use | The word wall as the source; the frost-breathing Lost One as the proof; Adila's trail as the route down (now through Maren's letter: the two novices worked together) |
+| **Dal'Ran gets no new lines, and his note no part** | Round 2 made "Dal'Ran's Note" the turning point; round 3 dropped it. EAM's book is no longer overridden |
+| **The dead Apothecarius with Talia's face is her sister Maren** | Finding her is the quest. Her letter sends the player to the ruins (user, round 3) |
 | **Reward: one Master tome, chosen by element** | Fire, frost or lightning (user, round 2) |
 | **Her two Hellos keep their text exactly** | Revoiced only (user, round 2) |
 | Hooks not used | The three-element hand-in, restoring the cut Firestorm tome, a new vault |
@@ -126,7 +132,53 @@ Eleven books teach a spell tagged `DestructionMaster100 0C44C2`: Fire Cloak (`_5
 Skin (`_50E_`), Firebolt, Ice Spike and Blazing Spark (`_48E_`), and Fireball, Chain Lightning
 and Frostwind at two ranks each (`_44E_`, `_54E_`).
 
-## Proposed
+## As built
+
+### Quest flow
+
+Title *The Silent Cloister*; EditorID prefix `_TSC_`. Generators `08-talia-npc.ps1`,
+`09-cloister-quest.ps1`, `10-talia-voice-script.ps1`; checks in `verify-tsc.ps1`.
+
+| Stage | What happens |
+|---|---|
+| — | Before induction: her two Hellos, revoiced. After induction: "Who are you?", her shop, and "Tell me about your monastery." (until MQ11b is complete) |
+| — | **Force greet.** Inducted and MQ11b complete: in her shop she walks up and speaks first. "What is it?" leads to "I'll find her." or "I can't promise that now." Afterwards the ordinary topic "You asked for my help." re-opens the same ask |
+| 10 | "I'll find her." Objective: travel to the monastery (marker on EAM's map marker `0415E4`). She gives nothing |
+| 20 | On arrival (within 6000 units of that marker): "Find Talia's sister Maren", marker on the Unsent Letter beside her body in the Dock Storage |
+| 30 | The player **reads or takes the letter**. It goes into the inventory, Maren's paper and charcoal come with it, and two objectives open: copy the inscription in the Ancient Chamber (an activator laid over the wall), and find its missing part beneath the Dock Tower (a tablet on the altar by the Ancient Note, where the Ancient Lost One stands guard). At stage 10 this skips 20 |
+| 40 | Rubbing and tablet held: bring Maren's letter and her work to Talia |
+| 45–48 | Hand-in: she takes the letter, then both pieces, works at her table and casts. A shorter version of Adrian's experiment |
+| 50 | "Did it work?": the player picks fire, frost or lightning and gets that Master tome; her shelf carries all eleven from then on. Quest complete, 300 experience |
+
+**The force greet** is SureAI's own archetype, read off the Duneville gate guard: package
+`_00E_Duenenhaim_Guard_Entrance_Forcegreet 03672E` (template `ForceGreet 03C1C4`, no
+`OwnerQuest`), conditioned on a Global; its topic `14C9EC` is the starting topic, without a
+prompt, of a branch flagged `Blocking` (`14CF14`); the infos carry the same Global and
+`IsInDialogueWithPlayer`, and a fragment sets the Global. Ours is `_TSC_TaliaForceGreet`
+(third in her package list), Global `_TSC_TaliaAsked`, set as her opening line begins. The
+package runs only when all of these hold: MQ06 >= 52 or `_SFL_DebugOrderMember`; MQ11b >= 250
+or `_TSC_DebugMQ11bDone`; quest below stage 10; `_TSC_TaliaAsked` = 0; MQ17 not running; she is
+in `SuntempleAlchemy` (so not in the bath house) and not asleep; the player is in that cell.
+The trigger area is 800 units around her alchemy table.
+
+Rules that keep the quest from breaking:
+
+- **The letter cannot be lost.** Its ref is held by a quest alias flagged `QuestObject`, so it
+  cannot be dropped or sold. The hand-in clears the alias and then takes it.
+- **The wall gives a rubbing from stage 30 on**, with or without the paper. Before that it says
+  there is nothing to copy it with.
+- **The tablet is our own placed item, not loot on the Lost One** (his ref is not persistent).
+  It is disabled until stage 10 and can be taken from then. It counts once the letter is found,
+  so a player who reaches it first is not stuck.
+- **A player who cleared the monastery before the quest**: the wall is still there, the tablet
+  appears at stage 10, and a letter already in the inventory moves the quest from 10 to 30 a few
+  seconds after it starts.
+- **Every step has a net.** The quest script checks the inventory every 5 seconds from stage 10
+  to 39, so the quest moves on even if an event on the letter, the wall or the tablet were lost.
+- **The hand-in** needs both pieces and Talia inside her shop. A player who leaves half way is
+  offered only what is left (the choices are told apart by whether the letter is still held).
+- **Deadline: not built.** MQ14 stage 20 locks travel; the Light Magic quest has no deadline
+  yet either.
 
 ### Lore
 
@@ -139,31 +191,6 @@ The Ancient Lost One is one of them, and still breathes frost.
 Talia does not name the people and does not claim certainty. She may quote "kalpa" as a word she
 cannot translate. No Elder Scrolls term is used: no "Thu'um", "shout", "dragon priest" or
 "draugr". In dialogue the wall is "the wall" or "the inscription".
-
-### Quest flow
-
-Title *The Silent Cloister*; EditorID prefix `_TSC_`.
-
-| Stage | What happens |
-|---|---|
-| — | Before induction: her two Hellos, revoiced. After induction: "Who are you?" and a topic about the League and the monastery |
-| 10 | After MQ11b: she asks the player to go north. She gives paper and charcoal "in case there is anything worth copying". Objective: reach the monastery |
-| 20 | Objective: find out what happened. Completed by reading "Dal'Ran's Note" in the Dock Storage (ref `0BA76E`, base `0BA76D`), through an OnRead script added to that book |
-| 30 | Two objectives: copy the inscription in the Ancient Chamber (an activator laid over the wall), and find its missing part (a tablet on the altar by the Ancient Note, where the Ancient Lost One stands guard) |
-| 40 | Return to Talia. Hand-in |
-| 45–48 | She works through the two pieces at her table, then casts from them. A shorter version of Adrian's experiment |
-| 50 | "Did it work?": the player picks fire, frost or lightning and gets that Master tome; her shelf carries all eleven from then on. Quest complete, 300 experience |
-
-Rules that keep the quest from breaking:
-
-- **The wall and the tablet work at any stage from 10**, so a player who never reads the note
-  is not stuck. Using either one moves the quest to stage 30.
-- **A player who cleared the monastery before the quest** loses nothing: the wall, the tablet
-  and Dal'Ran's note are all still there, and the tablet does not depend on the Lost One being alive.
-- **The tablet is our own placed item, not loot on the Lost One.** His ref is not persistent, so
-  a quest alias could not be relied on to hold him.
-- **Deadline:** MQ14 stage 20 locks travel, as for the Light Magic quest. If the player holds
-  both pieces they can still hand in; otherwise the quest fails.
 
 ### Talia's voice and lines
 
@@ -184,22 +211,24 @@ sells Elementalism tomes by level from the start of the quest line.
 
 ### Her sister
 
-The corpse in the Dock Storage (ref `0A228B`, at -866, -202, 6) is Talia's younger sister, a
-novice of the League. When Talia gives the quest she asks the player to look for her. We place
-an unsent letter to Talia beside the body. At the hand-in, a player who carries the letter can
-give it to her; one who does not can only say they did not find her. The corpse's own record
-(name "Apothecarius") is left as EAM has it.
+The corpse in the Dock Storage `EAMdockshop` (ref `0A228B`, at -866, -202, 6) is Talia's
+younger sister Maren, a novice of the League. Finding her is the quest. Our **Unsent Letter**
+lies on the floor beside her (ref `D77`, persistent, at -895, -178, 0.5). Reading or taking it
+is "finding her": it explains the ruins, hands the player her paper and charcoal, and is what
+Talia is given first at the hand-in. The corpse's own record (name "Apothecarius") is left as
+EAM has it.
 
 ### Records and budget
 
-- Master order: `Skyrim.esm`, `Update.esm`, `Enderal - Forgotten Stories.esm`, `EAM SE -
-  Enderal Apothecarii Monastery.esp`.
+- Masters in the built plugin: `Skyrim.esm`, `Enderal - Forgotten Stories.esm`, `EAM SE -
+  Enderal Apothecarii Monastery.esp` (`Update.esm` is not declared; nothing references it).
 - New placed refs: the wall activator, the tablet, the sister's letter. Each sits in an
-  override of an EAM cell that carries only the cell header and our ref. The stage 10 marker
-  targets the main gate (EAM ref `032677`, Vyn cell -22, 36) or one of EAM's map markers.
-- Overrides of Enderal records: Talia's NPC record only. Override of an EAM record: the book
-  "Dal'Ran's Note" `0BA76D`, to add the OnRead script.
-- Estimated new FormIDs: under 100 of the 672 in `D60–FFF`.
+  override of an EAM cell that carries only the cell header and our ref. In `SuntempleAlchemy`:
+  her merchant chest and the two markers of the scene.
+- Overrides of Enderal records: Talia's NPC record and the header of `SuntempleAlchemy`.
+  **No EAM record other than the three cell headers is overridden.**
+- FormIDs: `D60`–`DD3` in use, of which `D6D`, `DBE`, `DBF`, `DC2`, `DC3` are burned (records
+  of the first version). The table is in `src/MasterTomes/tools/tsc-common.ps1`.
 
 ## To verify before building
 
@@ -211,10 +240,10 @@ give it to her; one who does not can only say they did not find her. The corpse'
 - An actor in two Vendor factions: which chest opens. Talia may have to leave `0F76C8`, which
   also owns the shop.
 
-## Script (draft, 2026-12-19)
+## Script (as built, 2026-12-19)
 
-Talia's lines. "P:" is the player's prompt. The sister's name, **Maren**, is a placeholder to
-check against existing NPC names. All of it is a draft for the user to change.
+Talia's lines. "P:" is the player's prompt. The text is the user's; the generators hold it
+verbatim and `src/MasterTomes/VOICE-SCRIPT.md` is generated from the built records.
 
 ### Before induction (MQ06 below stage 52)
 
@@ -231,7 +260,7 @@ eight grunts.
 
 Hellos:
 
-- "Walk blessed, Keeper. Mind the retorts, they're hot."
+- "Walk blessed, Prophet. Mind the retorts, they're hot."
 - "If it's potions you want, Torius keeps the ledger. If it's fire, ask me."
 
 Idles:
@@ -258,23 +287,26 @@ P: "Tell me about your monastery." (until MQ11b is complete)
 - "It stands at the northern end of the Frostcliff Mountains. A hard place, and a quiet one. My sister Maren is a novice there."
 - "The road has been snowed in for moons, and the Myrad has stopped flying. Nobody here will admit that it worries them."
 
-### The quest (MQ11b complete)
+### The ask (inducted, MQ11b complete, quest not begun)
 
-P: "Has there been any word from the monastery?"
+She walks up to the player in her shop and speaks first (once):
 
-- "None. The traders say the north road is open again, and still nothing comes down it."
-- "You have just come back from those mountains. You know how to stay alive up there."
+- "Prophet. A moment, please. I need your help, and I do not ask that lightly."
 
-P: "What do you want me to do?"
+P: "What is it?" (after a decline or a walk-away, as an ordinary topic: "You asked for my help.")
 
-- "Go to the monastery. Find out why they are silent."
-- "And if you meet a novice with my face and worse manners, tell Maren she owes me a letter."
-- "One more thing. The cloister is built on something older. Older than the Pyreans, the Abbot once wrote to me."
-- "The Magisters never let me copy what is carved down there. Take this paper and charcoal. If you find writing, bring me a rubbing of it."
+- "My sister Maren is a novice at our monastery, in the north of the Frostcliff Mountains. I have not had a letter from her in three moons."
+- "The road was snowed in, so I told myself that was the reason. Now the traders say it is open again, and still nothing comes down it."
+- "Will you go there and find her for me?"
 
-P: "I'll go." (she gives the paper and charcoal; stage 10)
+P: "I'll find her." (stage 10; she gives nothing)
 
-- "Then walk blessed. And dress warmly."
+- "Thank you. She has my face and worse manners. You will know her."
+- "Walk blessed. And dress warmly."
+
+P: "I can't promise that now."
+
+- "Then I will ask again."
 
 Hello while the player is away (stages 10 to 39):
 
@@ -284,29 +316,20 @@ Hello while the player is away (stages 10 to 39):
 
 P: "I've been to the monastery."
 
-- "And? Tell me plainly."
+- "You are back. And you are not smiling. Tell me plainly."
 
-P: "The Red Madness took them during the storm. Almost everyone is dead."
-
-- "Almost everyone."
-- "The Order asked us to take the sick in, and the Abbot never could refuse the Order."
-
-P: "I found your sister. She was writing this to you." (only with the letter; she takes it)
+P: "Maren is dead. The Red Madness broke out during the storm. She wrote you this." (she takes the letter)
 
 - "Give it here."
 - "She was always the one who ran towards things. I told her the north would cure her of it."
 - "Thank you for bringing it. I would rather know."
 
-P: "I didn't find your sister." (only without the letter)
-
-- "Then I will keep writing to her."
-
-P: "I made the rubbing. And this tablet was lying with the dead." (she takes both; stage 45)
+P: "She asked for her work to be finished. This is the inscription, and the piece that was missing." (she takes both; stage 45)
 
 - "Let me see."
-- "These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open."
+- "She was right. These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open."
 - "Legend says that dragons linger in the Frostcliff Mountains. These people did not think it a legend. They watched one breathe, and wrote down what the air did."
-- "An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table."
+- "An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table. Maren would not forgive me if I left it unread."
 
 She speaks first after the cast (stage 48):
 
@@ -333,20 +356,36 @@ Hello after the quest:
 >
 > You were right about the cold and wrong about everything else. I like it here. Or I did.
 >
+> I never told you what I was working on. The monastery stands on ruins older than anything in
+> your books. Another novice, Adila Dal'Varek, found the way down, and for a year the two of us
+> copied what is carved there. In the deepest chamber there is a wall of writing, with a beast
+> beside every line, its jaws open. Adila believed it was a record of how they made fire and
+> frost. Then she left without a word, and I went on alone.
+>
+> I never finished. The wall is broken, and the piece that is missing lies in the old halls
+> under the dock tower, where something still breathes frost. My paper and charcoal are with me.
+> Whoever finds this: finish the copy and take it to my sister in the Sun Temple. She will know
+> what to do with it.
+>
 > The sick ones the Order sent us broke loose in the storm. Magister Dal'Ran got four of us down
 > the tower to the docks. We barred the door. He stopped answering me this morning.
->
-> There are halls under the tower older than anything in your books, with beasts carved on the
-> walls. You would have loved them. Something down there still breathes frost.
 >
 > I am cold, and I am writing badly. Do not come north.
 >
 > Maren
 
+**Items:** "Maren's Paper and Charcoal", "Rubbing of an Ancient Inscription", "Inscribed
+Tablet"; the wall reads "Ancient Inscription" / "Take a rubbing".
+
+**Objectives:** 10 "Travel to the monastery of the Apothecarii in the Frostcliff Mountains";
+20 "Find Talia's sister Maren"; 30 "Copy the inscription in the Ancient Chamber"; 31 "Find the
+missing part of the inscription beneath the Dock Tower"; 40 "Bring Maren's letter and her work
+to Talia Flamedrink"; 48 "Speak to Talia Flamedrink".
+
 **Journal:**
 
-- 10: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no word from her League's monastery in the Frostcliff Mountains for moons. She asked me to travel there and find out why. Her sister Maren is a novice there. She also gave me paper and charcoal, in case I find old writing beneath the cloister."
-- 20: "The monastery is dead. I should find out what happened here."
-- 30: "A note by a Magister Dal'Ran explains the silence: the Red Madness broke out during the snowstorm. Talia asked for a copy of any writing in the older halls beneath the monastery."
-- 40: "I have a rubbing of the ancient inscription and the tablet that completes it. I should bring both to Talia in the Sun Temple."
+- 10: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
+- 20: "The monastery is dead. I should look for Maren."
+- 30: "I found Maren dead in the dock storage, with a letter to her sister. She and Adila Dal'Varek had been copying an inscription in ruins beneath the monastery, older than anything known. Maren asked that her work be finished: the inscription is in the deepest chamber, and its missing piece lies in the old halls under the dock tower."
+- 40: "I have a rubbing of the inscription and the tablet that completes it. I should bring them and Maren's letter to Talia in the Sun Temple."
 - 50: "Talia read the inscription as an older people's record of how a dragon makes fire, frost and storm. She gave me a Master tome and now sells the others."

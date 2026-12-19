@@ -3,7 +3,8 @@ Flags: {}
 PreviousDialog: Null
 FavorLevel: None
 LinkTo:
-- 000DBE:Master Tomes.esp
+- 000DC0:Master Tomes.esp
+- 000DC4:Master Tomes.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -15,7 +16,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "And? Tell me plainly."
+      String: "You are back. And you are not smiling. Tell me plainly."
   ScriptNotes: ''
   Edits: ''
 Conditions:

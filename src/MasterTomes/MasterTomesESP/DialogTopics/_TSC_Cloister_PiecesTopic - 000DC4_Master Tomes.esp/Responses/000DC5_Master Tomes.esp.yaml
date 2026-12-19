@@ -43,7 +43,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open."
+      String: "She was right. These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -69,7 +69,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table."
+      String: "An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table. Maren would not forgive me if I left it unread."
   ScriptNotes: ''
   Edits: ''
 Conditions:
@@ -85,9 +85,10 @@ Conditions:
   ComparisonValue: 40
 - MutagenObjectType: ConditionFloat
   Data:
-    MutagenObjectType: GetGlobalValueConditionData
-    Global: 000D6D:Master Tomes.esp
-  ComparisonValue: 1
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 000D73:Master Tomes.esp
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo
   Data:

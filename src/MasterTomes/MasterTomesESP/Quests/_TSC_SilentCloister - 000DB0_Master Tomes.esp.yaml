@@ -9,8 +9,18 @@ VirtualMachineAdapter:
       Name: CastTarget
       Object: 000D6B:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
+      Name: Letter
+      Object: 000D73:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LetterAlias
+      Object: 000DB0:Master Tomes.esp
+      Alias: 4
+    - MutagenObjectType: ScriptObjectProperty
       Name: MonasteryMarker
       Object: 0415E4:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Paper
+      Object: 000D70:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: Rubbing
       Object: 000D71:Master Tomes.esp
@@ -77,7 +87,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no word from her League's monastery in the Frostcliff Mountains for moons. She asked me to travel there and find out why. Her sister Maren is a novice there. She also gave me paper and charcoal, in case I find old writing beneath the cloister."
+        String: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
 - Index: 20
   LogEntries:
   - Flags: []
@@ -85,7 +95,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "The monastery is dead. I should find out what happened here."
+        String: "The monastery is dead. I should look for Maren."
 - Index: 30
   LogEntries:
   - Flags: []
@@ -93,7 +103,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "A note by a Magister Dal'Ran explains the silence: the Red Madness broke out during the snowstorm. Talia asked for a copy of any writing in the older halls beneath the monastery."
+        String: "I found Maren dead in the dock storage, with a letter to her sister. She and Adila Dal'Varek had been copying an inscription in ruins beneath the monastery, older than anything known. Maren asked that her work be finished: the inscription is in the deepest chamber, and its missing piece lies in the old halls under the dock tower."
 - Index: 40
   LogEntries:
   - Flags: []
@@ -101,7 +111,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have a rubbing of the ancient inscription and the tablet that completes it. I should bring both to Talia in the Sun Temple."
+        String: "I have a rubbing of the inscription and the tablet that completes it. I should bring them and Maren's letter to Talia in the Sun Temple."
 - Index: 45
   LogEntries:
   - Flags: []
@@ -134,14 +144,16 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Find out what happened at the monastery"
+      String: "Find Talia's sister Maren"
+  Targets:
+  - AliasID: 4
 - Index: 30
   Flags: []
   DisplayText:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Take a rubbing of the inscription in the Ancient Chamber"
+      String: "Copy the inscription in the Ancient Chamber"
   Targets:
   - AliasID: 2
 - Index: 31
@@ -150,7 +162,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Find the missing part of the inscription"
+      String: "Find the missing part of the inscription beneath the Dock Tower"
   Targets:
   - AliasID: 3
 - Index: 40
@@ -159,7 +171,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Bring the rubbing and the tablet to Talia Flamedrink"
+      String: "Bring Maren's letter and her work to Talia Flamedrink"
   Targets:
   - AliasID: 1
 - Index: 48
@@ -171,7 +183,7 @@ Objectives:
       String: "Speak to Talia Flamedrink"
   Targets:
   - AliasID: 1
-NextAliasID: 4
+NextAliasID: 5
 Aliases:
 - Name: Monastery
   Flags:
@@ -195,4 +207,10 @@ Aliases:
   Flags:
   - AllowDisabled
   ForcedReference: 000D76:Master Tomes.esp
+  VoiceTypes: Null
+- ID: 4
+  Name: Letter
+  Flags:
+  - QuestObject
+  ForcedReference: 000D77:Master Tomes.esp
   VoiceTypes: Null

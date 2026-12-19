@@ -4,7 +4,7 @@ Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "I'll go."
+    String: "I'll find her."
 Branch: 000DB1:Master Tomes.esp
 Quest: 000DB0:Master Tomes.esp
 SubtypeName: CUST

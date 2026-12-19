@@ -40,8 +40,9 @@ $ID = [ordered]@{
   StandMarker    = 0xD6A   # REFR where she stands to cast, in SuntempleAlchemy
   CastTarget     = 0xD6B   # REFR what she casts at, on her alchemy table
   DebugMQ11b     = 0xD6C   # GLOB _TSC_DebugMQ11bDone (test switch)
-  SisterBeat     = 0xD6D   # GLOB _TSC_SisterBeatDone
-  # D6E, D6F free
+  # D6D burned: GLOB _TSC_SisterBeatDone, retired with the first hand-in (2026-12-19)
+  AskedGlobal    = 0xD6E   # GLOB _TSC_TaliaAsked: 1 once her force greet has been heard
+  GreetPackage   = 0xD6F   # PACK _TSC_TaliaForceGreet
   # --- D70-D7F: quest items and what is placed in the monastery (09)
   Paper          = 0xD70   # MISC _TSC_PaperAndCharcoal
   Rubbing        = 0xD71   # MISC _TSC_InscriptionRubbing
@@ -74,20 +75,24 @@ $ID = [ordered]@{
   # DA6-DAF free
   # --- DB0-DCF: the quest (09)
   Quest          = 0xDB0   # QUST _TSC_SilentCloister
-  AskBranch      = 0xDB1; AskTopic = 0xDB2; AskInfo = 0xDB3
-  WantTopic      = 0xDB4; WantInfo = 0xDB5
-  AcceptTopic    = 0xDB6; AcceptInfo = 0xDB7
+  AskBranch      = 0xDB1; AskTopic = 0xDB2; AskInfo = 0xDB3      # the force greet (a Blocking branch) and her opening line
+  WantTopic      = 0xDB4; WantInfo = 0xDB5                       # "What is it?"
+  AcceptTopic    = 0xDB6; AcceptInfo = 0xDB7                     # "I'll find her."
   QuestHello     = 0xDB8; HelloAway = 0xDB9; HelloDone = 0xDBA
   HandInBranch   = 0xDBB; HandInTopic = 0xDBC; HandInInfo = 0xDBD
-  MadnessTopic   = 0xDBE; MadnessInfo = 0xDBF
-  SisterYesTopic = 0xDC0; SisterYesInfo = 0xDC1
-  SisterNoTopic  = 0xDC2; SisterNoInfo = 0xDC3
+  # DBE, DBF burned: "The Red Madness took them..." (topic, info), retired 2026-12-19
+  SisterYesTopic = 0xDC0; SisterYesInfo = 0xDC1                  # "Maren is dead. ... She wrote you this."
+  # DC2, DC3 burned: "I didn't find your sister." (topic, info), retired 2026-12-19
   PiecesTopic    = 0xDC4; PiecesInfo = 0xDC5
   ResultBranch   = 0xDC6; ResultTopic = 0xDC7; ResultInfo = 0xDC8
   FireTopic      = 0xDC9; FireInfo = 0xDCA
   FrostTopic     = 0xDCB; FrostInfo = 0xDCC
   ShockTopic     = 0xDCD; ShockInfo = 0xDCE
+  DeclineTopic   = 0xDCF; DeclineInfo = 0xDD0                    # "I can't promise that now."
+  ReaskBranch    = 0xDD1; ReaskTopic = 0xDD2; ReaskInfo = 0xDD3  # "You asked for my help."
 }
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3)
+foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {
   if ($ID[$k] -lt 0xD60 -or $ID[$k] -gt 0xFFF) { throw "$k is outside D60-FFF" }
@@ -101,6 +106,7 @@ $fkTaliaRef   = '0F83F2:Skyrim.esm'
 $fkShopCell   = '0BCB8D:Skyrim.esm'     # SuntempleAlchemy
 $fkMQ06       = '02EBA4:Skyrim.esm'     # stage 52 = inducted into the Holy Order
 $fkMQ11b      = '02EBAB:Skyrim.esm'     # "All the Dead Souls"; stage 250 completes it
+$fkMQ17       = '07FA93:Skyrim.esm'     # the purge of the temple; she is dumped at its stage 95
 $fkOrderDebug = '000A0D:Master Tomes.esp'   # _SFL_DebugOrderMember, Light Magic's test switch, reused
 $fkPlayer     = '000014:Skyrim.esm'
 
@@ -199,14 +205,23 @@ function Topic-Dir([int]$id, [string]$edid) { Join-Path $tree ('DialogTopics\{0}
 function Write-Info([string]$dir, [int]$id, [string]$text) { Write-Text (Join-Path $dir ('Responses\{0:X6}_{1}.yaml' -f $id, $ESP)) $text }
 # A player line: a topic in a branch. Top-level topics are their branch's StartingTopic; a choice
 # is a further topic in the same branch that an info's LinkTo names.
+# An empty $prompt writes no Name: the starting topic of a force greet, where the NPC speaks first
+# (SureAI's GuardDialogue_Guard_BlockingTopic 14C9EC has none either).
 function Write-PlayerTopic([int]$id, [string]$edid, [string]$prompt, [int]$branch, [int]$quest) {
   $dir = Topic-Dir $id $edid
   if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
-  Write-Text (Join-Path $dir 'RecordData.yaml') ("FormKey: $(Fk $id)`nEditorID: $edid`nName:`n$(English $prompt '  ')Branch: $(Fk $branch)`nQuest: $(Fk $quest)`nSubtypeName: CUST`n")
+  $nameBlock = ''; if ($prompt) { $nameBlock = "Name:`n$(English $prompt '  ')" }
+  Write-Text (Join-Path $dir 'RecordData.yaml') ("FormKey: $(Fk $id)`nEditorID: $edid`n${nameBlock}Branch: $(Fk $branch)`nQuest: $(Fk $quest)`nSubtypeName: CUST`n")
   $dir
 }
-function Write-Branch([int]$id, [string]$edid, [int]$quest, [int]$topic) {
-  Write-Text (Join-Path $tree ('DialogBranches\{0} - {1:X6}_{2}.yaml' -f $edid, $id, $ESP)) "FormKey: $(Fk $id)`nEditorID: $edid`nQuest: $(Fk $quest)`nCategory: Player`nFlags:`n- TopLevel`nStartingTopic: $(Fk $topic)`n"
+# $flag: TopLevel for a topic the player can pick; Blocking for a force greet, as SureAI's
+# GuardDialogue_Guard_Blocking 14CF14 is.
+function Write-Branch([int]$id, [string]$edid, [int]$quest, [int]$topic, [string]$flag = 'TopLevel') {
+  Write-Text (Join-Path $tree ('DialogBranches\{0} - {1:X6}_{2}.yaml' -f $edid, $id, $ESP)) "FormKey: $(Fk $id)`nEditorID: $edid`nQuest: $(Fk $quest)`nCategory: Player`nFlags:`n- $flag`nStartingTopic: $(Fk $topic)`n"
+}
+# Remove what an earlier version of the generators wrote and this one no longer does.
+function Remove-Stale([string]$group, [string]$pattern) {
+  foreach ($e in @(Get-ChildItem -LiteralPath (Join-Path $tree $group) -Filter $pattern -ErrorAction SilentlyContinue)) { Remove-Item -LiteralPath $e.FullName -Recurse -Force }
 }
 # A line the NPC says unprompted: no branch, no prompt. ONE topic per subtype per quest; a second
 # Hello topic on a quest crashed the game at load (2026-12-04), so more lines are more infos.

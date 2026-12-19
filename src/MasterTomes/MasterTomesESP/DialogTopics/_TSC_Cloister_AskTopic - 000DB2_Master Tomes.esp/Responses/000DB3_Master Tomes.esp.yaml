@@ -1,4 +1,18 @@
 FormKey: 000DB3:Master Tomes.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_TIF_CloisterAsked
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Asked
+      Object: 000D6E:Master Tomes.esp
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _TSC_TIF_CloisterAsked
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: _TSC_TIF_CloisterAsked
+      FragmentName: Fragment_0
 Flags: {}
 PreviousDialog: Null
 FavorLevel: None
@@ -15,20 +29,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "None. The traders say the north road is open again, and still nothing comes down it."
-  ScriptNotes: ''
-  Edits: ''
-- EmotionValue: 50
-  ResponseNumber: 2
-  Unknown2: 0x000000
-  Flags:
-  - UseEmotionAnimation
-  Unknown3: 0x000000
-  Text:
-    TargetLanguage: English
-    Values:
-    - Language: English
-      String: "You have just come back from those mountains. You know how to stay alive up there."
+      String: "Prophet. A moment, please. I need your help, and I do not ask that lightly."
   ScriptNotes: ''
   Edits: ''
 Conditions:
@@ -69,3 +70,15 @@ Conditions:
     MutagenObjectType: GetStageConditionData
     Quest: 000DB0:Master Tomes.esp
   ComparisonValue: 10
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000D6E:Master Tomes.esp
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetQuestRunningConditionData
+    Quest: 07FA93:Skyrim.esm
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsInDialogueWithPlayerConditionData
+  ComparisonValue: 1

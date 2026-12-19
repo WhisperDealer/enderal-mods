@@ -2,10 +2,6 @@ FormKey: 000DB7:Master Tomes.esp
 VirtualMachineAdapter:
   Scripts:
   - Name: _TSC_TIF_CloisterAccept
-    Properties:
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Paper
-      Object: 000D70:Master Tomes.esp
   ScriptFragments:
     MutagenObjectType: ScriptFragments
     FileName: _TSC_TIF_CloisterAccept
@@ -27,7 +23,20 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Then walk blessed. And dress warmly."
+      String: "Thank you. She has my face and worse manners. You will know her."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Walk blessed. And dress warmly."
   ScriptNotes: ''
   Edits: ''
 Conditions:

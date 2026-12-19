@@ -1,5 +1,5 @@
 Scriptname _TSC_CloisterQuest Extends Quest
-{The Silent Cloister: what the quest does outside its dialogue. Arrival at the monastery, Dal'Ran's note, the two pieces of the inscription, and Talia's work at her table (stages 45 to 48).}
+{The Silent Cloister: what the quest does outside its dialogue. Arrival at the monastery, Maren's letter, the two pieces of the inscription, and Talia's work at her table (stages 45 to 48).}
 
 Actor Property TaliaRef Auto
 ObjectReference Property MonasteryMarker Auto
@@ -9,6 +9,12 @@ ObjectReference Property TabletRef Auto
 {The tablet on the altar in the Dock Tower. Disabled until the quest starts.}
 MiscObject Property Rubbing Auto
 MiscObject Property Tablet Auto
+Book Property Letter Auto
+{Maren's unsent letter. Reading or taking it is "finding her" (stage 30).}
+ReferenceAlias Property LetterAlias Auto
+{Holds the letter's ref as a quest object, so the player cannot drop or sell it before the hand-in.}
+MiscObject Property Paper Auto
+{Maren's paper and charcoal, given with the letter.}
 ObjectReference Property StandMarker Auto
 {Where she stands to cast, behind her alchemy table. Her travel package (stages 45 to 49) goes here.}
 ObjectReference Property CastTarget Auto
@@ -16,7 +22,7 @@ ObjectReference Property CastTarget Auto
 
 Float Property ArrivalDistance = 6000.0 Auto
 
-Bool noteRead = False
+Bool letterBusy = False
 Bool running = False
 
 ; ---------------------------------------------------------------- stages 10 to 39
@@ -28,21 +34,51 @@ Function Started()
 	RegisterForSingleUpdate(5.0)
 EndFunction
 
-Function NoteRead()
-	; Called by Dal'Ran's Note whenever it is read. Before the quest it is only remembered.
-	noteRead = True
+Function LetterFound()
+	; Called by the letter when it is read or taken, and from the update below when the player
+	; holds it. Acts only at stages 10 to 29: before the quest the letter is just a letter, and
+	; the update picks it up from the inventory once the quest has begun.
 	Int stage = GetStage()
-	Debug.Trace("[SilentCloister] Dal'Ran's Note read at stage " + stage)
-	If stage >= 10 && stage < 30
-		SetStage(30)
+	If letterBusy || stage < 10 || stage >= 30
+		Return
+	EndIf
+	letterBusy = True
+	; Wait does not tick while a menu is open, so this returns once the book is closed.
+	Utility.Wait(0.1)
+	Actor player = Game.GetPlayer()
+	If player.GetItemCount(Letter) == 0
+		; Read where it lay and not taken: it goes into the inventory all the same.
+		ObjectReference letterRef = LetterAlias.GetReference()
+		If letterRef
+			player.AddItem(letterRef, 1, True)
+		Else
+			player.AddItem(Letter, 1, True)
+		EndIf
+	EndIf
+	Debug.Trace("[SilentCloister] Maren's letter found at stage " + stage + "; giving the paper and charcoal")
+	player.AddItem(Paper, 1)
+	SetStage(30)
+	letterBusy = False
+	PieceFound()
+EndFunction
+
+Function GiveLetter(Actor akTo)
+	; The hand-in. The alias is cleared first: a quest object cannot be relied on to leave the
+	; player's inventory while its alias holds it.
+	Actor player = Game.GetPlayer()
+	LetterAlias.Clear()
+	Int held = player.GetItemCount(Letter)
+	Debug.Trace("[SilentCloister] handing over " + held + " letter(s)")
+	If held > 0
+		player.RemoveItem(Letter, held, False, akTo)
 	EndIf
 EndFunction
 
 Function PieceFound()
-	; Called by the inscription and by the tablet, and from the update below. Never moves the
-	; quest backwards: it acts only between stages 10 and 39.
+	; Called by the inscription and by the tablet, and from the update below. The pieces only
+	; count once the letter has been found (stage 30), and never move the quest backwards.
 	Int stage = GetStage()
-	If stage < 10 || stage >= 40
+	If stage < 30 || stage >= 40
 		Return
 	EndIf
 	Actor player = Game.GetPlayer()
@@ -50,10 +86,6 @@ Function PieceFound()
 	Bool hasTablet = player.GetItemCount(Tablet) > 0
 	If !hasRubbing && !hasTablet
 		Return
-	EndIf
-	If stage < 30
-		Debug.Trace("[SilentCloister] first piece at stage " + stage + ": rubbing " + hasRubbing + ", tablet " + hasTablet)
-		SetStage(30)
 	EndIf
 	; Guarded, because the update below calls this every few seconds.
 	If hasRubbing && !IsObjectiveCompleted(30)
@@ -72,12 +104,8 @@ Function Arrived()
 	If GetStage() != 10
 		Return
 	EndIf
-	Debug.Trace("[SilentCloister] the player has reached the monastery; note already read: " + noteRead)
-	If noteRead
-		SetStage(30)
-	Else
-		SetStage(20)
-	EndIf
+	Debug.Trace("[SilentCloister] the player has reached the monastery")
+	SetStage(20)
 EndFunction
 
 Event OnUpdate()
@@ -91,8 +119,11 @@ Event OnUpdate()
 				Arrived()
 			EndIf
 		EndIf
-		; The events on the wall and the tablet call PieceFound themselves. This is the net under
-		; them: whatever happens to those events, holding the pieces moves the quest on.
+		; The letter, the wall and the tablet report themselves. This is the net under their
+		; events: whatever happens to those, holding the things moves the quest on.
+		If GetStage() < 30 && player.GetItemCount(Letter) > 0
+			LetterFound()
+		EndIf
 		PieceFound()
 		If GetStage() < 40
 			RegisterForSingleUpdate(5.0)

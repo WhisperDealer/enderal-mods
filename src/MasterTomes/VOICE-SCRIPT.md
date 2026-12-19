@@ -149,8 +149,7 @@ The new recording replaces it, so it need not match it; she should sound educate
 **Delivery:** all lines are neutral unless a direction says otherwise. Record each response as a
 separate file named by its **Line ID** (e.g. `DB5_2.wav`), 44.1 kHz mono WAV, with ~0.2 s of silence at each end.
 
-**Pronunciation to agree first:** *Apothecarius*, *Maren*, *Myrad*, *Pyreans*, *Frostcliff*, *Dal'Ran* (she never
-says it; it is in the letter), *Torius*.
+**Pronunciation to agree first:** *Apothecarius*, *Maren*, *Myrad*, *Frostcliff*, *Torius*.
 
 **Where the game looks for the files.** Talia has a voice type of her own, `_TSC_VT_Talia`. Each
 finished line goes, as a `.fuz` (or `.wav` + `.lip`), into
@@ -182,12 +181,12 @@ one who has, and the last for one who has finished her quest:
 |---|---|---|---|
 | `D82_1` |  | An Outlander... What are you doing in this part of the city? Shouldn't you be... I don't know somewhere else? | `_TSC_Talia__TSC_Talia_Hell_00000D82_1.fuz` |
 | `D83_1` |  | Keep walking. | `_TSC_Talia__TSC_Talia_Hell_00000D83_1.fuz` |
-| `D84_1` |  | Walk blessed, Keeper. Mind the retorts, they're hot. | `_TSC_Talia__TSC_Talia_Hell_00000D84_1.fuz` |
+| `D84_1` |  | Walk blessed, Prophet. Mind the retorts, they're hot. | `_TSC_Talia__TSC_Talia_Hell_00000D84_1.fuz` |
 | `D85_1` |  | If it's potions you want, Torius keeps the ledger. If it's fire, ask me. | `_TSC_Talia__TSC_Talia_Hell_00000D85_1.fuz` |
 | `D86_1` |  | Walk blessed. The shelf is full, if you have the coin. | `_TSC_Talia__TSC_Talia_Hell_00000D86_1.fuz` |
 
 Direction: `D82_1` is cool and puzzled, looking the Outlander up and down. `D83_1` is a curt dismissal.
-`D84_1` and `D85_1` are busy but civil, to a fellow Keeper. `D86_1` is warm: the player is a friend now.
+`D84_1` and `D85_1` are busy but civil, to the Prophet. `D86_1` is warm: the player is a friend now.
 
 Crime and combat:
 
@@ -236,20 +235,27 @@ Direction: `D9D` is dry, with a healer's humour. `D9F` is matter-of-fact, a poin
 
 ## 4. The quest offer
 
-Available once the player has returned from the mountains with the Black Stone.
+Once the player has returned from the mountains with the Black Stone, Talia walks up to them in
+her shop and speaks first (`DB3_1`). A player who walked away or said no can raise it again
+with *You asked for my help.*, which gets the same three lines as *What is it?*.
 
 | Line ID | Player says | Talia | Voice file |
 |---|---|---|---|
-| `DB3_1` | *Has there been any word from the monastery?* | None. The traders say the north road is open again, and still nothing comes down it. | `_TSC_Silen__TSC_Cloister_A_00000DB3_1.fuz` |
-| `DB3_2` |  | You have just come back from those mountains. You know how to stay alive up there. | `_TSC_Silen__TSC_Cloister_A_00000DB3_2.fuz` |
-| `DB5_1` | *What do you want me to do?* | Go to the monastery. Find out why they are silent. | `_TSC_Silen__TSC_Cloister_W_00000DB5_1.fuz` |
-| `DB5_2` |  | And if you meet a novice with my face and worse manners, tell Maren she owes me a letter. | `_TSC_Silen__TSC_Cloister_W_00000DB5_2.fuz` |
-| `DB5_3` |  | One more thing. The cloister is built on something older. Older than the Pyreans, the Abbot once wrote to me. | `_TSC_Silen__TSC_Cloister_W_00000DB5_3.fuz` |
-| `DB5_4` |  | The Magisters never let me copy what is carved down there. Take this paper and charcoal. If you find writing, bring me a rubbing of it. | `_TSC_Silen__TSC_Cloister_W_00000DB5_4.fuz` |
-| `DB7_1` | *I'll go.* | Then walk blessed. And dress warmly. | `_TSC_Silen__TSC_Cloister_A_00000DB7_1.fuz` |
+| `DB3_1` |  | Prophet. A moment, please. I need your help, and I do not ask that lightly. | `_TSC_Silen__TSC_Cloister_A_00000DB3_1.fuz` |
+| `DB5_1` | *What is it?* | My sister Maren is a novice at our monastery, in the north of the Frostcliff Mountains. I have not had a letter from her in three moons. | `_TSC_Silen__TSC_Cloister_W_00000DB5_1.fuz` |
+| `DB5_2` |  | The road was snowed in, so I told myself that was the reason. Now the traders say it is open again, and still nothing comes down it. | `_TSC_Silen__TSC_Cloister_W_00000DB5_2.fuz` |
+| `DB5_3` |  | Will you go there and find her for me? | `_TSC_Silen__TSC_Cloister_W_00000DB5_3.fuz` |
+| `DD3_1` *(reused)* | *You asked for my help.* | My sister Maren is a novice at our monastery, in the north of the Frostcliff Mountains. I have not had a letter from her in three moons. | `_TSC_Silen__TSC_Cloister_R_00000DD3_1.fuz` |
+| `DD3_2` *(reused)* |  | The road was snowed in, so I told myself that was the reason. Now the traders say it is open again, and still nothing comes down it. | `_TSC_Silen__TSC_Cloister_R_00000DD3_2.fuz` |
+| `DD3_3` *(reused)* |  | Will you go there and find her for me? | `_TSC_Silen__TSC_Cloister_R_00000DD3_3.fuz` |
+| `DB7_1` | *I'll find her.* | Thank you. She has my face and worse manners. You will know her. | `_TSC_Silen__TSC_Cloister_A_00000DB7_1.fuz` |
+| `DB7_2` |  | Walk blessed. And dress warmly. | `_TSC_Silen__TSC_Cloister_A_00000DB7_2.fuz` |
+| `DD0_1` | *I can't promise that now.* | Then I will ask again. | `_TSC_Silen__TSC_Cloister_D_00000DD0_1.fuz` |
 
-Direction: `DB3` is flat worry kept under control. `DB5_1` is a plain request; `_2` is the nearest
-she comes to tenderness, hidden in a joke; `_3` and `_4` are the scholar taking over. `DB7_1` is relief.
+Direction: `DB3_1` costs her something: she is not used to asking. In `DB5` the worry is kept under
+control in `_1`, she admits she has been fooling herself in `_2`, and `_3` is a plain request.
+`DB7_1` is relief, with dry affection for her sister; `_2` is brisk again. `DD0_1` is level, without reproach.
+**Record `DB5` once**; the same audio is used for `DD3`, saved under both sets of file names.
 
 ## 5. While the player is away
 
@@ -262,27 +268,23 @@ Direction: `DB9_1` is patient, a little wry. `DBA_1` is spoken straight after he
 
 ## 6. The hand-in
 
-The player answers with one of two lines about her sister (`DC1` if they carry Maren's
-letter, `DC3` if not), and the conversation goes on from either.
+The player has found Maren dead and brings her letter, then the rubbing and the tablet.
 
 | Line ID | Player says | Talia | Voice file |
 |---|---|---|---|
-| `DBD_1` | *I've been to the monastery.* | And? Tell me plainly. | `_TSC_Silen__TSC_Cloister_H_00000DBD_1.fuz` |
-| `DBF_1` | *The Red Madness took them during the storm. Almost everyone is dead.* | Almost everyone. | `_TSC_Silen__TSC_Cloister_M_00000DBF_1.fuz` |
-| `DBF_2` |  | The Order asked us to take the sick in, and the Abbot never could refuse the Order. | `_TSC_Silen__TSC_Cloister_M_00000DBF_2.fuz` |
-| `DC1_1` | *I found your sister. She was writing this to you.* | Give it here. | `_TSC_Silen__TSC_Cloister_S_00000DC1_1.fuz` |
-| `DC1_2` |  | She was always the one who ran towards things. I told her the north would cure her of it. | `_TSC_Silen__TSC_Cloister_S_00000DC1_2.fuz` |
-| `DC1_3` |  | Thank you for bringing it. I would rather know. | `_TSC_Silen__TSC_Cloister_S_00000DC1_3.fuz` |
-| `DC3_1` | *I didn't find your sister.* | Then I will keep writing to her. | `_TSC_Silen__TSC_Cloister_S_00000DC3_1.fuz` |
-| `DC5_1` | *I made the rubbing. And this tablet was lying with the dead.* | Let me see. | `_TSC_Silen__TSC_Cloister_P_00000DC5_1.fuz` |
-| `DC5_2` |  | These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open. | `_TSC_Silen__TSC_Cloister_P_00000DC5_2.fuz` |
+| `DBD_1` | *I've been to the monastery.* | You are back. And you are not smiling. Tell me plainly. | `_TSC_Silen__TSC_Cloister_H_00000DBD_1.fuz` |
+| `DC1_1` | *Maren is dead. The Red Madness broke out during the storm. She wrote you this.* | Give it here. | `_TSC_Silen__TSC_Cloister_L_00000DC1_1.fuz` |
+| `DC1_2` |  | She was always the one who ran towards things. I told her the north would cure her of it. | `_TSC_Silen__TSC_Cloister_L_00000DC1_2.fuz` |
+| `DC1_3` |  | Thank you for bringing it. I would rather know. | `_TSC_Silen__TSC_Cloister_L_00000DC1_3.fuz` |
+| `DC5_1` | *She asked for her work to be finished. This is the inscription, and the piece that was missing.* | Let me see. | `_TSC_Silen__TSC_Cloister_P_00000DC5_1.fuz` |
+| `DC5_2` |  | She was right. These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open. | `_TSC_Silen__TSC_Cloister_P_00000DC5_2.fuz` |
 | `DC5_3` |  | Legend says that dragons linger in the Frostcliff Mountains. These people did not think it a legend. They watched one breathe, and wrote down what the air did. | `_TSC_Silen__TSC_Cloister_P_00000DC5_3.fuz` |
-| `DC5_4` |  | An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table. | `_TSC_Silen__TSC_Cloister_P_00000DC5_4.fuz` |
+| `DC5_4` |  | An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table. Maren would not forgive me if I left it unread. | `_TSC_Silen__TSC_Cloister_P_00000DC5_4.fuz` |
 
-Direction: `DBD_1` is braced for bad news. `DBF_1` repeats the player's words very quietly; `_2` is bitter.
-`DC1_1` is abrupt; `_2` is read from far away, the grief held down; `_3` is steady and sincere.
-`DC3_1` is stubborn hope. In `DC5` she turns to the work with relief: `_2` is curiosity,
-`_3` is growing wonder, `_4` is decision.
+Direction: `DBD_1` reads the player's face and braces for it.
+`DC1_1` is abrupt; `_2` is said from far away, the grief held down; `_3` is steady and sincere.
+In `DC5` she turns to the work as something to hold on to: `_2` is pride in her sister under the curiosity,
+`_3` is growing wonder, and `_4` ends quietly on Maren's name.
 
 ## 7. The result
 
@@ -300,6 +302,6 @@ Direction: `DC8_1` is quiet triumph; `_2` is generous, with a tired laugh on "on
 **Record `DCA_1` once**; the same audio is used for the other two choices (`DCC_1`, `DCE_1`),
 saved under all three file names.
 
-**50 recordings** for Talia in total (48 once the reward line is read only once).
+**50 responses** for Talia in total, **45 recordings**: the 5 rows marked *(reused)* share another row's audio.
 
 <!-- TALIA:END -->

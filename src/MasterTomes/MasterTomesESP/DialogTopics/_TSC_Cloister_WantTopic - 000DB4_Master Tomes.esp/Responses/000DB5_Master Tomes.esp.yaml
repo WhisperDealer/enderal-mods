@@ -4,6 +4,7 @@ PreviousDialog: Null
 FavorLevel: None
 LinkTo:
 - 000DB6:Master Tomes.esp
+- 000DCF:Master Tomes.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -15,7 +16,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Go to the monastery. Find out why they are silent."
+      String: "My sister Maren is a novice at our monastery, in the north of the Frostcliff Mountains. I have not had a letter from her in three moons."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -28,7 +29,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "And if you meet a novice with my face and worse manners, tell Maren she owes me a letter."
+      String: "The road was snowed in, so I told myself that was the reason. Now the traders say it is open again, and still nothing comes down it."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -41,20 +42,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "One more thing. The cloister is built on something older. Older than the Pyreans, the Abbot once wrote to me."
-  ScriptNotes: ''
-  Edits: ''
-- EmotionValue: 50
-  ResponseNumber: 4
-  Unknown2: 0x000000
-  Flags:
-  - UseEmotionAnimation
-  Unknown3: 0x000000
-  Text:
-    TargetLanguage: English
-    Values:
-    - Language: English
-      String: "The Magisters never let me copy what is carved down there. Take this paper and charcoal. If you find writing, bring me a rubbing of it."
+      String: "Will you go there and find her for me?"
   ScriptNotes: ''
   Edits: ''
 Conditions:
@@ -63,3 +51,9 @@ Conditions:
     MutagenObjectType: GetIsIDConditionData
     Object: 0F770C:Skyrim.esm
   ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000DB0:Master Tomes.esp
+  ComparisonValue: 10
