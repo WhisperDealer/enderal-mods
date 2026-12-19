@@ -1,0 +1,10 @@
+FormKey: 000A42:Master Tomes.esp
+EditorID: _SFL_Sunwright_BarterTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: What do you have for sale?
+Branch: 000A41:Master Tomes.esp
+Quest: 000A40:Master Tomes.esp
+SubtypeName: CUST
