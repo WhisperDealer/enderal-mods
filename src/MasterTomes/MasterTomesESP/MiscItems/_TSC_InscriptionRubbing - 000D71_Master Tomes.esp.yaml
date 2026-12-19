@@ -1,0 +1,13 @@
+FormKey: 000D71:Master Tomes.esp
+EditorID: _TSC_InscriptionRubbing
+ObjectBounds:
+  First: -16, -23, -5
+  Second: 16, 23, 7
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Rubbing of an Ancient Inscription"
+Model:
+  File: Clutter\Quest\TGCalcelmosRubbing.nif
+  Data: 0x020000000000000000000000

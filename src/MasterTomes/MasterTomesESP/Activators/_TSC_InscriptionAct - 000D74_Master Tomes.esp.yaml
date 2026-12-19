@@ -1,0 +1,33 @@
+FormKey: 000D74:Master Tomes.esp
+EditorID: _TSC_InscriptionAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_Inscription
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CloisterQuest
+      Object: 000DB0:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Paper
+      Object: 000D70:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Rubbing
+      Object: 000D71:Master Tomes.esp
+ObjectBounds:
+  First: -553, -322, -128
+  Second: 553, 572, 624
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Ancient Inscription"
+Model:
+  File: Dungeons\Nordic\Chambers\WordWallHighHrothgarBroken.nif
+  Data: 0x020000000000000000000000
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Take a rubbing"
+Flags: []

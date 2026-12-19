@@ -1,0 +1,58 @@
+FormKey: 0647F3:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMlongtower
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Dock Tower
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+LightingTemplate: 0C4953:EAM SE - Enderal Apothecarii Monastery.esp
+WaterHeight: 0
+AcousticSpace: 102774:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+ImageSpace: 12FDEF:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000D76:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_InscriptionTabletREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000D72:Master Tomes.esp
+  Placement:
+    Position: 4594.9893, -302.0181, -2485.018
+    Rotation: 0, 0, 0.4
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled

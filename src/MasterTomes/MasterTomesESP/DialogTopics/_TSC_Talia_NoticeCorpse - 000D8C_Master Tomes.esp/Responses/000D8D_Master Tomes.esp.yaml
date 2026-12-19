@@ -1,0 +1,45 @@
+FormKey: 000D8D:Master Tomes.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- Emotion: Fear
+  EmotionValue: 100
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 以正义道路之名啊...卫兵！！！
+    - Language: Czech
+      String: U čestné cesty... Stráže!
+    - Language: English
+      String: By the righteous path... Guards!!!
+    - Language: French
+      String: Par la Voie... Gardes !
+    - Language: German
+      String: Beim rechten Weg ... Wache!!!
+    - Language: Italian
+      String: Per la Retta Via... Guardie!
+    - Language: Japanese
+      String: 天罰がくだるだろう....守衛！！！
+    - Language: Korean
+      String: 신이시여... 경비병!!!
+    - Language: Polish
+      String: Na Ścieżkę Prawości... Straż!!!
+    - Language: Russian
+      String: О праведный путь... стража!!!
+    - Language: Spanish
+      String: Por la senda virtuosa... ¡¡¡Guardias!!!
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 0F770C:Skyrim.esm
+  ComparisonValue: 1

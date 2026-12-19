@@ -634,7 +634,8 @@ Write-Text $shopPath ($shop.Insert($si + 1, $markers.TrimEnd("`n") + "`n"))
 
 # ---------------------------------------------------------------- SEQ: both StartGameEnabled quests
 $masters = ([regex]::Matches((Read-Text (Join-Path $tree 'RecordData.yaml')), '(?m)^  - Master: ')).Count
-if ($masters -ne 2) { throw "expected 2 masters in the header, found $masters" }
+# 2 for Light Magic alone; 3 once Elementalism (08) has added the monastery mod as a master.
+if ($masters -lt 2 -or $masters -gt 3) { throw "expected 2 or 3 masters in the header, found $masters" }
 $bytes = @(); foreach ($id in 0xA40, 0xA47) { $bytes += [BitConverter]::GetBytes([uint32](($masters -shl 24) -bor $id)) }
 [IO.File]::WriteAllBytes((Join-Path $repo "src\MasterTomes\SEQ\$($ESP -replace '\.esp$', '.seq')"), [byte[]]$bytes)
 

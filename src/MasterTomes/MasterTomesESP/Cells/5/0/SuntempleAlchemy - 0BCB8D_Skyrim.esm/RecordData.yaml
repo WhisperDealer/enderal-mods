@@ -1,0 +1,104 @@
+FormKey: 0BCB8D:Skyrim.esm
+EditorID: SuntempleAlchemy
+Version2: 3
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: Chinese
+    String: 太阳神殿-炼金与魔法
+  - Language: Czech
+    String: Ústředí magie a alchymie v Chrámu slunce
+  - Language: English
+    String: Sun Temple - Alchemist & Magic
+  - Language: French
+    String: Temple du Soleil - Alchimie et magie
+  - Language: German
+    String: Sonnentempel, Alchemist & Magie
+  - Language: Italian
+    String: Tempio del Sole - Magia e Alchimia
+  - Language: Japanese
+    String: '太陽の聖堂: 錬金と魔法'
+  - Language: Korean
+    String: 태양 신전 - 연금술 & 마법
+  - Language: Polish
+    String: Świątynia Słońca, Magia i Alchemia
+  - Language: Russian
+    String: Храм Солнца, Алхимик и магия
+  - Language: Spanish
+    String: Templo del Sol - Alquimista y magia
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#001A130F'
+  DirectionalColor: '#004D3E37'
+  FogNearColor: '#00212325'
+  FogFar: 5000
+  DirectionalRotationZ: 90
+  FogClipDistance: 5000
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#001F1F1F'
+    DirectionalXMinus: '#001E1E1E'
+    DirectionalYPlus: '#001F1F1F'
+    DirectionalYMinus: '#001A1A1A'
+    DirectionalZPlus: '#00191919'
+    DirectionalZMinus: '#00242424'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#002F3025'
+  FogMax: 0.8
+  LightFadeBegin: 100
+  LightFadeEnd: 5000
+  Inherits:
+  - AmbientColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - DirectionalRotation
+  - DirectionalFade
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+WaterHeight: 0
+Location: 0CE2CF:Skyrim.esm
+Owner: 0F76C8:Skyrim.esm
+LockList: 0F76C9:Skyrim.esm
+AcousticSpace: 0E3261:Skyrim.esm
+Music: 03785C:Skyrim.esm
+ImageSpace: 0ABDB4:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000D67:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000D62:Master Tomes.esp
+  Placement:
+    Position: -2996.194, -1906.8928, 360
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D6A:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_TaliaStandMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -2280.3508, -394.7447, 72
+    Rotation: 0, 0, 3.22
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D6B:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_TaliaCastTarget
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -2286.6172, -474.4989, 167
+  MajorFlags:
+  - Persistent

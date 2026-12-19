@@ -1,0 +1,198 @@
+FormKey: 000DB0:Master Tomes.esp
+EditorID: _TSC_SilentCloister
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_QF_SilentCloister
+  - Name: _TSC_CloisterQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CastTarget
+      Object: 000D6B:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MonasteryMarker
+      Object: 0415E4:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Rubbing
+      Object: 000D71:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StandMarker
+      Object: 000D6A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tablet
+      Object: 000D72:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TabletRef
+      Object: 000D76:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TaliaRef
+      Object: 0F83F2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vyn
+      Object: 001D3C:Skyrim.esm
+  FileName: _TSC_QF_SilentCloister
+  Fragments:
+  - Stage: 10
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_0
+  - Stage: 20
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_1
+  - Stage: 30
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_2
+  - Stage: 40
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_3
+  - Stage: 45
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_4
+  - Stage: 48
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_5
+  - Stage: 50
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_6
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "The Silent Cloister"
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Filter: Side Quests\Ark\
+Stages:
+- Index: 10
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no word from her League's monastery in the Frostcliff Mountains for moons. She asked me to travel there and find out why. Her sister Maren is a novice there. She also gave me paper and charcoal, in case I find old writing beneath the cloister."
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "The monastery is dead. I should find out what happened here."
+- Index: 30
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "A note by a Magister Dal'Ran explains the silence: the Red Madness broke out during the snowstorm. Talia asked for a copy of any writing in the older halls beneath the monastery."
+- Index: 40
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I have a rubbing of the ancient inscription and the tablet that completes it. I should bring both to Talia in the Sun Temple."
+- Index: 45
+  LogEntries:
+  - Flags: []
+- Index: 46
+- Index: 48
+  LogEntries:
+  - Flags: []
+- Index: 50
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Talia read the inscription as an older people's record of how a dragon makes fire, frost and storm. She gave me a Master tome and now sells the others."
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Travel to the monastery of the Apothecarii in the Frostcliff Mountains"
+  Targets:
+  - {}
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find out what happened at the monastery"
+- Index: 30
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Take a rubbing of the inscription in the Ancient Chamber"
+  Targets:
+  - AliasID: 2
+- Index: 31
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find the missing part of the inscription"
+  Targets:
+  - AliasID: 3
+- Index: 40
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Bring the rubbing and the tablet to Talia Flamedrink"
+  Targets:
+  - AliasID: 1
+- Index: 48
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Speak to Talia Flamedrink"
+  Targets:
+  - AliasID: 1
+NextAliasID: 4
+Aliases:
+- Name: Monastery
+  Flags:
+  - AllowDisabled
+  ForcedReference: 0415E4:EAM SE - Enderal Apothecarii Monastery.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: Talia
+  Flags:
+  - AllowDisabled
+  ForcedReference: 0F83F2:Skyrim.esm
+  VoiceTypes: Null
+- ID: 2
+  Name: Inscription
+  Flags:
+  - AllowDisabled
+  ForcedReference: 000D75:Master Tomes.esp
+  VoiceTypes: Null
+- ID: 3
+  Name: Tablet
+  Flags:
+  - AllowDisabled
+  ForcedReference: 000D76:Master Tomes.esp
+  VoiceTypes: Null

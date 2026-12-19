@@ -245,7 +245,8 @@ $quest = Sub $quest '^EditorID: FS_MerchantDialogue$' 'EditorID: _SFL_SunwrightD
 if ($quest -match '(?m)^(Flags|VirtualMachineAdapter|Aliases):') { throw 'FS_MerchantDialogue is no longer a bare dialogue quest' }
 $quest = Sub $quest '^(EditorID: _SFL_SunwrightDialogue\n)' "`$1Flags:`n- StartGameEnabled`n- 0x10`n"
 $masters = ([regex]::Matches((Read-Text (Join-Path $tree 'RecordData.yaml')), '(?m)^  - Master: ')).Count
-if ($masters -ne 2) { throw "expected 2 masters in the header, found $masters" }
+# 2 for Light Magic alone; 3 once Elementalism (08) has added the monastery mod as a master.
+if ($masters -lt 2 -or $masters -gt 3) { throw "expected 2 or 3 masters in the header, found $masters" }
 $seqDir = Join-Path $repo 'src\MasterTomes\SEQ'
 if (-not (Test-Path -LiteralPath $seqDir)) { New-Item -ItemType Directory -Force -Path $seqDir | Out-Null }
 [IO.File]::WriteAllBytes((Join-Path $seqDir ($ESP -replace '\.esp$', '.seq')), [BitConverter]::GetBytes([uint32](($masters -shl 24) -bor 0xA40)))

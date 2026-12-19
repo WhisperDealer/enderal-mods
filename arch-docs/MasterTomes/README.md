@@ -18,7 +18,7 @@ the old plugin name.
 | Discipline | Master | Quest | State | Design |
 |---|---|---|---|---|
 | Light Magic | Magister Adrian Sunwright, Sun Temple workshop, Ark | *The Sunfire's Light* | built, seen working in game | [`design.md`](design.md) |
-| Elementalism | — | — | next; the user has the idea, design not yet written | — |
+| Elementalism | Talia Flamedrink, Sun Temple alchemy shop, Ark | *The Silent Cloister* (working title) | designed 2026-12-19, not built; requires the EAM monastery mod | [`design-elementalism.md`](design-elementalism.md) |
 | Entropy, Mentalism, Psionics | — | — | not planned yet | — |
 
 Enderal's names for the schools: Destruction is Elementalism, Conjuration is Entropy,

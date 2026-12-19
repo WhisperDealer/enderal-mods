@@ -1,0 +1,10 @@
+FormKey: 000DC4:Master Tomes.esp
+EditorID: _TSC_Cloister_PiecesTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I made the rubbing. And this tablet was lying with the dead."
+Branch: 000DBB:Master Tomes.esp
+Quest: 000DB0:Master Tomes.esp
+SubtypeName: CUST

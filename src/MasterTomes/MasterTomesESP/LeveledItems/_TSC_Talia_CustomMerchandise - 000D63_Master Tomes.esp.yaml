@@ -1,0 +1,13 @@
+FormKey: 000D63:Master Tomes.esp
+EditorID: _TSC_Talia_CustomMerchandise
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000D64:Master Tomes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000D65:Master Tomes.esp
+    Count: 1

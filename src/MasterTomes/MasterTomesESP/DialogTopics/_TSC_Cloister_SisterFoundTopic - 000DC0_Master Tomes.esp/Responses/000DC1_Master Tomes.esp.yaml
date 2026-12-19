@@ -1,0 +1,86 @@
+FormKey: 000DC1:Master Tomes.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_TIF_CloisterSister
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Letter
+      Object: 000D73:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SisterBeatDone
+      Object: 000D6D:Master Tomes.esp
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _TSC_TIF_CloisterSister
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: _TSC_TIF_CloisterSister
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000DC4:Master Tomes.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Give it here."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "She was always the one who ran towards things. I told her the north would cure her of it."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 3
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Thank you for bringing it. I would rather know."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 0F770C:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000DB0:Master Tomes.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000D6D:Master Tomes.esp
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    ItemOrList: 000D73:Master Tomes.esp
+  ComparisonValue: 1

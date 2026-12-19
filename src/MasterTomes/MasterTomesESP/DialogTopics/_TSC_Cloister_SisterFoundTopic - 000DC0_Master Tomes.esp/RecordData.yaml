@@ -1,0 +1,10 @@
+FormKey: 000DC0:Master Tomes.esp
+EditorID: _TSC_Cloister_SisterFoundTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I found your sister. She was writing this to you."
+Branch: 000DBB:Master Tomes.esp
+Quest: 000DB0:Master Tomes.esp
+SubtypeName: CUST

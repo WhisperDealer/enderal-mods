@@ -1,0 +1,57 @@
+FormKey: 000D83:Master Tomes.esp
+Flags:
+  Flags:
+  - Random
+PreviousDialog: 000D82:Master Tomes.esp
+FavorLevel: None
+Responses:
+- Emotion: Disgust
+  EmotionValue: 75
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 管好自己的事。
+    - Language: Czech
+      String: Všímej si svého.
+    - Language: English
+      String: Keep walking.
+    - Language: French
+      String: Passez votre chemin.
+    - Language: German
+      String: Bitte, geht weiter.
+    - Language: Italian
+      String: Continua a camminare.
+    - Language: Japanese
+      String: そのまま進んで
+    - Language: Korean
+      String: 갈 길 가쇼!
+    - Language: Polish
+      String: Idź dalej.
+    - Language: Russian
+      String: Ступай прочь.
+    - Language: Spanish
+      String: Sigue caminando.
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 0F770C:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 02EBA4:Skyrim.esm
+  ComparisonValue: 52
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000A0D:Master Tomes.esp

@@ -1,0 +1,56 @@
+FormKey: 000D82:Master Tomes.esp
+Flags:
+  Flags:
+  - Random
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 一个外地人... 你在城市这一块做什么？难道你不应该...我不知道，去其他地方吗？
+    - Language: Czech
+      String: Cizinec... Co děláš v této části města? Neměl bys být... co já vím, někde jinde?
+    - Language: English
+      String: An Outlander... What are you doing in this part of the city? Shouldn't you be... I don't know somewhere else?
+    - Language: French
+      String: Un étranger... Que faites-vous dans cette partie de la ville ? Vous ne devriez pas être... je ne sais pas, ailleurs ?
+    - Language: German
+      String: Was?
+    - Language: Italian
+      String: Uno straniero... che ci fai da questa parte della città? Non dovresti essere... non so da qualche altra parte?
+    - Language: Japanese
+      String: 異邦人か…この区画で何をしているんだ？もっと相応しい…別の場所があるだろう？
+    - Language: Korean
+      String: 외지인이군... 여기에서 대체 뭘 하는 거지? 저기... 모르겠군, 어딘가 다른 곳으로 가야하는 거 아냐?
+    - Language: Polish
+      String: Obcy... Co robisz w tej części miasta? Nie masz czegoś do zrobienia... No nie wiem... Gdzieś indziej?
+    - Language: Russian
+      String: Чужеземец... что вы делаете в этой части города? Разве вам не нужно быть... ну, не знаю, где-то там еще?
+    - Language: Spanish
+      String: Un foráneo... ¿Qué haces en esta parte de la ciudad? ¿No deberías estar... no se, en otra parte?
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 0F770C:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 02EBA4:Skyrim.esm
+  ComparisonValue: 52
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000A0D:Master Tomes.esp

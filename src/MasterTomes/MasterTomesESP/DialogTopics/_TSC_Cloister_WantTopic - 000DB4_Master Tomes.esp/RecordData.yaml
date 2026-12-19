@@ -1,0 +1,10 @@
+FormKey: 000DB4:Master Tomes.esp
+EditorID: _TSC_Cloister_WantTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "What do you want me to do?"
+Branch: 000DB1:Master Tomes.esp
+Quest: 000DB0:Master Tomes.esp
+SubtypeName: CUST

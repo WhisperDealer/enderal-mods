@@ -1,0 +1,10 @@
+FormKey: 000DA4:Master Tomes.esp
+EditorID: _TSC_Talia_MonasteryTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Tell me about your monastery."
+Branch: 000DA3:Master Tomes.esp
+Quest: 000D80:Master Tomes.esp
+SubtypeName: CUST

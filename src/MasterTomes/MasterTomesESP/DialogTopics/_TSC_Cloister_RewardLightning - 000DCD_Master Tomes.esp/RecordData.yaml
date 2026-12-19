@@ -1,0 +1,10 @@
+FormKey: 000DCD:Master Tomes.esp
+EditorID: _TSC_Cloister_RewardLightning
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Lightning."
+Branch: 000DC6:Master Tomes.esp
+Quest: 000DB0:Master Tomes.esp
+SubtypeName: CUST
