@@ -16,41 +16,6 @@ kmyQuest.Started()
 EndFunction
 ;END FRAGMENT
 
-;BEGIN FRAGMENT Fragment_1
-Function Fragment_1()
-;BEGIN CODE
-; stage 20
-SetObjectiveCompleted(10)
-SetObjectiveDisplayed(20)
-;END CODE
-EndFunction
-;END FRAGMENT
-
-;BEGIN FRAGMENT Fragment_2
-Function Fragment_2()
-;BEGIN CODE
-; stage 30. It can be reached straight from stage 10, so objective 20 may never have shown.
-SetObjectiveCompleted(10)
-If IsObjectiveDisplayed(20)
-	SetObjectiveCompleted(20)
-EndIf
-SetObjectiveDisplayed(30)
-SetObjectiveDisplayed(31)
-;END CODE
-EndFunction
-;END FRAGMENT
-
-;BEGIN FRAGMENT Fragment_3
-Function Fragment_3()
-;BEGIN CODE
-; stage 40
-SetObjectiveCompleted(30)
-SetObjectiveCompleted(31)
-SetObjectiveDisplayed(40)
-;END CODE
-EndFunction
-;END FRAGMENT
-
 ;BEGIN FRAGMENT Fragment_4
 Function Fragment_4()
 ;BEGIN CODE

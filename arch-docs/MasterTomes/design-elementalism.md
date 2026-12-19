@@ -3,13 +3,11 @@
 The **Elementalism** discipline of **Master Tomes** (see [`README.md`](README.md)). Jira epic
 **WD-113**. Same plugin, `Master Tomes.esp` (ESL), FormID block `D60–FFF`.
 
-Written 2026-12-19, reworked the same day after the user's first playthrough. Facts marked
-**[read]** were read from the serialized trees; **[agent]** were reported by a research agent
-from the same trees and not re-checked by hand. **State:** the first version (quest about the
-silent monastery, Dal'Ran's note as the turning point) was built and played through once by the
-user. The version described under "As built" (the quest is about finding her sister; force
-greet; the ruins come out of the sister's letter) is built and deployed, and **has not been seen
-in game yet**.
+Written 2026-12-19. Facts marked **[read]** were read from the serialized trees; **[agent]**
+were reported by a research agent from the same trees and not re-checked by hand. **State:**
+two earlier versions were built and the first was played through by the user. The version
+under "As built" (2026-12-20: the middle of the quest follows the monastery's own key path,
+dormitory, the chapel's keys, the chapel, then the docks; Maren's note became a journal) is built and deployed, and **has not been seen in game yet**.
 
 ## Premise
 
@@ -20,9 +18,11 @@ from Adila (MQ11b), Talia walks up to them and asks them to go and find her. The
 the one added by **EAM SE - Enderal Apothecarii Monastery** (Nexus Enderal SE mod 34, v1.5.2),
 which is a required master.
 
-The player finds Maren dead in the dock storage with an unsent letter. She and Adila Dal'Varek
-had been copying an inscription in ruins under the monastery, older than the Pyreans, and she
-asks whoever finds the letter to finish the copy. The player takes a rubbing of the broken wall
+In the dormitory the player finds the journal Maren left: the Abbot has shut himself in the chapel
+with the key to the Dock Tower, and she has gone down to the docks another way. Past the Abbot,
+or round him, the player finds Maren dead in the dock storage with an unsent letter. She and
+Adila Dal'Varek had been copying an inscription in ruins under the monastery, older than the
+Pyreans, and she asks whoever finds the letter to finish the copy. The player takes a rubbing of the broken wall
 and finds the tablet that completes it. Talia reads them as an earlier people's record of the
 elements, written by a people who watched the dragons of these mountains. From that she
 produces Master-tier Elementalism, and from then on sells it.
@@ -144,11 +144,39 @@ Title *The Silent Cloister*; EditorID prefix `_TSC_`. Generators `08-talia-npc.p
 | — | Before induction: her two Hellos, revoiced. After induction: "Who are you?", her shop, and "Tell me about your monastery." (until MQ11b is complete) |
 | — | **Force greet.** Inducted and MQ11b complete: in her shop she walks up and speaks first. "What is it?" leads to "I'll find her." or "I can't promise that now." Afterwards the ordinary topic "You asked for my help." re-opens the same ask |
 | 10 | "I'll find her." Objective: travel to the monastery (marker on EAM's map marker `0415E4`). She gives nothing |
-| 20 | On arrival (within 6000 units of that marker): "Find Talia's sister Maren", marker on the Unsent Letter beside her body in the Dock Storage |
-| 30 | The player **reads or takes the letter**. It goes into the inventory, Maren's paper and charcoal come with it, and two objectives open: copy the inscription in the Ancient Chamber (an activator laid over the wall), and find its missing part beneath the Dock Tower (a tablet on the altar by the Ancient Note, where the Ancient Lost One stands guard). At stage 10 this skips 20 |
-| 40 | Rubbing and tablet held: bring Maren's letter and her work to Talia |
+| 20 | On arrival (within 6000 units of that marker): "Search the dormitory for Talia's sister", marker on **Maren's Journal** on a table by a bed on the dormitory's ground floor |
+| 22 | The player **reads or takes the journal**. Maren's paper and charcoal come with it. "Find the key to the chapel", no marker: the journal says where. From here on the wall gives a rubbing and the tablet counts, whenever the player reaches them |
+| 24 | The player **holds the Chapel Key** (EAM `02B330`, from the Abbot's Room), or stands in the chapel anyway. "Deal with the Abbot in the chapel", marker on the chapel's outer door |
+| 26 | **The Abbot is dead**, or the player got past him (holds the rubbing or the tablet, or found the letter), from 22 or 24. Three objectives together: "Find a way down to the docks and find Maren" (marker on the letter), "Copy the inscription in the Ancient Chamber", "Recover the missing piece from the Dock Tower". The last two are ticked as soon as the piece is held, also when that was before 26. An objective that was gone round (the chapel key, the Abbot) is withdrawn, not ticked |
+| 30 | The player **reads or takes the Unsent Letter** beside Maren's body in the Dock Storage, from any stage. It goes into the inventory |
+| 40 | Letter found, rubbing held, tablet held, in any order: bring Maren's letter and her work to Talia |
 | 45–48 | Hand-in: she takes the letter, then both pieces, works at her table and casts. A shorter version of Adrian's experiment |
 | 50 | "Did it work?": the player picks fire, frost or lightning and gets that Master tome; her shelf carries all eleven from then on. Quest complete, 300 experience |
+
+**The monastery's key path** [read, routes confirmed in game by the user]:
+
+- Open from the gate with no key: Dormitory, Library, Warmth Room, Administration, Refectory, Kitchen.
+- Warmth Room: a dead Arcanist (`0BE5E0`) carries the Abbot's Room Key `02B32A`. The Abbot's Room holds the Chapel
+  Key `02B330`. In the Chapel is the boss, displayed "Abbot" (NPC `042F5F`, ref `042F60`, a temporary
+  ref), who carries the Dock Tower Key `06D586`.
+- Library, upper floor: the "Unknown Key" `043BE5` opens the secret panel in the Dormitory's
+  cellar (ref `0148CA`), behind which a door leads to the top of the Ancient Chamber (the wall).
+  The chamber's bottom exits lead to the bottom of the Dock Tower and to the docks.
+- Dock Tower: the descent to the docks; our tablet lies by the Ancient Note near the bottom.
+- Docks: the Dock Storage, with Maren's body and her letter.
+
+So after the journal (and the chapel key) there are two ways on, and the quest accepts both: through the chapel (the
+Abbot's key opens the tower), or through the library and the dormitory panel (the chamber, then
+down). A player who takes the second and never fights the Abbot has objective 22 withdrawn, not
+ticked.
+
+**How the Abbot's death is detected.** His ref is EAM's and temporary, so no alias can hold him,
+and it is not overridden. The quest script's `AbbotDealtWith` reads two signs on its 5-second
+check: the player holds the Dock Tower Key (only he carries it); or, while the player stands in
+`EAMchapel`, `Game.GetFormFromFile(0x042F60, "EAM SE - Enderal Apothecarii Monastery.esp")` is
+dead, disabled, or absent on two checks in a row (a corpse that was cleaned up). A kill before
+stage 22 is remembered and counts once the journal is found. **Unproven in game.**
+
 
 **The force greet** is SureAI's own archetype, read off the Duneville gate guard: package
 `_00E_Duenenhaim_Guard_Entrance_Forcegreet 03672E` (template `ForceGreet 03C1C4`, no
@@ -163,18 +191,24 @@ The trigger area is 800 units around her alchemy table.
 
 Rules that keep the quest from breaking:
 
+- **One function moves the quest, and only forward.** `Progress()` in `_TSC_CloisterQuest`
+  looks at what the player has done and holds. The two books, the wall and the tablet call it
+  from their events, and the update calls it every 5 seconds from stage 10 to 39, so a lost
+  event costs seconds.
+- **Objectives of stages 20 to 40 are set by the quest script, not by stage fragments**
+  (`ShowStage`). A fragment calling back into the script that is inside `SetStage` would wait
+  on it. The update re-applies them, which also covers a stage set from the console.
 - **The letter cannot be lost.** Its ref is held by a quest alias flagged `QuestObject`, so it
   cannot be dropped or sold. The hand-in clears the alias and then takes it.
-- **The wall gives a rubbing from stage 30 on**, with or without the paper. Before that it says
+- **The wall gives a rubbing from stage 22 on**, with or without the paper. Before that it says
   there is nothing to copy it with.
 - **The tablet is our own placed item, not loot on the Lost One** (his ref is not persistent).
-  It is disabled until stage 10 and can be taken from then. It counts once the letter is found,
-  so a player who reaches it first is not stuck.
-- **A player who cleared the monastery before the quest**: the wall is still there, the tablet
-  appears at stage 10, and a letter already in the inventory moves the quest from 10 to 30 a few
-  seconds after it starts.
-- **Every step has a net.** The quest script checks the inventory every 5 seconds from stage 10
-  to 39, so the quest moves on even if an event on the letter, the wall or the tablet were lost.
+  It is disabled until stage 10 and can be taken from then. It counts from stage 22.
+- **Nobody is held up by a skipped step.** The letter moves the quest to 30 from any stage, so a
+  player who never saw the journal still finishes (the wall then works without the paper).
+- **A player who cleared the monastery before the quest**: a note or letter already read and an
+  Abbot already killed are remembered by the quest script, which runs from game start, and
+  applied once the quest begins. The tablet appears at stage 10.
 - **The hand-in** needs both pieces and Talia inside her shop. A player who leaves half way is
   offered only what is left (the choices are told apart by whether the letter is still held).
 - **Deadline: not built.** MQ14 stage 20 locks travel; the Light Magic quest has no deadline
@@ -211,24 +245,33 @@ sells Elementalism tomes by level from the start of the quest line.
 
 ### Her sister
 
-The corpse in the Dock Storage `EAMdockshop` (ref `0A228B`, at -866, -202, 6) is Talia's
-younger sister Maren, a novice of the League. Finding her is the quest. Our **Unsent Letter**
-lies on the floor beside her (ref `D77`, persistent, at -895, -178, 0.5). Reading or taking it
-is "finding her": it explains the ruins, hands the player her paper and charcoal, and is what
-Talia is given first at the hand-in. The corpse's own record (name "Apothecarius") is left as
-EAM has it.
+Maren, Talia's younger sister, is a novice of the League. She leaves two things. **Maren's
+Journal** (book `D7A`, ref `D7B`, persistent; it was "Maren's Note" in the build of 2026-12-20
+and keeps the EditorID and script `_TSC_MarenNote`) lies on the thin table `01139A` by a bed on
+the ground floor of the Dormitory `EAMdormitory`, at 2789, 745, 65: the end of the table that
+EAM's lute and two sheets of blank paper leave free (the first placement lay under the lute's
+end). The secret panel is two floors below. It has the journal model and handwritten font of
+EAM's own diaries. It tells of her years there, of Adila and the wall, of the Abbot and the two
+keys of the chapel, and her paper and charcoal come with it. Her body is the corpse in the Dock
+Storage `EAMdockshop` (ref `0A228B`, at -866, -202, 6), and the **Unsent Letter** lies on the
+floor beside it (ref `D77`, persistent, at -895, -178, 0.5). Reading or taking the letter is
+"finding her", and it is what Talia is given first at the hand-in. The corpse's own record (name
+"Apothecarius") is left as EAM has it.
 
 ### Records and budget
 
 - Masters in the built plugin: `Skyrim.esm`, `Enderal - Forgotten Stories.esm`, `EAM SE -
   Enderal Apothecarii Monastery.esp` (`Update.esm` is not declared; nothing references it).
-- New placed refs: the wall activator, the tablet, the sister's letter. Each sits in an
-  override of an EAM cell that carries only the cell header and our ref. In `SuntempleAlchemy`:
-  her merchant chest and the two markers of the scene.
+- new placed refs: the wall activator, the tablet, the sister's journal and her letter. Each sits
+  in an override of an EAM cell that carries only the cell header and our ref. In
+  `SuntempleAlchemy`: her merchant chest and the two markers of the scene.
 - Overrides of Enderal records: Talia's NPC record and the header of `SuntempleAlchemy`.
-  **No EAM record other than the three cell headers is overridden.**
+  **No EAM record other than four cell headers is overridden** (`EAMritual`, `EAMlongtower`,
+  `EAMdockshop`, `EAMdormitory`). The quest names three more EAM records without touching them:
+  the chapel cell `00145F`, the Dock Tower Key `06D586` and the chapel's outer door `00A80F`.
 - FormIDs: `D60`–`DD3` in use, of which `D6D`, `DBE`, `DBF`, `DC2`, `DC3` are burned (records
-  of the first version). The table is in `src/MasterTomes/tools/tsc-common.ps1`.
+  of the first version). `D7A`/`D7B` are Maren's Journal and its ref. The table is in
+  `src/MasterTomes/tools/tsc-common.ps1`.
 
 ## To verify before building
 
@@ -350,42 +393,100 @@ Hello after the quest:
 
 ### Written items
 
+The journal, the letter and journal entries 20 to 30 are first drafts of 2026-12-20 for the user
+to tweak.
+
+**Maren's Journal** (on a table in the dormitory; 421 words). What it rests on in EAM's own
+books: Adila's three diaries (a novice who found the key to the hidden room through a slip of
+paper in a library book, kept her father's black stone, was watched by the Abbot, and left), the
+Research Orders and the Abbot's Notes (the Order's request, the sick brought in alive), the
+Novice Diary (Magister Dal'Ran). The year of copying the wall together is ours. The library
+route is only hinted at; the chapel's two keys are spelt out as EAM has them.
+
+> My first spring here.
+>
+> Talia said I would hate the cold. I do. I like everything else. The rooms are small, the
+> Magisters are sharp, and the Abbot has an ear for every one of us. One of the older novices is
+> Adila Dal'Varek. Everybody knows what happened to her family, and nobody says it to her face.
+> She shares my table in the library and hardly speaks.
+>
+> My second winter.
+>
+> Adila showed me something tonight and made me swear to keep it. There is an old way down,
+> behind the dormitory, into halls far older than the cloister. At the bottom is a chamber with a
+> wall of writing, and a beast with open jaws beside every line. She thinks it is a record of how
+> they made fire and frost. We have begun to copy it.
+>
+> Autumn.
+>
+> A year of rubbings, and the wall is still not done. A piece of it broke away long ago. We saw
+> it once, in the lower halls under the Dock Tower, where something walks that we did not care to
+> meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her
+> hand, and she tells me less each week. The Abbot watches her.
+>
+> First snow.
+>
+> Adila is gone. No word, no note. I will finish the wall alone. I keep the key to the old way
+> among the books in the library, where she found it.
+>
+> Winter.
+>
+> The Order asked us for a cure for the Red Madness, and the Abbot had the sick brought here
+> alive. The Magisters are afraid of them. Now the snow has closed the road.
+>
+> The last entry.
+>
+> The sick have broken loose, and the Abbot is not himself. He has taken the key to the Dock
+> Tower and shut himself in the chapel, and those who went in after him have not come out.
+>
+> The chapel is locked, and its key lies in the Abbot's rooms. His rooms are locked as well. That
+> key was carried by the Arcanist who kept the Abbot's keys, and I saw him last in the Warmth
+> Room. I will not go looking.
+>
+> Magister Dal'Ran and I are going down to the docks by the old way while we still can. I am
+> leaving my paper and charcoal with this book.
+>
+> Talia, if you ever come looking and find this instead of me: the wall must be copied, and the
+> piece that broke from it is still in the lower tower.
+>
+> Maren
+
 **Unsent Letter** (beside the sister's body):
 
 > Talia,
 >
 > You were right about the cold and wrong about everything else. I like it here. Or I did.
 >
-> I never told you what I was working on. The monastery stands on ruins older than anything in
-> your books. Another novice, Adila Dal'Varek, found the way down, and for a year the two of us
-> copied what is carved there. In the deepest chamber there is a wall of writing, with a beast
-> beside every line, its jaws open. Adila believed it was a record of how they made fire and
-> frost. Then she left without a word, and I went on alone.
+> The sick ones the Order sent us broke loose in the storm. Magister Dal'Ran and I came down to
+> the docks by the old way and barred the door. He stopped answering me this morning.
 >
-> I never finished. The wall is broken, and the piece that is missing lies in the old halls
-> under the dock tower, where something still breathes frost. My paper and charcoal are with me.
-> Whoever finds this: finish the copy and take it to my sister in the Sun Temple. She will know
-> what to do with it.
+> I never told you what I was working on. Another novice, Adila Dal'Varek, found the ruins under
+> the cloister, and for a year the two of us copied what is carved there. Then she left without
+> a word, and I went on alone. I never finished.
 >
-> The sick ones the Order sent us broke loose in the storm. Magister Dal'Ran got four of us down
-> the tower to the docks. We barred the door. He stopped answering me this morning.
+> Whoever finds this: finish the copy and take it to my sister in the Sun Temple, with the piece
+> that broke from the wall. She will know what to do with it.
 >
 > I am cold, and I am writing badly. Do not come north.
 >
 > Maren
 
-**Items:** "Maren's Paper and Charcoal", "Rubbing of an Ancient Inscription", "Inscribed
-Tablet"; the wall reads "Ancient Inscription" / "Take a rubbing".
+**Items:** "Maren's Journal", "Unsent Letter", "Maren's Paper and Charcoal", "Rubbing of an
+Ancient Inscription", "Inscribed Tablet"; the wall reads "Ancient Inscription" / "Take a rubbing".
 
 **Objectives:** 10 "Travel to the monastery of the Apothecarii in the Frostcliff Mountains";
-20 "Find Talia's sister Maren"; 30 "Copy the inscription in the Ancient Chamber"; 31 "Find the
-missing part of the inscription beneath the Dock Tower"; 40 "Bring Maren's letter and her work
-to Talia Flamedrink"; 48 "Speak to Talia Flamedrink".
+20 "Search the dormitory for Talia's sister"; 22 "Find the key to the chapel"; 24 "Deal with the
+Abbot in the chapel"; 26 "Find a way down to the docks and find Maren"; 30 "Copy the inscription
+in the Ancient Chamber"; 31 "Recover the missing piece from the Dock Tower"; 40 "Bring Maren's
+letter and her work to Talia Flamedrink"; 48 "Speak to Talia Flamedrink".
 
 **Journal:**
 
 - 10: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
-- 20: "The monastery is dead. I should look for Maren."
-- 30: "I found Maren dead in the dock storage, with a letter to her sister. She and Adila Dal'Varek had been copying an inscription in ruins beneath the monastery, older than anything known. Maren asked that her work be finished: the inscription is in the deepest chamber, and its missing piece lies in the old halls under the dock tower."
+- 20: "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
+- 22: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, spent a year copying a wall of writing in ruins under the cloister. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel is locked. Its key lies in the Abbot's rooms, which are locked too; that key was carried by an Arcanist she last saw in the Warmth Room."
+- 24: "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
+- 26: "Maren went down to the docks, and I should find a way down and look for her. Her journal speaks of work she could not finish: the wall in the chamber under the cloister must be copied, and the piece that broke from it lies somewhere in the lower tower."
+- 30: "I found Maren dead in the dock storage, with a letter to her sister. She and Adila Dal'Varek had spent a year copying the inscription beneath the monastery, and she asks that the work be finished and brought to Talia: a copy of the wall, and the piece that broke from it."
 - 40: "I have a rubbing of the inscription and the tablet that completes it. I should bring them and Maren's letter to Talia in the Sun Temple."
 - 50: "Talia read the inscription as an older people's record of how a dragon makes fire, frost and storm. She gave me a Master tome and now sells the others."

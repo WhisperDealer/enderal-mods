@@ -9,6 +9,12 @@ VirtualMachineAdapter:
       Name: CastTarget
       Object: 000D6B:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
+      Name: ChapelCell
+      Object: 00145F:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DockTowerKey
+      Object: 06D586:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
       Name: Letter
       Object: 000D73:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
@@ -18,6 +24,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: MonasteryMarker
       Object: 0415E4:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Note
+      Object: 000D7A:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: Paper
       Object: 000D70:Master Tomes.esp
@@ -45,18 +54,6 @@ VirtualMachineAdapter:
     Unknown2: 1
     ScriptName: _TSC_QF_SilentCloister
     FragmentName: Fragment_0
-  - Stage: 20
-    Unknown2: 1
-    ScriptName: _TSC_QF_SilentCloister
-    FragmentName: Fragment_1
-  - Stage: 30
-    Unknown2: 1
-    ScriptName: _TSC_QF_SilentCloister
-    FragmentName: Fragment_2
-  - Stage: 40
-    Unknown2: 1
-    ScriptName: _TSC_QF_SilentCloister
-    FragmentName: Fragment_3
   - Stage: 45
     Unknown2: 1
     ScriptName: _TSC_QF_SilentCloister
@@ -95,7 +92,31 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "The monastery is dead. I should look for Maren."
+        String: "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
+- Index: 22
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, spent a year copying a wall of writing in ruins under the cloister. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel is locked. Its key lies in the Abbot's rooms, which are locked too; that key was carried by an Arcanist she last saw in the Warmth Room."
+- Index: 24
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
+- Index: 26
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Maren went down to the docks, and I should find a way down and look for her. Her journal speaks of work she could not finish: the wall in the chamber under the cloister must be copied, and the piece that broke from it lies somewhere in the lower tower."
 - Index: 30
   LogEntries:
   - Flags: []
@@ -103,7 +124,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I found Maren dead in the dock storage, with a letter to her sister. She and Adila Dal'Varek had been copying an inscription in ruins beneath the monastery, older than anything known. Maren asked that her work be finished: the inscription is in the deepest chamber, and its missing piece lies in the old halls under the dock tower."
+        String: "I found Maren dead in the dock storage, with a letter to her sister. She and Adila Dal'Varek had spent a year copying the inscription beneath the monastery, and she asks that the work be finished and brought to Talia: a copy of the wall, and the piece that broke from it."
 - Index: 40
   LogEntries:
   - Flags: []
@@ -144,7 +165,32 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Find Talia's sister Maren"
+      String: "Search the dormitory for Talia's sister"
+  Targets:
+  - AliasID: 5
+- Index: 22
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find the key to the chapel"
+- Index: 24
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Deal with the Abbot in the chapel"
+  Targets:
+  - AliasID: 6
+- Index: 26
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find a way down to the docks and find Maren"
   Targets:
   - AliasID: 4
 - Index: 30
@@ -162,7 +208,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Find the missing part of the inscription beneath the Dock Tower"
+      String: "Recover the missing piece from the Dock Tower"
   Targets:
   - AliasID: 3
 - Index: 40
@@ -183,7 +229,7 @@ Objectives:
       String: "Speak to Talia Flamedrink"
   Targets:
   - AliasID: 1
-NextAliasID: 5
+NextAliasID: 7
 Aliases:
 - Name: Monastery
   Flags:
@@ -213,4 +259,16 @@ Aliases:
   Flags:
   - QuestObject
   ForcedReference: 000D77:Master Tomes.esp
+  VoiceTypes: Null
+- ID: 5
+  Name: Note
+  Flags:
+  - AllowDisabled
+  ForcedReference: 000D7B:Master Tomes.esp
+  VoiceTypes: Null
+- ID: 6
+  Name: ChapelDoor
+  Flags:
+  - AllowDisabled
+  ForcedReference: 00A80F:EAM SE - Enderal Apothecarii Monastery.esp
   VoiceTypes: Null

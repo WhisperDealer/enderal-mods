@@ -54,7 +54,9 @@ $ID = [ordered]@{
   LetterRef      = 0xD77   # REFR beside the corpse in EAMdockshop
   SpellEffect    = 0xD78   # MGEF _TSC_WrittenFireME
   Spell          = 0xD79   # SPEL _TSC_WrittenFire
-  # D7A-D7F free
+  Note           = 0xD7A   # BOOK _TSC_MarenNote
+  NoteRef        = 0xD7B   # REFR on a table in EAMdormitory
+  # D7C-D7F free
   # --- D80-DAF: her dialogue quest (08)
   DlgQuest       = 0xD80   # QUST _TSC_TaliaDialogue
   HelloTopic     = 0xD81   # DIAL the one Hello topic of that quest
