@@ -6,7 +6,7 @@ description: Build a new interior room for Enderal SE in the Spriggit YAML witho
 # A new interior without the Creation Kit
 
 Worked example: **The Sunfire's Light** workshop and closet behind the Sun Temple's sealed doors.
-Each step is a generator in `src/SunfiresLight/tools/`, and each one is the recipe:
+Each step is a generator in `src/MasterTomes/tools/`, and each one is the recipe:
 
 | Step | Generator | What it does |
 |---|---|---|

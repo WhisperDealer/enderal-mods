@@ -1,0 +1,10 @@
+FormKey: 000A5C:Master Tomes.esp
+EditorID: _SFL_Sunfire_RewardLifeAbsorption
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Life Absorption (Rank VI)."
+Branch: 000A57:Master Tomes.esp
+Quest: 000A47:Master Tomes.esp
+SubtypeName: CUST

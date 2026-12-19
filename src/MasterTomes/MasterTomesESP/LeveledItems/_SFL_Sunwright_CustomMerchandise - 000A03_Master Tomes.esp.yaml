@@ -1,0 +1,13 @@
+FormKey: 000A03:Master Tomes.esp
+EditorID: _SFL_Sunwright_CustomMerchandise
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000A06:Master Tomes.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000A07:Master Tomes.esp
+    Count: 1

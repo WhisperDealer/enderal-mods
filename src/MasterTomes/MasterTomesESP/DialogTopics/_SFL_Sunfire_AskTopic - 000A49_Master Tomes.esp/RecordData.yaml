@@ -1,0 +1,10 @@
+FormKey: 000A49:Master Tomes.esp
+EditorID: _SFL_Sunfire_AskTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "What are you working on? That device on the table looks ancient."
+Branch: 000A48:Master Tomes.esp
+Quest: 000A47:Master Tomes.esp
+SubtypeName: CUST

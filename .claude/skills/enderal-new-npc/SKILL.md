@@ -5,7 +5,7 @@ description: Add a new NPC to Enderal SE in a plugin that ships no assets — fa
 
 # A new NPC (no FaceGen, no voice files)
 
-Generator: `src/SunfiresLight/tools/02-sunwright-npc.ps1` (Magister Adrian Sunwright). Its header
+Generator: `src/MasterTomes/tools/02-sunwright-npc.ps1` (Magister Adrian Sunwright). Its header
 lists every record and why it has that shape. Copy it.
 
 ## Face and voice: a Traits template

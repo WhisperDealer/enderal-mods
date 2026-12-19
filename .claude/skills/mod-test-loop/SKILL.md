@@ -23,7 +23,7 @@ blocks of `old` / `====` / `new` separated by `@@@@` lines. Each `old` must occu
 ## 2. Compile Papyrus (whenever any .psc changed — guardrail 9)
 
 ```powershell
-.claude/skills/mod-test-loop/scripts/compile.ps1 -Mod SunfiresLight
+.claude/skills/mod-test-loop/scripts/compile.ps1 -Mod MasterTomes
 ```
 
 ## 3. Build
@@ -38,7 +38,7 @@ not, so step 2 is not optional.
 ## 4. Deploy (and prove it landed)
 
 ```powershell
-.claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "The Sunfire's Light"   # -Modlist Zenderal by default
+.claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "Master Tomes"   # -Modlist Basenderal by default
 ```
 
 If it fails with *"being used by another process"* / *"Device or resource busy"*, **the game is

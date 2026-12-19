@@ -6,9 +6,9 @@ description: Make an Enderal NPC do things without the Creation Kit — a daily 
 # NPC behaviour and scripted scenes in Spriggit YAML
 
 Worked example, seen working in game on 2026-12-03: Adrian Sunwright's experiment in
-**The Sunfire's Light**. Records come from `src/SunfiresLight/tools/02-sunwright-npc.ps1`
+**The Sunfire's Light**. Records come from `src/MasterTomes/tools/02-sunwright-npc.ps1`
 (packages `A09`/`A0A`/`A0B`, NPC script) and `07-sunfire-quest.ps1` (markers, spell, quest).
-The scene script is `src/SunfiresLight/Scripts/source/_SFL_SunfireExperiment.psc`.
+The scene script is `src/MasterTomes/Scripts/source/_SFL_SunfireExperiment.psc`.
 
 ## Packages: copy SureAI's, never invent
 

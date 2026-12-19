@@ -3,11 +3,11 @@
   Copy a built release from build/staging/<Release>/ into <modlistsRoot>/<Modlist>/mods/<Release>/
   and verify every file landed byte-identical. Fails loudly if a file is locked (game running).
 .EXAMPLE
-  .claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "The Sunfire's Light"
+  .claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "Master Tomes"
 #>
 param(
   [Parameter(Mandatory)][string]$Release,
-  [string]$Modlist = 'Zenderal'
+  [string]$Modlist = 'Basenderal'
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path

@@ -5,7 +5,7 @@ description: Generate a navmesh (NAVM) for a new interior directly in the Sprigg
 
 # Navmesh without the Creation Kit
 
-Generator: `src/SunfiresLight/tools/06-navmesh.ps1`. It builds the workshop (cell `000800`, NAVM
+Generator: `src/MasterTomes/tools/06-navmesh.ps1`. It builds the workshop (cell `000800`, NAVM
 `00093F`) and the closet (`000D40`, NAVM `000D5F`). Copy it and change the cell list, floor height,
 obstacle regexes and named spots.
 

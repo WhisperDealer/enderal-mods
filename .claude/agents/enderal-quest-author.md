@@ -21,9 +21,9 @@ skills that hold the recipes, and follow them rather than re-deriving:
   the busy notice, speaking first, aliases on persistent refs, and the navmesh check.
 - `.claude/skills/mod-test-loop/SKILL.md`: regenerate → compile → build → deploy → log.
 
-The worked example is **The Sunfire's Light** (`src/SunfiresLight/`). Its generators
+The worked example is **The Sunfire's Light** (`src/MasterTomes/`). Its generators
 `02-sunwright-npc.ps1` and `07-sunfire-quest.ps1` contain tested helpers for every record type
-above. Copy their helpers and shapes. The design record is `arch-docs/SunfiresLight/design.md`.
+above. Copy their helpers and shapes. The design record is `arch-docs/MasterTomes/design.md`.
 
 ## How to work
 

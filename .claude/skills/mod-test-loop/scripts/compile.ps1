@@ -3,7 +3,7 @@
   Compile every .psc in src/<Mod>/Scripts/source into src/<Mod>/Scripts/compiled, with the
   three source trees in Enderal-first order (the -i path is first-wins; see CLAUDE.md).
 .EXAMPLE
-  .claude/skills/mod-test-loop/scripts/compile.ps1 -Mod SunfiresLight
+  .claude/skills/mod-test-loop/scripts/compile.ps1 -Mod MasterTomes
 #>
 param([Parameter(Mandatory)][string]$Mod)
 $ErrorActionPreference = 'Stop'
