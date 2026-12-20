@@ -1,0 +1,50 @@
+FormKey: 0022FD:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMabbotroom
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Monastery, Abbot's Room
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+LightingTemplate: 0C3D39:Skyrim.esm
+WaterHeight: 0
+AcousticSpace: 0C5B6B:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000D7E:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelKeyMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 259.01706, 326.58893, 128.28497
+  MajorFlags:
+  - Persistent

@@ -53,3 +53,14 @@ Persistent:
     Rotation: 0, 0, 0.6
   MajorFlags:
   - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D7F:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_MarenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -866.2724, -201.90298, 5.8615417
+  MajorFlags:
+  - Persistent

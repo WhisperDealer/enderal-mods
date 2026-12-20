@@ -100,7 +100,15 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel is locked. Its key lies in the Abbot's rooms, which are locked too; a key to them is kept on the upper floor of the Library."
+        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
+- Index: 23
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "In Adila's room I found a key to the Abbot's rooms. The key to the chapel should be in there."
 - Index: 24
   LogEntries:
   - Flags: []
@@ -124,7 +132,15 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "The Dock Tower is open to me. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
+        String: "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
+- Index: 27
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I am in the Dock Tower. Maren came down this way to the docks, or near enough; she should be somewhere below."
 - Index: 30
   LogEntries:
   - Flags: []
@@ -182,7 +198,16 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Find the key to the chapel"
+      String: "Go to Adila's room"
+  Targets:
+  - AliasID: 6
+- Index: 23
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Gain access to the Chapel"
   Targets:
   - AliasID: 6
 - Index: 24
@@ -191,7 +216,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Deal with the Abbot in the chapel"
+      String: "Confront the Abbot"
   Targets:
   - AliasID: 6
 - Index: 25
@@ -209,7 +234,16 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Go down the Dock Tower and find Maren"
+      String: "Enter the Dock Tower"
+  Targets:
+  - AliasID: 6
+- Index: 27
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find Maren"
   Targets:
   - AliasID: 6
 - Index: 30

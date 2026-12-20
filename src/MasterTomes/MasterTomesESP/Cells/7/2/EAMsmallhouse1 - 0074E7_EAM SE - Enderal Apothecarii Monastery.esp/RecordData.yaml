@@ -1,0 +1,51 @@
+FormKey: 0074E7:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMsmallhouse1
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Monastery, Library
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 0.8
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+LightingTemplate: 0359CC:Skyrim.esm
+WaterHeight: 0
+AcousticSpace: 0C5B6D:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 043BE6:EAM SE - Enderal Apothecarii Monastery.esp
+  MajorRecordFlagsRaw: 536872960
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  - InitiallyDisabled
+  Base: 043BE5:EAM SE - Enderal Apothecarii Monastery.esp
+  Placement:
+    Position: -110.50689, 566.73663, 596.12866
+    Rotation: -1.5880547, 1.4423453, 4.693372
+  MajorFlags:
+  - InitiallyDisabled

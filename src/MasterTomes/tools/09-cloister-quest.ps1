@@ -122,19 +122,23 @@ $journal10 = "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no le
 # 20 to 50, Maren's journal, her letter and Talia's lines from the hand-in on are drafts of
 # 2026-12-20 for the user to tweak (round 5: the key order, and the cure as Maren's motive).
 $journal20 = "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
-$journal22 = "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel is locked. Its key lies in the Abbot's rooms, which are locked too; a key to them is kept on the upper floor of the Library."
-$journal26 = "The Dock Tower is open to me. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
+$journal22 = "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
+$journal23 = "In Adila's room I found a key to the Abbot's rooms. The key to the chapel should be in there."
+$journal26 = "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
+$journal27 = "I am in the Dock Tower. Maren came down this way to the docks, or near enough; she should be somewhere below."
 $journal30 = "I found Maren dead in the dock storage, with a letter to her sister and the key to the old way behind the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia with the piece that broke from it."
 $journal40 = "I have Maren's letter, a rubbing of the inscription and the piece that completes it. She believed it holds a cure for the Red Madness. I should bring it all to Talia in the Sun Temple."
 $journal50 = "Talia read the inscription. The cure Maren hoped for was only fire: the old people burned their afflicted, as the Order does. But the wall also records how they shaped fire, frost and lightning, and from that Talia gave me a Master tome and now sells the others."
 $objective10 = "Travel to the monastery of the Apothecarii in the Frostcliff Mountains"
 $objective20 = "Search the dormitory for Talia's sister"
-$objective22 = "Find the key to the chapel"
-$objective24 = "Deal with the Abbot in the chapel"
+$objective22 = "Go to Adila's room"
+$objective23 = "Gain access to the Chapel"
+$objective24 = "Confront the Abbot"
 $journal24 = "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
 $objective25 = "Take the Dock Tower Key from the Abbot's body"
 $journal25 = "The Abbot is dead. He took the key to the Dock Tower into the chapel with him, so it should be on his body."
-$objective26 = "Go down the Dock Tower and find Maren"
+$objective26 = "Enter the Dock Tower"
+$objective27 = "Find Maren"
 $objective30 = "Copy the inscription in the Ancient Chamber"
 $objective31 = "Recover the missing piece from the Dock Tower"
 $objective40 = "Bring Maren's letter and her work to Talia Flamedrink"
@@ -204,7 +208,8 @@ $noteName = "Maren's Journal"
 # (user, round 3), and that the wall's makers had the Madness too and Maren takes its unread part
 # for their cure (user, round 5; she is wrong, and must not know it). The chapel's keys are spelt
 # out as this plugin now has them: the Chapel Key 02B330 lies in the Abbot's Room, and the
-# Abbot's Room Key 02B32A on the upper floor of the Library. The key to the old way is on her.
+# Abbot's Room Key 02B32A in Adila's room beside her Year 1 diary (user, 2026-12-20; Year 3 has
+# her take the stone back from the Abbot). The key to the old way is on her.
 $noteParagraphs = @(
   "My first spring here."
   "Talia said I would hate the cold. I do. I like everything else. The rooms are small, the Magisters are sharp, and the Abbot has an ear for every one of us. One of the older novices is Adila Dal'Varek. Everybody knows what happened to her family, and nobody says it to her face. She shares my table in the library and hardly speaks."
@@ -218,7 +223,7 @@ $noteParagraphs = @(
   "The Order asked us for a cure for the Red Madness, and the Abbot had the sick brought here alive. I have seen them, and I have seen the wall. The people who built those halls carved the same thing: their own kin turning on them, and the sign for red above. They had the Madness too. The lines after it, which I cannot yet read, begin with their sign for mending. I think they wrote down their cure. I have told no one. I must finish the copy."
   "The last entry."
   "The sick have broken loose, and the Abbot is not himself. He has taken the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out."
-  "The chapel is locked, and its key lies in the Abbot's rooms. His rooms are locked as well. A key to them is kept in the Library, on the upper floor."
+  "The chapel is locked, and its key lies in the Abbot's rooms. His rooms are locked as well. Adila went into them once, the night she took her father's stone back from him, and I would wager the key she used is still in her room."
   "Magister Dal'Ran and I are going down to the docks by the old way while we still can. I am leaving my paper and charcoal with this book."
   "Talia, if you ever come looking and find this instead of me: the wall must be copied, and the piece that broke from it is still in the lower tower. It may be the only cure there is."
   "Maren"
@@ -231,7 +236,7 @@ $wallName = 'Ancient Inscription'
 $wallVerb = 'Take a rubbing'
 
 # No Elder Scrolls term may reach the player (the wall is "the inscription" or "a wall of writing").
-$allText = @($noteName, $journal22, $journal24, $journal25, $journal26, $objective22, $objective24, $objective25, $objective26) + $noteParagraphs + @($questName, $journal10, $journal20, $journal30, $journal40, $journal50, $objective10, $objective20, $objective30, $objective31, $objective40, $objective48, $wantPrompt, $reaskPrompt, $acceptPrompt, $declinePrompt, $helloAway, $handInPrompt, $sisterYesPrompt, $piecesPrompt, $helloDone, $resultPrompt, $letterName, $paperName, $rubbingName, $tabletName, $wallName, $wallVerb) + $greetLines + $wantLines + $acceptLines + $declineLines + $handInLines + $sisterYesLines + $piecesLines + $resultLines + $rewardLines + $letterParagraphs
+$allText = @($noteName, $journal22, $journal23, $journal24, $journal25, $journal26, $journal27, $objective22, $objective23, $objective24, $objective25, $objective26, $objective27) + $noteParagraphs + @($questName, $journal10, $journal20, $journal30, $journal40, $journal50, $objective10, $objective20, $objective30, $objective31, $objective40, $objective48, $wantPrompt, $reaskPrompt, $acceptPrompt, $declinePrompt, $helloAway, $handInPrompt, $sisterYesPrompt, $piecesPrompt, $helloDone, $resultPrompt, $letterName, $paperName, $rubbingName, $tabletName, $wallName, $wallVerb) + $greetLines + $wantLines + $acceptLines + $declineLines + $handInLines + $sisterYesLines + $piecesLines + $resultLines + $rewardLines + $letterParagraphs
 foreach ($s in $allText) { if ($s -match "(?i)\b(shout|thu'?um|draugr|dragon priest|word wall|dovah|nord|dwemer|daedr|tamriel|skyrim)") { throw "Elder Scrolls term in: $s" } }
 
 # What the first version wrote and this one does not.
@@ -308,6 +313,31 @@ Persistent:
   Base: 00003B:Skyrim.esm
   Placement:
     Position: $($abbotAt.Groups[1].Value)
+  MajorFlags:
+  - Persistent
+
+"@ -replace "`r`n", "`n")
+# THE MARKER ON THE CHAPEL KEY (objective 23, alias 6). EAM's key ref 042F4A is temporary, so from
+# outside the Abbot's Room the alias holds our XMarker on the same spot; in the room the script
+# moves it onto the key. Every door into the room opens with the Abbot's Room Key the player then
+# holds, or has no lock, so whichever door the engine leads through can be opened.
+$abbotRoomFile = Join-Path $eamTree "Cells\7\5\EAMabbotroom - 0022FD_$EAM\RecordData.yaml"
+$roomDoors = @($abbotRoom -split "`n- MutagenObjectType: " | Where-Object { $_ -match '(?m)^  TeleportDestination:$' })
+if ($roomDoors.Count -lt 1) { throw 'no doors found in the Abbot''s Room' }
+foreach ($dl in $roomDoors) {
+  if ($dl -match '(?m)^  Lock:$' -and $dl -notmatch "(?m)^    Key: 02B32A:$esc$") { throw 'a door of the Abbot''s Room has a lock the Abbot''s Room Key does not open' }
+}
+Write-Text (Join-Path $tree "Cells\7\5\EAMabbotroom - 0022FD_$EAM\RecordData.yaml") ((Cell-Header $abbotRoomFile) + @"
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: $(Fk $ID.ChapelKeyMarker)
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelKeyMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: $($keyAt.Groups[1].Value)
   MajorFlags:
   - Persistent
 
@@ -412,7 +442,11 @@ $(English $journal20 '      ')- Index: 22
   LogEntries:
   - Flags: []
     Entry:
-$(English $journal22 '      ')- Index: 24
+$(English $journal22 '      ')- Index: 23
+  LogEntries:
+  - Flags: []
+    Entry:
+$(English $journal23 '      ')- Index: 24
   LogEntries:
   - Flags: []
     Entry:
@@ -424,7 +458,11 @@ $(English $journal25 '      ')- Index: 26
   LogEntries:
   - Flags: []
     Entry:
-$(English $journal26 '      ')- Index: 30
+$(English $journal26 '      ')- Index: 27
+  LogEntries:
+  - Flags: []
+    Entry:
+$(English $journal27 '      ')- Index: 30
   LogEntries:
   - Flags: []
     Entry:
@@ -460,6 +498,11 @@ $(English $objective20 '    ')  Targets:
   DisplayText:
 $(English $objective22 '    ')  Targets:
   - AliasID: 6
+- Index: 23
+  Flags: []
+  DisplayText:
+$(English $objective23 '    ')  Targets:
+  - AliasID: 6
 - Index: 24
   Flags: []
   DisplayText:
@@ -474,6 +517,11 @@ $(English $objective25 '    ')  Targets:
   Flags: []
   DisplayText:
 $(English $objective26 '    ')  Targets:
+  - AliasID: 6
+- Index: 27
+  Flags: []
+  DisplayText:
+$(English $objective27 '    ')  Targets:
   - AliasID: 6
 - Index: 30
   Flags: []
@@ -775,18 +823,73 @@ Persistent:
 $dock = Eam-Cell 'EAMdockshop'; $dockText = Read-Text $dock.File
 $corpse = Ref-Of $dockText '0A228B'
 if ($corpse.Text -notmatch "(?m)^  Base: 0A228A:$([regex]::Escape($EAM))$" -or $corpse.Text -notmatch '(?m)^  - StartsDead$') { throw 'EAM ref 0A228B is no longer the dead Apothecarius' }
-# ---------------------------------------------------------------- THE KEY ORDER
-# EAM's own order is kept: Warmth Room (Arcanist: Abbot's Room Key) -> Abbot's Room (Chapel Key)
-# -> Chapel (Abbot: Dock Tower Key), with the "Unknown Key" 043BE5 to the dormitory's secret
-# cabinet on the Library's upper floor. A round-5 reorder (Library key, Maren's Key on her body)
-# was reverted on 2026-12-20; no EAM NPC, key or Library record is overridden.
+# ---------------------------------------------------------------- THE KEY ORDER (user, 2026-12-20)
+# Maren's journal (dormitory) -> Adila's room in the dormitory: the Abbot's Room Key, beside her
+# Year 1 diary -> the Abbot's Room: the Chapel Key -> the chapel: the Abbot, who carries the ONLY
+# Dock Tower Key -> the Dock Tower -> the Dock Storage: Maren's body carries the ONLY key to the
+# dormitory's cabinet -> the Ancient Chamber. EAM records overridden for it, each the whole record
+# from EAM with one change, asserted here and again in verify-tsc.ps1:
+#   NPC  0BE5E0  the dead Arcanist in the Warmth Room: loses the Abbot's Room Key (his only item)
+#   NPC  042F55  the Curarium's Grotesque Apothecarius: loses the Dock Tower Key
+#   NPC  0A228A  the dead Apothecarius in the Dock Storage (Maren): gains the cabinet key 043BE5
+#   REFR 043BE6  the cabinet key on the Library's upper floor: initially disabled
+# The Abbot's Room Key in Adila's room is a ref of ours (RoomKeyRef), on EAM's key record.
+function Assert-OnlyEam([string]$hex) {
+  foreach ($m in (Get-ChildItem (Join-Path $repo 'reference\mods') -Directory | Where-Object { $_.Name -ne 'EAM' })) {
+    if (Get-ChildItem -LiteralPath $m.FullName -Recurse -Filter "*${hex}_$EAM*" -ErrorAction SilentlyContinue) { throw "$($m.Name) also carries EAM's $hex" }
+  }
+}
+function Assert-PlacedOnce([string]$hex) {
+  # A change to an NPC record changes every ref of it.
+  $uses = 0; foreach ($cf in (Get-ChildItem -LiteralPath $eamTree -Recurse -Filter 'RecordData.yaml')) { $uses += ([regex]::Matches((Read-Text $cf.FullName), "Base: ${hex}:$esc")).Count }
+  if ($uses -ne 1) { throw "NPC $hex is placed $uses times, not once" }
+}
+$itemBlock = { param([string]$hex) "- Item:`n    Item: ${hex}:$EAM`n    Count: 1`n" }
+# 1. the Arcanist: no Abbot's Room Key
+Assert-OnlyEam '0BE5E0'; Assert-PlacedOnce '0BE5E0'
+$arc = Sub $arcanist ('^Items:\n' + [regex]::Escape((& $itemBlock '02B32A'))) ''
+if ($arc -match '(?m)^Items:' -or $arc.Contains("02B32A:$EAM")) { throw 'the Arcanist still carries something' }
+Write-Text (Join-Path $tree ('Npcs\' + [IO.Path]::GetFileName((Find-Record $eamTree 'Npcs' '0BE5E0')))) $arc
+$roomKeyHolders = @(Get-ChildItem -LiteralPath $eamTree -Recurse -Filter '*.yaml' | Where-Object { $_.Name -notlike "*02B32A_*" -and (Read-Text $_.FullName).Contains("Item: 02B32A:$EAM") })
+if ($roomKeyHolders.Count -ne 1) { throw "the Abbot's Room Key is carried by $($roomKeyHolders.Count) records in EAM, not just the Arcanist" }
+# 2. the Grotesque Apothecarius: no Dock Tower Key, so the Abbot's is the only one
+Assert-OnlyEam '042F55'; Assert-PlacedOnce '042F55'
+$gro = Sub $grotesque ([regex]::Escape((& $itemBlock '06D586'))) ''
+if ($gro.Contains("06D586:$EAM") -or $gro -notmatch '(?m)^Items:\n- Item:\n') { throw 'the Grotesque Apothecarius kept the Dock Tower Key, or lost everything else' }
+Write-Text (Join-Path $tree ('Npcs\' + [IO.Path]::GetFileName((Find-Record $eamTree 'Npcs' '042F55')))) $gro
+$towerKeyHolders = @(Get-ChildItem -LiteralPath (Join-Path $eamTree 'Npcs') -Filter '*.yaml' | Where-Object { (Read-Text $_.FullName).Contains("Item: 06D586:$EAM") } | ForEach-Object { [regex]::Match($_.Name, ' - ([0-9A-F]{6})_').Groups[1].Value } | Sort-Object)
+if (($towerKeyHolders -join ' ') -ne '042F55 042F5F') { throw "EAM's Dock Tower Key holders changed: $($towerKeyHolders -join ' ')" }
+foreach ($g in 'Containers', 'LeveledItems', 'Cells', 'Worldspaces') { foreach ($hf in (Get-ChildItem -LiteralPath (Join-Path $eamTree $g) -Recurse -Filter '*.yaml' -ErrorAction SilentlyContinue)) { if ((Read-Text $hf.FullName) -match "(?m)^\s+(Item|Base): 06D586:$esc$") { throw "a Dock Tower Key also lies in $($hf.Name)" } } }
+# 3. Maren's body: the cabinet key
+Assert-OnlyEam '0A228A'; Assert-PlacedOnce '0A228A'
+$marenFile = Find-Record $eamTree 'Npcs' '0A228A'; $maren = Read-Text $marenFile
+if ($maren.Contains("043BE5:$EAM")) { throw 'EAM already gives the cabinet key to 0A228A' }
+$maren = Sub $maren '^Items:\n' ("Items:`n" + (& $itemBlock '043BE5'))
+Write-Text (Join-Path $tree ('Npcs\' + [IO.Path]::GetFileName($marenFile))) $maren
+# 4. the cabinet key in the Library, beside Adila's Year 2 diary: disabled, so Maren's is the only one
+$lib = Eam-Cell 'EAMsmallhouse1'; $libText = Read-Text $lib.File
+if ($libText -notmatch '(?m)^  Value: Monastery, Library$') { throw 'EAMsmallhouse1 is no longer the Library' }
+$libKey = [regex]::Match($libText, "(?m)^- MutagenObjectType: PlacedObject\n  FormKey: 043BE6:$esc\n(?:  [^\n]*\n|    [^\n]*\n)*?(?=^- MutagenObjectType: |\z)")
+if (-not $libKey.Success -or $libKey.Index -lt $libText.IndexOf("`nTemporary:`n") -or ([regex]::Matches($libKey.Value, '(?m)^  Base: ')).Count -ne 1) { throw "EAM's cabinet key ref 043BE6 is not a temporary ref of the Library any more" }
+$cabKeyPlaced = 0; foreach ($cf in (Get-ChildItem -LiteralPath $eamTree -Recurse -Filter 'RecordData.yaml')) { $cabKeyPlaced += ([regex]::Matches((Read-Text $cf.FullName), "Base: 043BE5:$esc")).Count }
+if ($cabKeyPlaced -ne 1) { throw "the cabinet key is placed $cabKeyPlaced times in EAM, not once" }
+$libKeyOff = Sub $libKey.Value '^  MajorRecordFlagsRaw: 536870912\n  SkyrimMajorRecordFlags:\n  - 0x20000000\n' "  MajorRecordFlagsRaw: 536872960`n  SkyrimMajorRecordFlags:`n  - 0x20000000`n  - InitiallyDisabled`n"
+if ($libKeyOff -match '(?m)^  MajorFlags:' -or $libKeyOff -notmatch '(?m)^    Rotation: [^\n]+\n$') { throw 'the Library key ref changed shape' }
+$libKeyOff += "  MajorFlags:`n  - InitiallyDisabled`n"
+Write-Text $lib.Out ((Cell-Header $lib.File) + "Temporary:`n" + $libKeyOff)
+# Where the Abbot's Room Key goes: as far from Adila's Year 1 diary, and turned the same, as EAM's
+# cabinet key lies from her Year 2 diary. Both diaries are turned alike, so the offset carries over.
+$year2 = Ref-Of $libText '02B31C'
+$libKeyAt = Ref-Of $libText '043BE6'
+if ($year2.Text -notmatch "(?m)^  Base: 02B31B:$esc$") { throw "02B31C is no longer Adila's Year 2 diary" }
 $locks = 0; foreach ($cf in (Get-ChildItem -LiteralPath $eamTree -Recurse -Filter 'RecordData.yaml')) { $locks += ([regex]::Matches((Read-Text $cf.FullName), "    Key: 043BE5:$esc")).Count }
 $dormSrc = Read-Text (Eam-Cell 'EAMdormitory').File
 if ($locks -ne 1 -or $dormSrc -notmatch "(?m)^  FormKey: 0148CA:$esc\n(?:  [^\n]*\n|    [^\n]*\n)*?    Key: 043BE5:$esc\n") { throw 'key 043BE5 no longer opens exactly the cabinet panel 0148CA' }
 # What the quest script looks up by FormID from stage 26 on, and what each must be.
 $scriptText = Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')
-foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x09223E', '0x043BE5') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
+foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x09223E', '0x043BE5', '0x02B32A', '0x0A228B') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
 if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID.WallRef, $ESP))) { throw '_TSC_CloisterQuest.psc no longer looks up the wall activator by its FormID' }
+foreach ($mine in 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
 foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE', 'EAMdockshop'))) {
   $dm = [regex]::Match($eamVyn, "(?m)^    FormKey: $($pair[0]):$esc\n(?:    [^\n]*\n)*?    TeleportDestination:\n      Door: $($pair[1]):$esc\n")
   if (-not $dm.Success -or $dm.Index -lt $eamVyn.IndexOf("`n  Persistent:`n") -or (Read-Text (Eam-Cell $pair[2]).File) -notmatch "(?m)^  FormKey: $($pair[1]):$esc$") { throw "EAM's outer door $($pair[0]) no longer leads into $($pair[2])" }
@@ -810,8 +913,23 @@ Persistent:
     Rotation: 0, 0, 0.6
   MajorFlags:
   - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: $(Fk $ID.MarenMarker)
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_MarenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: $($corpse.Pos)
+  MajorFlags:
+  - Persistent
 
 "@ -replace "`r`n", "`n")
+# THE MARKER ON MAREN (objective 27, alias 6). Her body 0A228B is a temporary ref, so from the Dock
+# Tower the alias holds our XMarker on the same spot (persistent, so it leads there through the
+# Dock Storage's one door); once the player is in the Dock Storage the script moves it onto her.
+if ($dockText -match '(?m)^  TeleportDestination:\n(?:.*\n)*?  TeleportDestination:\n') { throw 'the Dock Storage has more than one door now: the marker could lead through the wrong one' }
 
 # -- Maren's journal, in the dormitory: on the thin table 01139A by the bed 011374 on the ground
 # floor, at the end of the table that EAM's lute and two sheets of blank paper leave free. Two
@@ -840,6 +958,26 @@ if ([Math]::Abs($sheetA.Z - ($tbl.Z + 63)) -gt 2 -or [Math]::Abs($sheetB.Z - $sh
 foreach ($sh in $sheetA, $sheetB) { $dist = [Math]::Sqrt([Math]::Pow($sh.X - $nx, 2) + [Math]::Pow($sh.Y - $ny, 2)); if ($dist -lt 20) { throw "the note would lie $(F $dist) from a blank sheet" } }
 if ([Math]::Abs($panel.Z - $nz) -lt 200) { throw 'the note is on the floor of the secret panel' }
 if ([Math]::Sqrt([Math]::Pow($bed.X - $nx, 2) + [Math]::Pow($bed.Y - $ny, 2)) -gt 400 -or [Math]::Abs($bed.Z - $tbl.Z) -gt 10) { throw 'no bed by the table any more' }
+# -- the Abbot's Room Key in Adila's room, beside her Year 1 diary (offset copied from the Library)
+$year1 = Ref-Of $dormText '01D7D1'
+if ($year1.Text -notmatch "(?m)^  Base: 01BDED:$esc$") { throw "01D7D1 is no longer Adila's Year 1 diary" }
+# Year 1 stands on a shelf board of the CommonShelf03 01D7C0 (134 x 54, turned half round, so its
+# long side runs along x), with a book stack 01D7D9 to its -x side. The key goes as far from the
+# diary as EAM's cabinet key lies from Year 2 in the Library, along the board on the +x side, at
+# the same height above the diary. It keeps EAM's own rotation for that key, which lays it flat.
+$shelf = Ref-Of $dormText '01D7C0'; $stack = Ref-Of $dormText '01D7D9'
+if ($shelf.Text -notmatch '(?m)^  Base: 0CE784:Skyrim\.esm$' -or $shelf.Rot -notmatch '^0, -0, 3\.14159') { throw 'the shelf under Year 1 (01D7C0, CommonShelf03, turned half round) changed' }
+if ($stack.Text -notmatch '(?m)^  Base: 056510:Skyrim\.esm$') { throw '01D7D9 is no longer the book stack beside Year 1' }
+$off = [Math]::Sqrt([Math]::Pow($libKeyAt.X - $year2.X, 2) + [Math]::Pow($libKeyAt.Y - $year2.Y, 2))
+$kx = $year1.X + $off; $ky = $year1.Y; $kz = $year1.Z + ($libKeyAt.Z - $year2.Z)
+if ($kx -gt $shelf.X + 67 - 6 -or [Math]::Abs($ky - $shelf.Y) -gt 27 - 6) { throw "the key at ($(F $kx), $(F $ky)) is off the shelf board" }
+if ($stack.X -gt $year1.X) { throw 'the book stack is on the +x side of the diary now' }
+# Nothing else of EAM's may lie on that spot.
+foreach ($pm in [regex]::Matches($dormText, '(?m)^  FormKey: ([0-9A-F]{6}):[^\n]*\n(?:  [^\n]*\n|    [^\n]*\n)*?  Placement:\n    Position: ([^,]+), ([^,]+), ([^\n]+)\n')) {
+  if ($pm.Groups[1].Value -eq '01D7D1') { continue }
+  $px = [double]::Parse($pm.Groups[2].Value, $inv); $py = [double]::Parse($pm.Groups[3].Value, $inv); $pz = [double]::Parse($pm.Groups[4].Value, $inv)
+  if ([Math]::Abs($pz - $kz) -lt 15 -and [Math]::Sqrt([Math]::Pow($px - $kx, 2) + [Math]::Pow($py - $ky, 2)) -lt 10) { throw "the Abbot's Room Key would lie on EAM's ref $($pm.Groups[1].Value)" }
+}
 Write-Text $dorm.Out ((Cell-Header $dorm.File) + @"
 Persistent:
 - MutagenObjectType: PlacedObject
@@ -851,6 +989,18 @@ Persistent:
   Base: $(Fk $ID.Note)
   Placement:
     Position: $(F $nx), $(F $ny), $(F $nz)
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: $(Fk $ID.RoomKeyRef)
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_AbbotRoomKeyREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 02B32A:$EAM
+  Placement:
+    Position: $(F $kx), $(F $ky), $(F $kz)
+    Rotation: $($libKeyAt.Rot)
   MajorFlags:
   - Persistent
 
@@ -884,7 +1034,9 @@ Write-Text (Join-Path $tree ('Spells\_TSC_WrittenFire - {0:X6}_{1}.yaml' -f $ID.
 Write-Seq
 "quest $tsc; objective 10 points at EAM's map marker $fkMonastery, 20 at her journal; 22 to 30 follow alias 6"
 "Maren's journal $(Fk $ID.NoteRef) at ($(F $nx), $(F $ny), $(F $nz)) on table 01139A, $(F (($ny - 9) - $luteMaxY)) clear of the lute; $words words"
-"objective 22 points at alias 6 too: empty, or the Chapel Key 042F4A at ($($keyAt.Groups[1].Value)) while the player is in the Abbot's Room"
+"objective 22 points at alias 6: the Abbot's Room Key $(Fk $ID.RoomKeyRef) at ($(F $kx), $(F $ky), $(F $kz)) beside Adila's Year 1 diary"
+"objective 23 points at alias 6: marker $(Fk $ID.ChapelKeyMarker) on the Chapel Key 042F4A at ($($keyAt.Groups[1].Value)), then the key itself in the Abbot's Room"
+"objective 27 points at alias 6: marker $(Fk $ID.MarenMarker) on Maren's body at ($($corpse.Pos)), then her body in the Dock Storage"
 "objectives 24 and 25 point at alias 6: marker $(Fk $ID.AbbotMarker) at the Abbot's place ($($abbotAt.Groups[1].Value)) until the script moves it onto him"
 "force greet: package $(Fk $ID.GreetPackage) names topic $(Fk $ID.AskTopic), spent by Global $asked"
 "wall activator $(Fk $ID.WallRef) over 08C8BC at ($($wall.Pos)), scale $WALLSCALE"

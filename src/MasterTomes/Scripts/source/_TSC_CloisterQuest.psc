@@ -39,9 +39,11 @@ Bool towerKeyFound = False    ; the Dock Tower Key held at some point
 Bool letterFound = False      ; Maren's letter read or taken
 Bool cabinetKeyFound = False  ; Maren's key to the cabinet in the dormitory cellar held at some point
 Bool abbotAliased = False     ; from the build before alias6Holds; no longer read
-Int alias6Holds = 0           ; what alias 6 was last pointed at: 0 not yet set by this build, 1 nothing, 2 the Chapel Key, 3 our marker in the chapel, 4 the Abbot
+Int alias6Holds = 0           ; what alias 6 was last pointed at: see the trace in PointAlias6 for the codes
 Int abbotMissing = 0
 Bool abbotDone = False        ; from the build before stage 25 (killed OR key held); read once below
+Bool roomKeyFound = False     ; EAM's Abbot's Room Key held at some point (it lies in Adila's room)
+Bool towerEntered = False     ; in the Dock Tower, the Dock Storage or on the docks, from stage 26 on
 
 Bool busy = False
 Bool running = False
@@ -49,11 +51,13 @@ Bool running = False
 ; ---------------------------------------------------------------- stages 10 to 39
 ;
 ;   10  on the way            20  arrived: search the dormitory
-;   22  Maren's journal found: find the key to the chapel
-;   24  the Chapel Key held, or the player is in the chapel anyway: deal with the Abbot
+;   22  Maren's journal found: go to Adila's room (the Abbot's Room Key lies there)
+;   23  the Abbot's Room Key held: gain access to the chapel (its key lies in the Abbot's Room)
+;   24  the Chapel Key held, or the player is in the chapel anyway: confront the Abbot
 ;   25  the Abbot is dead: take the Dock Tower Key from his body
-;   26  the Dock Tower Key held, or a piece of the work held: find Maren, copy, recover
-;   30  Maren's letter found  40  letter, rubbing and tablet: back to Talia
+;   26  the Dock Tower Key held, or a piece of the work held: enter the Dock Tower
+;   27  in the Dock Tower (or below it): find Maren
+;   30  Maren found: her letter or her key   40  letter, rubbing and tablet: back to Talia
 ;
 ; Progress() works out, from the latches and the inventory, the furthest stage the player has
 ; earned, and sets it. It only ever moves FORWARD, and it does not care in which order things were
@@ -133,20 +137,21 @@ Function ReadAbbot(Actor player, Bool inChapel)
 EndFunction
 
 Function PointAlias6(Actor player, Bool inChapel)
-	; Alias 6 is the one moving target of the quest's middle: objectives 22 "find the key to the
-	; chapel", 24 "deal with the Abbot", 25 "take the key from his body", 26 "go down the Dock
-	; Tower and find Maren" and 30 "copy the inscription". Only one of them is open at a time.
-	; What it should hold is worked out afresh on every check from the stage and from where the
-	; player is, so it is right after a save and load, after leaving a room, and on a save made
-	; by an earlier build. The rule throughout: NEVER point at a place the player cannot yet
-	; enter, and never leave the engine to choose a door into a cell with several.
-	;   22       the Chapel Key itself while the player is in the Abbot's Room and the key
-	;            still lies there; otherwise nothing
+	; Alias 6 is the one moving target of the quest's middle: objectives 22 "go to Adila's room",
+	; 23 "gain access to the chapel", 24 "confront the Abbot", 25 "take the key from his body",
+	; 26 "enter the Dock Tower", 27 "find Maren" and 30 "copy the inscription". Only one of them
+	; is open at a time. What it should hold is worked out afresh on every check from the stage and
+	; from where the player is, so it is right after a save and load, after leaving a room, and on
+	; a save made by an earlier build. The rule throughout: never point at a place the player
+	; cannot yet enter.
+	;   22       the Abbot's Room Key of ours beside Adila's Year 1 diary, while it lies there
+	;   23       EAM's Chapel Key while the player is in the Abbot's Room and it lies there;
+	;            otherwise our marker on the same spot (the key is a temporary ref)
 	;   24, 25   the Abbot once he has been found (the player has been in the chapel); until
 	;            then our marker at his place, which leads to the chapel from outside
-	;   26       Maren's letter once the player is in the Dock Tower, in the Dock Storage or
-	;            out on the docks; until then the Dock Tower's door in the grounds, and that
-	;            only if they hold its key
+	;   26       the Dock Tower's door in the grounds (EAM's 064801, the monastery's side, not
+	;            the docks'), once they hold its key
+	;   27       Maren's body while the player is in the Dock Storage; otherwise our marker on it
 	;   30       the wall once the player is in the Ancient Chamber; until then the door behind
 	;            the dormitory's cabinet, and that only if they hold Maren's key to it
 	; Everything is looked up by FormID (no new property: see above). A lookup that finds
@@ -168,12 +173,24 @@ Function PointAlias6(Actor player, Bool inChapel)
 	Int want = 1
 	ObjectReference wantRef = None
 	If stage == 22
-		Cell abbotRoom = Game.GetFormFromFile(0x0022FD, eam) as Cell
-		If abbotRoom && here == abbotRoom && !chapelKeyFound
-			ObjectReference keyRef = Game.GetFormFromFile(0x042F4A, eam) as ObjectReference
-			If keyRef && keyRef.GetParentCell() == abbotRoom && !keyRef.IsDisabled()
-				want = 2
-				wantRef = keyRef
+		ObjectReference roomKey = Game.GetFormFromFile(0xD7D, "Master Tomes.esp") as ObjectReference
+		If !roomKeyFound && roomKey && roomKey.GetParentCell() && !roomKey.IsDisabled()
+			want = 9
+			wantRef = roomKey
+		EndIf
+	ElseIf stage == 23
+		If !chapelKeyFound
+			Cell abbotRoom = Game.GetFormFromFile(0x0022FD, eam) as Cell
+			If abbotRoom && here == abbotRoom
+				ObjectReference keyRef = Game.GetFormFromFile(0x042F4A, eam) as ObjectReference
+				If keyRef && keyRef.GetParentCell() == abbotRoom && !keyRef.IsDisabled()
+					want = 2
+					wantRef = keyRef
+				EndIf
+			EndIf
+			If !wantRef
+				want = 10
+				wantRef = Game.GetFormFromFile(0xD7E, "Master Tomes.esp") as ObjectReference
 			EndIf
 		EndIf
 	ElseIf stage < 26
@@ -190,21 +207,21 @@ Function PointAlias6(Actor player, Bool inChapel)
 			wantRef = Game.GetFormFromFile(0xD7C, "Master Tomes.esp") as ObjectReference
 		EndIf
 	ElseIf stage == 26
-		Bool below = here == (Game.GetFormFromFile(0x0647F3, eam) as Cell) || here == (Game.GetFormFromFile(0x066ED3, eam) as Cell)
-		If !below && !player.IsInInterior() && player.GetWorldSpace() == Vyn
-			; Out on the docks: near the Dock Storage's outer door.
-			ObjectReference storageDoor = Game.GetFormFromFile(0x066ED2, eam) as ObjectReference
-			If storageDoor
-				Float away = player.GetDistance(storageDoor)
-				below = away > 0.0 && away < 5000.0
-			EndIf
-		EndIf
-		If below
-			want = 5
-			wantRef = LetterAlias.GetReference()
-		ElseIf towerKeyFound
+		If towerKeyFound
 			want = 6
 			wantRef = Game.GetFormFromFile(0x064801, eam) as ObjectReference
+		EndIf
+	ElseIf stage == 27
+		If here == (Game.GetFormFromFile(0x066ED3, eam) as Cell)
+			ObjectReference body = Game.GetFormFromFile(0x0A228B, eam) as ObjectReference
+			If body
+				want = 12
+				wantRef = body
+			EndIf
+		EndIf
+		If !wantRef
+			want = 11
+			wantRef = Game.GetFormFromFile(0xD7F, "Master Tomes.esp") as ObjectReference
 		EndIf
 	ElseIf stage == 30 && player.GetItemCount(Rubbing) == 0
 		If here == (Game.GetFormFromFile(0x063AF7, eam) as Cell)
@@ -226,7 +243,7 @@ Function PointAlias6(Actor player, Bool inChapel)
 	Else
 		target.Clear()
 	EndIf
-	Debug.Trace("[SilentCloister] alias 6 at stage " + stage + ": " + alias6Holds + " -> " + want + " (1 nothing, 2 chapel key, 3 chapel marker, 4 the Abbot, 5 the letter, 6 Dock Tower door, 7 the wall, 8 the door behind the cabinet) " + wantRef)
+	Debug.Trace("[SilentCloister] alias 6 at stage " + stage + ": " + alias6Holds + " -> " + want + " (1 nothing, 2 chapel key, 3 chapel marker, 4 the Abbot, 6 Dock Tower door, 7 the wall, 8 the door behind the cabinet, 9 the Abbot's Room Key, 10 chapel-key marker, 11 Maren's marker, 12 Maren) " + wantRef)
 	alias6Holds = want
 EndFunction
 
@@ -245,6 +262,13 @@ Function Progress()
 	EndIf
 	If !letterFound && player.GetItemCount(Letter) > 0
 		letterFound = True
+	EndIf
+	If !roomKeyFound
+		; EAM's 02B32A, which this plugin lays in Adila's room (its other copy, on the Arcanist, is removed).
+		Form roomKey = Game.GetFormFromFile(0x02B32A, "EAM SE - Enderal Apothecarii Monastery.esp")
+		If roomKey && player.GetItemCount(roomKey) > 0
+			roomKeyFound = True
+		EndIf
 	EndIf
 	If !chapelKeyFound
 		; EAM's 02B330, from the Abbot's rooms. By FormID rather than a property (see above).
@@ -265,6 +289,33 @@ Function Progress()
 	Bool hasRubbing = player.GetItemCount(Rubbing) > 0
 	Bool hasTablet = player.GetItemCount(Tablet) > 0
 
+	; --- the key to the dormitory's cabinet (EAM's 043BE5, the "Unknown Key"). Its copy in the
+	; Library is disabled by this plugin, so the only one is on Maren's body: holding it is finding
+	; her, and her letter, which lies beside her, comes with it.
+	Form cabinetKey = Game.GetFormFromFile(0x043BE5, "EAM SE - Enderal Apothecarii Monastery.esp")
+	If cabinetKey && !cabinetKeyFound && player.GetItemCount(cabinetKey) > 0
+		cabinetKeyFound = True
+		letterFound = True
+		Debug.Trace("[SilentCloister] Maren's key is held (her body was found)")
+	EndIf
+	; --- in the Dock Tower, in the Dock Storage, or out on the docks by it. Only from stage 26, so
+	; that a walk along the docks before then does not skip "Enter the Dock Tower".
+	If !towerEntered && stage >= 26
+		String eam = "EAM SE - Enderal Apothecarii Monastery.esp"
+		Cell here = player.GetParentCell()
+		If here == (Game.GetFormFromFile(0x0647F3, eam) as Cell) || here == (Game.GetFormFromFile(0x066ED3, eam) as Cell)
+			towerEntered = True
+		ElseIf !player.IsInInterior() && player.GetWorldSpace() == Vyn
+			ObjectReference storageDoor = Game.GetFormFromFile(0x066ED2, eam) as ObjectReference
+			If storageDoor
+				Float away = player.GetDistance(storageDoor)
+				towerEntered = away > 0.0 && away < 5000.0
+			EndIf
+		EndIf
+		If towerEntered
+			Debug.Trace("[SilentCloister] the player is in the Dock Tower or below it")
+		EndIf
+	EndIf
 	; --- Maren's letter goes into the inventory even if it was only read where it lay.
 	If letterFound && player.GetItemCount(Letter) == 0
 		ObjectReference letterRef = LetterAlias.GetReference()
@@ -273,12 +324,6 @@ Function Progress()
 		Else
 			player.AddItem(Letter, 1, True)
 		EndIf
-	EndIf
-	; --- the key to the dormitory's cabinet (EAM's 043BE5, the "Unknown Key" on the Library's
-	; upper floor): held at some point, so the cabinet door can be pointed at.
-	Form cabinetKey = Game.GetFormFromFile(0x043BE5, "EAM SE - Enderal Apothecarii Monastery.esp")
-	If cabinetKey && !cabinetKeyFound && player.GetItemCount(cabinetKey) > 0
-		cabinetKeyFound = True
 	EndIf
 	; --- her paper and charcoal come with the journal, once, and only while there is still a
 	; rubbing to make with them.
@@ -296,7 +341,7 @@ Function Progress()
 	EndIf
 	If target >= 22 && target < 26
 		If towerKeyFound || hasRubbing || hasTablet
-			; The tower is open to them (its key is the Abbot's, and one other corpse has one),
+			; The tower is open to them (its key is the Abbot's),
 			; or they already hold a piece of the work, which lies beyond it. Either way the
 			; chapel no longer stands between them and Maren.
 			target = 26
@@ -304,7 +349,12 @@ Function Progress()
 			target = 25
 		ElseIf (chapelKeyFound || inChapel) && target < 24
 			target = 24
+		ElseIf roomKeyFound && target < 23
+			target = 23
 		EndIf
+	EndIf
+	If target == 26 && towerEntered
+		target = 27
 	EndIf
 	If letterFound && target < 30
 		; From any stage: a player who never saw the journal is not held up.
@@ -314,7 +364,7 @@ Function Progress()
 		target = 40
 	EndIf
 	If target > stage
-		Debug.Trace("[SilentCloister] stage " + stage + " -> " + target + ": journal " + noteFound + ", chapel key " + chapelKeyFound + ", in chapel " + inChapel + ", abbot dead " + abbotDead + ", tower key " + towerKeyFound + ", letter " + letterFound + ", rubbing " + hasRubbing + ", tablet " + hasTablet)
+		Debug.Trace("[SilentCloister] stage " + stage + " -> " + target + ": journal " + noteFound + ", room key " + roomKeyFound + ", chapel key " + chapelKeyFound + ", in chapel " + inChapel + ", abbot dead " + abbotDead + ", tower key " + towerKeyFound + ", in tower " + towerEntered + ", letter " + letterFound + ", rubbing " + hasRubbing + ", tablet " + hasTablet)
 		SetStage(target)
 	EndIf
 	PointAlias6(player, inChapel)
@@ -341,7 +391,12 @@ Function ShowStage(Int shown)
 		Show(22)
 		Return
 	EndIf
-	Settle(22, chapelKeyFound)
+	Settle(22, roomKeyFound)
+	If shown == 23
+		Show(23)
+		Return
+	EndIf
+	Settle(23, chapelKeyFound)
 	If shown == 24
 		Show(24)
 		Return
@@ -368,10 +423,16 @@ Function ShowStage(Int shown)
 		EndIf
 		Return
 	EndIf
-	; from 30 on: Maren is found, and the wall can be reached
-	If IsObjectiveDisplayed(26)
-		Finish(26)
+	Settle(26, towerEntered)
+	If shown == 27
+		Show(27)
+		If IsObjectiveDisplayed(30) && !IsObjectiveCompleted(30)
+			SetObjectiveDisplayed(30, False)
+		EndIf
+		Return
 	EndIf
+	; from 30 on: Maren is found, and the wall can be reached
+	Settle(27, letterFound)
 	If player.GetItemCount(Rubbing) > 0
 		Tick(30)
 	Else
@@ -444,7 +505,7 @@ Event OnUpdate()
 		If stage < 40
 			; Every second in the chapel while the Abbot matters, so that his death shows at once.
 			Cell here = player.GetParentCell()
-			If stage >= 22 && stage < 26 && (here == ChapelCell || (stage == 22 && here == Game.GetFormFromFile(0x0022FD, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell))
+			If stage >= 22 && stage < 26 && (here == ChapelCell || (stage == 23 && here == Game.GetFormFromFile(0x0022FD, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell))
 				RegisterForSingleUpdate(1.0)
 			ElseIf stage >= 22
 				; In the monastery the markers follow the player from room to room.

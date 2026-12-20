@@ -57,7 +57,9 @@ $ID = [ordered]@{
   Note           = 0xD7A   # BOOK _TSC_MarenNote
   NoteRef        = 0xD7B   # REFR on a table in EAMdormitory
   AbbotMarker    = 0xD7C   # REFR XMarker at the Abbot's place in EAMchapel: what alias 6 holds until he is loaded
-  # D7D-D7F free
+  RoomKeyRef     = 0xD7D   # REFR EAM's Abbot's Room Key 02B32A, beside Adila's Year 1 diary in EAMdormitory
+  ChapelKeyMarker = 0xD7E  # REFR XMarker at the Chapel Key 042F4A in EAMabbotroom: alias 6 at stage 23 from outside
+  MarenMarker    = 0xD7F   # REFR XMarker at Maren's body 0A228B in EAMdockshop: alias 6 at stage 27 from outside
   # --- D80-DAF: her dialogue quest (08)
   DlgQuest       = 0xD80   # QUST _TSC_TaliaDialogue
   HelloTopic     = 0xD81   # DIAL the one Hello topic of that quest
