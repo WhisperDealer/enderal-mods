@@ -45,7 +45,7 @@ Persistent:
   - 0x400
   Base: 000D7A:Master Tomes.esp
   Placement:
-    Position: 2789.2944, 744.86, 65.2695
+    Position: 2789.2944, 744.86, 66.17
   MajorFlags:
   - Persistent
 - MutagenObjectType: PlacedObject

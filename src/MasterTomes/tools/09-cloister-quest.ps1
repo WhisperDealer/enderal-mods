@@ -897,7 +897,11 @@ $tbl = Ref-Of $dormText '01139A'; $sheetA = Ref-Of $dormText '037271'; $sheetB =
 if ($tbl.Text -notmatch '(?m)^  Base: 0C4D58:Skyrim\.esm$') { throw 'EAM ref 01139A is no longer a NobleTableThin01' }
 if ([Math]::Abs($tbl.Rot.Split(',')[2].Trim() - 1.5707964) -gt 0.001) { throw 'the table 01139A has been turned' }
 # NobleTableThin01 is 156 x 36 and 63 high; turned a quarter, its long side runs along y.
-$nx = $tbl.X; $ny = $tbl.Y + 66; $nz = $sheetA.Z + 0.1
+# Height from the meshes, measured in a cell render (tools/cell-render inspect_refs, 2026-12-20):
+# the table top is 63.3 above the table's origin, and the journal's collision reaches 0.97 BELOW
+# its own origin, although its ObjectBounds say z 0..1. Set at the blank sheet's height + 0.1,
+# as it was, it lay 0.6 into the table top; it now rests 0.3 above it.
+$nx = $tbl.X; $ny = $tbl.Y + 66; $nz = $tbl.Z + 63.3 + 0.97 + 0.3
 # The journal lies square to the table: its bounds are x -6..6, y -9..8, z 0..1 (origin underneath).
 $jb = [regex]::Match($diary, '(?m)^ObjectBounds:\n  First: -6, -9, 0\n  Second: 6, 8, 1\n'); if (-not $jb.Success) { throw 'the journal model has other bounds now' }
 if ([Math]::Abs($nx - $tbl.X) + 6 -gt 18 -or ($ny + 8) -gt ($tbl.Y + 78) -or ($ny - 9) -lt ($tbl.Y - 78)) { throw 'the journal is off the table top' }
