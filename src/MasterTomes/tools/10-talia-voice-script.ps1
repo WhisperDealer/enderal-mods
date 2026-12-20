@@ -155,24 +155,27 @@ control in ``_1``, she admits she has been fooling herself in ``_2``, and ``_3``
 ## 5. While the player is away
 
 $(Rows @($ID.QuestHello) @{})
-Direction: ``$(& $x 'HelloAway')_1`` is patient, a little wry. ``$(& $x 'HelloDone')_1`` is spoken straight after her cast (section 7): breathless and pleased.
+Direction: ``$(& $x 'HelloAway')_1`` is patient, a little wry. ``$(& $x 'HelloDone')_1`` is spoken straight after she has read the copy and cast from it (section 7): spent, and holding something back.
 
 ## 6. The hand-in
 
-The player has found Maren dead and brings her letter, then the rubbing and the tablet.
+The player has found Maren dead and brings her letter, then the rubbing and the tablet. Maren
+believed the old inscription records a cure for the Red Madness.
 
 $(Rows @($ID.HandInTopic, $ID.SisterYesTopic, $ID.PiecesTopic) @{})
 Direction: ``$(& $x 'HandInInfo')_1`` reads the player's face and braces for it.
 ``$(& $x 'SisterYesInfo')_1`` is abrupt; ``_2`` is said from far away, the grief held down; ``_3`` is steady and sincere.
-In ``$(& $x 'PiecesInfo')`` she turns to the work as something to hold on to: ``_2`` is pride in her sister under the curiosity,
-``_3`` is growing wonder, and ``_4`` ends quietly on Maren's name.
+In ``$(& $x 'PiecesInfo')``, ``_1`` is the moment she understands why her sister stayed: quiet, struck. ``_2`` turns to the
+work as something to hold on to, with pride in her sister under it. ``_3`` ends quietly on Maren's name.
 
 ## 7. The result
 
-She then goes to her table and casts. Afterwards she speaks first (``$(& $x 'HelloDone')_1``, section 5).
+She then goes to her table, reads the copy and casts from it. Afterwards she speaks first
+(``$(& $x 'HelloDone')_1``, section 5). The cure was no cure: the old people only burned their sick.
 
 $(Rows @($ID.ResultTopic, $ID.FireTopic, $ID.FrostTopic, $ID.ShockTopic) @{ "$(& $x 'FrostInfo')_1" = $same; "$(& $x 'ShockInfo')_1" = $same })
-Direction: ``$(& $x 'ResultInfo')_1`` is quiet triumph; ``_2`` is generous, with a tired laugh on "once my hand stops shaking".
+Direction: ``$(& $x 'ResultInfo')_1`` is flat, each sentence set down like a stone. ``_2`` is the bitterest line she has: no tears, no
+raised voice. ``_3`` lifts in spite of her, the scholar seeing what the wall is really for. ``_4`` is tired and generous.
 **Record ``$(& $x 'FireInfo')_1`` once**; the same audio is used for the other two choices (``$(& $x 'FrostInfo')_1``, ``$(& $x 'ShockInfo')_1``),
 saved under all three file names.
 

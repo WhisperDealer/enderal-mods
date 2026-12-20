@@ -100,7 +100,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, spent a year copying a wall of writing in ruins under the cloister. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel is locked. Its key lies in the Abbot's rooms, which are locked too; that key was carried by an Arcanist she last saw in the Warmth Room."
+        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel is locked. Its key lies in the Abbot's rooms, which are locked too; a key to them is kept on the upper floor of the Library."
 - Index: 24
   LogEntries:
   - Flags: []
@@ -109,6 +109,14 @@ Stages:
       Values:
       - Language: English
         String: "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
+- Index: 25
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "The Abbot is dead. He took the key to the Dock Tower into the chapel with him, so it should be on his body."
 - Index: 26
   LogEntries:
   - Flags: []
@@ -116,7 +124,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "Maren went down to the docks, and I should find a way down and look for her. Her journal speaks of work she could not finish: the wall in the chamber under the cloister must be copied, and the piece that broke from it lies somewhere in the lower tower."
+        String: "The Dock Tower is open to me. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
 - Index: 30
   LogEntries:
   - Flags: []
@@ -124,7 +132,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I found Maren dead in the dock storage, with a letter to her sister. She and Adila Dal'Varek had spent a year copying the inscription beneath the monastery, and she asks that the work be finished and brought to Talia: a copy of the wall, and the piece that broke from it."
+        String: "I found Maren dead in the dock storage, with a letter to her sister and the key to the old way behind the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia with the piece that broke from it."
 - Index: 40
   LogEntries:
   - Flags: []
@@ -132,7 +140,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have a rubbing of the inscription and the tablet that completes it. I should bring them and Maren's letter to Talia in the Sun Temple."
+        String: "I have Maren's letter, a rubbing of the inscription and the piece that completes it. She believed it holds a cure for the Red Madness. I should bring it all to Talia in the Sun Temple."
 - Index: 45
   LogEntries:
   - Flags: []
@@ -148,7 +156,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "Talia read the inscription as an older people's record of how a dragon makes fire, frost and storm. She gave me a Master tome and now sells the others."
+        String: "Talia read the inscription. The cure Maren hoped for was only fire: the old people burned their afflicted, as the Order does. But the wall also records how they shaped fire, frost and lightning, and from that Talia gave me a Master tome and now sells the others."
 Objectives:
 - Index: 10
   Flags: []
@@ -175,6 +183,8 @@ Objectives:
     Values:
     - Language: English
       String: "Find the key to the chapel"
+  Targets:
+  - AliasID: 6
 - Index: 24
   Flags: []
   DisplayText:
@@ -184,15 +194,24 @@ Objectives:
       String: "Deal with the Abbot in the chapel"
   Targets:
   - AliasID: 6
+- Index: 25
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Take the Dock Tower Key from the Abbot's body"
+  Targets:
+  - AliasID: 6
 - Index: 26
   Flags: []
   DisplayText:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Find a way down to the docks and find Maren"
+      String: "Go down the Dock Tower and find Maren"
   Targets:
-  - AliasID: 4
+  - AliasID: 6
 - Index: 30
   Flags: []
   DisplayText:
@@ -201,7 +220,7 @@ Objectives:
     - Language: English
       String: "Copy the inscription in the Ancient Chamber"
   Targets:
-  - AliasID: 2
+  - AliasID: 6
 - Index: 31
   Flags: []
   DisplayText:
@@ -211,6 +230,14 @@ Objectives:
       String: "Recover the missing piece from the Dock Tower"
   Targets:
   - AliasID: 3
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetInCellConditionData
+        RunOnType: Reference
+        Reference: 000014:Skyrim.esm
+        Cell: 0647F3:EAM SE - Enderal Apothecarii Monastery.esp
+      ComparisonValue: 1
 - Index: 40
   Flags: []
   DisplayText:
@@ -267,8 +294,10 @@ Aliases:
   ForcedReference: 000D7B:Master Tomes.esp
   VoiceTypes: Null
 - ID: 6
-  Name: ChapelDoor
+  Name: Abbot
   Flags:
+  - Optional
   - AllowDisabled
-  ForcedReference: 00A80F:EAM SE - Enderal Apothecarii Monastery.esp
+  - AllowDead
+  ForcedReference: 000D7C:Master Tomes.esp
   VoiceTypes: Null

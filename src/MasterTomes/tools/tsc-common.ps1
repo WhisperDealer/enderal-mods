@@ -56,7 +56,8 @@ $ID = [ordered]@{
   Spell          = 0xD79   # SPEL _TSC_WrittenFire
   Note           = 0xD7A   # BOOK _TSC_MarenNote
   NoteRef        = 0xD7B   # REFR on a table in EAMdormitory
-  # D7C-D7F free
+  AbbotMarker    = 0xD7C   # REFR XMarker at the Abbot's place in EAMchapel: what alias 6 holds until he is loaded
+  # D7D-D7F free
   # --- D80-DAF: her dialogue quest (08)
   DlgQuest       = 0xD80   # QUST _TSC_TaliaDialogue
   HelloTopic     = 0xD81   # DIAL the one Hello topic of that quest

@@ -4,7 +4,7 @@ Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "Did it work?"
+    String: "Is it the cure?"
 Branch: 000DC6:Master Tomes.esp
 Quest: 000DB0:Master Tomes.esp
 SubtypeName: CUST

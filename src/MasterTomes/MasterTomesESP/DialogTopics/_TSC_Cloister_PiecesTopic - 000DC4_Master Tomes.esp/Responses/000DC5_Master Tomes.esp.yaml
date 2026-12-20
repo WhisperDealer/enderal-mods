@@ -30,7 +30,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Let me see."
+      String: "A cure. So that is why she stayed when she could have run."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -43,7 +43,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "She was right. These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open."
+      String: "Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -56,20 +56,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Legend says that dragons linger in the Frostcliff Mountains. These people did not think it a legend. They watched one breathe, and wrote down what the air did."
-  ScriptNotes: ''
-  Edits: ''
-- EmotionValue: 50
-  ResponseNumber: 4
-  Unknown2: 0x000000
-  Flags:
-  - UseEmotionAnimation
-  Unknown3: 0x000000
-  Text:
-    TargetLanguage: English
-    Values:
-    - Language: English
-      String: "An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table. Maren would not forgive me if I left it unread."
+      String: "Give me a moment at the table. Maren would not forgive me if I left it unread."
   ScriptNotes: ''
   Edits: ''
 Conditions:

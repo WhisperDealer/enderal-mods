@@ -262,13 +262,14 @@ control in `_1`, she admits she has been fooling herself in `_2`, and `_3` is a 
 | Line ID | Player says | Talia | Voice file |
 |---|---|---|---|
 | `DB9_1` |  | Back already? It is a long road north. I can wait. | `_TSC_Silen__TSC_Cloister_H_00000DB9_1.fuz` |
-| `DBA_1` |  | There. Did you see how little that cost me? | `_TSC_Silen__TSC_Cloister_H_00000DBA_1.fuz` |
+| `DBA_1` |  | I have read it. All of it. | `_TSC_Silen__TSC_Cloister_H_00000DBA_1.fuz` |
 
-Direction: `DB9_1` is patient, a little wry. `DBA_1` is spoken straight after her cast (section 7): breathless and pleased.
+Direction: `DB9_1` is patient, a little wry. `DBA_1` is spoken straight after she has read the copy and cast from it (section 7): spent, and holding something back.
 
 ## 6. The hand-in
 
-The player has found Maren dead and brings her letter, then the rubbing and the tablet.
+The player has found Maren dead and brings her letter, then the rubbing and the tablet. Maren
+believed the old inscription records a cure for the Red Madness.
 
 | Line ID | Player says | Talia | Voice file |
 |---|---|---|---|
@@ -276,32 +277,35 @@ The player has found Maren dead and brings her letter, then the rubbing and the 
 | `DC1_1` | *Maren is dead. The Red Madness broke out during the storm. She wrote you this.* | Give it here. | `_TSC_Silen__TSC_Cloister_L_00000DC1_1.fuz` |
 | `DC1_2` |  | She was always the one who ran towards things. I told her the north would cure her of it. | `_TSC_Silen__TSC_Cloister_L_00000DC1_2.fuz` |
 | `DC1_3` |  | Thank you for bringing it. I would rather know. | `_TSC_Silen__TSC_Cloister_L_00000DC1_3.fuz` |
-| `DC5_1` | *She asked for her work to be finished. This is the inscription, and the piece that was missing.* | Let me see. | `_TSC_Silen__TSC_Cloister_P_00000DC5_1.fuz` |
-| `DC5_2` |  | She was right. These are not prayers. Look. The same sign, again and again, and beside it a beast with its jaws open. | `_TSC_Silen__TSC_Cloister_P_00000DC5_2.fuz` |
-| `DC5_3` |  | Legend says that dragons linger in the Frostcliff Mountains. These people did not think it a legend. They watched one breathe, and wrote down what the air did. | `_TSC_Silen__TSC_Cloister_P_00000DC5_3.fuz` |
-| `DC5_4` |  | An elementalist searches for the eventuality in which the air burns. A dragon lives in it. Give me a moment at the table. Maren would not forgive me if I left it unread. | `_TSC_Silen__TSC_Cloister_P_00000DC5_4.fuz` |
+| `DC5_1` | *She believed a cure for the Red Madness is written here. This is her copy, and the piece that was missing.* | A cure. So that is why she stayed when she could have run. | `_TSC_Silen__TSC_Cloister_P_00000DC5_1.fuz` |
+| `DC5_2` |  | Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed. | `_TSC_Silen__TSC_Cloister_P_00000DC5_2.fuz` |
+| `DC5_3` |  | Give me a moment at the table. Maren would not forgive me if I left it unread. | `_TSC_Silen__TSC_Cloister_P_00000DC5_3.fuz` |
 
 Direction: `DBD_1` reads the player's face and braces for it.
 `DC1_1` is abrupt; `_2` is said from far away, the grief held down; `_3` is steady and sincere.
-In `DC5` she turns to the work as something to hold on to: `_2` is pride in her sister under the curiosity,
-`_3` is growing wonder, and `_4` ends quietly on Maren's name.
+In `DC5`, `_1` is the moment she understands why her sister stayed: quiet, struck. `_2` turns to the
+work as something to hold on to, with pride in her sister under it. `_3` ends quietly on Maren's name.
 
 ## 7. The result
 
-She then goes to her table and casts. Afterwards she speaks first (`DBA_1`, section 5).
+She then goes to her table, reads the copy and casts from it. Afterwards she speaks first
+(`DBA_1`, section 5). The cure was no cure: the old people only burned their sick.
 
 | Line ID | Player says | Talia | Voice file |
 |---|---|---|---|
-| `DC8_1` | *Did it work?* | It worked. Fire, frost and storm, each written the way a dragon makes it. | `_TSC_Silen__TSC_Cloister_R_00000DC8_1.fuz` |
-| `DC8_2` |  | I can teach you one of them now. The rest I will write out for sale once my hand stops shaking. Which will it be? | `_TSC_Silen__TSC_Cloister_R_00000DC8_2.fuz` |
+| `DC8_1` | *Is it the cure?* | It is what they did about the Madness. They burned the afflicted. When that was not enough, they burned the houses. | `_TSC_Silen__TSC_Cloister_R_00000DC8_1.fuz` |
+| `DC8_2` |  | The Order does as much already. My sister died for something any Keeper could have told her. | `_TSC_Silen__TSC_Cloister_R_00000DC8_2.fuz` |
+| `DC8_3` |  | But the rest of the wall is not about the sick. It is how those people made their fire, and their frost, and their lightning, with a beast beside every line, its jaws open. They watched something breathe, and wrote down what the air did. | `_TSC_Silen__TSC_Cloister_R_00000DC8_3.fuz` |
+| `DC8_4` |  | That much I tried just now, and you saw how little it cost me. I can teach you one of them today. The others I will write out for sale. Which will it be? | `_TSC_Silen__TSC_Cloister_R_00000DC8_4.fuz` |
 | `DCA_1` | *Fire.* | Then take it. And mind where you point it. | `_TSC_Silen__TSC_Cloister_R_00000DCA_1.fuz` |
 | `DCC_1` *(reused)* | *Frost.* | Then take it. And mind where you point it. | `_TSC_Silen__TSC_Cloister_R_00000DCC_1.fuz` |
 | `DCE_1` *(reused)* | *Lightning.* | Then take it. And mind where you point it. | `_TSC_Silen__TSC_Cloister_R_00000DCE_1.fuz` |
 
-Direction: `DC8_1` is quiet triumph; `_2` is generous, with a tired laugh on "once my hand stops shaking".
+Direction: `DC8_1` is flat, each sentence set down like a stone. `_2` is the bitterest line she has: no tears, no
+raised voice. `_3` lifts in spite of her, the scholar seeing what the wall is really for. `_4` is tired and generous.
 **Record `DCA_1` once**; the same audio is used for the other two choices (`DCC_1`, `DCE_1`),
 saved under all three file names.
 
-**50 responses** for Talia in total, **45 recordings**: the 5 rows marked *(reused)* share another row's audio.
+**51 responses** for Talia in total, **46 recordings**: the 5 rows marked *(reused)* share another row's audio.
 
 <!-- TALIA:END -->

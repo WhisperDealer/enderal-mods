@@ -4,7 +4,7 @@ Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "She asked for her work to be finished. This is the inscription, and the piece that was missing."
+    String: "She believed a cure for the Red Madness is written here. This is her copy, and the piece that was missing."
 Branch: 000DBB:Master Tomes.esp
 Quest: 000DB0:Master Tomes.esp
 SubtypeName: CUST

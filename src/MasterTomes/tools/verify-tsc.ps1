@@ -115,6 +115,26 @@ for ($i = 0; $i -lt $seq.Length; $i += 4) {
 $sge = @(Get-ChildItem -LiteralPath (Join-Path $tree 'Quests') -Filter '*.yaml' | Where-Object { (Read-Text $_.FullName) -match '(?m)^- StartGameEnabled$' } | ForEach-Object { [regex]::Match($_.Name, ' - 000([0-9A-F]{3})_').Groups[1].Value } | Sort-Object)
 if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -join ' '), the StartGameEnabled quests are $($sge -join ' ')" }
 
+# ---------------------------------------------------------------- 3b. what is overridden in EAM
+# Exactly these, and each with exactly its one change (09, THE KEY ORDER, and the cells we place
+# refs in). Anything else under an EAM FormKey is an override nobody decided on.
+$eamOverrides = @($files | Where-Object { $_.FullName -match [regex]::Escape("_$EAM") } | ForEach-Object { $rel = $_.FullName.Substring($tree.Length + 1); [regex]::Match($rel, '([0-9A-F]{6})_EAM SE').Groups[1].Value } | Sort-Object)
+$expectOverrides = @('00145F', '00220A', '0074E7', '043BE5', '063AF7', '0647F3', '066ED3', '0A228A', '0BE5E0') | Sort-Object
+if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM records overridden: $($eamOverrides -join ' '); expected $($expectOverrides -join ' ')" }
+$own = { param([string]$group, [string]$hex) Read-Text (Find-Record $tree $group $hex) }
+$src = { param([string]$group, [string]$hex) Read-Text (Find-Record $eamTree $group $hex) }
+$keyLine = { param([string]$hex) "- Item:`n    Item: ${hex}:$EAM`n    Count: 1`n" }
+if ((& $own 'Npcs' '0BE5E0') -ne ((& $src 'Npcs' '0BE5E0').Replace("Items:`n" + (& $keyLine '02B32A'), ''))) { $fail += 'the Arcanist 0BE5E0 differs from EAM by more than losing the Abbot''s Room Key' }
+if ((& $own 'Npcs' '0A228A') -ne ((& $src 'Npcs' '0A228A').Replace("Items:`n", "Items:`n" + (& $keyLine '043BE5')))) { $fail += 'Maren''s body 0A228A differs from EAM by more than gaining the cabinet key' }
+if ((& $own 'Keys' '043BE5') -ne ((& $src 'Keys' '043BE5').Replace('  Value: Unknown Key', "  Value: Maren's Key"))) { $fail += 'the key 043BE5 differs from EAM by more than its name' }
+$libOurs = Read-Text (Join-Path $tree "Cells\7\2\EAMsmallhouse1 - 0074E7_$EAM\RecordData.yaml")
+if (([regex]::Matches($libOurs, '(?m)^  FormKey: ')).Count -ne 1 -or $libOurs -notmatch "(?m)^  FormKey: 043BE6:$([regex]::Escape($EAM))\n(?:  [^\n]*\n)*?  Base: 02B32A:$([regex]::Escape($EAM))\n") { $fail += 'the Library override is not exactly ref 043BE6 re-based to the Abbot''s Room Key' }
+# every other EAM cell override carries only refs of our own
+foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") -and $_.FullName -notmatch 'EAMsmallhouse1' })) {
+  $body = (Read-Text $f.FullName); $cut = [regex]::Match($body, '(?m)^(Persistent|Temporary):\n')
+  foreach ($m in [regex]::Matches($body.Substring($cut.Index), '(?m)^  FormKey: ([0-9A-F]{6}:.+)$')) { if (-not $m.Groups[1].Value.EndsWith(":$ESP")) { $fail += "$($f.Directory.Name) re-lists EAM's ref $($m.Groups[1].Value)" } }
+}
+
 # ---------------------------------------------------------------- 4. words
 $terms = "(?i)\b(shout|thu'?um|draugr|dragon priest|word wall|dovah|nords?|dwemer|dwarven|daedr\w*|tamriel|skyrim|falmer)\b"
 foreach ($f in ($files | Where-Object { $_.FullName -match '_TSC_|000D[6-9A-F][0-9A-F]_' })) {
@@ -124,5 +144,6 @@ foreach ($f in ($files | Where-Object { $_.FullName -match '_TSC_|000D[6-9A-F][0
 "FormKeys: $($defined.Count) defined ($($ours.Count) new, $tscCount of them in D60-FFF), $($used.Count) distinct referenced, $($unresolved.Count) resolved by text search"
 "built plugin: flags 0x$('{0:X}' -f $flags), HEDR $hedr, masters: $($masters -join ' | ')"
 "SEQ: $($seqIds -join ' ') at plugin index $($masters.Count)"
+"EAM records overridden: $($eamOverrides -join ' ')"
 if ($fail.Count) { $fail | ForEach-Object { "FAIL $_" }; throw "$($fail.Count) check(s) failed" }
 'all checks passed'
