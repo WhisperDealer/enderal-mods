@@ -73,7 +73,7 @@ override the persistent cell. Exact layout is in CLAUDE.md.
 
 ## 5. Record it, build, look
 
-Record every ID block in CLAUDE.md's allocation row. Build and deploy with `mod-test-loop`,
+Record every ID block in the mod's allocation row (CLAUDE.md, or the allocation doc that row links to, such as `arch-docs/MasterTomes/formid-allocations.md`). Build and deploy with `mod-test-loop`,
 then have the user walk the room. Things to ask them to look for: gaps (wrong rotation order or a
 dropped piece), floating clutter (a cluster moved without its anchor), furniture facing a wall,
 and the void behind doors.
