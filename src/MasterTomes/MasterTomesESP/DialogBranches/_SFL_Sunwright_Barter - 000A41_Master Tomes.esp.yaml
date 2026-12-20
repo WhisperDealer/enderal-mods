@@ -1,0 +1,7 @@
+FormKey: 000A41:Master Tomes.esp
+EditorID: _SFL_Sunwright_Barter
+Quest: 000A40:Master Tomes.esp
+Category: Player
+Flags:
+- TopLevel
+StartingTopic: 000A42:Master Tomes.esp

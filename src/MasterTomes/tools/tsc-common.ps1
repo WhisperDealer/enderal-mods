@@ -1,0 +1,285 @@
+#requires -Version 5.1
+<#
+.SYNOPSIS
+  Shared by the Elementalism generators (08, 09, 10): paths, FormIDs, and the helpers that write
+  dialogue records. Dot-source it; it writes nothing itself.
+
+.DESCRIPTION
+  THE BLOCK. Elementalism ("The Silent Cloister", prefix _TSC_) owns D60-FFF of Master Tomes.esp.
+  Every FormID it uses is in $ID below, and nowhere else. To retire a record, leave its line here
+  with a note rather than reusing the number.
+
+  NB: PowerShell variable names are case-insensitive. Record text and FormKeys must not share a
+  name ($npc / $fkNpc), and the helpers here use long names for that reason.
+#>
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$repo    = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
+$ref     = Join-Path $repo 'reference\base'
+$eamTree = Join-Path $repo 'reference\mods\EAM\esp'
+$tree    = Join-Path $repo 'src\MasterTomes\MasterTomesESP'
+$enc     = New-Object System.Text.UTF8Encoding($false)
+$inv     = [Globalization.CultureInfo]::InvariantCulture
+$ESP     = 'Master Tomes.esp'
+$EAM     = 'EAM SE - Enderal Apothecarii Monastery.esp'
+if (-not (Test-Path -LiteralPath $eamTree)) { throw "the monastery mod is not serialized at $eamTree" }
+
+$ID = [ordered]@{
+  # --- D60-D6F: Talia's side (08)
+  VoiceType      = 0xD60   # VTYP _TSC_VT_Talia
+  VendorFaction  = 0xD61   # FACT _TSC_TaliaVendorFaction
+  Chest          = 0xD62   # CONT _TSC_Merchant_Talia
+  Hook           = 0xD63   # LVLI _TSC_Talia_CustomMerchandise
+  Stock          = 0xD64   # LVLI _TSC_Talia_ElementalismTomes
+  MasterStock    = 0xD65   # LVLI _TSC_Talia_MasterTomes
+  MasterGlobal   = 0xD66   # GLOB _TSC_MasterStockChanceNone
+  ChestRef       = 0xD67   # REFR her merchant chest, in SuntempleAlchemy
+  WalkPackage    = 0xD68   # PACK _TSC_TaliaWalkToTable
+  CastPackage    = 0xD69   # PACK _TSC_TaliaCastAtTable
+  StandMarker    = 0xD6A   # REFR where she stands to cast, in SuntempleAlchemy
+  CastTarget     = 0xD6B   # REFR what she casts at, on her alchemy table
+  DebugMQ11b     = 0xD6C   # GLOB _TSC_DebugMQ11bDone (test switch)
+  # D6D burned: GLOB _TSC_SisterBeatDone, retired with the first hand-in (2026-12-19)
+  AskedGlobal    = 0xD6E   # GLOB _TSC_TaliaAsked: 1 once her force greet has been heard
+  GreetPackage   = 0xD6F   # PACK _TSC_TaliaForceGreet
+  # --- D70-D7F: quest items and what is placed in the monastery (09)
+  Paper          = 0xD70   # MISC _TSC_PaperAndCharcoal
+  Rubbing        = 0xD71   # MISC _TSC_InscriptionRubbing
+  # D72 burned: MISC _TSC_InscriptionTablet, retired 2026-12-20 (the Ancient Note replaces it)
+  Letter         = 0xD73   # BOOK _TSC_UnsentLetter
+  WallAct        = 0xD74   # ACTI _TSC_InscriptionAct
+  WallRef        = 0xD75   # REFR over EAM's wall 08C8BC, in EAMritual
+  # D76 burned: the tablet's ref, then our copy of the Ancient Note; retired 2026-12-20 (round 8)
+  # D77 burned: the letter's ref beside the corpse, retired 2026-12-20 (the letter is on her body)
+  SpellEffect    = 0xD78   # MGEF _TSC_WrittenFireME
+  Spell          = 0xD79   # SPEL _TSC_WrittenFire
+  Note           = 0xD7A   # BOOK _TSC_MarenNote
+  NoteRef        = 0xD7B   # REFR on a table in EAMdormitory
+  AbbotMarker    = 0xD7C   # REFR XMarker at the Abbot's place in EAMchapel: what alias 6 holds until he is loaded
+  RoomKeyRef     = 0xD7D   # REFR EAM's Abbot's Room Key 02B32A, beside Adila's Year 1 diary in EAMdormitory
+  ChapelKeyMarker = 0xD7E  # REFR XMarker at the Chapel Key 042F4A in EAMabbotroom: alias 6 at stage 23 from outside
+  MarenMarker    = 0xD7F   # REFR XMarker at Maren's body 0A228B in EAMdockshop: alias 6 at stage 27 from outside
+  # --- D80-DAF: her dialogue quest (08)
+  DlgQuest       = 0xD80   # QUST _TSC_TaliaDialogue
+  HelloTopic     = 0xD81   # DIAL the one Hello topic of that quest
+  HelloOld1      = 0xD82; HelloOld2 = 0xD83      # her two SureAI hellos, before induction
+  HelloNew1      = 0xD84; HelloNew2 = 0xD85      # after induction
+  HelloAfter     = 0xD86                         # after the quest
+  IdleTopic      = 0xD87; Idle1 = 0xD88; Idle2 = 0xD89
+  TrespassTopic  = 0xD8A; Trespass = 0xD8B
+  CorpseTopic    = 0xD8C; Corpse = 0xD8D
+  AssaultTopic   = 0xD8E; Assault = 0xD8F
+  AttackTopic    = 0xD90; Attack1 = 0xD91; Attack2 = 0xD92; Attack3 = 0xD93
+  HitTopic       = 0xD94; Hit1 = 0xD95; Hit2 = 0xD96; Hit3 = 0xD97
+  DeathTopic     = 0xD98; Death1 = 0xD99; Death2 = 0xD9A
+  WhoBranch      = 0xD9B; WhoTopic = 0xD9C; WhoInfo = 0xD9D
+  TeachTopic     = 0xD9E; TeachInfo = 0xD9F
+  BarterBranch   = 0xDA0; BarterTopic = 0xDA1; BarterInfo = 0xDA2
+  MonasteryBranch = 0xDA3; MonasteryTopic = 0xDA4; MonasteryInfo = 0xDA5
+  # DA6-DAF free
+  # --- DB0-DCF: the quest (09)
+  Quest          = 0xDB0   # QUST _TSC_SilentCloister
+  AskBranch      = 0xDB1; AskTopic = 0xDB2; AskInfo = 0xDB3      # the force greet (a Blocking branch) and her opening line
+  WantTopic      = 0xDB4; WantInfo = 0xDB5                       # "What is it?"
+  AcceptTopic    = 0xDB6; AcceptInfo = 0xDB7                     # "I'll find her."
+  QuestHello     = 0xDB8; HelloAway = 0xDB9; HelloDone = 0xDBA
+  HandInBranch   = 0xDBB; HandInTopic = 0xDBC; HandInInfo = 0xDBD
+  # DBE, DBF burned: "The Red Madness took them..." (topic, info), retired 2026-12-19
+  SisterYesTopic = 0xDC0; SisterYesInfo = 0xDC1                  # "Maren is dead. ... She wrote you this."
+  # DC2, DC3 burned: "I didn't find your sister." (topic, info), retired 2026-12-19
+  PiecesTopic    = 0xDC4; PiecesInfo = 0xDC5
+  ResultBranch   = 0xDC6; ResultTopic = 0xDC7; ResultInfo = 0xDC8
+  FireTopic      = 0xDC9; FireInfo = 0xDCA
+  FrostTopic     = 0xDCB; FrostInfo = 0xDCC
+  ShockTopic     = 0xDCD; ShockInfo = 0xDCE
+  DeclineTopic   = 0xDCF; DeclineInfo = 0xDD0                    # "I can't promise that now."
+  ReaskBranch    = 0xDD1; ReaskTopic = 0xDD2; ReaskInfo = 0xDD3  # "You asked for my help."
+  # --- DD4-DDF: markers placed in the monastery, round 7 (09)
+  Year3Marker    = 0xDD4   # REFR XMarker at Adila's Year 3 diary 02B320 behind the cabinet in EAMdormitory
+  # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
+}
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6)
+foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
+$seen = @{}
+foreach ($k in $ID.Keys) {
+  if ($ID[$k] -lt 0xD60 -or $ID[$k] -gt 0xFFF) { throw "$k is outside D60-FFF" }
+  if ($seen.ContainsKey($ID[$k])) { throw ('{0} and {1} share {2:X3}' -f $k, $seen[$ID[$k]], $ID[$k]) }
+  $seen[$ID[$k]] = $k
+}
+
+# Records of other plugins that both generators name.
+$fkTalia      = '0F770C:Skyrim.esm'     # _00E_Suntemple_TaliaFlammentrunk
+$fkTaliaRef   = '0F83F2:Skyrim.esm'
+$fkShopCell   = '0BCB8D:Skyrim.esm'     # SuntempleAlchemy
+$fkMQ06       = '02EBA4:Skyrim.esm'     # stage 52 = inducted into the Holy Order
+$fkMQ11b      = '02EBAB:Skyrim.esm'     # "All the Dead Souls"; stage 250 completes it
+$fkMQ17       = '07FA93:Skyrim.esm'     # the purge of the temple; she is dumped at its stage 95
+$fkOrderDebug = '000A0D:Master Tomes.esp'   # _SFL_DebugOrderMember, Light Magic's test switch, reused
+$fkPlayer     = '000014:Skyrim.esm'
+
+function Read-Text([string]$p) { if (-not (Test-Path -LiteralPath $p)) { throw "missing: $p" }; ([IO.File]::ReadAllText($p)) -replace "`r`n", "`n" }
+function Write-Text([string]$p, [string]$t) {
+  $d = Split-Path -Parent $p; if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
+  [IO.File]::WriteAllText($p, $t, $enc)
+}
+function Fk([int]$n) { '{0:X6}:{1}' -f $n, $ESP }
+function Sub([string]$t, [string]$pattern, [string]$with, [int]$expect = 1) {
+  $n = ([regex]::Matches($t, $pattern, 'Multiline')).Count
+  if ($n -ne $expect) { throw "expected $expect match(es) of /$pattern/, found $n" }
+  # $with may use $1 backreferences; no value substituted here contains a literal '$'.
+  if ($with -match '\$(?![1-9])') { throw "replacement contains a literal '$': $with" }
+  [regex]::Replace($t, $pattern, $with, 'Multiline')
+}
+function English([string]$s, [string]$indent) {
+  if ($s.Contains('\')) { throw "backslash in text: $s" }
+  "${indent}TargetLanguage: English`n${indent}Values:`n${indent}- Language: English`n${indent}  String: `"$($s.Replace('"', '\"'))`"`n"
+}
+function Find-Record([string]$root, [string]$group, [string]$hex) {
+  # The one file of a record in a serialized tree, by group folder and FormID.
+  $hits = @(Get-ChildItem -LiteralPath (Join-Path $root $group) -Filter "*${hex}_*" -File)
+  if ($hits.Count -ne 1) { throw "expected one $group record $hex under $root, found $($hits.Count)" }
+  $hits[0].FullName
+}
+function Assert-NotOverridden([string]$hex, [string]$master, [string[]]$except = @()) {
+  # Guardrail 5: the copy must come from the WINNING plugin. Fails if FS or any serialized mod
+  # (other than those named) also carries the record.
+  $roots = @((Join-Path $ref 'EnderalFS')) + @(Get-ChildItem (Join-Path $repo 'reference\mods') -Directory | Where-Object { $except -notcontains $_.Name } | ForEach-Object { $_.FullName })
+  foreach ($r in $roots) {
+    $hit = @(Get-ChildItem -LiteralPath $r -Recurse -Filter "*${hex}_${master}*" -ErrorAction SilentlyContinue)
+    if ($hit.Count) { throw "$hex`:$master is also carried by $r ($($hit[0].Name)): build from that copy instead" }
+  }
+}
+
+# ---------------------------------------------------------------- conditions
+# One condition, in the key order Spriggit writes. $lines are the Data block's own fields.
+# An EqualTo operator and a ComparisonValue of 0 are omitted, as Spriggit omits them.
+function Cond([string]$type, [string[]]$lines, [string]$op, [double]$value, [bool]$or = $false) {
+  $t = "- MutagenObjectType: ConditionFloat`n"
+  if ($op -and $op -ne 'EqualTo') { $t += "  CompareOperator: $op`n" }
+  if ($or) { $t += "  Flags:`n  - OR`n" }
+  $t += "  Data:`n    MutagenObjectType: $type`n"
+  foreach ($l in $lines) { if ($l) { $t += "    $l`n" } }
+  if ($value -ne 0) { $t += "  ComparisonValue: $($value.ToString($inv))`n" }
+  $t
+}
+function Cond-Stage([string]$quest, [string]$op, [int]$v, [bool]$or = $false) { Cond 'GetStageConditionData' @("Quest: $quest") $op $v $or }
+function Cond-Global([string]$glob, [int]$v, [bool]$or = $false) { Cond 'GetGlobalValueConditionData' @("Global: $glob") '' $v $or }
+function Cond-PlayerHas([string]$item, [string]$op, [int]$v) { Cond 'GetItemCountConditionData' @('RunOnType: Reference', "Reference: $fkPlayer", "ItemOrList: $item") $op $v }
+
+$isTalia     = Cond 'GetIsIDConditionData' @("Object: $fkTalia") '' 1
+# "MQ06 >= 52 OR the test switch == 1", and its inverse. The OR flag joins a condition to the NEXT
+# one, so each pair is one group between the ANDed conditions around it.
+$inducted    = (Cond-Stage $fkMQ06 'GreaterThanOrEqualTo' 52 $true) + (Cond-Global $fkOrderDebug 1)
+$notInducted = (Cond-Stage $fkMQ06 'LessThan' 52) + (Cond-Global $fkOrderDebug 0)
+# The same pattern for "All the Dead Souls", with a test switch of its own.
+$mq11bDone   = (Cond-Stage $fkMQ11b 'GreaterThanOrEqualTo' 250 $true) + (Cond-Global (Fk $ID.DebugMQ11b) 1)
+$mq11bOpen   = (Cond-Stage $fkMQ11b 'LessThan' 250) + (Cond-Global (Fk $ID.DebugMQ11b) 0)
+# Her ordinary topics are hidden while she works at the table (quest stages 45 to 49).
+$notWorking  = (Cond-Stage (Fk $ID.Quest) 'LessThan' 45 $true) + (Cond-Stage (Fk $ID.Quest) 'GreaterThanOrEqualTo' 50)
+
+# ---------------------------------------------------------------- dialogue records
+# Shapes read off SureAI's records (asserted in 08): quest FS_MerchantDialogue 02A5C9, branch
+# ArkGenericDialogue_Barter 14CEC1, topic 14CA43 and its info 14CB30, GenericDialogueHello 0727A6.
+function Responses-Block([string[]]$lines) {
+  $resp = "Responses:`n"; $num = 0
+  foreach ($line in $lines) {
+    $num++
+    $resp += "- EmotionValue: 50`n  ResponseNumber: $num`n  Unknown2: 0x000000`n  Flags:`n  - UseEmotionAnimation`n  Unknown3: 0x000000`n  Text:`n$(English $line '    ')  ScriptNotes: ''`n  Edits: ''`n"
+  }
+  $resp
+}
+# $fragment: @{ Script = '_TSC_TIF_x'; When = 'OnEnd' | 'OnBegin'; Props = @( @{Name=..; Object=..}, ... ) }
+function Fragment-Block($fragment) {
+  if (-not $fragment) { return '' }
+  $pex = Join-Path $repo "src\MasterTomes\Scripts\compiled\$($fragment.Script).pex"
+  if (-not (Test-Path -LiteralPath $pex)) { throw "compile $($fragment.Script).psc first: $pex" }
+  $t = "VirtualMachineAdapter:`n  Scripts:`n  - Name: $($fragment.Script)`n"
+  if ($fragment.ContainsKey('Props') -and $fragment.Props.Count) {
+    $t += "    Properties:`n"
+    foreach ($p in $fragment.Props) { $t += "    - MutagenObjectType: ScriptObjectProperty`n      Name: $($p.Name)`n      Object: $($p.Object)`n" }
+  }
+  $t + "  ScriptFragments:`n    MutagenObjectType: ScriptFragments`n    FileName: $($fragment.Script)`n    $($fragment.When):`n      ExtraBindDataVersion: 1`n      ScriptName: $($fragment.Script)`n      FragmentName: Fragment_0`n"
+}
+function Info-Text([int]$id, [string[]]$lines, [string]$conds, [string]$prev = 'Null', [string]$flags = '', [int[]]$links = @(), $fragment = $null) {
+  if (-not $conds.StartsWith('- MutagenObjectType: ConditionFloat')) { throw ('info {0:X3} has no conditions' -f $id) }
+  $t = "FormKey: $(Fk $id)`n" + (Fragment-Block $fragment)
+  if ($flags) { $t += "Flags:`n  Flags:`n" + (($flags -split ',' | ForEach-Object { "  - $($_.Trim())`n" }) -join '') } else { $t += "Flags: {}`n" }
+  $t += "PreviousDialog: $prev`nFavorLevel: None`n"
+  if ($links.Count) { $t += "LinkTo:`n" + (($links | ForEach-Object { "- $(Fk $_)`n" }) -join '') }
+  $t + (Responses-Block $lines) + "Conditions:`n" + $conds
+}
+function Topic-Dir([int]$id, [string]$edid) { Join-Path $tree ('DialogTopics\{0} - {1:X6}_{2}' -f $edid, $id, $ESP) }
+function Write-Info([string]$dir, [int]$id, [string]$text) { Write-Text (Join-Path $dir ('Responses\{0:X6}_{1}.yaml' -f $id, $ESP)) $text }
+# A player line: a topic in a branch. Top-level topics are their branch's StartingTopic; a choice
+# is a further topic in the same branch that an info's LinkTo names.
+# An empty $prompt writes no Name: the starting topic of a force greet, where the NPC speaks first
+# (SureAI's GuardDialogue_Guard_BlockingTopic 14C9EC has none either).
+function Write-PlayerTopic([int]$id, [string]$edid, [string]$prompt, [int]$branch, [int]$quest) {
+  $dir = Topic-Dir $id $edid
+  if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
+  $nameBlock = ''; if ($prompt) { $nameBlock = "Name:`n$(English $prompt '  ')" }
+  Write-Text (Join-Path $dir 'RecordData.yaml') ("FormKey: $(Fk $id)`nEditorID: $edid`n${nameBlock}Branch: $(Fk $branch)`nQuest: $(Fk $quest)`nSubtypeName: CUST`n")
+  $dir
+}
+# $flag: TopLevel for a topic the player can pick; Blocking for a force greet, as SureAI's
+# GuardDialogue_Guard_Blocking 14CF14 is.
+function Write-Branch([int]$id, [string]$edid, [int]$quest, [int]$topic, [string]$flag = 'TopLevel') {
+  Write-Text (Join-Path $tree ('DialogBranches\{0} - {1:X6}_{2}.yaml' -f $edid, $id, $ESP)) "FormKey: $(Fk $id)`nEditorID: $edid`nQuest: $(Fk $quest)`nCategory: Player`nFlags:`n- $flag`nStartingTopic: $(Fk $topic)`n"
+}
+# Remove what an earlier version of the generators wrote and this one no longer does.
+function Remove-Stale([string]$group, [string]$pattern) {
+  foreach ($e in @(Get-ChildItem -LiteralPath (Join-Path $tree $group) -Filter $pattern -ErrorAction SilentlyContinue)) { Remove-Item -LiteralPath $e.FullName -Recurse -Force }
+}
+# A line the NPC says unprompted: no branch, no prompt. ONE topic per subtype per quest; a second
+# Hello topic on a quest crashed the game at load (2026-12-04), so more lines are more infos.
+function Write-BarkTopic([int]$id, [string]$edid, [int]$quest, [string]$category, [string]$subtype, [string]$subtypeName) {
+  $dir = Topic-Dir $id $edid
+  if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
+  Write-Text (Join-Path $dir 'RecordData.yaml') "FormKey: $(Fk $id)`nEditorID: $edid`nQuest: $(Fk $quest)`nCategory: $category`nSubtype: $subtype`nSubtypeName: $subtypeName`n"
+  $dir
+}
+
+# ---------------------------------------------------------------- cells of other plugins
+# An override that adds refs to somebody else's interior cell: that cell's header from the
+# winning plugin, without its NavigationMeshes, and only our own refs (CLAUDE.md, Gotchas).
+function Cell-Header([string]$cellFile) {
+  $t = Read-Text $cellFile
+  $m = [regex]::Match($t, '(?m)^(NavigationMeshes|Persistent|Temporary):\n')
+  if (-not $m.Success) { throw "no child data in $cellFile" }
+  $h = $t.Substring(0, $m.Index)
+  if ($h -notmatch '(?m)^- IsInteriorCell$') { throw "$cellFile is not an interior cell" }
+  $h
+}
+# Whether (x, y) lies on the cell's navmesh, and the mesh height there (the lowest, if floors stack).
+function Navmesh-Height([string]$cellFile, [double]$x, [double]$y) {
+  $t = Read-Text $cellFile
+  $best = $null
+  foreach ($blk in [regex]::Matches($t, '(?s)\n    Vertices:\n(.*?)\n    Triangles:\n(.*?)\n    [A-Z]\w*:')) {
+    $v = @([regex]::Matches($blk.Groups[1].Value, '(?m)^    - ([^,]+), ([^,]+), ([^\n]+)$') | ForEach-Object { ,@([double]::Parse($_.Groups[1].Value, $inv), [double]::Parse($_.Groups[2].Value, $inv), [double]::Parse($_.Groups[3].Value, $inv)) })
+    foreach ($tm in [regex]::Matches($blk.Groups[2].Value, '(?m)^    - Vertices: (\d+), (\d+), (\d+)$')) {
+      $a = $v[[int]$tm.Groups[1].Value]; $b = $v[[int]$tm.Groups[2].Value]; $c = $v[[int]$tm.Groups[3].Value]
+      $d = ($b[1] - $c[1]) * ($a[0] - $c[0]) + ($c[0] - $b[0]) * ($a[1] - $c[1]); if ([Math]::Abs($d) -lt 1e-9) { continue }
+      $l0 = (($b[1] - $c[1]) * ($x - $c[0]) + ($c[0] - $b[0]) * ($y - $c[1])) / $d
+      $l1 = (($c[1] - $a[1]) * ($x - $c[0]) + ($a[0] - $c[0]) * ($y - $c[1])) / $d
+      $l2 = 1 - $l0 - $l1
+      if ($l0 -ge 0 -and $l1 -ge 0 -and $l2 -ge 0) { $z = $l0 * $a[2] + $l1 * $b[2] + $l2 * $c[2]; if ($null -eq $best -or $z -lt $best) { $best = $z } }
+    }
+  }
+  $best
+}
+function F([double]$v) { $v.ToString('0.####', $inv) }
+
+# ---------------------------------------------------------------- the SEQ file
+# One uint32 per StartGameEnabled quest: its FormID as the plugin sees it, so the high byte is the
+# plugin's own index in its master list = its master count. Every generator that adds such a quest
+# calls this with the full list, so whichever ran last leaves the file complete.
+function Write-Seq {
+  $quests = @(Get-ChildItem -LiteralPath (Join-Path $tree 'Quests') -Filter '*.yaml' | Where-Object { (Read-Text $_.FullName) -match '(?m)^- StartGameEnabled$' } | ForEach-Object { [Convert]::ToInt32([regex]::Match($_.Name, ' - ([0-9A-F]{6})_').Groups[1].Value, 16) } | Sort-Object)
+  $masters = ([regex]::Matches((Read-Text (Join-Path $tree 'RecordData.yaml')), '(?m)^  - Master: ')).Count
+  if ($masters -ne 3) { throw "expected 3 masters in the header (Skyrim, FS, EAM), found $masters" }
+  $bytes = @(); foreach ($q in $quests) { $bytes += [BitConverter]::GetBytes([uint32](($masters -shl 24) -bor $q)) }
+  $seqDir = Join-Path $repo 'src\MasterTomes\SEQ'
+  [IO.File]::WriteAllBytes((Join-Path $seqDir ($ESP -replace '\.esp$', '.seq')), [byte[]]$bytes)
+  "SEQ lists $(($quests | ForEach-Object { '{0:X3}' -f $_ }) -join ', ') with plugin index $masters"
+}

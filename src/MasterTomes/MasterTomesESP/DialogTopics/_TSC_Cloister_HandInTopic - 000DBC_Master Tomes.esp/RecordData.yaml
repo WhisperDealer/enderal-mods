@@ -1,0 +1,10 @@
+FormKey: 000DBC:Master Tomes.esp
+EditorID: _TSC_Cloister_HandInTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I've been to the monastery."
+Branch: 000DBB:Master Tomes.esp
+Quest: 000DB0:Master Tomes.esp
+SubtypeName: CUST

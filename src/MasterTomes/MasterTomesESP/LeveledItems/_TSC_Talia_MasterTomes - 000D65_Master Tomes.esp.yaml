@@ -1,0 +1,50 @@
+FormKey: 000D65:Master Tomes.esp
+EditorID: _TSC_Talia_MasterTomes
+Global: 000D66:Master Tomes.esp
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 134822:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13E3CD:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14485B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E150:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E14C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 12E155:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 045DC3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 045DC4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 134821:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13E3CE:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 14485C:Skyrim.esm
+    Count: 1

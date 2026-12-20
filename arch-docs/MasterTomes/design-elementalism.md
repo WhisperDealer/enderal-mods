@@ -1,0 +1,532 @@
+# The Silent Cloister — Elementalism design
+
+The **Elementalism** discipline of **Master Tomes** (see [`README.md`](README.md)). Jira epic
+**WD-113**. Same plugin, `Master Tomes.esp` (ESL), FormID block `D60–FFF`.
+
+Written 2026-12-19. Facts marked **[read]** were read from the serialized trees; **[agent]**
+were reported by a research agent from the same trees and not re-checked by hand. **State:**
+several versions were built, and the user has played the quest through stage 26 (journal, chapel
+key and its marker, the Abbot and his marker, his key). The version under "As built" adds
+round 5 of 2026-12-20: the monastery's key order is changed so that the Ancient Chamber comes
+last, Maren copies the wall because she takes it for a cure for the Red Madness, and Talia
+finds that it is none. Round 5 is built and deployed and **has not been seen in game yet**.
+
+## Premise
+
+**Talia Flamedrink**, an Apothecarius who works in the Sun Temple's alchemy shop, becomes the
+Elementalism master. Her sister Maren is a novice at the League's monastery in the Frostcliff
+Mountains and has not written in three moons. After the player has brought the Black Stone back
+from Adila (MQ11b), Talia walks up to them and asks them to go and find her. The monastery is
+the one added by **EAM SE - Enderal Apothecarii Monastery** (Nexus Enderal SE mod 34, v1.5.2),
+which is a required master.
+
+In the dormitory the player finds the journal Maren left: the Abbot has shut himself in the chapel
+with the key to the Dock Tower, and she has gone down to the docks another way. Past the Abbot,
+or round him, the player finds Maren dead in the dock storage with an unsent letter. She and
+Adila Dal'Varek had been copying an inscription in ruins under the monastery, older than the
+Pyreans, and she asks whoever finds the letter to finish the copy. The player takes a rubbing of the broken wall
+and finds the tablet that completes it. Maren believed the wall records a cure for the Red Madness. Talia
+reads it: the "cure" was only burning the afflicted, which the Order does already. But the wall
+also records how that earlier people shaped fire, frost and lightning, and from that she
+produces Master-tier Elementalism, and from then on sells it.
+
+## Decided (user, 2026-12-19)
+
+| Decision | Detail |
+|---|---|
+| The master is **Talia Flamedrink** | Existing NPC. She is revoiced, and keeps her present lines until the player joins the Order |
+| New dialogue opens **after induction** | Same gate as Adrian: `GetStage MQ06 >= 52` |
+| The quest opens **after MQ11b**, "All the Dead Souls" | She **force-greets** the player in her shop and asks them to find her sister (user, round 3) |
+| **EAM is a hard dependency** | `Master Tomes.esp` masters it. No second plugin |
+| Hooks to use | The word wall as the source; the frost-breathing Lost One as the proof; Adila's trail as the route down (now through Maren's letter: the two novices worked together) |
+| **Dal'Ran gets no new lines, and his note no part** | Round 2 made "Dal'Ran's Note" the turning point; round 3 dropped it. EAM's book is no longer overridden |
+| **The dead Apothecarius with Talia's face is her sister Maren** | Finding her is the quest. Her letter sends the player to the ruins (user, round 3) |
+| **Reward: one Master tome, chosen by element** | Fire, frost or lightning (user, round 2) |
+| **Her two Hellos keep their text exactly** | Revoiced only (user, round 2) |
+| Hooks not used | The three-element hand-in, restoring the cut Firestorm tome, a new vault |
+| The dragon material belongs to **another cycle**, not to Elder Scrolls lore | See "Lore" |
+
+## Ground truth
+
+### Talia [agent, record fields re-read]
+
+- NPC `_00E_Suntemple_TaliaFlammentrunk 0F770C:Skyrim.esm`. Female, Aeterna, level 30, not
+  Unique. Voice `VT_Female_Noblewoman01 1485C4`. Skills: Restoration 82, Destruction 66.
+- **Nothing overrides her**: not FS, not EGO, no plugin in `reference/mods/`. No quest, script,
+  book or dialogue line names her.
+- Ref `0F83F2`, persistent, in `SuntempleAlchemy 0BCB8D`. No enable parent.
+- Routine: work at the alchemy table `0F83FE` 7:00–20:00, bath house 13:00–15:00, a chair in the
+  shop 20:00–24:00, bed 0:00–8:00.
+- **Everything she says today reaches her through the voice faction
+  `IsVoiceActorGenericFemaleNoblewoman01 1485C9`**, 13 lines in all:
+  - Hello (2): "An Outlander... What are you doing in this part of the city? Shouldn't you
+    be... I don't know somewhere else?" and "Keep walking."
+  - Trespass (1), NoticeCorpse (1), Assault (1), and 8 combat grunts (Attack, Hit, Death).
+  - No Idle and no Goodbye lines.
+- Two ambient noblewoman conversations pick their speaker by voice type `1485C4`. One needs the
+  player in `CapitalCityMalphasTemple`; the other needs a `VT_Male_Citizen03` partner.
+- She is in `SuntempleAlchemyFaction 0F76C8`, which is a Vendor faction (chest `11804F`), but
+  the shop's barter topic is conditioned on Torius alone. She sells nothing today.
+- **Torius** (`0F7707`) says "My companion and I work together with the arcanists here". The
+  German and Polish are feminine. She is never named, so "his partner" is an inference.
+- **At the purge:** her top package moves her to `NPCContainer` from MQ17 stage 95, and her ref
+  is the third entry of `MQ17_KeepersToDisable`, disabled at stage 105. There is no dead copy
+  of her. Nothing needs adding for the purge.
+
+### The monastery mod [read]
+
+- `HEDR` 1.70; masters `Skyrim.esm`, `Update.esm`, `Enderal - Forgotten Stories.esm`. Serialized
+  to `reference/mods/EAM/esp`. Spriggit's round-trip check failed on it and the cause was not
+  looked into; the tree is complete for lookup.
+- It has **no quests and no dialogue**. Its story is told by 19 books and notes.
+- The main gate key `EAM_maingate 042F45` lies in `MQ11AdilasCave`, which is why MQ11b is the
+  natural gate.
+- The story in the notes: the Order asked the League to cure the Red Madness; the Abbot took in
+  live subjects; a snowstorm sealed the monastery; everyone went mad or died. Adila Dal'Varek
+  was a novice there, studied Elementalism, and was led into the ruins by the Black Stone.
+- **Magister Dal'Ran** (`0A2291`, ref `0A2292`) lies dead in the Dock Storage `EAMdockshop` with
+  one dead Novice (all three NPC refs there carry `StartsDead`). His note says he fled to
+  the dock tower when the others went mad.
+- A dead "Apothecarius" in the Dock Storage (`0A228A`, ref `0A228B`) is a copy of **Talia's
+  face** with different hair [agent].
+
+### The ruins [read]
+
+| What | Where | FormKey |
+|---|---|---|
+| Broken word wall | Ancient Chamber `EAMritual 063AF7`, at 11472, 490, 2967 | ref `08C8BC`, base `096F60` |
+| 9 metal dragon statues, Hall of Stories murals | Ancient Chamber | — |
+| Adila's "Scribbled Note" ("even older than the ones of the pyreans") | Ancient Chamber | ref `0BA76C` |
+| Blood fountain, gives the Twin Eventuality perk | Ancient Chamber | ref `0A60C1` |
+| **Ancient Lost One**, level 30, with a dragon's Frost Breath shout | Dock Tower `EAMlongtower 0647F3`, at 4765, 79, -2532 | ref `0895F3`, base `0895F2` |
+| "Ancient Note" ("part pyrean, part of an even older language") | Dock Tower, about 350 units from the Lost One | ref `0A6D58` |
+| Ruined dragon priest mask altar, Pyrean statue pieces | Dock Tower | — |
+
+The mod's enemies are level 25–35 by its own description.
+
+### Enderal's own lore [agent]
+
+- **Dragons are a legend of exactly these mountains.** Load screen `_00E_CreatureDragons
+  10C61B`: "According to legend, gigantic lizard-like creatures, called "dragons" in the
+  vernacular, linger in the Frostcliff Mountains."
+- A wanderer's tale (`031C75`) repeats a rumour that a fire-breather "has learned fire-breathing
+  from dragons".
+- One living dragon exists in the game (Dragon Aerie, Western Cliff), and the High Ones raise an
+  undead one in MQ16.
+- **No Enderal text connects dragons to a civilisation, a cult or magic, and none mentions word
+  walls.** That part is ours to write.
+- **Earlier cycles are well attested.** Tealor: "there were many civilizations before us, and
+  before the Pyreans. Maybe hundreds, maybe thousands." The Black Guardian names two, the
+  Acarians and the Moon-Skinned People, and says nothing more about either.
+- FS already has a temple "that existed long before the Pyreans" in the Frostcliff Mountains
+  (FS_NQR05). So a pre-Pyrean ruin there has a precedent.
+- **Elementalism**, from `_00E_BookMagicDisciplinesElementarism 044DEB`: the mage "makes an
+  eventuality come true in which the air's temperature around their hand is increased
+  substantially, to the point of igniting". It "draws exclusively from the environment".
+- The League: "Our monastery is far to the north, in the Frostcliff Mountains. However, you
+  won't be able to reach it at the moment due to the heavy snowfall." (Torius, info `14CAAA`).
+  Another line calls it "the cloister of the League up north", "snowed in for moons now".
+- Enderal never mentions an abbot of the Apothecarii. The Abbot is EAM's.
+- "Kalpa", "Black Star" and "the goddess" in EAM's notes are EAM's words, not Enderal's.
+
+### Enderal's Master Elementalism tomes [read]
+
+Eleven books teach a spell tagged `DestructionMaster100 0C44C2`: Fire Cloak (`_50E_`), Winter
+Skin (`_50E_`), Firebolt, Ice Spike and Blazing Spark (`_48E_`), and Fireball, Chain Lightning
+and Frostwind at two ranks each (`_44E_`, `_54E_`).
+
+## As built
+
+### Quest flow
+
+Title *The Silent Cloister*; EditorID prefix `_TSC_`. Generators `08-talia-npc.ps1`,
+`09-cloister-quest.ps1`, `10-talia-voice-script.ps1`; checks in `verify-tsc.ps1`.
+
+| Stage | What happens |
+|---|---|
+| — | Before induction: her two Hellos, revoiced. After induction: "Who are you?", her shop, and "Tell me about your monastery." (until MQ11b is complete) |
+| — | **Force greet.** Inducted and MQ11b complete: in her shop she walks up and speaks first. "What is it?" leads to "I'll find her." or "I can't promise that now." Afterwards the ordinary topic "You asked for my help." re-opens the same ask |
+| 10 | "I'll find her." Objective: travel to the monastery (marker on EAM's map marker `0415E4`). She gives nothing |
+| 20 | On arrival (within 6000 units of that marker): "Search the dormitory for Talia's sister", marker on **Maren's Journal** on a table by a bed on the dormitory's ground floor |
+| 22 | The player **reads or takes the journal**. Maren's paper and charcoal come with it. "Find the key to the chapel": no marker (the journal says where) until the player enters the Abbot's Room, and then the marker is on the Chapel Key itself |
+| 24 | The player **holds the Chapel Key** (EAM `02B330`, from the Abbot's Room), or stands in the chapel anyway. "Deal with the Abbot in the chapel", marker **on the Abbot himself** |
+| 25 | **The Abbot is dead.** "Take the Dock Tower Key from the Abbot's body", marker on the body |
+| 26 | The player **holds the Dock Tower Key** `06D586` (or already holds a piece of the work). Two objectives: "Go down the Dock Tower and find Maren", marker on the tower's door in the grounds until the player is in the tower, in the Dock Storage or out on the docks, then on her letter; and "Recover the missing piece from the Dock Tower", whose marker shows only inside the tower. **The inscription is not asked for yet** |
+| 30 | The player **reads or takes the Unsent Letter** beside Maren's body in the Dock Storage, from any stage. The letter goes into the inventory, and so does **Maren's Key**, the key to the old way that her body carries. Now "Copy the inscription in the Ancient Chamber": marker on the door behind the dormitory's cabinet until the player is in the chamber, then on the wall |
+| 40 | Letter found, rubbing held, tablet held, in any order: bring Maren's letter and her work to Talia |
+| 45–48 | Hand-in: she takes the letter, then both pieces, reads the copy at her table and casts from it. A shorter version of Adrian's experiment |
+| 50 | "Is it the cure?": it is not. The player picks fire, frost or lightning and gets that Master tome; her shelf carries all eleven from then on. Quest complete, 300 experience |
+
+**The monastery's key order, as this plugin makes it** (user, round 5; EAM's own order in
+brackets). Four EAM records are overridden for it, each EAM's whole record with one change:
+
+| Step | Where the key is | Override |
+|---|---|---|
+| Abbot's Room Key `02B32A` | the upper floor of the **Library**, where EAM's "Unknown Key" lay [EAM: on the dead Arcanist in the Warmth Room] | ref `043BE6` re-based from `043BE5` to `02B32A`; NPC `0BE5E0` (the Arcanist) loses the key, his only item |
+| Chapel Key `02B330` | the Abbot's Room | none |
+| Dock Tower Key `06D586` | the Abbot, in the Chapel (boss; NPC `042F5F`, ref `042F60`, temporary) | none. The Curarium's "Grotesque Apothecarius" `042F55` carries one too and is left as EAM has him |
+| Maren's Key `043BE5` (EAM's "Unknown Key") | **Maren's body** in the Dock Storage [EAM: the Library] | NPC `0A228A` gains the key (the base is placed once, asserted); the key record is renamed |
+
+That key opens the secret cabinet panel in the Dormitory's cellar (ref `0148CA`), behind which
+the door `09223E` leads to the top of the Ancient Chamber (the wall). The panel is the chamber's
+only entrance: its link to the Dock Tower and its door to the docks open from the chamber side
+only (the coordinator read the gates and chains; the user confirmed the docks door in play). So
+the path is one line: dormitory, Library, Abbot's Room, chapel, Dock Tower (the tablet lies
+near the bottom, by the Ancient Lost One), docks and Maren, and then back up to the dormitory
+and down the old way to the wall, leaving by the docks.
+
+A player without the quest finds the same keys in the same places; nothing depends on the quest
+running. With the quest, whoever has found Maren's letter is also given her key (taken from her
+body if it is still there), so that stage 30 never asks for a wall the player cannot reach.
+
+**No marker points where the player cannot go, or leaves the door to the engine.** A quest
+target inside a cell with several doors is led to by whichever door the engine picks; in play
+that sent the player behind the cabinet without a key, and to the docks instead of the tower.
+So the middle of the quest has one moving target, alias 6, which `PointAlias6` in the quest
+script re-points on every check (every 1 or 2 seconds in the monastery): nothing, the Chapel Key,
+the chapel marker, the Abbot, the Dock Tower's outer door, Maren's letter, the door behind the
+cabinet, the wall. The tablet has its own alias and a condition on the quest target (player in
+`EAMlongtower`), the shape of SureAI's `CQC06`.
+
+**The Abbot: his marker, his death, his key.** His ref (`042F60`) is EAM's and temporary, and it
+is not overridden. The quest script looks him up on every check with
+`Game.GetFormFromFile(0x042F60, "EAM SE - Enderal Apothecarii Monastery.esp")`; in the chapel the
+check runs every second.
+
+- *Marker.* Objectives 22, 24 and 25 all target alias 6, and the script (`PointAlias6`) decides
+  on every check what it holds. At stage 22: nothing, so there is no marker, except while the
+  player stands in the Abbot's Room `0022FD` with EAM's key ref `042F4A` still lying there, when
+  it holds that key (checked every second in that room; leaving without the key empties it
+  again; a key ref that cannot be found means no marker). At 24 and 25: in the record the alias holds an XMarker of
+  ours (`D7C`, persistent) at his place in the chapel, so from the grounds the marker leads to
+  the chapel. Once the player is inside, the script finds him and calls `ForceRefTo`, and the
+  marker sits on the man, then on his body. The alternative, overriding EAM's ref as persistent
+  so that an alias could be forced to it in the record, was rejected: it moves another mod's
+  ref between record groups for every user, and a quest already running in a save could not
+  have used the new alias anyway. `GetAlias(6)` works on any save that has the quest.
+- *Death* (stage 25): the lookup says dead or disabled, or returns nothing on two checks in a
+  row while the player stands in the chapel (a corpse that was cleaned up). In the test of
+  2026-12-19 the lookup did find him in the chapel: the log has no "not there" line.
+- *Key* (stage 26): the player holds the Dock Tower Key. It is a separate sign, because the key
+  is not his alone: the Curarium's "Grotesque Apothecarius" (`042F55`) carries one too. A
+  player who got it there has an open tower and a live Abbot; stages 24 and 25 are then
+  skipped and their objectives withdrawn, and killing him later changes nothing.
+
+**Order does not matter.** `Progress()` computes the furthest stage earned from seven facts
+(journal found, chapel key held, in the chapel, Abbot dead, tower key held, letter found, pieces
+held; the key order above now makes most out-of-order play impossible, but the logic does not rely on that) and jumps there; `ShowStage()` ticks what was done and withdraws what was gone round, and
+never re-shows either. Orders checked by hand against the script, each ending at 40 with nothing
+left open:
+
+| Order | What happens |
+|---|---|
+| journal, Library key, chapel key, Abbot, his key, tablet, letter, wall | 20, 22, 24, 25, 26, 30, 40; everything ticked |
+| tablet taken on the way down, before the letter | ticked at 26; at 30 only the inscription is left |
+| letter found, tablet missed | 30 with both the inscription and the tablet open; the tablet's marker shows again inside the tower (reachable from the docks) |
+| tower key from the other corpse, Abbot alive | 24 → 26; "deal with the Abbot" withdrawn |
+| journal never read (straight to the Library, and on) | stays 20 until the letter, then 20 → 30; "search the dormitory" withdrawn; Maren's key is handed over, the wall works without the paper |
+| everything done, and then the journal | already 40: nothing reopens, no paper is handed out |
+| wall reached before journal and letter (a save that already held EAM's Unknown Key) | refused ("nothing to copy them with"); works after either; a rubbing held early moves 22 → 26 and is ticked when 30 shows |
+| letter read but Maren's body never looted | the key is taken from her body and given with the letter |
+| journal or letter read, or keys taken, before the quest started | remembered, applied on the first check after "I'll find her." |
+
+**The force greet** is SureAI's own archetype, read off the Duneville gate guard: package
+`_00E_Duenenhaim_Guard_Entrance_Forcegreet 03672E` (template `ForceGreet 03C1C4`, no
+`OwnerQuest`), conditioned on a Global; its topic `14C9EC` is the starting topic, without a
+prompt, of a branch flagged `Blocking` (`14CF14`); the infos carry the same Global and
+`IsInDialogueWithPlayer`, and a fragment sets the Global. Ours is `_TSC_TaliaForceGreet`
+(third in her package list), Global `_TSC_TaliaAsked`, set as her opening line begins. The
+package runs only when all of these hold: MQ06 >= 52 or `_SFL_DebugOrderMember`; MQ11b >= 250
+or `_TSC_DebugMQ11bDone`; quest below stage 10; `_TSC_TaliaAsked` = 0; MQ17 not running; she is
+in `SuntempleAlchemy` (so not in the bath house) and not asleep; the player is in that cell.
+The trigger area is 800 units around her alchemy table.
+
+Rules that keep the quest from breaking:
+
+- **One function moves the quest, and only forward.** `Progress()` in `_TSC_CloisterQuest`
+  looks at what the player has done and holds. The two books, the wall and the tablet call it
+  from their events, and the update calls it every 5 seconds from stage 10 to 39, so a lost
+  event costs seconds.
+- **Objectives of stages 20 to 40 are set by the quest script, not by stage fragments**
+  (`ShowStage`). A fragment calling back into the script that is inside `SetStage` would wait
+  on it. The update re-applies them, which also covers a stage set from the console.
+- **The letter cannot be lost.** Its ref is held by a quest alias flagged `QuestObject`, so it
+  cannot be dropped or sold. The hand-in clears the alias and then takes it.
+- **The wall gives a rubbing once the journal or the letter is found**, with or without the paper. Before that it says
+  there is nothing to copy it with.
+- **The tablet is our own placed item, not loot on the Lost One** (his ref is not persistent).
+  It is disabled until stage 10 and can be taken from then. It counts from stage 22.
+- **Nobody is held up by a skipped step.** The letter moves the quest to 30 from any stage, so a
+  player who never saw the journal still finishes (the wall then works without the paper).
+- **A player who cleared the monastery before the quest**: a note or letter already read and an
+  Abbot already killed are remembered by the quest script, which runs from game start, and
+  applied once the quest begins. The tablet appears at stage 10.
+- **The hand-in** needs both pieces and Talia inside her shop. A player who leaves half way is
+  offered only what is left (the choices are told apart by whether the letter is still held).
+- **Deadline: not built.** MQ14 stage 20 locks travel; the Light Magic quest has no deadline
+  yet either.
+
+### Lore
+
+The builders are an unnamed people of an earlier cycle. They lived beside the dragons of the
+Frostcliff Mountains and wrote down what a dragon does when it breathes. In Enderal's terms a
+dragon does without thought what an elementalist does with effort: it makes real the
+eventuality in which the air burns or freezes. The wall is their record of those eventualities.
+The Ancient Lost One is one of them, and still breathes frost.
+
+Talia does not name the people and does not claim certainty. She may quote "kalpa" as a word she
+cannot translate. No Elder Scrolls term is used: no "Thu'um", "shout", "dragon priest" or
+"draugr". In dialogue the wall is "the wall" or "the inscription".
+
+### Talia's voice and lines
+
+- A new VoiceType of her own, and out of faction `1485C9`. She then says only what this mod
+  gives her, the way Adrian does.
+- Re-recorded as her own: the 2 Hellos (shown only before induction), the trespass, corpse and
+  assault lines, and the 8 grunts. Taking her out of the faction removes all 13, so all 13 need
+  a replacement.
+- New: greetings and idles after induction, the intro and League topics, the quest
+  conversation, reminders per stage, the hand-in, the experiment and the reward.
+- Leaving voice type `1485C4` also takes her out of the two ambient noblewoman conversations.
+
+### Her shop
+
+Her own vendor faction, merchant chest and stock hook, with the eleven Master tomes in a
+LeveledItem behind a Global that the reward line sets to 0, as for Adrian. Below Master she
+sells Elementalism tomes by level from the start of the quest line.
+
+### Her sister
+
+Maren, Talia's younger sister, is a novice of the League. She leaves two things. **Maren's
+Journal** (book `D7A`, ref `D7B`, persistent; it was "Maren's Note" in the build of 2026-12-20
+and keeps the EditorID and script `_TSC_MarenNote`) lies on the thin table `01139A` by a bed on
+the ground floor of the Dormitory `EAMdormitory`, at 2789, 745, 65: the end of the table that
+EAM's lute and two sheets of blank paper leave free (the first placement lay under the lute's
+end). The secret panel is two floors below. It has the journal model and handwritten font of
+EAM's own diaries. It tells of her years there, of Adila and the wall, of the Abbot and the two
+keys of the chapel, and her paper and charcoal come with it. Her body is the corpse in the Dock
+Storage `EAMdockshop` (ref `0A228B`, at -866, -202, 6), and the **Unsent Letter** lies on the
+floor beside it (ref `D77`, persistent, at -895, -178, 0.5). Reading or taking the letter is
+"finding her", and it is what Talia is given first at the hand-in. Her body carries **Maren's Key**, the key to the old
+way behind the dormitory (the one change to the corpse's record; its name, "Apothecarius", is
+left as EAM has it).
+
+### Records and budget
+
+- Masters in the built plugin: `Skyrim.esm`, `Enderal - Forgotten Stories.esm`, `EAM SE -
+  Enderal Apothecarii Monastery.esp` (`Update.esm` is not declared; nothing references it).
+- new placed refs: the wall activator, the tablet, the sister's journal and her letter. Each sits
+  in an override of an EAM cell that carries only the cell header and our ref. In
+  `SuntempleAlchemy`: her merchant chest and the two markers of the scene.
+- Overrides of Enderal records: Talia's NPC record and the header of `SuntempleAlchemy`.
+  **EAM records overridden, nine:** six cells (the headers of `EAMchapel`, `EAMritual`,
+  `EAMlongtower`, `EAMdockshop`, `EAMdormitory`, each with only refs of ours; and `EAMsmallhouse1`,
+  the Library, with EAM's one ref `043BE6` re-based), two NPCs (`0BE5E0`, `0A228A`) and one key
+  (`043BE5`), the last four for the key order above. `verify-tsc.ps1` fails on any other, and on
+  any change to those four beyond the one intended. The quest names three more EAM records without touching them:
+  the chapel cell `00145F`, the Dock Tower Key `06D586` and the chapel's outer door `00A80F`.
+- FormIDs: `D60`–`DD3` in use, of which `D6D`, `DBE`, `DBF`, `DC2`, `DC3` are burned (records
+  of the first version). `D7A`/`D7B` are Maren's Journal and its ref, `D7C` the marker at the Abbot's place. The table is in
+  `src/MasterTomes/tools/tsc-common.ps1`.
+
+## To verify before building
+
+- MQ11b completes at **stage 250** **[read]**, so the gate is `GetStage MQ11b >= 250`. Still to
+  check: that the player is free to travel between MQ11b and MQ12a.
+- A player who missed the gate key in Adila's cave cannot enter the monastery. The mod's page
+  calls it very hard to miss.
+- That EAM loads and its monastery is reachable on Enderal 2.1.4.4.
+- An actor in two Vendor factions: which chest opens. Talia may have to leave `0F76C8`, which
+  also owns the shop.
+
+## Script (as built, 2026-12-19)
+
+Talia's lines. "P:" is the player's prompt. The text is the user's; the generators hold it
+verbatim and `src/MasterTomes/VOICE-SCRIPT.md` is generated from the built records.
+
+### Before induction (MQ06 below stage 52)
+
+Her two existing Hellos, text unchanged:
+
+- "An Outlander... What are you doing in this part of the city? Shouldn't you be... I don't know somewhere else?"
+- "Keep walking."
+
+Her crime and combat barks, text unchanged: "Hey, what are you doing in here? Get out of here,
+right now, or I'll call the guards!", "By the righteous path... Guards!!!", "Ahhhh!", and the
+eight grunts.
+
+### After induction
+
+Hellos:
+
+- "Walk blessed, Prophet. Mind the retorts, they're hot."
+- "If it's potions you want, Torius keeps the ledger. If it's fire, ask me."
+
+Idles:
+
+- "Hm. Too much glimmerdust again."
+- "Three moons, and not one letter."
+
+P: "Who are you?"
+
+- "Talia Flamedrink, Apothecarius. I mend what the arcanists break, which is mostly themselves."
+- "Before I came to Ark I taught Elementalism to the League's novices. Most of them thought fire was a toy."
+
+P: "An Apothecarius who teaches Elementalism?"
+
+- "Half of healing is heat and cold. You close a wound with one and slow a fever with the other."
+- "The League has always kept elementalists. We just don't boast of it."
+
+P: "What do you have for sale?" (opens her shop)
+
+- "Tomes, mostly. Look for yourself."
+
+P: "Tell me about your monastery." (until MQ11b is complete)
+
+- "It stands at the northern end of the Frostcliff Mountains. A hard place, and a quiet one. My sister Maren is a novice there."
+- "The road has been snowed in for moons, and the Myrad has stopped flying. Nobody here will admit that it worries them."
+
+### The ask (inducted, MQ11b complete, quest not begun)
+
+She walks up to the player in her shop and speaks first (once):
+
+- "Prophet. A moment, please. I need your help, and I do not ask that lightly."
+
+P: "What is it?" (after a decline or a walk-away, as an ordinary topic: "You asked for my help.")
+
+- "My sister Maren is a novice at our monastery, in the north of the Frostcliff Mountains. I have not had a letter from her in three moons."
+- "The road was snowed in, so I told myself that was the reason. Now the traders say it is open again, and still nothing comes down it."
+- "Will you go there and find her for me?"
+
+P: "I'll find her." (stage 10; she gives nothing)
+
+- "Thank you. She has my face and worse manners. You will know her."
+- "Walk blessed. And dress warmly."
+
+P: "I can't promise that now."
+
+- "Then I will ask again."
+
+Hello while the player is away (stages 10 to 39):
+
+- "Back already? It is a long road north. I can wait."
+
+### The hand-in (stage 40)
+
+P: "I've been to the monastery."
+
+- "You are back. And you are not smiling. Tell me plainly."
+
+P: "Maren is dead. The Red Madness broke out during the storm. She wrote you this." (she takes the letter)
+
+- "Give it here."
+- "She was always the one who ran towards things. I told her the north would cure her of it."
+- "Thank you for bringing it. I would rather know."
+
+P: "She believed a cure for the Red Madness is written here. This is her copy, and the piece that was missing." (she takes both; stage 45)
+
+- "A cure. So that is why she stayed when she could have run."
+- "Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed."
+- "Give me a moment at the table. Maren would not forgive me if I left it unread."
+
+She speaks first after reading it and casting (stage 48):
+
+- "I have read it. All of it."
+
+P: "Is it the cure?"
+
+- "It is what they did about the Madness. They burned the afflicted. When that was not enough, they burned the houses."
+- "The Order does as much already. My sister died for something any Keeper could have told her."
+- "But the rest of the wall is not about the sick. It is how those people made their fire, and their frost, and their lightning, with a beast beside every line, its jaws open. They watched something breathe, and wrote down what the air did."
+- "That much I tried just now, and you saw how little it cost me. I can teach you one of them today. The others I will write out for sale. Which will it be?"
+
+P: "Fire." / "Frost." / "Lightning." (gives the tome; stage 50)
+
+- "Then take it. And mind where you point it."
+
+Hello after the quest:
+
+- "Walk blessed. The shelf is full, if you have the coin."
+
+### Written items
+
+Everything from stage 20 on (journal, letter, Talia's hand-in, journal entries) is a draft of
+2026-12-20 for the user to tweak.
+
+**Maren's Journal** (on a table in the dormitory; 445 words). What it rests on in EAM's own
+books: Adila's three diaries (a novice who found the hidden room, kept her father's black stone,
+was watched by the Abbot, and left), the Research Orders and the Abbot's Notes (the Order's
+request, the sick brought in alive), the Novice Diary (Magister Dal'Ran). Ours: the year of
+copying the wall together; that Adila left Maren the key; and that the wall's makers had the
+Madness too and Maren takes its unread part for their cure. She is wrong, and does not know it.
+
+> My first spring here.
+>
+> Talia said I would hate the cold. I do. I like everything else. The rooms are small, the Magisters are sharp, and the Abbot has an ear for every one of us. One of the older novices is Adila Dal'Varek. Everybody knows what happened to her family, and nobody says it to her face. She shares my table in the library and hardly speaks.
+>
+> My second winter.
+>
+> Adila showed me something tonight and made me swear to keep it. There is an old way down, behind the dormitory, into halls far older than the cloister. At the bottom is a chamber with a wall of writing, and a beast with open jaws beside every line. We have begun to copy it.
+>
+> Autumn.
+>
+> A year of rubbings, and I can read one sign in five. A piece of the wall broke away long ago. We saw it once, in the lower halls under the Dock Tower, where something walks that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her.
+>
+> First snow.
+>
+> Adila is gone. No word, no note. She left the key to the old way on my bed. I carry it now.
+>
+> Winter.
+>
+> The Order asked us for a cure for the Red Madness, and the Abbot had the sick brought here alive. I have seen them, and I have seen the wall. The people who built those halls carved the same thing: their own kin turning on them, and the sign for red above. They had the Madness too. The lines after it, which I cannot yet read, begin with their sign for mending. I think they wrote down their cure. I have told no one. I must finish the copy.
+>
+> The last entry.
+>
+> The sick have broken loose, and the Abbot is not himself. He has taken the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out.
+>
+> The chapel is locked, and its key lies in the Abbot's rooms. His rooms are locked as well. A key to them is kept in the Library, on the upper floor.
+>
+> Magister Dal'Ran and I are going down to the docks by the old way while we still can. I am leaving my paper and charcoal with this book.
+>
+> Talia, if you ever come looking and find this instead of me: the wall must be copied, and the piece that broke from it is still in the lower tower. It may be the only cure there is.
+>
+> Maren
+
+**Unsent Letter** (beside the sister's body):
+
+> Talia,
+>
+> You were right about the cold and wrong about everything else. I like it here. Or I did.
+>
+> The sick ones the Order sent us broke loose in the storm. Magister Dal'Ran and I came down to the docks by the old way and barred the door. He stopped answering me this morning.
+>
+> I never told you what I was working on. Another novice, Adila Dal'Varek, showed me ruins under the cloister, and for a year the two of us copied a wall of writing there. Then she left without a word. I went on alone, because the people who made it had the Red Madness too, and I believe the part I could not read is their cure.
+>
+> I never finished. The key to the old way is on me; it opens the cabinet in the cellar of the dormitory. Whoever finds this: finish the copy and take it to my sister in the Sun Temple, with the piece that broke from the wall. She will know how to read it.
+>
+> I am cold, and I am writing badly. Do not come north.
+>
+> Maren
+
+**Items:** "Maren's Journal", "Unsent Letter", "Maren's Key" (EAM's "Unknown Key", renamed),
+"Maren's Paper and Charcoal", "Rubbing of an Ancient Inscription", "Inscribed Tablet"; the wall
+reads "Ancient Inscription" / "Take a rubbing".
+
+**Objectives:** 10 "Travel to the monastery of the Apothecarii in the Frostcliff Mountains";
+20 "Search the dormitory for Talia's sister"; 22 "Find the key to the chapel"; 24 "Deal with the
+Abbot in the chapel"; 25 "Take the Dock Tower Key from the Abbot's body"; 26 "Go down the Dock
+Tower and find Maren"; 30 "Copy the inscription in the Ancient Chamber"; 31 "Recover the missing
+piece from the Dock Tower"; 40 "Bring Maren's letter and her work to Talia Flamedrink"; 48 "Speak
+to Talia Flamedrink".
+
+**Journal:**
+
+- 10: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
+- 20: "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
+- 22: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel is locked. Its key lies in the Abbot's rooms, which are locked too; a key to them is kept on the upper floor of the Library."
+- 24: "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
+- 25: "The Abbot is dead. He took the key to the Dock Tower into the chapel with him, so it should be on his body."
+- 26: "The Dock Tower is open to me. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
+- 30: "I found Maren dead in the dock storage, with a letter to her sister and the key to the old way behind the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia with the piece that broke from it."
+- 40: "I have Maren's letter, a rubbing of the inscription and the piece that completes it. She believed it holds a cure for the Red Madness. I should bring it all to Talia in the Sun Temple."
+- 50: "Talia read the inscription. The cure Maren hoped for was only fire: the old people burned their afflicted, as the Order does. But the wall also records how they shaped fire, frost and lightning, and from that Talia gave me a Master tome and now sells the others."

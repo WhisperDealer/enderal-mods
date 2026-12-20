@@ -1,0 +1,22 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Master Tomes.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: whisperdealer
+  Description: >-
+    Masters of Enderal's magic disciplines sell the tomes no shop carries, once you have
+    earned it. First, a Light Magic master behind the sealed doors of Ark's Sun Temple.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  - Master: EAM SE - Enderal Apothecarii Monastery.esp
+    FileSize: 0
+  INTV: 1

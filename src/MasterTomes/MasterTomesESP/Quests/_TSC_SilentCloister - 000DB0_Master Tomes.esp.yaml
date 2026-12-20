@@ -1,0 +1,339 @@
+FormKey: 000DB0:Master Tomes.esp
+EditorID: _TSC_SilentCloister
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_QF_SilentCloister
+  - Name: _TSC_CloisterQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CastTarget
+      Object: 000D6B:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ChapelCell
+      Object: 00145F:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DockTowerKey
+      Object: 06D586:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Letter
+      Object: 000D73:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LetterAlias
+      Object: 000DB0:Master Tomes.esp
+      Alias: 4
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MonasteryMarker
+      Object: 0415E4:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Note
+      Object: 000D7A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Paper
+      Object: 000D70:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Rubbing
+      Object: 000D71:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StandMarker
+      Object: 000D6A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TaliaRef
+      Object: 0F83F2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vyn
+      Object: 001D3C:Skyrim.esm
+  FileName: _TSC_QF_SilentCloister
+  Fragments:
+  - Stage: 10
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_0
+  - Stage: 45
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_4
+  - Stage: 48
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_5
+  - Stage: 50
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_6
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "The Silent Cloister"
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Filter: Side Quests\Ark\
+Stages:
+- Index: 10
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
+- Index: 22
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
+- Index: 23
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "In Adila's room I found a key to the Abbot's rooms. The key to the chapel should be in there."
+- Index: 24
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
+- Index: 25
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "The Abbot is dead. He took the key to the Dock Tower into the chapel with him, so it should be on his body."
+- Index: 26
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her."
+- Index: 27
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I am in the Dock Tower. Maren came down this way to the docks, or near enough; she should be somewhere below."
+- Index: 28
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I found Maren dead in the dock storage. On her body were a letter to her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia."
+- Index: 30
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Behind the cabinet in the dormitory I found the last of Adila's diaries. The way down to the Ancient Chamber is open, and the wall Maren was copying lies at the bottom of it."
+- Index: 32
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I have found the ancient chamber. The wall Maren was copying is here, and I should scribe a copy of its text for Talia."
+- Index: 40
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I have Maren's letter and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
+- Index: 45
+  LogEntries:
+  - Flags: []
+- Index: 46
+- Index: 48
+  LogEntries:
+  - Flags: []
+- Index: 50
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Talia read the inscription. The cure Maren hoped for was only fire: the old people burned their afflicted, as the Order does. But the wall also records how they shaped fire, frost and lightning, and from that Talia gave me a Master tome and now sells the others."
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Travel to the monastery of the Apothecarii in the Frostcliff Mountains"
+  Targets:
+  - {}
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Search the dormitory for Talia's sister"
+  Targets:
+  - AliasID: 5
+- Index: 22
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Go to Adila's room"
+  Targets:
+  - AliasID: 6
+- Index: 23
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Gain access to the Chapel"
+  Targets:
+  - AliasID: 6
+- Index: 24
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Confront the Abbot"
+  Targets:
+  - AliasID: 6
+- Index: 25
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Take the Dock Tower Key from the Abbot's body"
+  Targets:
+  - AliasID: 6
+- Index: 26
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Enter the Dock Tower"
+  Targets:
+  - AliasID: 6
+- Index: 27
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find Maren"
+  Targets:
+  - AliasID: 6
+- Index: 28
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find the secret cabinet in the dormitory"
+  Targets:
+  - AliasID: 6
+- Index: 30
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find the ancient chamber"
+- Index: 32
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Scribe a copy of the ancient text"
+  Targets:
+  - AliasID: 6
+- Index: 40
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Bring Maren's letter and her work to Talia Flamedrink"
+  Targets:
+  - AliasID: 1
+- Index: 48
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Speak to Talia Flamedrink"
+  Targets:
+  - AliasID: 1
+NextAliasID: 7
+Aliases:
+- Name: Monastery
+  Flags:
+  - AllowDisabled
+  ForcedReference: 0415E4:EAM SE - Enderal Apothecarii Monastery.esp
+  VoiceTypes: Null
+- ID: 1
+  Name: Talia
+  Flags:
+  - AllowDisabled
+  ForcedReference: 0F83F2:Skyrim.esm
+  VoiceTypes: Null
+- ID: 2
+  Name: Inscription
+  Flags:
+  - AllowDisabled
+  ForcedReference: 000D75:Master Tomes.esp
+  VoiceTypes: Null
+- ID: 4
+  Name: Letter
+  Flags:
+  - Optional
+  VoiceTypes: Null
+- ID: 5
+  Name: Note
+  Flags:
+  - AllowDisabled
+  ForcedReference: 000D7B:Master Tomes.esp
+  VoiceTypes: Null
+- ID: 6
+  Name: Abbot
+  Flags:
+  - Optional
+  - AllowDisabled
+  - AllowDead
+  ForcedReference: 000D7C:Master Tomes.esp
+  VoiceTypes: Null

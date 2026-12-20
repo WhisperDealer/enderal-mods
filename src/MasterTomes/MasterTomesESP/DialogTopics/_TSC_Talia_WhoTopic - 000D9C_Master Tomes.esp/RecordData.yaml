@@ -1,0 +1,10 @@
+FormKey: 000D9C:Master Tomes.esp
+EditorID: _TSC_Talia_WhoTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Who are you?"
+Branch: 000D9B:Master Tomes.esp
+Quest: 000D80:Master Tomes.esp
+SubtypeName: CUST

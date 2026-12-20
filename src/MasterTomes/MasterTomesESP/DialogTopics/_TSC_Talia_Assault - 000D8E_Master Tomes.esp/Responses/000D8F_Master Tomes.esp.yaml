@@ -1,0 +1,55 @@
+FormKey: 000D8F:Master Tomes.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- Emotion: Fear
+  EmotionValue: 100
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 啊！
+    - Language: Czech
+      String: Ááááh!
+    - Language: English
+      String: Ahhhh!
+    - Language: French
+      String: Ahhhh !
+    - Language: German
+      String: Oh nein ...!
+    - Language: Italian
+      String: Aaah!
+    - Language: Japanese
+      String: ああああ！
+    - Language: Korean
+      String: 아아아아악!
+    - Language: Polish
+      String: Achhhh!
+    - Language: Russian
+      String: Ааааа!
+    - Language: Spanish
+      String: ¡Ahhhh!
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 0F770C:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetActorValueConditionData
+    ActorValue: Confidence
+  ComparisonValue: 3
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsActorAVictimConditionData
+  ComparisonValue: 1

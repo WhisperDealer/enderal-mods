@@ -1,0 +1,50 @@
+FormKey: 000D8B:Master Tomes.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- Emotion: Fear
+  EmotionValue: 100
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 嘿，你在这里干什么？从这滚出去，立刻，否则我要叫卫兵了！
+    - Language: Czech
+      String: Hej, co tu děláš? Okamžitě odsud vypadni, nebo zavolám stráže!
+    - Language: English
+      String: Hey, what are you doing in here? Get out of here, right now, or I'll call the guards!
+    - Language: French
+      String: Hé, qu'est-ce que vous faites ici ? Sortez d'ici, tout de suite, ou je vais appeler les gardes !
+    - Language: German
+      String: Was wollt Ihr hier? Verschwindet auf der Stelle, oder ich alarmiere die Garde!
+    - Language: Italian
+      String: Ehi, che stai facendo qui? Vattene subito, o chiamerò le guardie!
+    - Language: Japanese
+      String: おい、ここで何をしているんだ？今すぐ出て行け！衛兵を呼ぶぞ！
+    - Language: Korean
+      String: 여기서 뭐 하는 거지? 나가, 지금 당장, 아니면 경비를 불러버리겠어!
+    - Language: Polish
+      String: Hej, co ty tu robisz? Wynocha stąd! I to już! Albo zawołam straże!
+    - Language: Russian
+      String: Эй, чем ты здесь занимаешься? Убирайся отсюда сейчас же, или я позову стражу!
+    - Language: Spanish
+      String: ¿Hey, qué haces aquí? ¡Sal de aquí ahora mismo o llamaré a los guardias!
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 0F770C:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsTrespassingConditionData
+    RunOnType: Target
+  ComparisonValue: 1

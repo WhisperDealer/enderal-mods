@@ -1,0 +1,238 @@
+FormKey: 000D64:Master Tomes.esp
+EditorID: _TSC_Talia_ElementalismTomes
+Flags:
+- CalculateFromAllLevelsLessThanOrEqualPlayer
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 031E11:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0725EF:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 044F13:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 051529:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02A426:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 0672AB:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 5
+    Reference: 04DC94:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 5
+    Reference: 08564A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 5
+    Reference: 08564B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 5
+    Reference: 045DC0:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 9
+    Reference: 085658:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 9
+    Reference: 085659:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 9
+    Reference: 08565E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 10
+    Reference: 08565B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 10
+    Reference: 085657:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 10
+    Reference: 11A50F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 10
+    Reference: 12E151:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 12
+    Reference: 144795:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 14
+    Reference: 085660:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 14
+    Reference: 08565A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 14
+    Reference: 08565F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 14
+    Reference: 11A50E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 15
+    Reference: 144796:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 16
+    Reference: 12E139:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 16
+    Reference: 12E131:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 16
+    Reference: 12E135:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 18
+    Reference: 12E14D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 18
+    Reference: 12E149:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 18
+    Reference: 12E152:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 18
+    Reference: 144797:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 20
+    Reference: 11A50D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 24
+    Reference: 1348E3:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 24
+    Reference: 13E3CA:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 24
+    Reference: 12E13A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 24
+    Reference: 144859:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 24
+    Reference: 12E132:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 24
+    Reference: 12E136:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 27
+    Reference: 144798:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 28
+    Reference: 12E14E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 28
+    Reference: 12E14A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 28
+    Reference: 12E153:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 28
+    Reference: 14479F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 28
+    Reference: 1447A0:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 30
+    Reference: 144799:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 30
+    Reference: 14479A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 30
+    Reference: 1447A1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 32
+    Reference: 12E13B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 32
+    Reference: 12E133:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 32
+    Reference: 12E137:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 34
+    Reference: 134823:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 34
+    Reference: 13E3CC:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 34
+    Reference: 14485A:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 38
+    Reference: 12E14F:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 38
+    Reference: 12E14B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 38
+    Reference: 12E154:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 42
+    Reference: 12E13C:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 42
+    Reference: 12E134:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 42
+    Reference: 12E138:Skyrim.esm
+    Count: 1

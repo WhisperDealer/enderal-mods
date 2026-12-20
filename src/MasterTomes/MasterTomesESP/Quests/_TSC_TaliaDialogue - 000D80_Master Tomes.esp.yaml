@@ -1,0 +1,15 @@
+FormKey: 000D80:Master Tomes.esp
+EditorID: _TSC_TaliaDialogue
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

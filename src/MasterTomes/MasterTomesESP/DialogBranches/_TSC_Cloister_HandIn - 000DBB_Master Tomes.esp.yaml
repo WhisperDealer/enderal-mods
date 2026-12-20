@@ -1,0 +1,7 @@
+FormKey: 000DBB:Master Tomes.esp
+EditorID: _TSC_Cloister_HandIn
+Quest: 000DB0:Master Tomes.esp
+Category: Player
+Flags:
+- TopLevel
+StartingTopic: 000DBC:Master Tomes.esp

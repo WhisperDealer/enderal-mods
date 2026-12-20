@@ -1,0 +1,31 @@
+FormKey: 000D73:Master Tomes.esp
+EditorID: _TSC_UnsentLetter
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_Letter
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CloisterQuest
+      Object: 000DB0:Master Tomes.esp
+ObjectBounds:
+  First: -8, -5, 0
+  Second: 8, 5, 0
+Name:
+  TargetLanguage: English
+  Value: Unsent Letter
+Model:
+  File: Clutter\Books\NotePlain06.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "Talia,\r\n\r\nYou were right about the cold and wrong about everything else. I like it here. Or I did.\r\n\r\nThe sick ones the Order sent us broke loose in the storm. Magister Dal'Ran and I came down to the docks by the old way and barred the door. He stopped answering me this morning.\r\n\r\nI never told you what I was working on. Another novice, Adila Dal'Varek, showed me ruins under the cloister, and for a year the two of us copied a wall of writing there. Then she left without a word. I went on alone, because the people who made it had the Red Madness too, and I believe the part I could not read is their cure.\r\n\r\nI never finished. The key to the old way is on me; it opens the cabinet in the cellar of the dormitory. Whoever finds this: finish the copy and take it to my sister in the Sun Temple. She will know how to read it.\r\n\r\nI am cold, and I am writing badly. Do not come north.\r\n\r\nMaren"
+PickUpSound: 0C7A54:Skyrim.esm
+PutDownSound: 0C7A56:Skyrim.esm
+Keywords:
+- 0937A2:Skyrim.esm
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+InventoryArt: 02A972:Enderal - Forgotten Stories.esm
+Description:
+  TargetLanguage: English
+  Value: ''

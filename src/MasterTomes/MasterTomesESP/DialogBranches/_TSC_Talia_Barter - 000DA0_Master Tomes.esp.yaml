@@ -1,0 +1,7 @@
+FormKey: 000DA0:Master Tomes.esp
+EditorID: _TSC_Talia_Barter
+Quest: 000D80:Master Tomes.esp
+Category: Player
+Flags:
+- TopLevel
+StartingTopic: 000DA1:Master Tomes.esp

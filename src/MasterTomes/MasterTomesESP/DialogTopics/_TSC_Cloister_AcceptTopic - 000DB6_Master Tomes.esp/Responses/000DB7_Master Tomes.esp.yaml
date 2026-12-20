@@ -1,0 +1,53 @@
+FormKey: 000DB7:Master Tomes.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_TIF_CloisterAccept
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _TSC_TIF_CloisterAccept
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: _TSC_TIF_CloisterAccept
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Thank you. She has my face and worse manners. You will know her."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Walk blessed. And dress warmly."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 0F770C:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000DB0:Master Tomes.esp
+  ComparisonValue: 10

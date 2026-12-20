@@ -1,0 +1,10 @@
+FormKey: 000A6F:Master Tomes.esp
+EditorID: _SFL_Sunfire_StudyingTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "You're studying the Sunwheel?"
+Branch: 000A48:Master Tomes.esp
+Quest: 000A47:Master Tomes.esp
+SubtypeName: CUST

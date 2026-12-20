@@ -1,0 +1,48 @@
+FormKey: 000D93:Master Tomes.esp
+Flags:
+  Flags:
+  - Random
+  - RandomEnd
+PreviousDialog: 000D92:Master Tomes.esp
+FavorLevel: None
+Responses:
+- Emotion: Anger
+  EmotionValue: 100
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: Chinese
+      String: 嘎！
+    - Language: Czech
+      String: Gf!
+    - Language: English
+      String: Gph!
+    - Language: French
+      String: Gph !
+    - Language: German
+      String: Gph!
+    - Language: Italian
+      String: Gph!
+    - Language: Japanese
+      String: ガアッ！
+    - Language: Korean
+      String: 흡!
+    - Language: Polish
+      String: Gph!
+    - Language: Russian
+      String: Гх!
+    - Language: Spanish
+      String: Gph!
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 0F770C:Skyrim.esm
+  ComparisonValue: 1

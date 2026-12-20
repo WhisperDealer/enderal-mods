@@ -1,0 +1,218 @@
+FormKey: 0F770C:Skyrim.esm
+EditorID: _00E_Suntemple_TaliaFlammentrunk
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_TaliaBusy
+Version2: 1
+ObjectBounds:
+  First: -22, -14, 0
+  Second: 22, 14, 128
+Configuration:
+  Flags:
+  - Female
+  - AutoCalcStats
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 30
+  SpeedMultiplier: 100
+  DispositionBase: 35
+Factions:
+- Faction: 000D61:Master Tomes.esp
+  Fluff: 0x000000
+- Faction: 08D90C:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 0F76BD:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 0F76C8:Skyrim.esm
+  Fluff: 0x000000
+Voice: 000D60:Master Tomes.esp
+Race: 013743:Skyrim.esm
+ActorEffect:
+- 012FD0:Skyrim.esm
+- 048000:Skyrim.esm
+- 048022:Skyrim.esm
+Items:
+- Item:
+    Item: 00000F:Skyrim.esm
+    Count: 68
+- Item:
+    Item: 0028C6:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 019E3C:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 033A63:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 033A65:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 05188C:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 05ACE3:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 07C9A2:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 08F603:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 09059D:Skyrim.esm
+    Count: 10
+- Item:
+    Item: 0907B9:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 0F76CE:Skyrim.esm
+    Count: 1
+AIData:
+  Confidence: Brave
+  EnergyLevel: 50
+  Responsibility: NoCrime
+  Assistance: HelpsAllies
+Packages:
+- 000D69:Master Tomes.esp
+- 000D68:Master Tomes.esp
+- 000D6F:Master Tomes.esp
+- 14BD8B:Skyrim.esm
+- 0F775A:Skyrim.esm
+- 0F7762:Skyrim.esm
+- 047E7F:Skyrim.esm
+- 047E80:Skyrim.esm
+Class: 047FA3:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: Chinese
+    String: 塔利亚·火饮
+  - Language: Czech
+    String: Tálie Plamenná
+  - Language: English
+    String: Talia Flamedrink
+  - Language: French
+    String: Talia Flammelin
+  - Language: German
+    String: Talia Flammentrunk
+  - Language: Italian
+    String: Talia Flamedrink
+  - Language: Japanese
+    String: タリア フレームドリンク
+  - Language: Korean
+    String: 탈리아 플레임드링크
+  - Language: Polish
+    String: Talia Ogniopój
+  - Language: Russian
+    String: Талия Гориспирт
+  - Language: Spanish
+    String: Talia Bebellamas
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 36
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 21
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 5
+  - Key: LightArmor
+    Value: 36
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 21
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 5
+  - Key: Conjuration
+    Value: 5
+  - Key: Destruction
+    Value: 66
+  - Key: Illusion
+    Value: 5
+  - Key: Restoration
+    Value: 82
+  - Key: Enchanting
+    Value: 5
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 292
+  Magicka: 195
+  Stamina: 98
+  GearedUpWeapons: 1
+HeadParts:
+- 040209:Skyrim.esm
+- 08CA86:Skyrim.esm
+- 0E4DA4:Skyrim.esm
+HairColor: 0A042C:Skyrim.esm
+CombatStyle: 03BE1C:Skyrim.esm
+NAM5: 255
+Height: 1
+Weight: 50
+SoundLevel: Normal
+DefaultOutfit: 07B8E0:Skyrim.esm
+CrimeFaction: 08D90C:Skyrim.esm
+HeadTexture: 038A5F:Skyrim.esm
+TextureLighting: '#00B7BA7D'
+FaceMorph:
+  NoseUpVsDown: -0.4
+FaceParts:
+  Nose: 12
+  Eyes: 18
+  Mouth: 16
+TintLayers:
+- Index: 24
+  Color: '#00B7BA7D'
+  InterpolationValue: 1
+  Preset: 806
+- Index: 30
+  Color: '#00A95452'
+  InterpolationValue: 0.37
+  Preset: 417

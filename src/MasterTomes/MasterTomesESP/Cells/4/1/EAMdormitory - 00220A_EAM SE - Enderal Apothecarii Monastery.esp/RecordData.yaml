@@ -1,0 +1,73 @@
+FormKey: 00220A:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMdormitory
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Monastery, Dormitory
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+LightingTemplate: 0B37B0:Skyrim.esm
+WaterHeight: 0
+AcousticSpace: 0C5B6B:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000D7B:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_MarenNoteREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000D7A:Master Tomes.esp
+  Placement:
+    Position: 2789.2944, 744.86, 66.17
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D7D:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_AbbotRoomKeyREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 02B32A:EAM SE - Enderal Apothecarii Monastery.esp
+  Placement:
+    Position: 1642.2036, 304.9606, 313.1901
+    Rotation: -1.5880547, 1.4423453, 4.693372
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000DD4:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_AdilaYear3Marker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 2095.2764, 788.9136, -191.50131
+  MajorFlags:
+  - Persistent
