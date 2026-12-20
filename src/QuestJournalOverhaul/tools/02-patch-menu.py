@@ -11,6 +11,8 @@ Main Quests draw the sun knotwork (frame 13) instead of the vanilla dragon, and 
 skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
 was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds keep QJO's
 plain Factions shield. Long quest titles shrink to fit instead of being cut off.
+The Misc Objectives button and key are hidden while there are no misc objectives (always, in stock
+Enderal).
 
 The location banner needs no change: Enderal quests carry no location (decided 2026-12-20; Enderal's
 regions are not holds), and QJO's own "none" path already leaves it empty.
@@ -141,6 +143,24 @@ def patch(t):
                      '         _loc2_.textField.textAutoSize = "shrink";\n'
                      "         _loc2_.textField.text = _loc5_;\n",
                      "shrink list titles to fit")
+
+    # --- Misc Objectives (decided 2026-12-20): the screen lists the "Miscellaneous" entry, which the
+    # engine fills from Misc-typed quests. None of Enderal's 23 Misc quests (nor FS's, ours, or the
+    # Enderal mods in reference/mods/) has objectives, so it always opened empty. Hide its button,
+    # and ignore its key (Q / gamepad X), while the list is empty; a mod that adds Misc objectives
+    # (perhaps a later rework of Enderal's own collection quests) brings it back.
+    t = replace_once(
+        t,
+        "      this.PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader,this.aSideQuests,false);\n",
+        "      this.PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader,this.aSideQuests,false);\n"
+        "      this.showMiscButton._visible = this.aMiscQuestClipsContainer.length > 0;\n"
+        "      this.showMiscText._visible = this.aMiscQuestClipsContainer.length > 0;\n",
+        "hide the Misc Objectives button while the list is empty")
+    t = replace_once(
+        t,
+        "         else if((details.code == 81 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_X) && this.MiscQuestsScreen._visible == false)\n",
+        "         else if((details.code == 81 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_X) && this.MiscQuestsScreen._visible == false && this.aMiscQuestClipsContainer.length > 0)\n",
+        "ignore the Misc Objectives key while the list is empty")
     return t
 
 
@@ -151,7 +171,9 @@ def main():
                               '"$COMPANIONS"', '"$GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
                               'this.QuestTitle.textField.textAutoSize = "shrink";',
-                              '_loc2_.textField.textAutoSize = "shrink";', 'qjoCategory == "companion"',
+                              '_loc2_.textField.textAutoSize = "shrink";',
+                              "this.showMiscButton._visible = this.aMiscQuestClipsContainer.length > 0;",
+                              "this.MiscQuestsScreen._visible == false && this.aMiscQuestClipsContainer.length > 0)", 'qjoCategory == "companion"',
                               'qjoCategory == "guild"', 'qjoCategory == "bounty"',
                               "PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader",
                               "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",
