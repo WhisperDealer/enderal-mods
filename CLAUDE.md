@@ -575,7 +575,9 @@ in the Spriggit YAML**, so most sessions never open it. If you do:
 cell from the YAML in headless Blender: a section plan with a coordinate grid, the navmesh over it,
 cut-away views from the four diagonals, and `--look-at <ref>` close-ups. It checks a layout (which
 way a piece faces, what overlaps, where the navmesh breaks) in seconds; it says nothing about
-lighting or scripts. See `tools/cell-render/README.md`. After `01-workshop-cell.ps1` the
+lighting or scripts. See `tools/cell-render/README.md` and the `cell-render` skill; the
+`cell-visual-reviewer` agent reviews a room for placement defects, and the `navmesh-engineer`
+agent builds and repairs navmeshes. After `01-workshop-cell.ps1` the
 workshop regenerates in the order **01, 03, 02, 06, 07** (then 09 if Talia's records matter).
 **For a navmesh, use
 `tools/navmesh-gen/`**: it builds one from the room's real collision (stairs, lofts, doorways) and

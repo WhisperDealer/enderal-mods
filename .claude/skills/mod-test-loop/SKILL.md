@@ -13,7 +13,18 @@ stage you have actually reached (guardrail 8): *built* is not *deployed*, and *d
 
 Run the mod's generators **in order** (later ones read what earlier ones wrote). For The Sunfire's
 Light: `02-sunwright-npc.ps1` then `07-sunfire-quest.ps1` (07 depends on 02; 03 for dressing,
-06 for the navmesh). Each generator asserts its own counts; a throw is a real failure.
+06 for the navmesh). After `01-workshop-cell.ps1` rebuilds the room, the order is
+**01, 03, 02, 06, 07**. Each generator asserts its own counts; a throw is a real failure.
+
+**Check `git status` after regenerating, and explain every file that changed.** A generator that
+writes a shared file from its own partial view silently drops what another wrote: `07` once
+rewrote the SEQ with its two quests only and dropped Talia's two, in a build that would have
+shipped. Shared outputs (the SEQ, a cell several generators write into) must be built from the
+whole tree, and you should diff them after every run. For a cell, compare the refs record by
+record against `HEAD` rather than reading a 60,000-line diff.
+
+**Render before you deploy a placement change** (`cell-render` skill). A picture costs seconds,
+and a test round costs the user a game launch.
 
 For edits to a long generator, prefer an exact-string block patch over regex surgery:
 `.claude/scripts/patch-blocks.ps1 -Path <file> -Edits <edits.txt>`, where the edits file holds

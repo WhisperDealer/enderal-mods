@@ -394,14 +394,19 @@ def main():
         else:
             looks.append(hit['formkey'])
 
-    out = args.out or (REPO / 'reference' / 'renders' / (cell.get('EditorID') or cell_yaml.parent.name))
+    # Absolute: Blender resolves a relative render path against its own working directory, not
+    # ours, and a relative --out once wrote the PNGs to C:\reference at the drive root.
+    out = (args.out or (REPO / 'reference' / 'renders' / (cell.get('EditorID') or cell_yaml.parent.name))).resolve()
     out.mkdir(parents=True, exist_ok=True)
     scene = {
         'own': layers[-1][0],
         'cell': cell.get('EditorID'), 'data_root': str(CACHE / 'data'), 'out': str(out),
         'cut': cut, 'floor_z': floor_z, 'res': args.res, 'show_disabled': args.show_disabled,
         'textures': not args.no_textures, 'looks': looks, 'refs': refs, 'navmeshes': navs,
-        'unresolved': [{'formkey': r['formkey'], 'base': r['base']} for r in unresolved],
+        # refs whose base has no model: lights, markers, decal TextureSets; mostly by design
+        'unresolved': [{'formkey': r['formkey'], 'base': r['base'], 'base_edid': r['base_edid'], 'group': r['group']} for r in unresolved],
+        # meshes a ref names that no archive or loose folder holds: real holes in the render
+        'missing_meshes': sorted(lost_meshes),
     }
     (out / 'scene.json').write_text(json.dumps(scene, indent=1), encoding='utf-8')
     print(f'  section cut at z={cut:.0f} (floor ~{floor_z:.0f})')

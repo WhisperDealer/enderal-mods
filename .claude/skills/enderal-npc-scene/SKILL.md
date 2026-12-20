@@ -29,6 +29,25 @@ always have a valid package. A travel package valid only at stage 25 failed in g
 target and stayed there. If the chair is a ref your plugin placed, drop it but burn its FormID
 (the `$DROPPED` table in `03-workshop-dressing.ps1`), so later IDs don't shift.
 
+## Test switch: make an NPC wander (to prove a navmesh)
+
+The fastest in-game check of a room's navmesh is to let its NPC loose in it. Proven on Adrian
+(2026-12-20): `02-sunwright-npc.ps1`, Global `A0E` `_SFL_DebugAdrianWander`, package `A0F`.
+
+1. A Global, `GlobalShort`, `Data: 0`. Players never touch it, so it changes nothing for them.
+2. A package that is a **verbatim copy of `SandboxInCellWandering 14BF14`** (sandbox 4096 round
+   itself, template `Sandbox 01C254`). Change only FormKey and EditorID, drop `Version2`, and
+   assert it still has no `Conditions:` and still says `Radius: 4096`. Add one condition:
+   `GetGlobalValueConditionData` on the Global, `ComparisonValue: 1`.
+3. Put it **first** in the NPC's `Packages:` list, so it wins over the routine and the scene
+   packages while the switch is on.
+4. In game: `set <Global> to 1`, click the NPC, `evp`. Back to normal: set it to 0 and `evp`.
+
+What to tell the user to watch: walking into furniture or walls, stopping at a doorway, warping.
+A sandbox walks to furniture and idle spots, so an empty loft may go unvisited. Walking into
+things is a navmesh margin problem (`enderal-navmesh`); a spot it never reaches may be blocked
+by something in the room (render it with `cell-render`).
+
 ## The two-handed ritual cast (the "master spell" wind-up and release)
 
 It comes from the keyword **`RitualSpellEffect 0806E1`** on the spell's magic effect, and **it

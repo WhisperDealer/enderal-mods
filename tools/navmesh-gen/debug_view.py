@@ -2,10 +2,10 @@
 green), at several section heights. Run by hand after a bake:
     blender --background <work>/before/scene.blend --python debug_view.py -- <work>/navmesh-all.json <out dir> Z1 [Z2 ...]
 """
-import bpy, json, sys, colorsys
+import bpy, json, os, sys, colorsys
 from mathutils import Matrix, Vector
 a = sys.argv[sys.argv.index('--') + 1:]
-M = json.load(open(a[0])); out = a[1]; cuts = [float(z) for z in a[2:]]
+M = json.load(open(a[0])); out = os.path.abspath(a[1]); cuts = [float(z) for z in a[2:]]
 sc = bpy.context.scene
 for o in bpy.data.collections['Overlay'].objects: o.hide_render = True
 if 'Navmesh' in bpy.data.collections:

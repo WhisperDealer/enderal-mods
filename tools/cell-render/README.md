@@ -21,6 +21,15 @@ Output lands in `reference/renders/<cell EditorID>/` (gitignored):
 Options: `--cut Z` (section height; default 230 above the floor, under the Sun Temple's lofts; raise
 it past a loft to see the upper floor), `--show-disabled`, `--show-fx`, `--no-textures`, `--res N`.
 
+## Close-ups and measurements
+
+- `shot.py`: hand-aimed camera shots on a rendered `scene.blend` (`NAME@target@offset`,
+  perspective or `--ortho`).
+- `inspect_refs.py`: `boxes` (each ref's world box, visible and collision), `column X,Y` (every
+  surface a ray straight down meets, and its owner), `near X,Y,Z R`.
+
+The workflow is in `.claude/skills/cell-render/SKILL.md`.
+
 ## How it works
 
 1. Parses every ref in the cell's `Persistent:` and `Temporary:` lists. A ref follows its enable
@@ -29,7 +38,8 @@ it past a loft to see the upper floor), `--show-disabled`, `--show-fx`, `--no-te
 2. Resolves each `Base:` against the plugin's own tree and its masters' serialized trees
    (`reference/base/Skyrim`, `Update`, `EnderalFS`, then any `reference/mods/*` whose
    `spriggit-meta.json` names a master), later trees winning, and reads `Model.File`.
-3. Extracts each mesh and the diffuse textures it names from Enderal's BSAs into
+3. Extracts each mesh and the diffuse textures it names from Enderal's BSAs (and the MO2 folders
+   of the plugin's non-Enderal masters) into
    `reference/render-cache/data/` with `bsab`, highest-precedence archive winning (`E - *` over
    `Skyrim - *`, loose `Data` files over both). Each file is extracted once.
 4. Blender imports each mesh once with PyNifly, then places every ref as a collection instance with
@@ -43,8 +53,9 @@ it past a loft to see the upper floor), `--show-disabled`, `--show-fx`, `--no-te
   `--show-fx`.
 - **NPCs.** An actor is a red cylinder with a nose on its +y (facing) side.
 - **Markers** (`marker*` models) are skipped; refs without any model are listed in `scene.json`.
-- **Assets from MO2 mods.** Only Enderal's own `Data` folder is searched, so a cell built from a
-  third-party mod's meshes (EAM's monastery, say) will come out with holes.
+- **Assets from MO2 mods** are found only for the plugin's own non-Enderal masters (the MO2 folder
+  that holds that plugin; loose files, not their BSAs). Any other mod's meshes come out as holes,
+  listed in the renderer's output.
 
 ## Gotchas found building it
 

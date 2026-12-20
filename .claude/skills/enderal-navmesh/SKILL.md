@@ -1,68 +1,116 @@
 ---
 name: enderal-navmesh
-description: Generate a navmesh (NAVM) for a new interior directly in the Spriggit YAML, without the Creation Kit — a walkable lattice from the floor tiles minus walls and furniture, upper floors and stairs sampled from a SureAI mesh, door triangles and door links, and the search grid — then check it structurally. Use when a new or changed room needs NPCs to walk in it, when an NPC won't move or teleports, or after any change to a room's layout or furniture.
+description: Build, repair and verify a navmesh (NAVM) for an Enderal SE interior without the Creation Kit — bake it from the room's real Havok collision (floors, stairs, lofts, doorways, an NPC-body margin, furniture reachable), write it into the Spriggit YAML with its door link and search grid, debug why two parts of a room don't join, check it structurally, and prove it in game with a wander test switch. Use when a new or changed room needs NPCs to walk in it, when an NPC walks into things, gets stuck, won't move or teleports, or after any change to a room's layout or furniture.
 ---
 
 # Navmesh without the Creation Kit
 
-**Prefer the collision baker for any real room: `tools/navmesh-gen/` (see its README).** It
-samples the Havok collision of everything placed in the cell, so the stairs, lofts, doorways and
-furniture come out as the game's actors meet them, with no per-room regexes. The workshop's mesh
-has come from it since 2026-12-20 (not yet seen in game), called from `06-navmesh.ps1`.
+Tool: `tools/navmesh-gen/`. Its README has the algorithm and its calibration. This file is the
+workflow. It builds on the `cell-render` skill, which renders the cell with its collision.
 
-The lattice builder below is what made the first workshop mesh and still makes the closet
-(`000D40`, NAVM `000D5F`). Generator: `src/MasterTomes/tools/06-navmesh.ps1`.
-
-**Seen working in game on 2026-12-03.** Adrian walked from the arcane enchanter to the reading
-table on it. The log shows him 8.8 units from his marker after 2.5 s on his travel package.
+**Seen working in game 2026-12-20:** with Adrian wandering the whole Master Tomes workshop on a
+baked mesh (7528 triangles: ground floor, two stairs, loft, study, bedroom), he walked into
+nothing.
 
 ## Run it LAST
 
-Every generator that rewrites the cell (shell, dressing, NPC placement, markers) wipes or
-invalidates the mesh. Run the navmesh after all of them, every time.
+Every generator that rewrites the cell (shell, dressing, NPC placement, markers) invalidates the
+mesh. Bake after all of them, every time. For the workshop after `01-workshop-cell.ps1` the
+order is **01, 03, 02, 06, 07**. `06-navmesh.ps1` calls the baker.
 
-## How it is built
+## 1. Bake
 
-1. **Lattice.** 32-unit squares, each cut into two triangles wound the same way as SureAI's.
-2. **Ground.** A square is walkable when all four corners stand on a floor tile (`*Flo*` kit or
-   `_00E_Woodfloor`, flat at floor height) and the square, grown by the clearance (10; 14
-   closed an 86-unit gap an NPC needed), touches no structure (walls, columns, steps, braces,
-   grates) and no furniture. Chairs and benches don't count as obstacles. Clutter standing on
-   furniture is ignored.
-   *Known trap:* the obstacle regex matches `Bench`, so crafting **workbenches** count as
-   walkable too. That has been harmless so far, because the NPC stands at the bench's origin.
-3. **Upper floors and stairs.** Sample the source room's SureAI mesh (mirrored, if the room
-   was). A square joins the upper layer when its corners lie inside that mesh, at least one
-   is above the floor, and it spans no drop. Corner heights are interpolated, so the stairs
-   keep their slope.
-4. **Reachability.** Keep only what the door reaches, and assert that named spots are
-   reachable (the NPC's furniture, scene markers). This also drops squares outside the walls,
-   since floor tiles overhang them.
-5. **Doors.** Add a `DoorTriangles` entry (`Unknown: -460622861`, as on all 34 in the Sun
-   Temple's cells), the `Door` flag on that triangle, and `NavigationDoorLink` (`NavMesh` +
-   `TeleportMarkerTriangle`) on the door ref.
-6. **Grid.** `NavmeshGridDivisor`² lists, row = y and column = x from `Min`, each holding the
-   triangles whose bounding box touches the square. Verified by rebuilding the warehouse's own
-   grid byte for byte (4 extra entries, harmless).
+```
+py tools/navmesh-gen/navmesh_gen.py "<cell RecordData.yaml>" --navmesh <hex> --door <hex> \
+   --arrival=X,Y,Z --reach "name=X,Y,Z" ... [--write]
+```
 
-No NAVI entry is written, because Enderal's NAVI has a null FormKey. NPCs inside the room path
-fine without one. Nothing paths in from outside.
+- **`--arrival`** is where the player lands coming in: the *other* door's
+  `TeleportDestination` (see "Wiring a new load door" in CLAUDE.md). The mesh keeps only what is
+  reachable from there.
+- **`--reach`** lists every spot an NPC must get to: its furniture origins, scene markers, a
+  spot in each room. Nothing is written unless each lies within 40 units of the mesh. **This
+  check is what catches a room that's wrong, not only a mesh that's wrong**, so list generously.
+- Without `--write` it's a dry run. With it, the NAVM, its `DoorTriangles` entry, the grid and the
+  door ref's `NavigationDoorLink` go into the cell, and the cell is rendered again to
+  `reference/navmesh/<cell>/after/`.
+- **Put the call in the mod's navmesh generator** (as `06-navmesh.ps1` does), never just run it
+  by hand. Re-run the generator and confirm the cell's hash doesn't change: the bake is
+  deterministic.
 
-## Check it
+Defaults that worked: 8-unit sampling, a 16-unit lattice, 110 head room, a 30 step, a 12 ledge
+margin, and a 24 body radius (knee to chest, rays at 40–90). A 32-unit lattice matches the old
+triangle count but pulls the mesh 60–70 units back from benches.
+
+## 2. When parts don't join, look
+
+```
+blender --background reference/navmesh/<cell>/before/scene.blend --python tools/navmesh-gen/debug_view.py -- reference/navmesh/<cell>/navmesh-all.json <out dir> 150 400
+```
+
+This colours every separate piece (the door's in green), cut at each height you give. Read the
+PNGs. Then probe the gap with `cell-render`'s `inspect_refs.py column X,Y` to find which
+surfaces a column has and which ref owns them. Causes found so far:
+
+| Symptom | Cause |
+|---|---|
+| a whole floor missing | that floor's collision never loaded: a truncated Blender name, or `matrix_world` read on an unevaluated `K:` object |
+| a doorway is a one-sample gap along a wall | a hairline crack between kit floor pieces; the baker closes these, so check it ran |
+| stairs cut off | the body test's lowest ray was under step height (the riser after next); keep it at 40+ |
+| a bench or chair unreachable | a body-width ring round furniture; Furniture records are exempt for that reason |
+| a spot unreachable for real | **something in the room is in the way**: three waist-high logs blocked the alchemy lab and the reading table. Fix the room, not the mesh |
+
+## 3. Check it
 
 ```powershell
 .claude/skills/enderal-navmesh/scripts/navmesh-check.ps1 "<cell RecordData.yaml>"
 ```
 
-The check is good when every link shares its edge's two vertices, every link is linked back,
-and exactly one triangle per door carries `Door+Found`. Workshop reference result: 1988
-triangles, 5456 good links, 0 bad, 0 not linked back. Spriggit omits `EdgeLink_*: 0`, so a
-missing key means triangle 0.
+Good means 0 links that don't share their edge's two vertices, 0 not linked back, and exactly one
+`Door+Found` per door. Spriggit omits `EdgeLink_*: 0`, so a missing key means triangle 0. Then
+measure how close the mesh comes to collision:
+
+```
+blender --background reference/navmesh/<cell>/after/scene.blend --python tools/navmesh-gen/measure_clearance.py
+```
+
+- SureAI's Creation Kit mesh in `SuntempleStorage`: median 8.8, min 0.
+- The workshop before the body test: median 19.2 and **min 0**, and Adrian walked into things.
+- After it: median 30.7, min 6.1, the closest points being furniture.
+
+A min of 0 on a mesh of ours means some edge touches collision.
+
+## 4. Prove it in game: make the NPC wander
+
+Recipe in `enderal-npc-scene` ("Test switch: make an NPC wander"): a copy of
+`SandboxInCellWandering` behind a debug Global, first in the NPC's package list. The user runs
+`set <Global> to 1`, clicks the NPC, runs `evp`, and watches. A sandbox walks to furniture and
+idles, so a loft with nothing on it may go untested.
+
+## Rules learned
+
+- **Use collision, not visible meshes, and not names or `ObjectBounds`.** NPCs walk through
+  banners, which have no collision, and into what does. The first, tile-name lattice left most
+  of the hall and the space under the loft out.
+- **Loose clutter is left out** (MiscItems, Books, Ingredients, Weapons...): it's dynamic. NPCs
+  and markers have no collision.
+- **Removing a ref from a room that numbers its refs in sequence: burn its slot.** Renumbering
+  every later ref breaks other generators' FormKeys and existing saves (`$RETIRED_REFS` in
+  `01-workshop-cell.ps1`).
+- **No NAVI entry is written.** Enderal's NAVI has a null FormKey. NPCs inside a room path fine
+  without one; nothing paths in from outside.
+
+## The older lattice builder (the closet still uses it)
+
+`06-navmesh.ps1`'s `Build-Room` makes 32-unit squares on floor tiles, minus bounding boxes of
+structure and furniture, with upper floors sampled from a mirrored SureAI mesh. It was seen
+working on 2026-12-03, but it can't see stairs, overhangs or diagonal pieces. Use the baker for
+anything new.
 
 ## When an NPC still won't walk
 
 - Rule out the packages first (`enderal-npc-scene`). Trace `GetCurrentPackage()` and
   `GetSitState()`.
-- Check where the NPC **starts**: a ref placed on an island the door can't reach (Adrian's old
-  alcove) has no path, and `PathToReference` hangs.
-- Check what is in the way of the route: a chair next to the target catches him.
+- Check where the NPC **starts**: a ref on an island the door can't reach has no path, and
+  `PathToReference` hangs.
+- Render the spot (`cell-render`) and look at what's actually there.

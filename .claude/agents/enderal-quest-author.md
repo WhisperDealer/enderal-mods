@@ -10,8 +10,12 @@ skills that hold the recipes, and follow them rather than re-deriving:
 
 - `.claude/skills/enderal-new-interior/SKILL.md`: clone or mirror a room shell, transplant
   furniture clusters, wire doors, cover holes.
-- `.claude/skills/enderal-navmesh/SKILL.md`: generate and check a navmesh. Run it after
-  anything that rewrites a cell.
+- `.claude/skills/enderal-navmesh/SKILL.md`: bake a navmesh from the room's collision and
+  check it. Run it after anything that rewrites a cell; hand larger navmesh work to the
+  `navmesh-engineer` agent.
+- `.claude/skills/cell-render/SKILL.md`: render the room and look at it before deploying any
+  placement change; measure placements against the real meshes. The `cell-visual-reviewer`
+  agent does a full review.
 - `.claude/skills/enderal-new-npc/SKILL.md`: Traits-template NPC, vendor faction, chest, stock
   hook, gated stock, placement, removal at a story point.
 
