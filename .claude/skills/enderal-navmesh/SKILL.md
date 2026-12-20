@@ -5,9 +5,13 @@ description: Generate a navmesh (NAVM) for a new interior directly in the Sprigg
 
 # Navmesh without the Creation Kit
 
-Generator: `src/MasterTomes/tools/06-navmesh.ps1`. It builds the workshop (cell `000800`, NAVM
-`00093F`) and the closet (`000D40`, NAVM `000D5F`). Copy it and change the cell list, floor height,
-obstacle regexes and named spots.
+**Prefer the collision baker for any real room: `tools/navmesh-gen/` (see its README).** It
+samples the Havok collision of everything placed in the cell, so the stairs, lofts, doorways and
+furniture come out as the game's actors meet them, with no per-room regexes. The workshop's mesh
+has come from it since 2026-12-20 (not yet seen in game), called from `06-navmesh.ps1`.
+
+The lattice builder below is what made the first workshop mesh and still makes the closet
+(`000D40`, NAVM `000D5F`). Generator: `src/MasterTomes/tools/06-navmesh.ps1`.
 
 **Seen working in game on 2026-12-03.** Adrian walked from the arcane enchanter to the reading
 table on it. The log shows him 8.8 units from his marker after 2.5 s on his travel package.
