@@ -1,4 +1,3 @@
-replaced
 # Enderal Mods — Spriggit Workspace Guide
 
 > **This file is the most valuable thing in the repo.** It is what a future session reads instead of
@@ -614,8 +613,42 @@ in the Spriggit YAML**, so most sessions never open it. If you do:
 - **Quest TYPE drives anything a menu keys on, and Enderal reuses the vanilla types for its own
   content:** DarkBrotherhood = Calia (`CQC*`) and Rhalâta (`FS_NQR*`), CompanionQuests = Jespar
   (`CQJ*`), ThievesGuild = the guild (`NQ_G_*`), CivilWar = bounties (`NQ_Bounty*`). So a Skyrim UI mod
-  shows the DB skull, Companions wolf and Imperial dragon on them; QJO's JSON `"type": 8` override
-  redraws the knotwork only, leaving the category alone.
+  shows the DB skull, Companions wolf and Imperial dragon on them. QJO's JSON `"type"` override
+  redraws the knotwork only, leaving the category alone: the DLL sets it in `RequestQuestLocation`
+  on the menu's copy of the **selected** quest, after the list is already sorted.
+- **Enderal never redrew the Skyrim quest emblems.** Its own `quest_journal.swf` carries the vanilla
+  knotwork sprite unchanged (sprite 492, 11 frames: dragon, eye, key, skull, wolf, ...). So there is
+  nothing of SureAI's to copy, and new art means generating it, tracing it to SVG and importing it
+  as a shape: a bitmap blurs, because the same frame is drawn large as the faded background. QJO's
+  `knotwork_endpieces.swf` has 16 labelled frames, and a numeric string (`"13"`) selects by number:
+
+  | # | Label | Emblem | # | Label | Emblem |
+  |---|---|---|---|---|---|
+  | 1 | Main | dragon | 9 | CivilWarImperial | Imperial dragon |
+  | 2 | MagesGuild | eye | 10 | DLC01Vampires | moon and stars, **with a vampire face** |
+  | 3 | ThievesGuild | key | 11 | DLC02 | flowing wave |
+  | 4 | DarkBrotherhood | skull | 12 | CivilWarSons | bear |
+  | 5 | Companion | wolf | 13 | DLC01Dawnguard | sun / compass rose |
+  | 6 | Favor | scrollwork | 14, 15 | Completed, Failed | |
+  | 7 | Daedric | Oblivion sigil | 16 | Factions | plain shield |
+  | 8 | Misc | plain endpiece | | | |
+
+  The QJO conversion uses one per section, on the header and on every quest in it (user's choice
+  2026-12-20): Main = sun (13), Companions = skull (4; every companion comes back from death),
+  Guilds = shield (16), Side = plain (8), Bounties = eye (2).
+- **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
+  selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
+  "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting
+  `textField.textAutoSize = "shrink"` before the text (Scaleform's extension, already used by SkyUI
+  and QJO) shrinks the font to fit. Check a UI change against the longest titles, not a typical one.
+- **Enderal has no misc objectives.** The vanilla journal's "Miscellaneous" entry is filled from
+  Misc-typed quests (vanilla behaviour, not verified against Enderal's engine), and all 23 of
+  Enderal's are dialogue or ambient-scene holders with no objectives, as are those in our mods and
+  in `reference/mods/`. QJO's Misc Objectives screen is therefore hidden while its list is empty;
+  moving the Collectibles quests onto it is WD-129.
+- **A DLL that reads its data at load needs a game restart, not just a redeploy.** QJO reads
+  `interface/quests/*.json` once at data load, so a running game keeps the old data. Overwriting
+  files in an enabled MO2 mod needs no F5 (only added or removed files do).
 - **Type cannot sort Enderal's questlines; SureAI's journal `Filter:` field can.** One type covers
   unrelated lines (DarkBrotherhood is Calia's companion line AND the Rhalâta arena), but every quest
   record carries a `Filter:` folder naming its line: `Characters\Jespar\`, `Characters\Calia\`,
@@ -733,7 +766,7 @@ Currently released:
 | `RelentlessSword` | `Relentless Sword - Enderal.esp` | johnskyrim's *Relentless Sword SE* rebuilt for Enderal: clean masters (his plugin masters the three DLC stubs), shadowsteel-tier stats, blueprint + Handicraft-50 gating instead of a Skyforge recipe that could never fire, and FS-style dismantle recipes. **New content shipped as a standalone plugin, carrying no assets** — the player installs his mod for the meshes and disables his ESP |
 | `BiggieTraits` | `Biggie Traits.esp` | Shazdeh's Fallout-style trait system, converted for Enderal — form version lowered to 1.70, DLC masters dropped, and the traits with no Enderal target removed (the five Skyrim city houses, standing stones, Divine shrines, shouts, vanilla perk points). 30 of 38 traits survive. A **replacement plugin**; its generators live in `src/BiggieTraits/tools/` |
 | `Triumvirate` | `Triumvirate - Mage Archetypes.esp` | Enai Siaion's five mage archetypes (75 spells), converted for Enderal — DLC masters dropped, Elder Scrolls nouns renamed, and distribution rebuilt from a script that made 76 calls against absent Skyrim receivers onto one Enderal merchant per archetype through SureAI's `*_CustomMerchandise` hooks (Sister Envy for Shadow; the Warlock split between the sisters Aurora Leklerk, Entropy + Psionics, and Tarhutie, Elementalism; Torius Flameling for Druid + Shaman + Cleric). **The Entropy and Psionics lines are kept off merchants** (those schools are illegal in Enderal): Druid/Shaman Entropy is stashed once in the Expert-locked room of the House of the Apothecarii (`_00E_NQ29_BossChest` `14BECE`, the plugin's one container override), and Cleric Psionics in a new chest of its own (`4C0D60`, placed as `4C0D61` by overriding FS's `FSSuntempleYeroCave` cell) at Yero's unholy altar; both are `$script:TvrStashes`. **Torius's and Tarhutie's hooks were shared with Apocalypse 1.3.0** (the later-loading plugin wins); Apocalypse 2.0.0's redistribution moves off both, and its `verify-vendor-reachability.ps1` now fails if any hook is shared with Triumvirate. A **replacement plugin** (its two BSAs are named after the plugin); generators in `src/Triumvirate/tools/` |
-| `QuestJournalOverhaul` | **no plugin** (SKSE DLL + Scaleform) | jpsteel's *Quest Journal Overhaul* (GPL-3.0, Nexus SSE 141295) converted for Enderal: the DLL rebuilt for 1.7.104, QJO's hooks ported into **Enderal's own** `quest_journal.swf`, quests in five sections (Main, Companions, Guilds, Side, Bounties) routed per quest from SureAI's journal `Filter` folders, the Skyrim hold/province banner dropped (Enderal's regions are not holds, so quests carry no location), and QJO's "finished = failed" rule fixed. A **standalone conversion** (the user does not install the original); the GPL text and our source link ship in the archive. Worked in game on Basenderal 2026-12-20; not yet published. Generators in `src/QuestJournalOverhaul/tools/` |
+| `QuestJournalOverhaul` | **no plugin** (SKSE DLL + Scaleform) | jpsteel's *Quest Journal Overhaul* (GPL-3.0, Nexus SSE 141295) converted for Enderal: the DLL rebuilt for 1.7.104, QJO's hooks ported into **Enderal's own** `quest_journal.swf`, quests in five sections (Main, Companions, Guilds, Side, Bounties) routed per quest from SureAI's journal `Filter` folders, the Skyrim hold/province banner dropped (Enderal's regions are not holds, so quests carry no location), QJO's "finished = failed" rule fixed, one Enderal emblem per section (sun, skull, shield, plain, eye), long titles shrunk to fit, and the empty Misc Objectives screen hidden. A **standalone conversion** (the user does not install the original); the GPL text and our source link ship in the archive. All of it worked in game on Basenderal 2026-12-20, gamepad and Show on Map included; draft PR #15, not yet published (waiting on jpsteel's permission). Generators in `src/QuestJournalOverhaul/tools/` |
 
 > **B612 is deliberately NOT shipped here.** It is a dependency of Biggie Traits and its `b612.esp`
 > is form version 1.71, so a conversion was written — and then dropped, because **BEES** loads the
