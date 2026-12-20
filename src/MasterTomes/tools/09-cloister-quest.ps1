@@ -88,8 +88,6 @@
                 position and rotation at scale 0.98. The wall is a concave arc around its own
                 origin (the cell's navmesh runs across that origin), so shrinking it brings the
                 inscribed face about 10 units TOWARDS the player, in front of EAM's static.
-    EAMlongtower  the tablet (the small "Ancient Nation" metal plate, DwarvenPlateMetalSmall),
-                on the altar between the Ancient Note and the candles
     EAMdockshop the Unsent Letter, persistent, on the floor beside the dead Apothecarius 0A228B
     EAMdormitory Maren's Journal, persistent, on the table 01139A by a bed on the ground floor
   EAM's own records are no longer overridden: the first version hung a script on its book
@@ -124,11 +122,11 @@ $journal10 = "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no le
 $journal20 = "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
 $journal22 = "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
 $journal23 = "In Adila's room I found a key to the Abbot's rooms. The key to the chapel should be in there."
-$journal26 = "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her. Her journal says an old note in the lower tower holds a secret she needed for her work."
+$journal26 = "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her."
 $journal27 = "I am in the Dock Tower. Maren came down this way to the docks, or near enough; she should be somewhere below."
-$journal28 = "I found Maren dead in the dock storage. On her body were a letter to her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia with the old note from the tower."
+$journal28 = "I found Maren dead in the dock storage. On her body were a letter to her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia."
 $journal30 = "Behind the cabinet in the dormitory I found the last of Adila's diaries. The way down to the Ancient Chamber is open, and the wall Maren was copying lies at the bottom of it."
-$journal40 = "I have Maren's letter, a rubbing of the inscription and the old note from the Dock Tower. She believed they hold a cure for the Red Madness. I should bring it all to Talia in the Sun Temple."
+$journal40 = "I have Maren's letter and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
 $journal50 = "Talia read the inscription. The cure Maren hoped for was only fire: the old people burned their afflicted, as the Order does. But the wall also records how they shaped fire, frost and lightning, and from that Talia gave me a Master tome and now sells the others."
 $objective10 = "Travel to the monastery of the Apothecarii in the Frostcliff Mountains"
 $objective20 = "Search the dormitory for Talia's sister"
@@ -141,8 +139,9 @@ $journal25 = "The Abbot is dead. He took the key to the Dock Tower into the chap
 $objective26 = "Enter the Dock Tower"
 $objective27 = "Find Maren"
 $objective28 = "Find the secret cabinet in the dormitory"
-$objective30 = "Copy the inscription in the Ancient Chamber"
-$objective31 = "Find the Ancient Note in the Dock Tower"
+$objective30 = "Find the ancient chamber"
+$objective32 = "Scribe a copy of the ancient text"
+$journal32 = "I have found the ancient chamber. The wall Maren was copying is here, and I should scribe a copy of its text for Talia."
 $objective40 = "Bring Maren's letter and her work to Talia Flamedrink"
 $objective48 = "Speak to Talia Flamedrink"
 
@@ -170,7 +169,7 @@ $sisterYesLines = @(
   "She was always the one who ran towards things. I told her the north would cure her of it."
   "Thank you for bringing it. I would rather know."
 )
-$piecesPrompt = "She believed a cure for the Red Madness is written here. This is her copy, and an old note from the Dock Tower she was after."
+$piecesPrompt = "She believed a cure for the Red Madness is written here. This is her copy."
 $piecesLines = @(
   "A cure. So that is why she stayed when she could have run."
   "Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed."
@@ -198,7 +197,7 @@ $letterParagraphs = @(
   "You were right about the cold and wrong about everything else. I like it here. Or I did."
   "The sick ones the Order sent us broke loose in the storm. Magister Dal'Ran and I came down to the docks by the old way and barred the door. He stopped answering me this morning."
   "I never told you what I was working on. Another novice, Adila Dal'Varek, showed me ruins under the cloister, and for a year the two of us copied a wall of writing there. Then she left without a word. I went on alone, because the people who made it had the Red Madness too, and I believe the part I could not read is their cure."
-  "I never finished. The key to the old way is on me; it opens the cabinet in the cellar of the dormitory. Whoever finds this: finish the copy and take it to my sister in the Sun Temple, with the old note from the lower tower. She will know how to read it."
+  "I never finished. The key to the old way is on me; it opens the cabinet in the cellar of the dormitory. Whoever finds this: finish the copy and take it to my sister in the Sun Temple. She will know how to read it."
   "I am cold, and I am writing badly. Do not come north."
   "Maren"
 )
@@ -218,7 +217,7 @@ $noteParagraphs = @(
   "My second winter."
   "Adila showed me something tonight and made me swear to keep it. There is an old way down, behind the dormitory, into halls far older than the cloister. At the bottom is a chamber with a wall of writing, and a beast with open jaws beside every line. We have begun to copy it."
   "Autumn."
-  "A year of rubbings, and I can read one sign in five. There is a note in the lower halls under the Dock Tower, half in the Pyrean hand and half in something older, and Adila swears it holds the secret I need to read the rest. But the Apothecarii will let none of us near the old ruins, and something walks down there that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her."
+  "A year of rubbings, and I can read one sign in five. The lower halls under the Dock Tower are older still, and something walks down there that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her."
   "First snow."
   "Adila is gone. No word, no note. She left the key to the old way on my bed. I carry it now."
   "Winter."
@@ -227,7 +226,7 @@ $noteParagraphs = @(
   "The sick have broken loose, and the Abbot is not himself. He has taken the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out."
   "The chapel is locked, and its key lies in the Abbot's rooms. His rooms are locked as well. Adila went into them once, the night she took her father's stone back from him, and I would wager the key she used is still in her room."
   "Magister Dal'Ran and I are going down to the docks by the old way while we still can. I am leaving my paper and charcoal with this book."
-  "Talia, if you ever come looking and find this instead of me: the wall must be copied, and the note in the lower tower brought with it. It may be the only cure there is."
+  "Talia, if you ever come looking and find this instead of me: the wall must be copied. It may be the only cure there is."
   "Maren"
 )
 $paperName = "Maren's Paper and Charcoal"
@@ -237,7 +236,7 @@ $wallName = 'Ancient Inscription'
 $wallVerb = 'Take a rubbing'
 
 # No Elder Scrolls term may reach the player (the wall is "the inscription" or "a wall of writing").
-$allText = @($noteName, $journal22, $journal23, $journal24, $journal25, $journal26, $journal27, $objective22, $objective23, $objective24, $objective25, $objective26, $objective27, $journal28, $objective28) + $noteParagraphs + @($questName, $journal10, $journal20, $journal30, $journal40, $journal50, $objective10, $objective20, $objective30, $objective31, $objective40, $objective48, $wantPrompt, $reaskPrompt, $acceptPrompt, $declinePrompt, $helloAway, $handInPrompt, $sisterYesPrompt, $piecesPrompt, $helloDone, $resultPrompt, $letterName, $paperName, $rubbingName, $wallName, $wallVerb) + $greetLines + $wantLines + $acceptLines + $declineLines + $handInLines + $sisterYesLines + $piecesLines + $resultLines + $rewardLines + $letterParagraphs
+$allText = @($noteName, $journal22, $journal23, $journal24, $journal25, $journal26, $journal27, $objective22, $objective23, $objective24, $objective25, $objective26, $objective27, $journal28, $objective28, $journal32, $objective32) + $noteParagraphs + @($questName, $journal10, $journal20, $journal30, $journal40, $journal50, $objective10, $objective20, $objective30, $objective40, $objective48, $wantPrompt, $reaskPrompt, $acceptPrompt, $declinePrompt, $helloAway, $handInPrompt, $sisterYesPrompt, $piecesPrompt, $helloDone, $resultPrompt, $letterName, $paperName, $rubbingName, $wallName, $wallVerb) + $greetLines + $wantLines + $acceptLines + $declineLines + $handInLines + $sisterYesLines + $piecesLines + $resultLines + $rewardLines + $letterParagraphs
 foreach ($s in $allText) { if ($s -match "(?i)\b(shout|thu'?um|draugr|dragon priest|word wall|dovah|nord|dwemer|daedr|tamriel|skyrim)") { throw "Elder Scrolls term in: $s" } }
 
 # What the first version wrote and this one does not.
@@ -348,13 +347,6 @@ Persistent:
 $door = [regex]::Match($eamVyn, "(?m)^    FormKey: 00A80F:$esc\n(?:    [^\n]*\n)*?    TeleportDestination:\n      Door: (00F968):$esc\n")
 if (-not $door.Success -or $door.Index -lt $eamVyn.IndexOf("`n  Persistent:`n") -or $chapelText -notmatch "(?m)^  FormKey: 00F968:$esc$") { throw "EAM's door 00A80F no longer leads into the chapel, or is not persistent" }
 
-# The tablet's marker shows only while the player is in the Dock Tower: a target in a cell with
-# several doors is otherwise led to by whichever door the engine picks (seen in game: the wall's
-# marker led behind the dormitory cabinet, Maren's to the docks far below). A condition on the
-# quest target, as SureAI's CQC06 13A21E has them.
-$cqc06 = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Quests' '13A21E')
-if ($cqc06 -notmatch '(?m)^  - AliasID: \d+\n(?:    Flags:\n(?:    - \w+\n)+)?    Conditions:\n    - MutagenObjectType: ConditionFloat\n') { throw 'CQC06 no longer shows the shape of a conditioned quest target' }
-$inTowerCond = ((Cond 'GetInCellConditionData' @('RunOnType: Reference', "Reference: $fkPlayer", "Cell: 0647F3:$EAM") '' 1).TrimEnd("`n") -split "`n" | ForEach-Object { "    $_" }) -join "`n"
 
 # ---------------------------------------------------------------- quest
 $quest = @"
@@ -365,12 +357,6 @@ VirtualMachineAdapter:
   - Name: _TSC_QF_SilentCloister
   - Name: _TSC_CloisterQuest
     Properties:
-    - MutagenObjectType: ScriptObjectProperty
-      Name: AncientNote
-      Object: 0A6D57:$EAM
-    - MutagenObjectType: ScriptObjectProperty
-      Name: AncientNoteRef
-      Object: $(Fk $ID.AncientNoteRef)
     - MutagenObjectType: ScriptObjectProperty
       Name: CastTarget
       Object: $(Fk $ID.CastTarget)
@@ -473,7 +459,11 @@ $(English $journal28 '      ')- Index: 30
   LogEntries:
   - Flags: []
     Entry:
-$(English $journal30 '      ')- Index: 40
+$(English $journal30 '      ')- Index: 32
+  LogEntries:
+  - Flags: []
+    Entry:
+$(English $journal32 '      ')- Index: 40
   LogEntries:
   - Flags: []
     Entry:
@@ -538,15 +528,11 @@ $(English $objective28 '    ')  Targets:
 - Index: 30
   Flags: []
   DisplayText:
-$(English $objective30 '    ')  Targets:
-  - AliasID: 6
-- Index: 31
+$(English $objective30 '    ')- Index: 32
   Flags: []
   DisplayText:
-$(English $objective31 '    ')  Targets:
-  - AliasID: 3
-    Conditions:
-$inTowerCond
+$(English $objective32 '    ')  Targets:
+  - AliasID: 6
 - Index: 40
   Flags: []
   DisplayText:
@@ -575,12 +561,6 @@ Aliases:
   Flags:
   - AllowDisabled
   ForcedReference: $(Fk $ID.WallRef)
-  VoiceTypes: Null
-- ID: 3
-  Name: AncientNote
-  Flags:
-  - AllowDisabled
-  ForcedReference: $(Fk $ID.AncientNoteRef)
   VoiceTypes: Null
 - ID: 4
   Name: Letter
@@ -651,11 +631,11 @@ Write-Info $qHello $ID.HelloDone (Info-Text $ID.HelloDone @($helloDone) ($isTali
 # left half way is offered only the second.
 $at40 = $isTalia + (& $stage '' 40)
 $inShop = Cond 'GetInCellConditionData' @("Cell: $fkShopCell") '' 1
-$hasPieces = (Cond-PlayerHas (Fk $ID.Rubbing) 'GreaterThanOrEqualTo' 1) + (Cond-PlayerHas "0A6D57:$EAM" 'GreaterThanOrEqualTo' 1)
+$hasPieces = (Cond-PlayerHas (Fk $ID.Rubbing) 'GreaterThanOrEqualTo' 1)
 Write-Branch $ID.HandInBranch '_TSC_Cloister_HandIn' $q $ID.HandInTopic
 Write-Info (Write-PlayerTopic $ID.HandInTopic '_TSC_Cloister_HandInTopic' $handInPrompt $ID.HandInBranch $q) $ID.HandInInfo (Info-Text $ID.HandInInfo $handInLines ($at40 + $inShop + $hasPieces) 'Null' '' @($ID.SisterYesTopic, $ID.PiecesTopic))
 Write-Info (Write-PlayerTopic $ID.SisterYesTopic '_TSC_Cloister_LetterTopic' $sisterYesPrompt $ID.HandInBranch $q) $ID.SisterYesInfo (Info-Text $ID.SisterYesInfo $sisterYesLines ($at40 + (Cond-PlayerHas (Fk $ID.Letter) 'GreaterThanOrEqualTo' 1)) 'Null' '' @($ID.PiecesTopic) @{ Script = '_TSC_TIF_CloisterLetter'; When = 'OnBegin' })
-Write-Info (Write-PlayerTopic $ID.PiecesTopic '_TSC_Cloister_PiecesTopic' $piecesPrompt $ID.HandInBranch $q) $ID.PiecesInfo (Info-Text $ID.PiecesInfo $piecesLines ($at40 + (Cond-PlayerHas (Fk $ID.Letter) '' 0) + $hasPieces) 'Null' '' @() @{ Script = '_TSC_TIF_CloisterHandIn'; When = 'OnEnd'; Props = @(@{ Name = 'Rubbing'; Object = (Fk $ID.Rubbing) }, @{ Name = 'AncientNote'; Object = "0A6D57:$EAM" }) })
+Write-Info (Write-PlayerTopic $ID.PiecesTopic '_TSC_Cloister_PiecesTopic' $piecesPrompt $ID.HandInBranch $q) $ID.PiecesInfo (Info-Text $ID.PiecesInfo $piecesLines ($at40 + (Cond-PlayerHas (Fk $ID.Letter) '' 0) + $hasPieces) 'Null' '' @() @{ Script = '_TSC_TIF_CloisterHandIn'; When = 'OnEnd'; Props = @(@{ Name = 'Rubbing'; Object = (Fk $ID.Rubbing) }) })
 
 # ---------------------------------------------------------------- "Did it work?" and the three tomes
 $at48 = $isTalia + (& $stage '' 48)
@@ -779,19 +759,15 @@ $WALLSCALE = 0.98
 # (up to z ~6321), which holds the wall and is one connected piece (2452 of its 2456 triangles,
 # checked 2026-12-20). A quest target the engine cannot reach on the navmesh is led to through a
 # load door instead, so with the marker on the wall the player on the ledge was sent back out
-# through the cabinet (seen in game). So the script points, by the player's height, at a marker
-# at the ledge's drop (above 6600), at the step's drop (6400 to 6600), and at the wall below that.
+# through the cabinet (seen in game). Markers of our own on the ledge were led the same way (seen in game): the
+# islands carry no door links in EAM's navmesh info, so nothing on them can be routed to. So while
+# the player is above z 6400 the script shows no marker at all, and below it the marker is on the wall.
 $boxes = @(foreach ($bm in [regex]::Matches((Read-Text $ritual.File), '(?m)^    Min: ([^,]+), ([^,]+), ([^\n]+)\n    Max: ([^,]+), ([^,]+), ([^\n]+)$')) { ,@(1..6 | ForEach-Object { [double]::Parse($bm.Groups[$_].Value, $inv) }) })
 if ($boxes.Count -ne 3) { throw "the Ancient Chamber has $($boxes.Count) navmeshes now, not 3: re-check THE WAY DOWN" }
 $boxes = @($boxes | Sort-Object { $_[5] })
 if ($boxes[0][5] -ge 6400 -or $boxes[1][2] -le 6400 -or $boxes[1][5] -ge 6600 -or $boxes[2][2] -le 6600) { throw 'the chamber navmeshes no longer split at z 6400 and 6600, as the quest script assumes' }
-$wayTop = @(740, 1150, 6690); $wayStep = @(785, 1280, 6470)
-foreach ($pair in @(@($wayTop, $boxes[2]), @($wayStep, $boxes[1]))) {
-  $p = $pair[0]; $b = $pair[1]
-  if ($p[0] -lt $b[0] -or $p[0] -gt $b[3] -or $p[1] -lt $b[1] -or $p[1] -gt $b[4] -or [Math]::Abs($p[2] - ($b[2] + $b[5]) / 2) -gt 30) { throw "waypoint ($($p -join ', ')) is not on its navmesh island" }
-}
 $scriptPsc = Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')
-if ($scriptPsc -notmatch '6600\.0' -or $scriptPsc -notmatch '6400\.0') { throw '_TSC_CloisterQuest.psc no longer splits the chamber at z 6400 and 6600' }
+if ($scriptPsc -notmatch '6400\.0') { throw '_TSC_CloisterQuest.psc no longer hides the marker above z 6400 in the chamber' }
 Write-Text $ritual.Out ((Cell-Header $ritual.File) + @"
 Persistent:
 - MutagenObjectType: PlacedObject
@@ -807,66 +783,13 @@ Persistent:
     Rotation: $($wall.Rot)
   MajorFlags:
   - Persistent
-- MutagenObjectType: PlacedObject
-  FormKey: $(Fk $ID.ChamberTopMarker)
-  MajorRecordFlagsRaw: 1024
-  EditorID: _TSC_ChamberTopMarker
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: $($wayTop -join ', ')
-  MajorFlags:
-  - Persistent
-- MutagenObjectType: PlacedObject
-  FormKey: $(Fk $ID.ChamberStepMarker)
-  MajorRecordFlagsRaw: 1024
-  EditorID: _TSC_ChamberStepMarker
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: $($wayStep -join ', ')
-  MajorFlags:
-  - Persistent
 
 "@ -replace "`r`n", "`n")
 
-# -- the Ancient Note, on the altar in the Dock Tower (round 7, 2026-12-20: it replaces the tablet).
-# EAM's ref 0A6D58 is temporary, so no alias can hold it: it is overridden as initially disabled and
-# a persistent ref of ours, on the same book 0A6D57 and at the same spot, takes its place (alias 3,
-# objective 31). Ours is disabled until the quest starts, as the tablet was.
-$tower = Eam-Cell 'EAMlongtower'; $towerText = Read-Text $tower.File
-$ancientNote = Ref-Of $towerText '0A6D58'
-if ($ancientNote.Text -notmatch "(?m)^  Base: 0A6D57:$esc$") { throw 'EAM ref 0A6D58 is no longer the Ancient Note' }
-if ((Read-Text (Find-Record $eamTree 'Books' '0A6D57')) -notmatch '(?m)^  Value: Ancient Note$') { throw '0A6D57 is no longer the Ancient Note' }
-$anPlaced = 0; foreach ($cf in (Get-ChildItem -LiteralPath $eamTree -Recurse -Filter 'RecordData.yaml')) { $anPlaced += ([regex]::Matches((Read-Text $cf.FullName), "Base: 0A6D57:$esc")).Count }
-if ($anPlaced -ne 1) { throw "the Ancient Note is placed $anPlaced times in EAM, not once" }
-if ($towerText.IndexOf("FormKey: 0A6D58:$EAM") -lt $towerText.IndexOf("`nTemporary:`n")) { throw 'EAM ref 0A6D58 is persistent now: an alias could hold it' }
-$anOff = Sub $ancientNote.Text '^  MajorRecordFlagsRaw: 536870912\n  SkyrimMajorRecordFlags:\n  - 0x20000000\n' "  MajorRecordFlagsRaw: 536872960`n  SkyrimMajorRecordFlags:`n  - 0x20000000`n  - InitiallyDisabled`n"
-if ($anOff -match '(?m)^  MajorFlags:' -or $anOff -notmatch '(?m)^    Rotation: [^\n]+\n$') { throw 'the Ancient Note ref changed shape' }
-$anOff += "  MajorFlags:`n  - InitiallyDisabled`n"
-$lostOne = Ref-Of $towerText '0895F3'
-$towerOut = (Cell-Header $tower.File) + @"
-Persistent:
-- MutagenObjectType: PlacedObject
-  FormKey: $(Fk $ID.AncientNoteRef)
-  MajorRecordFlagsRaw: 3072
-  EditorID: _TSC_AncientNoteREF
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 0A6D57:$EAM
-  Placement:
-    Position: $($ancientNote.Pos)
-    Rotation: $($ancientNote.Rot)
-  MajorFlags:
-  - Persistent
-  - InitiallyDisabled
-Temporary:
-"@
-$towerOut = ($towerOut -replace "`r`n", "`n") + "`n" + $anOff
-Write-Text $tower.Out $towerOut
+# -- the Dock Tower: nothing of ours since round 8 (the tablet, then the Ancient Note, are gone; EAM's
+# own note lies on the altar as EAM has it). The old override of its cell is removed.
+$towerOld = Join-Path $tree "Cells\5\3\EAMlongtower - 0647F3_$EAM"
+if (Test-Path -LiteralPath $towerOld) { Remove-Item -LiteralPath $towerOld -Recurse -Force }
 
 # -- the letter, beside her sister in the Dock Storage
 $dock = Eam-Cell 'EAMdockshop'; $dockText = Read-Text $dock.File
@@ -936,9 +859,9 @@ $dormSrc = Read-Text (Eam-Cell 'EAMdormitory').File
 if ($locks -ne 1 -or $dormSrc -notmatch "(?m)^  FormKey: 0148CA:$esc\n(?:  [^\n]*\n|    [^\n]*\n)*?    Key: 043BE5:$esc\n") { throw 'key 043BE5 no longer opens exactly the cabinet panel 0148CA' }
 # What the quest script looks up by FormID from stage 26 on, and what each must be.
 $scriptText = Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')
-foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x09223E', '0x043BE5', '0x02B32A', '0x0A228B', '0x02B320', '0x02B31F', '0x00220A') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
+foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x043BE5', '0x02B32A', '0x0A228B', '0x02B320', '0x02B31F', '0x00220A') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
 if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID.WallRef, $ESP))) { throw '_TSC_CloisterQuest.psc no longer looks up the wall activator by its FormID' }
-foreach ($mine in 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker', 'ChamberTopMarker', 'ChamberStepMarker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
+foreach ($mine in 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
 foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE', 'EAMdockshop'))) {
   $dm = [regex]::Match($eamVyn, "(?m)^    FormKey: $($pair[0]):$esc\n(?:    [^\n]*\n)*?    TeleportDestination:\n      Door: $($pair[1]):$esc\n")
   if (-not $dm.Success -or $dm.Index -lt $eamVyn.IndexOf("`n  Persistent:`n") -or (Read-Text (Eam-Cell $pair[2]).File) -notmatch "(?m)^  FormKey: $($pair[1]):$esc$") { throw "EAM's outer door $($pair[0]) no longer leads into $($pair[2])" }
@@ -1093,6 +1016,6 @@ Write-Seq
 "objectives 24 and 25 point at alias 6: marker $(Fk $ID.AbbotMarker) at the Abbot's place ($($abbotAt.Groups[1].Value)) until the script moves it onto him"
 "force greet: package $(Fk $ID.GreetPackage) names topic $(Fk $ID.AskTopic), spent by Global $asked"
 "wall activator $(Fk $ID.WallRef) over 08C8BC at ($($wall.Pos)), scale $WALLSCALE"
-"Ancient Note $(Fk $ID.AncientNoteRef) over EAM's 0A6D58 at ($($ancientNote.Pos)); chamber waypoints $(Fk $ID.ChamberTopMarker) ($($wayTop -join ', ')) and $(Fk $ID.ChamberStepMarker) ($($wayStep -join ', ')); Year 3 marker $(Fk $ID.Year3Marker) at ($($year3.Pos))"
+"Year 3 marker $(Fk $ID.Year3Marker) at ($($year3.Pos))"
 "letter $(Fk $ID.Letter) and the cabinet key 043BE5 are in Maren's inventory (0A228A); Maren marker at ($($corpse.Pos))"
 "reward tomes: $(($rewards | ForEach-Object { "$($_.Prompt) $($_.Tome)" }) -join '  ')"

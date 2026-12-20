@@ -57,25 +57,3 @@ Persistent:
     Rotation: 0, -0, 0.7853982
   MajorFlags:
   - Persistent
-- MutagenObjectType: PlacedObject
-  FormKey: 000DD5:Master Tomes.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: _TSC_ChamberTopMarker
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 740, 1150, 6690
-  MajorFlags:
-  - Persistent
-- MutagenObjectType: PlacedObject
-  FormKey: 000DD6:Master Tomes.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: _TSC_ChamberStepMarker
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 785, 1280, 6470
-  MajorFlags:
-  - Persistent

@@ -50,7 +50,7 @@ $ID = [ordered]@{
   Letter         = 0xD73   # BOOK _TSC_UnsentLetter
   WallAct        = 0xD74   # ACTI _TSC_InscriptionAct
   WallRef        = 0xD75   # REFR over EAM's wall 08C8BC, in EAMritual
-  AncientNoteRef = 0xD76   # REFR of EAM's Ancient Note 0A6D57, persistent, over EAM's 0A6D58 on the altar in EAMlongtower
+  # D76 burned: the tablet's ref, then our copy of the Ancient Note; retired 2026-12-20 (round 8)
   # D77 burned: the letter's ref beside the corpse, retired 2026-12-20 (the letter is on her body)
   SpellEffect    = 0xD78   # MGEF _TSC_WrittenFireME
   Spell          = 0xD79   # SPEL _TSC_WrittenFire
@@ -97,10 +97,9 @@ $ID = [ordered]@{
   ReaskBranch    = 0xDD1; ReaskTopic = 0xDD2; ReaskInfo = 0xDD3  # "You asked for my help."
   # --- DD4-DDF: markers placed in the monastery, round 7 (09)
   Year3Marker    = 0xDD4   # REFR XMarker at Adila's Year 3 diary 02B320 behind the cabinet in EAMdormitory
-  ChamberTopMarker = 0xDD5 # REFR XMarker at the drop off the entrance ledge in EAMritual (its own navmesh island)
-  ChamberStepMarker = 0xDD6 # REFR XMarker at the drop off the step below it (a second island)
+  # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {

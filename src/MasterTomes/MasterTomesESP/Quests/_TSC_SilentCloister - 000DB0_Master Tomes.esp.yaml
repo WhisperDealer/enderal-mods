@@ -6,12 +6,6 @@ VirtualMachineAdapter:
   - Name: _TSC_CloisterQuest
     Properties:
     - MutagenObjectType: ScriptObjectProperty
-      Name: AncientNote
-      Object: 0A6D57:EAM SE - Enderal Apothecarii Monastery.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: AncientNoteRef
-      Object: 000D76:Master Tomes.esp
-    - MutagenObjectType: ScriptObjectProperty
       Name: CastTarget
       Object: 000D6B:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
@@ -132,7 +126,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her. Her journal says an old note in the lower tower holds a secret she needed for her work."
+        String: "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her."
 - Index: 27
   LogEntries:
   - Flags: []
@@ -148,7 +142,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I found Maren dead in the dock storage. On her body were a letter to her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia with the old note from the tower."
+        String: "I found Maren dead in the dock storage. On her body were a letter to her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia."
 - Index: 30
   LogEntries:
   - Flags: []
@@ -157,6 +151,14 @@ Stages:
       Values:
       - Language: English
         String: "Behind the cabinet in the dormitory I found the last of Adila's diaries. The way down to the Ancient Chamber is open, and the wall Maren was copying lies at the bottom of it."
+- Index: 32
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I have found the ancient chamber. The wall Maren was copying is here, and I should scribe a copy of its text for Talia."
 - Index: 40
   LogEntries:
   - Flags: []
@@ -164,7 +166,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have Maren's letter, a rubbing of the inscription and the old note from the Dock Tower. She believed they hold a cure for the Red Madness. I should bring it all to Talia in the Sun Temple."
+        String: "I have Maren's letter and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
 - Index: 45
   LogEntries:
   - Flags: []
@@ -269,26 +271,16 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Copy the inscription in the Ancient Chamber"
-  Targets:
-  - AliasID: 6
-- Index: 31
+      String: "Find the ancient chamber"
+- Index: 32
   Flags: []
   DisplayText:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Find the Ancient Note in the Dock Tower"
+      String: "Scribe a copy of the ancient text"
   Targets:
-  - AliasID: 3
-    Conditions:
-    - MutagenObjectType: ConditionFloat
-      Data:
-        MutagenObjectType: GetInCellConditionData
-        RunOnType: Reference
-        Reference: 000014:Skyrim.esm
-        Cell: 0647F3:EAM SE - Enderal Apothecarii Monastery.esp
-      ComparisonValue: 1
+  - AliasID: 6
 - Index: 40
   Flags: []
   DisplayText:
@@ -325,12 +317,6 @@ Aliases:
   Flags:
   - AllowDisabled
   ForcedReference: 000D75:Master Tomes.esp
-  VoiceTypes: Null
-- ID: 3
-  Name: AncientNote
-  Flags:
-  - AllowDisabled
-  ForcedReference: 000D76:Master Tomes.esp
   VoiceTypes: Null
 - ID: 4
   Name: Letter

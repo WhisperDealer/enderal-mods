@@ -119,16 +119,15 @@ if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -j
 # Exactly these, and each with exactly its one change (09, THE KEY ORDER, and the cells we place
 # refs in). Anything else under an EAM FormKey is an override nobody decided on.
 $eamOverrides = @($files | Where-Object { $_.FullName -match [regex]::Escape("_$EAM") } | ForEach-Object { $rel = $_.FullName.Substring($tree.Length + 1); [regex]::Match($rel, '([0-9A-F]{6})_EAM SE').Groups[1].Value } | Sort-Object)
-# Cells: chapel, dormitory, Ancient Chamber, Dock Tower, Dock Storage, Abbot's Room, Library.
+# Cells: chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library.
 # NPCs (THE KEY ORDER): the Arcanist 0BE5E0, the Grotesque Apothecarius 042F55, Maren 0A228A.
-$expectOverrides = @('00145F', '00220A', '063AF7', '0647F3', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A') | Sort-Object
+$expectOverrides = @('00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A') | Sort-Object
 if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM records overridden: $($eamOverrides -join ' '); expected $($expectOverrides -join ' ')" }
 # every EAM cell override carries only refs of our own, except the Library's cabinet key, disabled
 foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") })) {
   $body = (Read-Text $f.FullName); $cut = [regex]::Match($body, '(?m)^(Persistent|Temporary):\n')
   foreach ($m in [regex]::Matches($body.Substring($cut.Index), '(?m)^  FormKey: ([0-9A-F]{6}:.+)$')) {
     if ($m.Groups[1].Value -eq "043BE6:$EAM" -and $f.Directory.Name -like 'EAMsmallhouse1 - *') { continue }
-    if ($m.Groups[1].Value -eq "0A6D58:$EAM" -and $f.Directory.Name -like 'EAMlongtower - *') { continue }
     if (-not $m.Groups[1].Value.EndsWith(":$ESP")) { $fail += "$($f.Directory.Name) re-lists EAM's ref $($m.Groups[1].Value)" }
   }
 }
@@ -139,8 +138,7 @@ if (-not $arcO -or $arcO.Contains("02B32A:$EAM")) { $fail += "the Arcanist 0BE5E
 if (-not $groO -or $groO.Contains("06D586:$EAM") -or $groO -notmatch '(?m)^Items:') { $fail += 'the Grotesque Apothecarius 042F55 still carries the Dock Tower Key, or lost the rest' }
 if (-not $marO -or $marO -notmatch "(?m)^    Item: 043BE5:$([regex]::Escape($EAM))$") { $fail += 'Maren 0A228A does not carry the cabinet key 043BE5' }
 if (-not $marO -or $marO -notmatch "(?m)^    Item: 000D73:$([regex]::Escape($ESP))$") { $fail += 'Maren 0A228A does not carry her Unsent Letter' }
-$towO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMlongtower - *' })
-if ($towO.Count -ne 1 -or (Read-Text $towO[0].FullName) -notmatch "(?m)^  FormKey: 0A6D58:[^\n]*\n  MajorRecordFlagsRaw: 536872960\n(?:  [^\n]*\n|    [^\n]*\n)*?  MajorFlags:\n  - InitiallyDisabled\n") { $fail += 'EAM''s Ancient Note 0A6D58 is not overridden as initially disabled' }
+if (@($files | Where-Object { $_.FullName -like "*EAMlongtower - 0647F3_*" }).Count) { $fail += 'the plugin still overrides the Dock Tower cell (nothing of ours is in it since round 8)' }
 $libO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMsmallhouse1 - *' })
 if ($libO.Count -ne 1 -or (Read-Text $libO[0].FullName) -notmatch "(?m)^  FormKey: 043BE6:[^\n]*\n  MajorRecordFlagsRaw: 536872960\n(?:  [^\n]*\n|    [^\n]*\n)*?  MajorFlags:\n  - InitiallyDisabled\n") { $fail += 'the Library cabinet key 043BE6 is not overridden as initially disabled' }
 $dormO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMdormitory - *' })

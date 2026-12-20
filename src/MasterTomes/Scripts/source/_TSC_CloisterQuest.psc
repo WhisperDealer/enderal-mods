@@ -5,11 +5,7 @@ Actor Property TaliaRef Auto
 ObjectReference Property MonasteryMarker Auto
 {The monastery mod's own map marker. Being near it is "arriving".}
 WorldSpace Property Vyn Auto
-ObjectReference Property AncientNoteRef Auto
-{Our copy of EAM's Ancient Note on the altar in the Dock Tower (EAM's own is disabled). Disabled until the quest starts.}
 MiscObject Property Rubbing Auto
-Book Property AncientNote Auto
-{EAM's Ancient Note 0A6D57, which Maren needed for her work. The player takes it to Talia.}
 Book Property Note Auto
 {Maren's journal in the dormitory ("Maren's Note" in the first build). Reading or taking it is stage 22, and her paper and charcoal come with it.}
 MiscObject Property Paper Auto
@@ -46,6 +42,7 @@ Bool abbotDone = False        ; from the build before stage 25 (killed OR key he
 Bool roomKeyFound = False     ; EAM's Abbot's Room Key held at some point (it lies in Adila's room)
 Bool towerEntered = False     ; in the Dock Tower, the Dock Storage or on the docks, from stage 26 on
 Bool year3Found = False       ; Adila's Year 3 diary (EAM's 02B31F, behind the cabinet) held at some point
+Bool chamberReached = False    ; on the Ancient Chamber's floor (below its entrance ledge) from stage 30 on
 
 Bool busy = False
 Bool running = False
@@ -61,8 +58,9 @@ Bool running = False
 ;   27  in the Dock Tower (or below it): find Maren
 ;   28  Maren found (her letter or her key, both on her body): find the secret cabinet in the
 ;       dormitory (the marker is on Adila's Year 3 diary behind it)
-;   30  Year 3 taken, or the player is in the Ancient Chamber: copy the inscription
-;   40  letter, rubbing and the Ancient Note: back to Talia
+;   30  Year 3 taken, or the player is in the Ancient Chamber: find the ancient chamber (no marker)
+;   32  on the chamber floor, near the wall: scribe a copy of the ancient text (marker on the wall)
+;   40  letter and rubbing: back to Talia
 ;
 ; Progress() works out, from the latches and the inventory, the furthest stage the player has
 ; earned, and sets it. It only ever moves FORWARD, and it does not care in which order things were
@@ -70,9 +68,8 @@ Bool running = False
 ; every few seconds, so a lost event costs seconds and nothing else.
 
 Function Started()
-	; Stage 10. Our Ancient Note appears only now (EAM's own is disabled by this plugin).
-	AncientNoteRef.Enable()
-	Debug.Trace("[SilentCloister] started; Ancient Note enabled, watching every 5 seconds")
+	; Stage 10.
+	Debug.Trace("[SilentCloister] started, watching every 5 seconds")
 	RegisterForSingleUpdate(5.0)
 EndFunction
 
@@ -144,7 +141,7 @@ EndFunction
 Function PointAlias6(Actor player, Bool inChapel)
 	; Alias 6 is the one moving target of the quest's middle: objectives 22 "go to Adila's room",
 	; 23 "gain access to the chapel", 24 "confront the Abbot", 25 "take the key from his body",
-	; 26 "enter the Dock Tower", 27 "find Maren" and 30 "copy the inscription". Only one of them
+	; 26 "enter the Dock Tower", 27 "find Maren", 28 "find the secret cabinet" and 32 "scribe a copy". Only one of them
 	; is open at a time. What it should hold is worked out afresh on every check from the stage and
 	; from where the player is, so it is right after a save and load, after leaving a room, and on
 	; a save made by an earlier build. The rule throughout: never point at a place the player
@@ -159,8 +156,8 @@ Function PointAlias6(Actor player, Bool inChapel)
 	;   27       Maren's body while the player is in the Dock Storage; otherwise our marker on it
 	;   28       Adila's Year 3 diary behind the cabinet while the player is in the dormitory;
 	;            otherwise our marker on the same spot
-	;   30       in the Ancient Chamber: the wall, or a waypoint while the player is on the ledge
-	;            or the step above it; elsewhere the door behind the dormitory's cabinet
+	;   30       nothing ("find the ancient chamber")
+	;   32       the wall, while the player is on the chamber's floor; otherwise nothing
 	; Everything is looked up by FormID (no new property: see above). A lookup that finds
 	; nothing means no marker, never an error.
 	Int stage = GetStage()
@@ -245,27 +242,14 @@ Function PointAlias6(Actor player, Bool inChapel)
 				wantRef = Game.GetFormFromFile(0xDD4, "Master Tomes.esp") as ObjectReference
 			EndIf
 		EndIf
-	ElseIf stage == 30 && player.GetItemCount(Rubbing) == 0
-		If here == (Game.GetFormFromFile(0x063AF7, eam) as Cell)
-			; The chamber's navmesh is three unlinked pieces: the ledge by the door in (above z
-			; 6600), a step below it (6400 to 6600) and the chamber with the wall. A target the
-			; engine cannot reach on the navmesh is led to through a door, back out of the chamber
-			; (seen in game), so on the ledge and the step the marker is on their drop-offs.
-			Float z = player.GetPositionZ()
-			If z > 6600.0
-				want = 15
-				wantRef = Game.GetFormFromFile(0xDD5, "Master Tomes.esp") as ObjectReference
-			ElseIf z > 6400.0
-				want = 16
-				wantRef = Game.GetFormFromFile(0xDD6, "Master Tomes.esp") as ObjectReference
-			Else
-				want = 7
-				wantRef = Game.GetFormFromFile(0xD75, "Master Tomes.esp") as ObjectReference
-			EndIf
-		ElseIf cabinetKeyFound || year3Found
-			want = 8
-			wantRef = Game.GetFormFromFile(0x09223E, eam) as ObjectReference
-		EndIf
+	ElseIf stage == 32 && player.GetItemCount(Rubbing) == 0 && InChamberFloor(player)
+		; Stage 30, "find the ancient chamber", has no marker at all. Stage 32 shows the wall, and
+		; only while the player is on the chamber's floor: its navmesh is three unlinked pieces (the
+		; ledge by the door in and a step below it, both above z 6400, and the chamber), EAM's
+		; navmesh info links none of them to a door, and from anywhere else a target here is led to
+		; through the wrong door (seen in game).
+		want = 7
+		wantRef = Game.GetFormFromFile(0xD75, "Master Tomes.esp") as ObjectReference
 	EndIf
 	If !wantRef
 		want = 1
@@ -278,7 +262,7 @@ Function PointAlias6(Actor player, Bool inChapel)
 	Else
 		target.Clear()
 	EndIf
-	Debug.Trace("[SilentCloister] alias 6 at stage " + stage + ": " + alias6Holds + " -> " + want + " (1 nothing, 2 chapel key, 3 chapel marker, 4 the Abbot, 6 Dock Tower door, 7 the wall, 8 the door behind the cabinet, 9 the Abbot's Room Key, 10 chapel-key marker, 11 Maren's marker, 12 Maren, 13 Year 3, 14 Year 3 marker, 15 chamber ledge, 16 chamber step) " + wantRef)
+	Debug.Trace("[SilentCloister] alias 6 at stage " + stage + ": " + alias6Holds + " -> " + want + " (1 nothing, 2 chapel key, 3 chapel marker, 4 the Abbot, 6 Dock Tower door, 7 the wall, 8 the door behind the cabinet, 9 the Abbot's Room Key, 10 chapel-key marker, 11 Maren's marker, 12 Maren, 13 Year 3, 14 Year 3 marker) " + wantRef)
 	alias6Holds = want
 EndFunction
 
@@ -322,7 +306,6 @@ Function Progress()
 	EndIf
 	ReadAbbot(player, inChapel)
 	Bool hasRubbing = player.GetItemCount(Rubbing) > 0
-	Bool hasNote = player.GetItemCount(AncientNote) > 0
 
 	; --- the key to the dormitory's cabinet (EAM's 043BE5, the "Unknown Key"). Its copy in the
 	; Library is disabled by this plugin, so the only one is on Maren's body: holding it is finding
@@ -382,7 +365,7 @@ Function Progress()
 		target = 22
 	EndIf
 	If target >= 22 && target < 26
-		If towerKeyFound || hasRubbing || hasNote
+		If towerKeyFound || hasRubbing
 			; The tower is open to them (its key is the Abbot's),
 			; or they already hold a piece of the work, which lies beyond it. Either way the
 			; chapel no longer stands between them and Maren.
@@ -405,16 +388,28 @@ Function Progress()
 	If target == 28 && (year3Found || hasRubbing || player.GetParentCell() == (Game.GetFormFromFile(0x063AF7, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell))
 		target = 30
 	EndIf
-	If target >= 30 && hasRubbing && hasNote
+	If !chamberReached && target >= 30 && InChamberFloor(player)
+		chamberReached = True
+		Debug.Trace("[SilentCloister] the player is on the Ancient Chamber's floor")
+	EndIf
+	If target == 30 && (chamberReached || hasRubbing)
+		target = 32
+	EndIf
+	If target >= 30 && hasRubbing
 		target = 40
 	EndIf
 	If target > stage
-		Debug.Trace("[SilentCloister] stage " + stage + " -> " + target + ": journal " + noteFound + ", room key " + roomKeyFound + ", chapel key " + chapelKeyFound + ", in chapel " + inChapel + ", abbot dead " + abbotDead + ", tower key " + towerKeyFound + ", in tower " + towerEntered + ", letter " + letterFound + ", Year 3 " + year3Found + ", rubbing " + hasRubbing + ", Ancient Note " + hasNote)
+		Debug.Trace("[SilentCloister] stage " + stage + " -> " + target + ": journal " + noteFound + ", room key " + roomKeyFound + ", chapel key " + chapelKeyFound + ", in chapel " + inChapel + ", abbot dead " + abbotDead + ", tower key " + towerKeyFound + ", in tower " + towerEntered + ", letter " + letterFound + ", Year 3 " + year3Found + ", rubbing " + hasRubbing)
 		SetStage(target)
 	EndIf
 	PointAlias6(player, inChapel)
 	ShowStage(GetStage())
 	busy = False
+EndFunction
+
+Bool Function InChamberFloor(Actor player)
+	; In EAM's Ancient Chamber and below its entrance ledge and step (z 6400), that is, close to the wall.
+	Return player.GetParentCell() == (Game.GetFormFromFile(0x063AF7, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell) && player.GetPositionZ() <= 6400.0
 EndFunction
 
 Function ShowStage(Int shown)
@@ -452,13 +447,8 @@ Function ShowStage(Int shown)
 		Return
 	EndIf
 	Settle(25, towerKeyFound)
-	; from 26 on: down the tower to Maren, and the piece that lies on the way
+	; from 26 on: down the tower to Maren
 	Actor player = Game.GetPlayer()
-	If player.GetItemCount(AncientNote) > 0
-		Tick(31)
-	Else
-		Show(31)
-	EndIf
 	If shown == 26
 		Show(26)
 		; The inscription is not asked for yet: its way in opens with the key Maren carries.
@@ -484,16 +474,21 @@ Function ShowStage(Int shown)
 		EndIf
 		Return
 	EndIf
-	; from 30 on: the way behind the cabinet is found, and the wall can be reached
+	; from 30 on: the way behind the cabinet is found
 	Settle(28, year3Found)
-	If player.GetItemCount(Rubbing) > 0
-		Tick(30)
-	Else
+	If shown == 30
 		Show(30)
+		Return
+	EndIf
+	; from 32 on: the chamber is found, and the wall is to be copied
+	Settle(30, chamberReached || player.GetItemCount(Rubbing) > 0)
+	If player.GetItemCount(Rubbing) > 0
+		Tick(32)
+	Else
+		Show(32)
 	EndIf
 	If shown == 40
-		Tick(30)
-		Tick(31)
+		Tick(32)
 		Show(40)
 	EndIf
 EndFunction
