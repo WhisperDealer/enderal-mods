@@ -60,6 +60,8 @@
     000A69 DIAL  _SFL_Sunwright_WhyTopic  "Why's that?", linked from the Who line
     000A6A INFO  his answer; fragment `_SFL_TIF_SunwrightIntro` sets the Global below to 1
     000A0C GLOB  _SFL_AdrianIntroduced   0 until he has introduced himself
+    000A0E GLOB  _SFL_DebugAdrianWander  TEST SWITCH, 0: set to 1 and he wanders the workshop
+    000A0F PACK  _SFL_SunwrightWanderTest  that wander, a copy of SandboxInCellWandering 14BF14
   "Who are you?" needs MQ06 stage 52 (the player inducted into the Order). The shop also needs
   _SFL_AdrianIntroduced = 1, so at first "Who are you?" is the only thing to ask; once he has
   answered "Why's that?" it is hidden for good.
@@ -101,7 +103,7 @@ function Name-Block([string]$t, [string]$s) {
 # NB: PowerShell variable names are case-insensitive, so these must not share a name with the
 # record-text variables below ($npc, $fac, $chest, $cell).
 $fkNpc = Fk 0xA00; $fkFac = Fk 0xA01; $fkChest = Fk 0xA02; $HOOK_FK = Fk 0xA03; $NPCREF_FK = Fk 0xA04; $CHESTREF_FK = Fk 0xA05
-$fkCell = Fk 0x800; $PACKAGE_FK = Fk 0xA09; $TRAVEL_FK = Fk 0xA0A; $CAST_FK = Fk 0xA0B
+$fkCell = Fk 0x800; $PACKAGE_FK = Fk 0xA09; $TRAVEL_FK = Fk 0xA0A; $CAST_FK = Fk 0xA0B; $WANDER_FK = Fk 0xA0F; $WANDERGLOB_FK = Fk 0xA0E
 $STOCK_FK = Fk 0xA06; $QUEST_FK = Fk 0xA40; $BRANCH_FK = Fk 0xA41; $TOPIC_FK = Fk 0xA42; $INFO_FK = Fk 0xA43
 
 # ---------------------------------------------------------------- NPC
@@ -119,7 +121,7 @@ $npc = Sub $npc '^(  DispositionBase: \d+\n)' "`$1  TemplateFlags:`n  - Traits`n
 # VT_Male_Magister from his template, so recorded lines go under that folder name.
 $npc = Sub $npc '^- Faction: 14863D:Skyrim\.esm\n  Fluff: 0x000000\n' "- Faction: $fkFac`n  Fluff: 0x000000`n"
 $npc = Sub $npc '^(Voice: 14861B:Skyrim\.esm\n)' "`$1Template: 0FE20E:Skyrim.esm`n"
-$npc = Sub $npc '^Packages:\n- 14BD8B:Skyrim\.esm\n' "Packages:`n- $CAST_FK`n- $TRAVEL_FK`n- $PACKAGE_FK`n"
+$npc = Sub $npc '^Packages:\n- 14BD8B:Skyrim\.esm\n' "Packages:`n- $WANDER_FK`n- $CAST_FK`n- $TRAVEL_FK`n- $PACKAGE_FK`n"
 
 # Stage 26: cast the ritual spell 000C01 at the miniature (marker 000A66), both from
 # 07-sunfire-quest.ps1. A copy of SureAI's UseMagic package MQ11a_SC25_DalGalarUseSpell 0EADC3,
@@ -166,6 +168,22 @@ $pkg = Sub $pkg '^      Reference: 141D86:Skyrim\.esm$' "      Reference: $(Fk 0
 if ($pkg -match '(?m)^Conditions:') { throw 'UseFurnitureNoIdleChatter now has conditions of its own' }
 $pkg = $pkg.TrimEnd("`n") + "`nConditions:`n- MutagenObjectType: ConditionFloat`n  CompareOperator: LessThan`n  Flags:`n  - OR`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 25`n- MutagenObjectType: ConditionFloat`n  CompareOperator: GreaterThanOrEqualTo`n  Data:`n    MutagenObjectType: GetStageConditionData`n    Quest: $(Fk 0xA47)`n  ComparisonValue: 30`n"
 Write-Text (Join-Path $tree "Packages\_SFL_SunwrightUseEnchanter - 000A09_$ESP.yaml") $pkg
+
+# TEST SWITCH for the workshop navmesh: with the Global _SFL_DebugAdrianWander (A0E) at 1 he
+# sandboxes the whole workshop (4096 around him: the hall, the loft, the study, the bedroom) instead
+# of his routine, which walks him over the mesh. A verbatim copy of SureAI's
+# SandboxInCellWandering 14BF14 plus that one condition, first in his package list so it wins while
+# it holds. Players never touch the Global, so it changes nothing for them.
+# In game: set _SFL_DebugAdrianWander to 1 (then click him and `evp` to make him re-pick at once).
+Write-Text (Join-Path $tree "Globals\_SFL_DebugAdrianWander - 000A0E_$ESP.yaml") "MutagenObjectType: GlobalShort`nFormKey: $WANDERGLOB_FK`nEditorID: _SFL_DebugAdrianWander`nData: 0`n"
+$wan = Read-Text (Join-Path $ref 'Skyrim\Packages\SandboxInCellWandering - 14BF14_Skyrim.esm.yaml')
+$wan = Sub $wan '^FormKey: 14BF14:Skyrim\.esm$' "FormKey: $WANDER_FK"
+$wan = Sub $wan '^EditorID: SandboxInCellWandering$' 'EditorID: _SFL_SunwrightWanderTest'
+$wan = Sub $wan '^Version2: \d+\n' ''
+if ($wan -match '(?m)^Conditions:') { throw 'SandboxInCellWandering now has conditions of its own' }
+if ($wan -notmatch '(?m)^      Radius: 4096$') { throw 'SandboxInCellWandering no longer sandboxes 4096 around itself' }
+$wan = $wan.TrimEnd("`n") + "`nConditions:`n- MutagenObjectType: ConditionFloat`n  Data:`n    MutagenObjectType: GetGlobalValueConditionData`n    Global: $WANDERGLOB_FK`n  ComparisonValue: 1`n"
+Write-Text (Join-Path $tree "Packages\_SFL_SunwrightWanderTest - 000A0F_$ESP.yaml") $wan
 $npc = Name-Block $npc 'Magister Adrian Sunwright'
 if ($npc -notmatch '(?m)^  - Essential$') { throw 'template lost Essential' }
 Write-Text (Join-Path $tree "Npcs\_SFL_AdrianSunwright - 000A00_$ESP.yaml") $npc

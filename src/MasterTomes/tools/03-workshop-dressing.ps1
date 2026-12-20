@@ -228,7 +228,9 @@ $SINGLES = @(
 # ---------------------------------------------------------------- the room, for the overlap check
 $cellPath = Join-Path $tree "Cells\8\4\_SFL_SunwrightWorkshop - 000800_$ESP\RecordData.yaml"
 $cell = Read-Text $cellPath
-if ($cell -notmatch '(?m)^Temporary:\n' -or $cell -notmatch 'FormKey: 000A04:') { throw 'run 01-workshop-cell.ps1 and 02-sunwright-npc.ps1 first' }
+# Adrian (A04, from 02) is optional: 02 places him at the enchanter this script places, so after 01
+# rebuilds the cell the order is 01, 03, 02, 06, 07, and he is not here yet (2026-12-20).
+if ($cell -notmatch '(?m)^Temporary:\n') { throw 'run 01-workshop-cell.ps1 first' }
 # drop a previous dressing pass
 $kept = New-Object Text.StringBuilder; $removed = 0
 $parts = [regex]::Split($cell, '(?m)^(?=- MutagenObjectType: )')
@@ -248,7 +250,9 @@ foreach ($r in (Parse-Refs $cell)) {
 if ($solid.Count -lt 100) { throw "only $($solid.Count) solid pieces found in the room - the overlap check would be blind" }
 $adrian = [regex]::Match($cell, '(?s)FormKey: 000A04:.*?Position: ([^,]+), ([^,]+), ([^\n]+)')
 $placedBoxes = New-Object System.Collections.ArrayList
-[void]$placedBoxes.Add(@{ What = 'Adrian'; Box = @(((D $adrian.Groups[1].Value) - 18), ((D $adrian.Groups[2].Value) - 18), $FLOOR, ((D $adrian.Groups[1].Value) + 18), ((D $adrian.Groups[2].Value) + 18), 120.0) })
+if ($adrian.Success) {
+  [void]$placedBoxes.Add(@{ What = 'Adrian'; Box = @(((D $adrian.Groups[1].Value) - 18), ((D $adrian.Groups[2].Value) - 18), $FLOOR, ((D $adrian.Groups[1].Value) + 18), ((D $adrian.Groups[2].Value) + 18), 120.0) })
+}
 
 function Overlap($a, $b, [double]$slack) {
   ($a[0] + $slack -lt $b[3]) -and ($a[3] - $slack -gt $b[0]) -and ($a[1] + $slack -lt $b[4]) -and ($a[4] - $slack -gt $b[1]) -and ($a[2] + 2 -lt $b[5]) -and ($a[5] - 2 -gt $b[2])

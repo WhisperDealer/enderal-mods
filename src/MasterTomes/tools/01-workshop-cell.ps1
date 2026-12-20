@@ -56,7 +56,11 @@
   guard rails (`WRIntCHLoftRail*`) stay.
 
   KEPT BACK BY NAME ($KEEP_REFS), by the user on the second look:
-    * the three `ImpWoodbeam03` braces that visibly hold the loft up: 03D936, 03D937, 03D93D
+    * (the three `ImpWoodbeam03` logs 03D936, 03D937, 03D93D were kept here until 2026-12-20, as
+      braces holding up the loft. They hold nothing up: each is a log lying across the floor on
+      blocks at waist height, one in front of the alchemy lab, one behind the miniature's table.
+      Adrian walked into them in game, and the collision-baked navmesh could not reach the alchemy
+      lab or the reading table's chair past them. Removed by the user; see $RETIRED_REFS.)
     * the five upright `WHIntWoodLogVerticalThinShort01` posts on the loft rails: 03D949, 03D94A,
       03D94B, 03D94C, 03D9ED. These are all of that base standing at z 220; the other eight
       lie on their side, stacked into a wall.
@@ -104,10 +108,18 @@ foreach ($root in 'Skyrim', 'EnderalFS') {   # FS second, so FS copies win
 $KEEP = '^(Statics/(S(Md|MD|Lg|LG)\w+|_00E_Woodfloor|_00E_Ark_Temple_Window\d+|WRIntCeilMid\d+|WRIntCHLoftRail\w+|BlackPlane\d+|CollisionMarker)|Lights/.+|MoveableStatics/FX\w+|Doors/SHouseDoor01)$'
 # Individual source refs kept although their base is otherwise dropped (see KEPT BACK BY NAME).
 $KEEP_REFS = @{
-  '03D936:Skyrim.esm' = 'ImpWoodbeam03'; '03D937:Skyrim.esm' = 'ImpWoodbeam03'; '03D93D:Skyrim.esm' = 'ImpWoodbeam03'
   '03D949:Skyrim.esm' = 'WHIntWoodLogVerticalThinShort01'; '03D94A:Skyrim.esm' = 'WHIntWoodLogVerticalThinShort01'
   '03D94B:Skyrim.esm' = 'WHIntWoodLogVerticalThinShort01'; '03D94C:Skyrim.esm' = 'WHIntWoodLogVerticalThinShort01'
   '03D9ED:Skyrim.esm' = 'WHIntWoodLogVerticalThinShort01'
+}
+
+# Refs that once had a FormID here and were removed later. Each still takes its slot in the 801..
+# sequence, so no ref after it is renumbered (a renumbered ref breaks other generators' FormKeys
+# and existing saves); the slot is burned. Source FormKey -> base, and the FormID it held.
+$RETIRED_REFS = @{
+  '03D936:Skyrim.esm' = @{ Base = 'ImpWoodbeam03'; Was = 0x8A2 }
+  '03D937:Skyrim.esm' = @{ Base = 'ImpWoodbeam03'; Was = 0x8A3 }
+  '03D93D:Skyrim.esm' = @{ Base = 'ImpWoodbeam03'; Was = 0x8A4 }
 }
 
 # The warehouse's own dressing that the user asked to have mirrored across (2026-12-01): the
@@ -256,13 +268,19 @@ $next = 0x802; $exitFk = Fk 0x801
 $persist = New-Object Text.StringBuilder; $temp = New-Object Text.StringBuilder
 $stats = @{ Kept = 0; Dropped = 0; Tilted = 0 }; $asym = @{}; $dropped = @{}
 $boxPairs = New-Object System.Collections.ArrayList
-$keptByName = 0; $keptClutter = 0
+$keptByName = 0; $keptClutter = 0; $retired = 0
 $ordered = @($doorRef) + @($all | Where-Object { $_ -ne $doorRef })
 foreach ($r in $ordered) {
   $srcRef = $r
   $baseFk = [regex]::Match($r, '(?m)^  Base: (.+)$').Groups[1].Value
   $name = if ($recIndex[$baseFk]) { $recIndex[$baseFk].Name } else { "?/$baseFk" }
   $srcFk = [regex]::Match($r, '(?m)^  FormKey: (.+)$').Groups[1].Value
+  if ($RETIRED_REFS.ContainsKey($srcFk)) {
+    $rt = $RETIRED_REFS[$srcFk]
+    if ($name -ne "Statics/$($rt.Base)") { throw "retired ref $srcFk is $name, expected $($rt.Base)" }
+    if ($next -ne $rt.Was) { throw ('retired ref {0} would have been {1:X3}, not {2:X3}: the sequence before it changed' -f $srcFk, $next, $rt.Was) }
+    $next++; $retired++; continue
+  }
   $byName = $KEEP_REFS.ContainsKey($srcFk)
   $isClutter = $CLUTTER_REFS.ContainsKey($srcFk)
   if ($byName) {
@@ -303,6 +321,7 @@ foreach ($r in $ordered) {
 }
 if ($next - 1 -gt 0x93E) { throw 'the room overflowed 801-93E (93F is its navmesh, 940.. the dressing refs)' }
 if ($keptClutter -ne $CLUTTER_REFS.Count) { throw "kept $keptClutter of the $($CLUTTER_REFS.Count) refs named in CLUTTER_REFS - one moved or vanished" }
+if ($retired -ne $RETIRED_REFS.Count) { throw "met $retired of the $($RETIRED_REFS.Count) retired refs" }
 if ($keptByName -ne $KEEP_REFS.Count) { throw "kept $keptByName of the $($KEEP_REFS.Count) refs named in KEEP_REFS - one moved or vanished" }
 if ($stats.Kept -lt 250) { throw "only $($stats.Kept) structural refs kept - the KEEP list is probably wrong" }
 

@@ -355,9 +355,19 @@ $reach = @(
   @{ What = 'the reading table';              At = @(-2170.0, -1460.0, -8.0) }
   @{ What = 'the bedroom, beside the bed';    At = @(-1600.0, -1150.0, -8.0) }
   @{ What = "Adrian's work table";            At = @(-1600.0, -1700.0, -8.0) }
+  @{ What = 'his stand marker at the model';  At = @(-2188.2841, -1649.4556, -8.0) }
 )
-$shopMesh = Build-Room 'workshop' $shopText -8.0 @{ Verts = $mirVerts; Tris = $srcMesh.Tris } (Arrival '12965E' (Fk 0x801)) $reach
-Install-Navmesh $shopPath (Navmesh-Yaml $shopMesh (Fk 0x93F) (Fk 0x800) (Fk 0x801)) (Fk 0x93F) (Fk 0x801) $shopMesh.DoorTri
+# The workshop's mesh is baked from the room's Havok collision by tools/navmesh-gen (2026-12-20):
+# the floor, both stairs, the loft and every doorway as the game's actors meet them, at a 16-unit
+# lattice. The lattice-from-tile-names builder below (Build-Room) still makes the closet. It needs
+# Blender with PyNifly (tools.json "blender") and Enderal's BSAs; see tools/navmesh-gen/README.md.
+$arr = Arrival '12965E' (Fk 0x801)
+$inv2 = [Globalization.CultureInfo]::InvariantCulture
+$gen = @((Join-Path $repo 'tools\navmesh-gen\navmesh_gen.py'), $shopPath, '--navmesh', '93F', '--door', '801',
+  "--arrival=$($arr[0].ToString($inv2)),$($arr[1].ToString($inv2)),$($arr[2].ToString($inv2))", '--write', '--reach')
+foreach ($want in $reach) { $gen += "$($want.What)=$($want.At[0].ToString($inv2)),$($want.At[1].ToString($inv2)),$($want.At[2].ToString($inv2))" }
+& py -u @gen
+if ($LASTEXITCODE -ne 0) { throw "tools/navmesh-gen failed for the workshop (exit $LASTEXITCODE)" }
 
 # ---------------------------------------------------------------- the closet
 $closetPath = Join-Path $tree "Cells\2\9\_SFL_TempleCloset - 000D40_$ESP\RecordData.yaml"

@@ -69,7 +69,8 @@
 
   NOT BUILT YET: the MQ14 deadline.
 
-  The SEQ file lists both StartGameEnabled quests (A40 and A47); this script rewrites it.
+  The SEQ file lists every StartGameEnabled quest in the tree (A40 and A47 are this script's);
+  this script rewrites it, as 08 and 09 do.
 
   Idempotent: rewrites its own files.
 #>
@@ -632,14 +633,22 @@ $markers = @"
 $si = $shop.IndexOf("`nTemporary:`n"); if ($si -lt 0) { throw 'no Temporary: in the workshop' }
 Write-Text $shopPath ($shop.Insert($si + 1, $markers.TrimEnd("`n") + "`n"))
 
-# ---------------------------------------------------------------- SEQ: both StartGameEnabled quests
+# ---------------------------------------------------------------- SEQ: every StartGameEnabled quest
+# The SEQ file is shared by the whole plugin, so it lists EVERY StartGameEnabled quest in the tree,
+# not just this script's two: this used to write A40 and A47 only and dropped Talia's D80 and DB0
+# (08/09) whenever 07 ran after them, a build in which her quests would never start (found
+# 2026-12-20). Same scan as Write-Seq in tsc-common.ps1, which 08 and 09 use.
 $masters = ([regex]::Matches((Read-Text (Join-Path $tree 'RecordData.yaml')), '(?m)^  - Master: ')).Count
 # 2 for Light Magic alone; 3 once Elementalism (08) has added the monastery mod as a master.
 if ($masters -lt 2 -or $masters -gt 3) { throw "expected 2 or 3 masters in the header, found $masters" }
-$bytes = @(); foreach ($id in 0xA40, 0xA47) { $bytes += [BitConverter]::GetBytes([uint32](($masters -shl 24) -bor $id)) }
+$seqIds = @(Get-ChildItem -LiteralPath (Join-Path $tree 'Quests') -Filter '*.yaml' |
+  Where-Object { (Read-Text $_.FullName) -match '(?m)^- StartGameEnabled$' } |
+  ForEach-Object { [Convert]::ToInt32([regex]::Match($_.Name, ' - ([0-9A-F]{6})_').Groups[1].Value, 16) } | Sort-Object)
+foreach ($need in 0xA40, 0xA47) { if ($seqIds -notcontains $need) { throw ('quest {0:X3} is not StartGameEnabled in the tree, so the SEQ would leave it out' -f $need) } }
+$bytes = @(); foreach ($id in $seqIds) { $bytes += [BitConverter]::GetBytes([uint32](($masters -shl 24) -bor $id)) }
 [IO.File]::WriteAllBytes((Join-Path $repo "src\MasterTomes\SEQ\$($ESP -replace '\.esp$', '.seq')"), [byte[]]$bytes)
 
-"quest $fkQuest, branch $fkBranch, topic $fkTopic, info $fkInfo; SEQ lists A40 and A47"
+"quest $fkQuest, branch $fkBranch, topic $fkTopic, info $fkInfo; SEQ lists $(($seqIds | ForEach-Object { '{0:X3}' -f $_ }) -join ', ') with plugin index $masters"
 ""; "PLAYER: $askPrompt"; foreach ($line in $askLines) { "ADRIAN: $line" }
 foreach ($c in $choices) { ""; "PLAYER: $($c.Prompt)"; foreach ($line in $c.Lines) { "ADRIAN: $line" } }
 ""; "PLAYER: $handInPrompt"; foreach ($line in $handInLines) { "ADRIAN: $line" }
