@@ -128,7 +128,7 @@ the NPC said only generic lines and the menu never opened. Fix, confirmed in gam
 
 ## Workflow
 
-1. Allocate FormIDs from the mod's block (`formkey-check` skill); record them in CLAUDE.md's row.
+1. Allocate FormIDs from the mod's block (`formkey-check` skill); record them in the mod's allocation row (CLAUDE.md, or the allocation doc that row links to, such as `arch-docs/MasterTomes/formid-allocations.md`).
 2. Add the records to the mod's generator (topic + info helpers), regenerate, assert counts.
 3. Compile any TIF scripts, build, deploy, test — the `mod-test-loop` skill does all of it.
 4. To show the user the dialogue, grep the tree rather than recalling it:

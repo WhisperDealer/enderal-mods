@@ -17,6 +17,9 @@ assume it.
 | [`factions.md`](factions.md) | The 335+96 faction records, why the lore factions (Rhalâta, Holy Order) mostly don't exist as records, crime/vendor factions, the German↔English glossary |
 | [`bestiary.md`](bestiary.md) | Enemy families and how to classify them, the `_NNE_` tier system, per-actor XP, the boss roster — and why nothing scales to the player |
 | [`world-and-dungeons.md`](world-and-dungeons.md) | The 22 real regions, the abandoned Location/EncounterZone systems, interior-cell conventions, and the full map-marker dungeon census |
+| [`porting-skyrim-mods.md`](porting-skyrim-mods.md) | **Before porting any Skyrim mod.** How Enderal differs and what each difference breaks: magic schools, mana costs, Arcane Fever, recipes, distribution, dead and drifted FormIDs, CustomMerchandise hooks |
+| [`install-and-engine.md`](install-and-engine.md) | The install, masters, DLC stubs, stock load order and archives; the `HEDR` form-version ceiling, BEES, reading a DLL's exports, bisecting a load crash |
+| [`skse-and-scaleform.md`](skse-and-scaleform.md) | Rebuilding SKSE DLLs for 1.7.104, editing Enderal's journal SWFs with FFDec, quest types and `Filter` folders, the knotwork frames |
 
 ## How these were written
 

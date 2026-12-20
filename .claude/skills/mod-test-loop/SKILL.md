@@ -79,5 +79,5 @@ SE's** Documents folder. Both are in CLAUDE.md.
 
 ## 7. Record what you learned
 
-When a test proves or disproves something, write it into the mod's CLAUDE.md allocation row or
+When a test proves or disproves something, write it into the mod's allocation row (CLAUDE.md, or the allocation doc that row links to, such as `arch-docs/MasterTomes/formid-allocations.md`) or
 Gotchas with **[verified in game <date>]**. Commit only when the user asks.
