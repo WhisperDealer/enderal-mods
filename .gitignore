@@ -91,3 +91,4 @@ Thumbs.db
 # committed fomod/ tree. Keep any real fomod/ source, ignore the rest.
 /build/staging/*/*
 !/build/staging/*/fomod/
+__pycache__/

@@ -1,0 +1,362 @@
+{
+  "Skyrim.esm": {
+    "CQ_D_01": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "CQC01": {
+      "location": "heartlandRegion",
+      "type": 8
+    },
+    "CQC02": {
+      "location": "heartlandRegion",
+      "type": 8
+    },
+    "CQC03": {
+      "location": "heartlandRegion",
+      "type": 8
+    },
+    "CQC04": {
+      "location": "heartlandRegion",
+      "type": 8
+    },
+    "CQC05": {
+      "location": "heartlandRegion",
+      "type": 8
+    },
+    "CQC06": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "CQJ01": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "CQJ02": {
+      "location": "heartlandRegion",
+      "type": 8
+    },
+    "CQJ03": {
+      "location": "sunCoastRegion",
+      "type": 8
+    },
+    "CQJ04": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "CQJ05": {
+      "location": "sunCoastRegion",
+      "type": 8
+    },
+    "CQJ06": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "FS_CQT01": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "FS_MQ18c": {
+      "location": "silvergroveRegion"
+    },
+    "FS_NQ01": {
+      "location": "thalgardRegion"
+    },
+    "FS_NQ02": {
+      "location": "none"
+    },
+    "FS_NQ03": {
+      "location": "arkRegion"
+    },
+    "FS_NQ04": {
+      "location": "arkRegion"
+    },
+    "FS_NQ06": {
+      "location": "powderDesertRegion"
+    },
+    "FS_NQR01": {
+      "location": "heartlandRegion",
+      "type": 8
+    },
+    "FS_NQR02": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "FS_NQR03": {
+      "location": "heartlandRegion",
+      "type": 8
+    },
+    "FS_NQR04": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "FS_NQR05": {
+      "location": "frostcliffRegion",
+      "type": 8
+    },
+    "MQ01": {
+      "location": "sunCoastRegion"
+    },
+    "MQ02": {
+      "location": "sunCoastRegion"
+    },
+    "MQ03": {
+      "location": "arkRegion"
+    },
+    "MQ04": {
+      "location": "heartlandRegion"
+    },
+    "MQ05": {
+      "location": "heartlandRegion"
+    },
+    "MQ05Prologue": {
+      "location": "arkRegion"
+    },
+    "MQ06": {
+      "location": "arkRegion"
+    },
+    "MQ07": {
+      "location": "arkRegion"
+    },
+    "MQ07A": {
+      "location": "sunCoastRegion"
+    },
+    "MQ07b": {
+      "location": "heartlandRegion"
+    },
+    "MQ08Prologue": {
+      "location": "arkRegion"
+    },
+    "MQ09": {
+      "location": "frostcliffRegion"
+    },
+    "MQ09a": {
+      "location": "sunCoastRegion"
+    },
+    "MQ10b": {
+      "location": "arkRegion"
+    },
+    "MQ11a": {
+      "location": "frostcliffRegion"
+    },
+    "MQ11b": {
+      "location": "powderDesertRegion"
+    },
+    "MQ11c": {
+      "location": "silvergroveRegion"
+    },
+    "MQ12a": {
+      "location": "arkRegion"
+    },
+    "MQ12b": {
+      "location": "arkRegion"
+    },
+    "MQ12c": {
+      "location": "arkRegion"
+    },
+    "MQ13a": {
+      "location": "powderDesertRegion"
+    },
+    "MQ13b": {
+      "location": "arkRegion"
+    },
+    "MQ13c": {
+      "location": "arkRegion"
+    },
+    "MQ14": {
+      "location": "arkRegion"
+    },
+    "MQ15": {
+      "location": "arkRegion"
+    },
+    "MQ16": {
+      "location": "arkRegion"
+    },
+    "MQ17": {
+      "location": "arkRegion"
+    },
+    "MQ18a": {
+      "location": "arkRegion"
+    },
+    "MQ18b": {
+      "location": "arkRegion"
+    },
+    "MQP01": {
+      "location": "none"
+    },
+    "MQP02": {
+      "location": "sunCoastRegion"
+    },
+    "MQP03": {
+      "location": "sunCoastRegion"
+    },
+    "NQ01": {
+      "location": "none"
+    },
+    "NQ02": {
+      "location": "none"
+    },
+    "NQ03": {
+      "location": "sunCoastRegion"
+    },
+    "NQ05_RevengeIsSweet": {
+      "location": "arkRegion"
+    },
+    "NQ06_Freda": {
+      "location": "heartlandRegion"
+    },
+    "NQ07": {
+      "location": "arkRegion"
+    },
+    "NQ09": {
+      "location": "sunCoastRegion"
+    },
+    "NQ10_Elfride": {
+      "location": "sunCoastRegion"
+    },
+    "NQ11": {
+      "location": "arkRegion"
+    },
+    "NQ12": {
+      "location": "arkRegion"
+    },
+    "NQ13": {
+      "location": "whisperwoodsRegion"
+    },
+    "NQ14": {
+      "location": "heartlandRegion"
+    },
+    "NQ15": {
+      "location": "sunCoastRegion"
+    },
+    "NQ16": {
+      "location": "heartlandRegion"
+    },
+    "NQ17": {
+      "location": "darkValleyRegion"
+    },
+    "NQ18": {
+      "location": "goldenforstRegion"
+    },
+    "NQ19": {
+      "location": "none"
+    },
+    "NQ21": {
+      "location": "arkRegion"
+    },
+    "NQ22": {
+      "location": "goldenforstRegion"
+    },
+    "NQ23": {
+      "location": "goldenforstRegion"
+    },
+    "NQ24": {
+      "location": "none"
+    },
+    "NQ25": {
+      "location": "none"
+    },
+    "NQ26": {
+      "location": "frostcliffRegion"
+    },
+    "NQ29": {
+      "location": "none"
+    },
+    "NQ30": {
+      "location": "powderDesertRegion"
+    },
+    "NQ31": {
+      "location": "none",
+      "type": 8
+    },
+    "NQ32": {
+      "location": "arkRegion"
+    },
+    "NQ33": {
+      "location": "arkRegion"
+    },
+    "NQ34": {
+      "location": "frostcliffRegion"
+    },
+    "NQ36": {
+      "location": "none"
+    },
+    "NQ40": {
+      "location": "powderDesertRegion"
+    },
+    "NQ41": {
+      "location": "none"
+    },
+    "NQ_Bounty01": {
+      "location": "sunCoastRegion",
+      "type": 8
+    },
+    "NQ_Bounty02": {
+      "location": "arkRegion",
+      "type": 8
+    },
+    "NQ_G_00": {
+      "location": "arkRegion"
+    },
+    "NQ_G_01": {
+      "location": "arkRegion"
+    },
+    "NQ_G_02": {
+      "location": "farmersCoastRegion"
+    },
+    "NQ_G_03": {
+      "location": "frostcliffRegion"
+    },
+    "NQ_G_04": {
+      "location": "arkRegion"
+    },
+    "NQ_G_05": {
+      "location": "arkRegion"
+    },
+    "NQ_G_06": {
+      "location": "arkRegion"
+    },
+    "NQ_G_07Dijaam": {
+      "location": "arkRegion"
+    },
+    "NQ_G_07Mael": {
+      "location": "arkRegion"
+    }
+  },
+  "Enderal - Forgotten Stories.esm": {
+    "_00E_FS_Theriantrophist_StorageSystem": {
+      "location": "none"
+    },
+    "AffinityControl": {
+      "location": "none"
+    },
+    "FS_NQ05": {
+      "location": "farmersCoastRegion"
+    },
+    "FS_NQ07": {
+      "location": "powderDesertRegion"
+    },
+    "FS_NQ08": {
+      "location": "sunCoastRegion"
+    },
+    "FS_NQ09": {
+      "location": "none"
+    },
+    "FS_NQ10": {
+      "location": "none"
+    },
+    "FS_NQ11": {
+      "location": "sunCoastRegion"
+    },
+    "FS_NQR_SQ_01": {
+      "location": "heartlandRegion"
+    },
+    "NQ_Bounty03": {
+      "location": "powderDesertRegion",
+      "type": 8
+    },
+    "SympathyControl": {
+      "location": "none"
+    }
+  }
+}

@@ -220,6 +220,8 @@ src/                       # EVERY mod lives here — one folder per mod
     Scripts/source/*.psc   # Papyrus source — COMMITTED
     Scripts/compiled/*.pex # COMMITTED via a .gitignore exception (CI can't compile Papyrus)
     tools/*.ps1            # only for REPLACEMENT releases — the generators that rebuild the tree
+    cpp/                   # an SKSE plugin's C++ source (QuestJournalOverhaul); its DLL is COMMITTED
+                           #   under SKSE/Plugins/ like a .pex — never name this folder skse/ (see below)
 tools/cell-render/         # render a cell from its YAML in headless Blender (plan, cut-away, navmesh views)
 tools/navmesh-gen/         # bake an interior's NAVM from its Havok collision into the cell YAML
 build/                     # build.ps1 + manifest.json (+ a committed FOMOD tree per release that has
@@ -293,8 +295,10 @@ lookup copies are the same files — there is no second copy to drift.
 
 **An empty `build/manifest.json` is legal.** With `"releases": []` the build reports "nothing to
 build" and exits 0 rather than failing, so the repo stays green even with nothing to ship. Today it
-carries four releases — `Apocalypse - Enderal Patch`, `Relentless Sword - Enderal Conversion`,
-`Biggie Traits - Enderal Conversion` and `Triumvirate - Enderal Conversion`.
+carries six releases — `Apocalypse - Enderal Patch`, `Relentless Sword - Enderal Conversion`,
+`Biggie Traits - Enderal Conversion`, `Triumvirate - Enderal Conversion`, `Master Tomes` and
+`Quest Journal Overhaul - Enderal Conversion`. A release may have **`"plugins": []`** and ship only
+`assets` (the QJO conversion does); the build handles that with no special case.
 
 ## Guardrails — how to work in this repo
 
@@ -569,6 +573,57 @@ in the Spriggit YAML**, so most sessions never open it. If you do:
 - The CK's `sResourceArchiveList` lists the *Skyrim* BSAs; it does not know about `E - *.bsa`, so
   Enderal assets will be missing in the render window unless you add them.
 
+### SKSE plugins and Scaleform menus (learned on Quest Journal Overhaul, 2026-12-20)
+
+**[verified in game 2026-12-20]** unless marked.
+
+- **A 1.5/1.6-era SKSE DLL fails on Enderal 2.1.4.4.** SKSE 2.3.1 says *"must be recompiled for new
+  address library"* and skips it. Rebuild it on **CommonLibSSE-GG** (eddoursul's MIT fork with native
+  1.7.99/1.7.104 support), copying the build of **EnderalSE.dll itself**: SureAI ship its source as
+  `Data/SKSE/Plugins/fs_src.zip` (CMake + FetchContent at a pinned commit, no vcpkg, static CRT).
+  `src/QuestJournalOverhaul/cpp/` is that pattern with nlohmann-json added. Build with `cpp/build.cmd`
+  (VS 2026 + CMake are installed); the first configure fetches everything and takes a few minutes.
+- **Read `fs_src.zip` before writing a hook.** EnderalSE.dll already patches the journal: its
+  `StayAtSystemPage` is the same `JournalMenu` vfunc 0x1/0x4 hook that "Stay at System Page NG"-style
+  mods (QJO included) carry, so drop theirs. Its `DialogueMenuPatch::OpenJournal` records
+  `REL::VariantID(52428, 53327, 0x92F0F0)` as checked through 1.7.104 — QJO's "open the map" call is
+  the same function.
+- **A committed DLL can go stale, like a `.pex`.** `cpp/build.cmd` runs
+  `tools/04-dll-provenance.py --record`, which ties the DLL's SHA-256 to a hash of `cpp/src`, the
+  CMake files and presets; run it without `--record` before committing to prove the DLL is current.
+- **Never put C++ source in a folder named `skse/` next to an `SKSE/` release folder.** Windows paths
+  are case-insensitive, so they are ONE folder: the release asset `SKSE` swallowed the whole CMake
+  build tree and the archive came out at **760 MB** instead of 767 KB. Check the archive listing.
+- **Enderal ships its own loose `interface/quest_journal.swf`: SkyUI 6.11 SE** with two real changes
+  (`SystemPage`: Save reordered, no "Installed Content"). A mod's `quest_journal.swf` built on an older
+  SkyUI reverts that, so **port the mod's script edits into Enderal's movie** rather than shipping its
+  copy. Basenderal also enables a separate SkyUI mod whose `quest_journal.swf` overrides Enderal's —
+  the CLAUDE.md rule against a second SkyUI, seen in practice.
+- **Editing Scaleform without Flash: JPEXS FFDec** (`$Tools.ffdec`, `C:/Tools/ffdec/ffdec-cli.jar`,
+  Java 8 is enough). `java -jar ffdec-cli.jar -export script <dir> <swf>` decompiles the AS2;
+  `-importScript <in.swf> <out.swf> <scriptsdir>` recompiles only the files present in `scriptsdir`
+  (same `scripts/__Packages/...` layout) and keeps `CWS` compression. `tools/swfpatch.py` wraps it:
+  anchored edits that must match once, a SHA-256 pin on the source SWF, and a re-export proving that
+  **only** the intended scripts changed. Two traps:
+  - a bare `var x;` class member emits no AS2 bytecode, so the decompiler invents those lines from
+    usage and they shift after a rebuild (`OptionStepper` gained six) — compare with them removed;
+  - QJO's `onTabClick` decompiled truncated. Read a decompile as evidence of intent, then write the
+    edit against the target movie's own text.
+  `-format sprite:png -export sprite` renders a sprite's frames, which is how to find which knotwork
+  frame is which.
+- **Quest TYPE drives anything a menu keys on, and Enderal reuses the vanilla types for its own
+  content:** DarkBrotherhood = Calia (`CQC*`) and Rhalâta (`FS_NQR*`), CompanionQuests = Jespar
+  (`CQJ*`), ThievesGuild = the guild (`NQ_G_*`), CivilWar = bounties (`NQ_Bounty*`). So a Skyrim UI mod
+  shows the DB skull, Companions wolf and Imperial dragon on them; QJO's JSON `"type": 8` override
+  redraws the knotwork only, leaving the category alone.
+- **Enderal finishes quests with objectives still open** — optional ones (MQ03's "reach level 6") and
+  alternative branches (NQ_G_01's three hand-ins). Any UI rule of the form "completed but last
+  objective not completed ⇒ failed" misfiles them; QJO had exactly that. Only an explicitly FAILED
+  objective means failure here.
+- **`completequest` only sets the flag**: no stage runs and the objectives stay as they were, so it
+  tests category sorting, not a real finish. `setobjectivedisplayed <quest> <n> 1` shows an objective
+  that a quest's stage fragment would not (the bounties show theirs from the board script).
+
 ## Testing
 
 **Look before you launch.** `py tools/cell-render/render_cell.py <cell RecordData.yaml>` renders a
@@ -668,6 +723,7 @@ Currently released:
 | `RelentlessSword` | `Relentless Sword - Enderal.esp` | johnskyrim's *Relentless Sword SE* rebuilt for Enderal: clean masters (his plugin masters the three DLC stubs), shadowsteel-tier stats, blueprint + Handicraft-50 gating instead of a Skyforge recipe that could never fire, and FS-style dismantle recipes. **New content shipped as a standalone plugin, carrying no assets** — the player installs his mod for the meshes and disables his ESP |
 | `BiggieTraits` | `Biggie Traits.esp` | Shazdeh's Fallout-style trait system, converted for Enderal — form version lowered to 1.70, DLC masters dropped, and the traits with no Enderal target removed (the five Skyrim city houses, standing stones, Divine shrines, shouts, vanilla perk points). 30 of 38 traits survive. A **replacement plugin**; its generators live in `src/BiggieTraits/tools/` |
 | `Triumvirate` | `Triumvirate - Mage Archetypes.esp` | Enai Siaion's five mage archetypes (75 spells), converted for Enderal — DLC masters dropped, Elder Scrolls nouns renamed, and distribution rebuilt from a script that made 76 calls against absent Skyrim receivers onto one Enderal merchant per archetype through SureAI's `*_CustomMerchandise` hooks (Sister Envy for Shadow; the Warlock split between the sisters Aurora Leklerk, Entropy + Psionics, and Tarhutie, Elementalism; Torius Flameling for Druid + Shaman + Cleric). **The Entropy and Psionics lines are kept off merchants** (those schools are illegal in Enderal): Druid/Shaman Entropy is stashed once in the Expert-locked room of the House of the Apothecarii (`_00E_NQ29_BossChest` `14BECE`, the plugin's one container override), and Cleric Psionics in a new chest of its own (`4C0D60`, placed as `4C0D61` by overriding FS's `FSSuntempleYeroCave` cell) at Yero's unholy altar; both are `$script:TvrStashes`. **Torius's and Tarhutie's hooks were shared with Apocalypse 1.3.0** (the later-loading plugin wins); Apocalypse 2.0.0's redistribution moves off both, and its `verify-vendor-reachability.ps1` now fails if any hook is shared with Triumvirate. A **replacement plugin** (its two BSAs are named after the plugin); generators in `src/Triumvirate/tools/` |
+| `QuestJournalOverhaul` | **no plugin** (SKSE DLL + Scaleform) | jpsteel's *Quest Journal Overhaul* (GPL-3.0, Nexus SSE 141295) converted for Enderal: the DLL rebuilt for 1.7.104, QJO's hooks ported into **Enderal's own** `quest_journal.swf`, quests categorised Main / Side / *Companions & Guilds* with an Enderal region banner, and QJO's "finished = failed" rule fixed. A **standalone conversion** (the user does not install the original); the GPL text and our source link ship in the archive. Worked in game on Basenderal 2026-12-20; not yet published. Generators in `src/QuestJournalOverhaul/tools/` |
 
 > **B612 is deliberately NOT shipped here.** It is a dependency of Biggie Traits and its `b612.esp`
 > is form version 1.71, so a conversion was written — and then dropped, because **BEES** loads the
