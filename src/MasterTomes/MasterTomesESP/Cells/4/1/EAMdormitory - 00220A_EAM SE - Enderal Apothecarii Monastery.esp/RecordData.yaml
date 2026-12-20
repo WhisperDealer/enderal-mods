@@ -56,7 +56,7 @@ Persistent:
   - 0x400
   Base: 02B32A:EAM SE - Enderal Apothecarii Monastery.esp
   Placement:
-    Position: 1663.8267, 304.9606, 311.867
+    Position: 1642.2036, 304.9606, 313.1901
     Rotation: -1.5880547, 1.4423453, 4.693372
   MajorFlags:
   - Persistent

@@ -919,17 +919,17 @@ if ([Math]::Sqrt([Math]::Pow($bed.X - $nx, 2) + [Math]::Pow($bed.Y - $ny, 2)) -g
 # -- the Abbot's Room Key in Adila's room, beside her Year 1 diary (offset copied from the Library)
 $year1 = Ref-Of $dormText '01D7D1'
 if ($year1.Text -notmatch "(?m)^  Base: 01BDED:$esc$") { throw "01D7D1 is no longer Adila's Year 1 diary" }
-# Year 1 stands on a shelf board of the CommonShelf03 01D7C0 (134 x 54, turned half round, so its
-# long side runs along x), with a book stack 01D7D9 to its -x side. The key goes as far from the
-# diary as EAM's cabinet key lies from Year 2 in the Library, along the board on the +x side, at
-# the same height above the diary. It keeps EAM's own rotation for that key, which lays it flat.
-$shelf = Ref-Of $dormText '01D7C0'; $stack = Ref-Of $dormText '01D7D9'
+# The key lies ON the diary. Year 1 stands on a shelf board of the CommonShelf03 01D7C0 with its
+# top at 312.2 (diary origin + 1.0, measured from journalthirst02.nif in the cell render,
+# tools/cell-render). EAM's own rotation for the key lays it flat, 0.9 thick with its origin
+# 0.47 above its underside, so its origin goes 0.5 above the diary's top. An earlier build put the
+# key 22 units to the diary's +x side; the board ends 2 units past the diary there, and the key
+# lay inside the shelf's end panel (seen in the render 2026-12-20). ObjectBounds include that
+# panel, so they cannot say whether a spot is on the board.
+$shelf = Ref-Of $dormText '01D7C0'
 if ($shelf.Text -notmatch '(?m)^  Base: 0CE784:Skyrim\.esm$' -or $shelf.Rot -notmatch '^0, -0, 3\.14159') { throw 'the shelf under Year 1 (01D7C0, CommonShelf03, turned half round) changed' }
-if ($stack.Text -notmatch '(?m)^  Base: 056510:Skyrim\.esm$') { throw '01D7D9 is no longer the book stack beside Year 1' }
-$off = [Math]::Sqrt([Math]::Pow($libKeyAt.X - $year2.X, 2) + [Math]::Pow($libKeyAt.Y - $year2.Y, 2))
-$kx = $year1.X + $off; $ky = $year1.Y; $kz = $year1.Z + ($libKeyAt.Z - $year2.Z)
-if ($kx -gt $shelf.X + 67 - 6 -or [Math]::Abs($ky - $shelf.Y) -gt 27 - 6) { throw "the key at ($(F $kx), $(F $ky)) is off the shelf board" }
-if ($stack.X -gt $year1.X) { throw 'the book stack is on the +x side of the diary now' }
+if ([Math]::Abs($year1.Z - 311.22) -gt 0.05 -or [Math]::Abs($year1.X - 1642.20) -gt 0.05 -or [Math]::Abs($year1.Y - 304.96) -gt 0.05) { throw "Year 1 moved to ($(F $year1.X), $(F $year1.Y), $(F $year1.Z)); re-measure its top before placing the key on it" }
+$kx = $year1.X; $ky = $year1.Y; $kz = $year1.Z + 1.0 + 0.47 + 0.5
 # THE MARKER ON ADILA'S YEAR 3 DIARY (objective 28, alias 6), behind the cabinet panel 0148CA in the
 # cellar: EAM's temporary ref 02B320, so an XMarker of ours on the spot until the player is in the
 # dormitory. The dormitory has one navmesh, and the diary's spot, the panel and the ground floor are
