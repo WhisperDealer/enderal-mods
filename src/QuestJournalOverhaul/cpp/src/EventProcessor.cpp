@@ -76,6 +76,7 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
                 std::array<RE::GFxValue, 1> viewedQuestsString;
                 std::array<RE::GFxValue, 2> playerFactions;
                 std::array<RE::GFxValue, 1> hideCompleted;
+                ApplyCategoryOverrides(entryList);
                 configArgs[0] = entryList;
                 configArgs[1] = hideCompletedState;
                 configArgs[2] = mainQuestsIDs;

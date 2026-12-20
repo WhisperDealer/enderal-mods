@@ -1,14 +1,14 @@
-"""Teach Quest Journal Overhaul's own menu (questjournal.swf) about Enderal's regions.
+"""Fix Quest Journal Overhaul's own menu (questjournal.swf) for Enderal: five quest sections, and
+how Enderal finishes quests.
 
-QJO's SetLocationText only knows location keys ending in Hold / Territories / County / Oblivion
-and draws a province of Skyrim, Morrowind, Cyrodiil or Oblivion. Enderal quests use keys ending
-in "Region" (heartlandRegion, arkRegion, ...; see quests/enderal.json), which this adds:
+QJO files a completed quest under FAILED when its last objective is failed OR merely not
+completed. Enderal finishes quests with optional or alternative-branch objectives still open
+(MQ03's "(optional) reach level 6", NQ_G_01's three mutually exclusive hand-ins 115/215/315), so
+that rule files correctly finished quests as failed. Only an explicitly FAILED last objective
+counts here. Verified in game 2026-12-20.
 
-  <x>Region  ->  region "$<X>_REGION", province "$ENDERAL"   (strings in the translation file)
-
-and, because there are no Enderal region icons (decided 2026-12-20: names only), the large
-location icon is sent to its "none" frame for those keys. Without that, gotoAndStop on an
-unknown label leaves the PREVIOUS quest's hold icon on screen.
+The location banner needs no change: Enderal quests carry no location (decided 2026-12-20; Enderal's
+regions are not holds), and QJO's own "none" path already leaves it empty.
 
 Source: upstream/interface/questjournal.swf (QJO 1.3 as shipped). Output: interface/questjournal.swf.
 Run:  py -I src/QuestJournalOverhaul/tools/02-patch-menu.py
@@ -27,50 +27,94 @@ QJ = "scripts/__Packages/QuestJournal.as"
 def patch(t):
     t = replace_once(
         t,
-        "      this.LocationIconLarge_mc.gotoAndStop(quest.location);\n"
-        "      this.SetLocationText(quest.location);\n",
-        "      this.LocationIconLarge_mc.gotoAndStop(quest.location);\n"
-        '      if(quest.location.substr(-6,6).toUpperCase() == "REGION")\n'
-        "      {\n"
-        '         this.LocationIconLarge_mc.gotoAndStop("none");\n'
-        "      }\n"
-        "      this.SetLocationText(quest.location);\n",
-        "DisplayQuestData: no icon for Enderal regions")
-    t = replace_once(
-        t,
-        '         _loc3_ = "$OBLIVION";\n'
-        "      }\n"
-        "      else\n"
-        "      {\n",
-        '         _loc3_ = "$OBLIVION";\n'
-        "      }\n"
-        '      else if(_loc2_.substr(-6,6) == "REGION")\n'
-        "      {\n"
-        '         _loc4_ = "$" + _loc2_.substr(0,length(_loc2_) - 6) + "_REGION";\n'
-        '         _loc3_ = "$ENDERAL";\n'
-        "      }\n"
-        "      else\n"
-        "      {\n",
-        "SetLocationText: Enderal region branch")
-    # QJO files a completed quest under FAILED when its last objective is failed OR merely not
-    # completed. Enderal finishes quests with optional or alternative-branch objectives still open
-    # (MQ03's "(optional) reach level 6", NQ_G_01's three mutually exclusive hand-ins 115/215/315),
-    # so that rule files correctly finished quests as failed. Only an explicitly FAILED last
-    # objective counts here.
-    t = replace_once(
-        t,
         "if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1 || "
         "_loc2_.objectives[_loc2_.objectives.length - 1].completed == 0)",
         "if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
         "SetQuests: failed only when the last objective is failed")
+
+    # --- Sections (decided 2026-12-20). Order on screen:
+    #     Main -> Companions -> Guilds -> Side -> Bounties -> Completed -> Failed
+    # QJO's own Factions header becomes BOUNTIES: it stays the last section before Completed, which
+    # QJO's list-height code is written against. COMPANIONS and GUILDS are duplicates of it (the
+    # movie has no linkage ID to attach a new header). Quests are routed by the DLL's per-quest
+    # "qjoCategory" (ApplyCategoryOverrides in cpp/src/Utility.cpp), checked before the type rules,
+    # because quest TYPE cannot separate Calia and the Rhalata arena (both DarkBrotherhood).
+    # A quest with no override falls back by type: main IDs -> Main, types 2-5 (guild-like) ->
+    # Guilds, mapping.json "faction" IDs (9, the bounties' CivilWar) -> Bounties, else Side.
+    t = replace_once(t, "   var FactionQuestHeader;\n",
+                     "   var CompanionQuestHeader;\n   var GuildQuestHeader;\n   var FactionQuestHeader;\n",
+                     "declare the new headers")
+    t = replace_once(t, "   var aFactionQuests = new Array();\n",
+                     "   var aCompanionQuests = new Array();\n   var aGuildQuests = new Array();\n"
+                     "   var aFactionQuests = new Array();\n",
+                     "declare the new lists")
+    t = replace_once(
+        t,
+        '      this.FactionQuestHeader.QuestHeaderText.textField.text = "$FACTIONS";\n',
+        '      this.FactionQuestHeader.QuestHeaderText.textField.text = "$FACTIONS";\n'
+        '      this.CompanionQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
+        '"CompanionQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
+        '      this.CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");\n'
+        '      this.CompanionQuestHeader.QuestHeaderText.textField.text = "$COMPANIONS";\n'
+        '      this.GuildQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
+        '"GuildQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
+        '      this.GuildQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");\n'
+        '      this.GuildQuestHeader.QuestHeaderText.textField.text = "$GUILDS";\n',
+        "constructor: Companions and Guilds headers")
+
+    def branch(cat, category, lst):
+        return ('               else if(this.QuestsList[_loc3_].qjoCategory == "%s")\n'
+                "               {\n"
+                '                  _loc2_.category = "%s";\n'
+                "                  this.%s.push(_loc2_);\n"
+                '                  this.%s.sortOn("timeIndex");\n'
+                "               }\n") % (cat, category, lst, lst)
+    t = replace_once(
+        t,
+        '                  _loc2_.category = "misc";\n'
+        "                  this.SetMiscObjectives(_loc2_);\n"
+        "               }\n",
+        '                  _loc2_.category = "misc";\n'
+        "                  this.SetMiscObjectives(_loc2_);\n"
+        "               }\n"
+        + branch("main", "main", "aMainQuests")
+        + branch("companion", "companion", "aCompanionQuests")
+        + branch("guild", "guild", "aGuildQuests")
+        + branch("side", "side", "aSideQuests")
+        + branch("bounty", "faction", "aFactionQuests"),
+        "SetQuests: per-quest category override")
+    t = replace_once(
+        t,
+        "               else if(this.containsElement(this.aFactionIDs,_loc2_.type))\n",
+        '               else if(this.containsElement(["2","3","4","5"],String(_loc2_.type)))\n'
+        "               {\n"
+        '                  _loc2_.category = "guild";\n'
+        "                  this.aGuildQuests.push(_loc2_);\n"
+        '                  this.aGuildQuests.sortOn("timeIndex");\n'
+        "               }\n"
+        "               else if(this.containsElement(this.aFactionIDs,_loc2_.type))\n",
+        "SetQuests: guild-like types fall back to Guilds")
+    t = replace_once(
+        t,
+        "      this.PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.MainQuestHeader,this.aMainQuests,false);\n",
+        "      this.PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader,this.aMainQuests,false);\n"
+        "      this.PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader,this.aCompanionQuests,false);\n"
+        "      this.PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader,this.aGuildQuests,false);\n",
+        "SetQuests: Companions and Guilds between Main and Side")
     return t
 
 
 def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
-              must_have={QJ: ['"$ENDERAL"', '+ "_REGION"', 'gotoAndStop("none")']},
-              must_not_have={QJ: [".completed == 0)"]})
+              must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
+                              '"$COMPANIONS"', '"$GUILDS"', 'qjoCategory == "companion"',
+                              'qjoCategory == "guild"', 'qjoCategory == "bounty"',
+                              "PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader",
+                              "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",
+                              "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
+                              "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader"]},
+              must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"']})
 
 
 if __name__ == "__main__":

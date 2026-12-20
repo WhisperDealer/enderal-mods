@@ -1,93 +1,162 @@
-"""Translation strings and quest-category mapping for the Enderal conversion.
+r"""Translation strings, quest-category mapping and per-quest knotwork for the Enderal conversion.
 
 translations/Quest Journal Overhaul_ENGLISH.txt  <- upstream file, with:
-  - "$FACTIONS" retitled COMPANIONS & GUILDS (decided 2026-12-20)
-  - the Skyrim / Morrowind / Cyrodiil / Oblivion place keys removed
-  - $ENDERAL plus one $<KEY>_REGION per region in REGIONS below
-quests/categories/mapping.json  <- quest TYPE numbers per category:
-  main    = 1 MainQuest
-  faction = 2 MagesGuild, 3 ThievesGuild (Enderal: the guild, NQ_G_*), 4 DarkBrotherhood
-            (Calia CQC*, Rhalata FS_NQR*), 5 CompanionQuests (Jespar CQJ*), 9 CivilWar (bounties)
-  everything else falls to SIDE QUESTS (0 and 6 are folded into 8 by the menu itself)
+  - "$FACTIONS" retitled BOUNTIES, "$COMPANIONS" and "$GUILDS" added (decided 2026-12-20; the
+    patched menu shows Main -> Companions -> Guilds -> Side -> Bounties -> Completed -> Failed,
+    with QJO's own Factions header serving as Bounties; see 02-patch-menu.py)
+  - the Skyrim / Morrowind / Cyrodiil / Oblivion place keys removed. Enderal quests carry no
+    location at all (decided 2026-12-20: Enderal's regions are not holds with a capital and a
+    ruler, so a "<region>, <province>" banner misdescribes them); QJO then leaves the banner empty.
 
-The region keys must match REGION_KEYS in quest_regions.py (asserted against enderal.json).
+quests/categories/mapping.json  <- the TYPE fallback for quests with no "category" (other mods):
+  main    = 1 MainQuest
+  faction = 9 CivilWar, which the menu now shows as BOUNTIES (Enderal's "Wanted" quests)
+  types 2-5 (guild-like) go to GUILDS by a rule in the patched menu; everything else to SIDE
+  QUESTS (0 and 6 are folded into 8 by the menu itself)
+
+quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
+  Section, from SureAI's own journal Filter folder (the field that names a questline), because
+  quest TYPE cannot separate them (Calia and the Rhalata arena are both DarkBrotherhood):
+    companion = Filter "Characters\..." (Jespar, Calia, Tharael), EXCEPT Dijaam's CQ_D_01
+                "From Dust to Gold", which is a guild quest (user's call 2026-12-20)
+    guild     = Filter "Side Quests\Golden Sickle\", CQ_D_01, and the Rhalata arena line (type
+                DarkBrotherhood in the Rhalata folder; user's call). NOT FS_NQR_SQ_01 (Rhalata
+                folder, SideQuest).
+    bounty    = the "Wanted in ...!" quests (type CivilWar in the Bounty folder). NOT NQ18 "Find
+                Max Niceblood!" (Bounty folder but a SideQuest: user's call).
+    side      = NQ31 "The Art of Combat": typed CompanionQuests, filed as a Collectible.
+  The DLL copies "category" onto the journal entry as qjoCategory (cpp/src/Utility.cpp).
+  Knotwork: QJO draws a quest's title knotwork from the frame numbered by
+  its quest TYPE: 4 is the Dark Brotherhood skull, 5 the Companions wolf, 9 the Imperial dragon.
+  Enderal uses those types for Calia/Rhalata, Jespar and the bounties, so their knotwork is pointed
+  at the plain side-quest frame 8. A JSON "type" changes only the drawing (the category comes from
+  the real type), and an entry with no "location" makes the DLL send "none". Type 3 (the guild, a
+  key) and 1 (main, a dragon knot) are left alone.
+  Keyed by the DEFINING plugin, because the DLL looks quests up by GetFile(0).
+  Read from reference/base/{Skyrim,EnderalFS}/Quests (gitignored; regenerate it with
+  /spriggit-decompile-reference if it is missing). FS's copy of an overridden quest wins.
+
 Run:  py -I src/QuestJournalOverhaul/tools/03-text-and-categories.py
 """
+import glob
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from swfpatch import MOD, die  # noqa: E402
+from swfpatch import MOD, REPO, die  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
 OUT = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
 MAPPING = MOD / "interface" / "quests" / "categories" / "mapping.json"
 ENDERAL_JSON = MOD / "interface" / "quests" / "enderal.json"
 
-# location key in enderal.json -> banner text. The menu upper-cases the key and strips "Region",
-# so "sunCoastRegion" looks up "$SUNCOAST_REGION". Trailing comma as in QJO's own strings
-# ("WHITERUN HOLD," above "SKYRIM").
-REGIONS = {
-    "heartlandRegion": "THE HEARTLAND,",
-    "sunCoastRegion": "THE SUN COAST,",
-    "frostcliffRegion": "THE FROSTCLIFF MOUNTAINS,",
-    "powderDesertRegion": "THE POWDER DESERT,",
-    "darkValleyRegion": "THE DARK VALLEY,",
-    "farmersCoastRegion": "THE FARMERS COAST,",
-    "whisperwoodsRegion": "THE WHISPERWOODS,",
-    "goldenforstRegion": "GOLDENFORST,",
-    "silvergroveRegion": "SILVERGROVE,",
-    "thalgardRegion": "THALGARD,",
-    "arkRegion": "ARK,",
-}
 DROP_PREFIXES = ("$SKYRIM", "$MORROWIND", "$CYRODIIL", "$OBLIVION")
 DROP_SUFFIXES = ("_HOLD", "_TERRITORIES", "_COUNTY", "_PLANE")
 
+NEUTRAL_KNOTWORK_TYPES = {"DarkBrotherhood", "CompanionQuests", "CivilWar"}
+NEUTRAL_KNOTWORK_FRAME = 8
+PLUGINS = {"Skyrim.esm", "Enderal - Forgotten Stories.esm"}
 
-def key_for(loc):
-    assert loc.endswith("Region"), loc
-    return "$" + loc[: -len("Region")].upper() + "_REGION"
 
-
-def main():
+def translations():
     raw = SRC.read_bytes()
     if raw[:2] != b"\xff\xfe":
         die("upstream translation is not UTF-16LE with BOM")
-    lines = raw.decode("utf-16").split("\r\n")
     out, dropped, retitled = [], 0, 0
-    for ln in lines:
+    for ln in raw.decode("utf-16").split("\r\n"):
         k = ln.split("\t", 1)[0]
         if k.startswith(DROP_PREFIXES) or k.endswith(DROP_SUFFIXES):
             dropped += 1
             continue
         if k == "$FACTIONS":
-            ln = "$FACTIONS\tCOMPANIONS & GUILDS"
+            ln = "$FACTIONS\tBOUNTIES"
             retitled += 1
         out.append(ln)
     if retitled != 1 or dropped < 15:
         die(f"unexpected upstream file: retitled {retitled}, dropped {dropped}")
     while out and out[-1] == "":
         out.pop()
-    out.append("$ENDERAL\tENDERAL")
-    out += [f"{key_for(k)}\t{v}" for k, v in REGIONS.items()]
+    out.append("$COMPANIONS\tCOMPANIONS")
+    out.append("$GUILDS\tGUILDS")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_bytes(("\r\n".join(out) + "\r\n").encode("utf-16"))  # utf-16 codec writes the LE BOM
+    return dropped
 
+
+def category(edid, ty, fl):
+    if edid == "CQ_D_01":  # Dijaam, "From Dust to Gold": a Golden Sickle story, not a companion
+        return "guild"
+    if fl.startswith("Characters\\"):
+        return "companion"
+    if fl.startswith("Side Quests\\Golden Sickle\\"):
+        return "guild"
+    if fl.startswith("Side Quests\\Bounty\\") and ty == "CivilWar":
+        return "bounty"
+    if fl.startswith("Side Quests\\Rhalata\\") and ty == "DarkBrotherhood":
+        return "guild"
+    if edid == "NQ31":
+        return "side"
+    return None
+
+
+def knotwork():
+    quests = {}  # EditorID -> (defining plugin, type); EnderalFS first so its overrides win
+    for tree in ("EnderalFS", "Skyrim"):
+        files = glob.glob(str(REPO / "reference" / "base" / tree / "Quests" / "*"))
+        if not files:
+            die(f"reference/base/{tree}/Quests is empty: run /spriggit-decompile-reference")
+        for f in files:
+            s = open(f, encoding="utf-8").read()
+            if "\nObjectives:" not in s:
+                continue
+            edid = re.search(r"^EditorID: (\S+)", s, re.M).group(1)
+            if edid in quests:
+                continue
+            plugin = re.search(r"^FormKey: [0-9A-F]{6}:(.+?)\s*$", s, re.M).group(1)
+            if plugin not in PLUGINS:
+                die(f"{edid}: unexpected defining plugin {plugin}")
+            ty = re.search(r"^Type: (\S+)", s, re.M)
+            fl = re.search(r"^Filter: (.+?)\s*$", s, re.M)
+            quests[edid] = (plugin, ty.group(1) if ty else "None", fl.group(1) if fl else "")
+
+    out = {p: {} for p in sorted(PLUGINS)}
+    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "type": 0}
+    for edid, (plugin, ty, fl) in sorted(quests.items()):
+        entry = {}
+        cat = category(edid, ty, fl)
+        if cat:
+            entry["category"] = cat
+            counts[cat] += 1
+        if ty in NEUTRAL_KNOTWORK_TYPES:
+            entry["type"] = NEUTRAL_KNOTWORK_FRAME
+            counts["type"] += 1
+        if entry:
+            out[plugin][edid] = entry
+    # exact totals for Enderal SE 2.1.4.4: a change means the game data or the rules moved
+    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "type": 23}
+    if counts != expected:
+        die(f"category/knotwork counts {counts}, expected {expected}")
+    n = sum(len(v) for v in out.values())
+    ENDERAL_JSON.parent.mkdir(parents=True, exist_ok=True)
+    with open(ENDERAL_JSON, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, indent=2)
+        fh.write("\n")
+    back = json.loads(ENDERAL_JSON.read_text(encoding="utf-8"))
+    if any("location" in q for p in back.values() for q in p.values()):
+        die("enderal.json must carry no locations")
+    return n, len(quests)
+
+
+def main():
+    dropped = translations()
     MAPPING.parent.mkdir(parents=True, exist_ok=True)
-    MAPPING.write_text(json.dumps({"main": [1], "faction": [2, 3, 4, 5, 9]}, indent="\t") + "\n",
+    MAPPING.write_text(json.dumps({"main": [1], "faction": [9]}, indent="\t") + "\n",
                        encoding="utf-8")
-
-    # every location enderal.json uses must have a string
-    if ENDERAL_JSON.exists():
-        data = json.loads(ENDERAL_JSON.read_text(encoding="utf-8"))
-        used = {q["location"] for p in data.values() for q in p.values() if q.get("location", "none") != "none"}
-        missing = sorted(used - REGIONS.keys())
-        if missing:
-            die(f"enderal.json uses locations with no string: {missing}")
-    else:
-        print("note: enderal.json not generated yet; location keys not cross-checked")
-    print(f"OK  translations: dropped {dropped} Skyrim keys, +{1 + len(REGIONS)} Enderal; mapping.json written")
+    n, total = knotwork()
+    print(f"OK  translations: dropped {dropped} Skyrim place keys; mapping.json; "
+          f"enderal.json: {n} quests with a category or knotwork of {total}, no locations")
 
 
 if __name__ == "__main__":

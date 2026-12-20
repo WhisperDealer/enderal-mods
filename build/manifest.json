@@ -77,7 +77,7 @@
       ]
     },
     {
-      "$comment": "Standalone Enderal conversion of jpsteel's Quest Journal Overhaul (GPL-3.0). NO plugin: an SKSE DLL rebuilt for SkyrimSE 1.7.104 (src/QuestJournalOverhaul/cpp, committed like a .pex; tools/04-dll-provenance.py checks it is not stale), Enderal's own quest_journal.swf with QJO's hooks ported in (tools/01), QJO's menu taught Enderal's regions (tools/02), strings and categories (tools/03) and quest locations (tools/quest_regions.py). The user does NOT install the original mod.",
+      "$comment": "Standalone Enderal conversion of jpsteel's Quest Journal Overhaul (GPL-3.0). NO plugin: an SKSE DLL rebuilt for SkyrimSE 1.7.104 (src/QuestJournalOverhaul/cpp, committed like a .pex; tools/04-dll-provenance.py checks it is not stale), Enderal's own quest_journal.swf with QJO's hooks ported in (tools/01), QJO's menu fixed to file a quest as failed only on a failed objective (tools/02), and strings, categories and knotwork (tools/03). Quests carry no location: Enderal's regions are not holds. The user does NOT install the original mod.",
       "name": "Quest Journal Overhaul - Enderal Conversion",
       "archiveName": "Quest Journal Overhaul - Enderal Conversion",
       "fomod": false,

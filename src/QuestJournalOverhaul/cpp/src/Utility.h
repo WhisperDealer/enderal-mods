@@ -23,5 +23,6 @@ void SetINIValue(const char* settingName, float value);
 void GetINIValue(const char* settingName);
 void LogActiveInputHandlers();
 void LogTitleListEntries(const RE::GFxValue& titleList);
+void ApplyCategoryOverrides(RE::GFxValue& entryList);
 
 #endif  // UTILITY_H

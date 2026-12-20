@@ -399,3 +399,46 @@ void LogTitleListEntries(const RE::GFxValue& entryList) {
         logger::warn("TitleList entryList is not an array.");
     }
 }
+
+// Enderal: per-quest section override. Enderal reuses one quest TYPE for unrelated questlines
+// (DarkBrotherhood is both Calia's companion line and the Rhalata arena), so the menu cannot
+// sort them by type. A quest's JSON entry may carry "category" ("main", "companion", "side",
+// "guild"); it is copied onto the journal entry as "qjoCategory", which the patched menu checks
+// before its type rules. The menu copies every member of an entry, so nothing else is needed.
+void ApplyCategoryOverrides(RE::GFxValue& entryList) {
+    if (!entryList.IsArray()) {
+        return;
+    }
+    std::uint32_t applied = 0;
+    for (std::uint32_t i = 0; i < entryList.GetArraySize(); ++i) {
+        RE::GFxValue entry;
+        entryList.GetElement(i, &entry);
+        if (!entry.IsObject() || !entry.HasMember("formID")) {
+            continue;
+        }
+        RE::GFxValue formID;
+        entry.GetMember("formID", &formID);
+        if (!formID.IsNumber()) {
+            continue;
+        }
+        auto* quest = RE::TESForm::LookupByID<RE::TESQuest>(static_cast<RE::FormID>(formID.GetNumber()));
+        if (!quest) {
+            continue;
+        }
+        auto* file = quest->GetFile(0);
+        const char* edid = quest->GetFormEditorID();
+        if (!file || !edid || !*edid) {
+            continue;
+        }
+        const std::string plugin(file->GetFilename());
+        if (!questLocationData.contains(plugin) || !questLocationData[plugin].contains(edid)) {
+            continue;
+        }
+        const auto& data = questLocationData[plugin][edid];
+        if (data.contains("category") && data["category"].is_string()) {
+            entry.SetMember("qjoCategory", data["category"].get<std::string>().c_str());
+            ++applied;
+        }
+    }
+    logger::info("Applied {} quest category overrides.", applied);
+}

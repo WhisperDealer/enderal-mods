@@ -18,9 +18,14 @@ and a key to hide completed and failed quests. The controls are the same as the 
 - **Enderal's own journal is kept.** Instead of replacing Enderal's `quest_journal.swf` with the
   original's (which is built on an older SkyUI and would undo Enderal's System page), the original's
   hooks are ported into Enderal's file.
-- **Enderal's quests and places.** Quests are sorted into Main Quests, Side Quests and *Companions &
-  Guilds* (Jespar, Calia, Rhalâta, the guild and the bounties), and the banner names the region of
-  Enderal a quest takes place in. Skyrim's quest data and hold names are removed.
+- **Enderal's quests.** Quests are sorted into Main Quests, Companions (Jespar, Calia,
+  Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena), Side Quests and Bounties (the
+  "Wanted" quests), and companion, arena and bounty quests get a plain knotwork in place of
+  Skyrim's faction emblems. Skyrim's quest data and its hold/province banner are removed:
+  Enderal's regions are not holds, so the banner stays empty.
+- **Finished quests are not shown as failed.** The original files a finished quest under *Failed*
+  whenever its last objective is still open. Enderal finishes many quests with optional or
+  alternative objectives open, so here only a quest whose last objective actually failed goes there.
 - The "Stay at the System Page" part of the original is left out: Enderal SE already does exactly that.
 
 ## Install
