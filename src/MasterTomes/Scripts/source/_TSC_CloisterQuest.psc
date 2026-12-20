@@ -274,23 +274,11 @@ Function Progress()
 			player.AddItem(Letter, 1, True)
 		EndIf
 	EndIf
-	; --- her key to the old way (EAM's 043BE5, which this plugin moves from the Library to her
-	; body). Whoever has found her letter has the key: it is taken from her body if it is still
-	; there, so that the letter's "the key is on me" is true and the copy can be finished.
+	; --- the key to the dormitory's cabinet (EAM's 043BE5, the "Unknown Key" on the Library's
+	; upper floor): held at some point, so the cabinet door can be pointed at.
 	Form cabinetKey = Game.GetFormFromFile(0x043BE5, "EAM SE - Enderal Apothecarii Monastery.esp")
-	If cabinetKey
-		If !cabinetKeyFound && player.GetItemCount(cabinetKey) > 0
-			cabinetKeyFound = True
-		EndIf
-		If letterFound && !cabinetKeyFound
-			ObjectReference body = Game.GetFormFromFile(0x0A228B, "EAM SE - Enderal Apothecarii Monastery.esp") as ObjectReference
-			If body && body.GetItemCount(cabinetKey) > 0
-				body.RemoveItem(cabinetKey, body.GetItemCount(cabinetKey), True)
-			EndIf
-			player.AddItem(cabinetKey, 1)
-			cabinetKeyFound = True
-			Debug.Trace("[SilentCloister] Maren's key handed over with the letter (her body: " + body + ")")
-		EndIf
+	If cabinetKey && !cabinetKeyFound && player.GetItemCount(cabinetKey) > 0
+		cabinetKeyFound = True
 	EndIf
 	; --- her paper and charcoal come with the journal, once, and only while there is still a
 	; rubbing to make with them.

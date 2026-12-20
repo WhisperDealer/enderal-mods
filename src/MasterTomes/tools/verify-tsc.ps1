@@ -119,18 +119,10 @@ if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -j
 # Exactly these, and each with exactly its one change (09, THE KEY ORDER, and the cells we place
 # refs in). Anything else under an EAM FormKey is an override nobody decided on.
 $eamOverrides = @($files | Where-Object { $_.FullName -match [regex]::Escape("_$EAM") } | ForEach-Object { $rel = $_.FullName.Substring($tree.Length + 1); [regex]::Match($rel, '([0-9A-F]{6})_EAM SE').Groups[1].Value } | Sort-Object)
-$expectOverrides = @('00145F', '00220A', '0074E7', '043BE5', '063AF7', '0647F3', '066ED3', '0A228A', '0BE5E0') | Sort-Object
+$expectOverrides = @('00145F', '00220A', '063AF7', '0647F3', '066ED3') | Sort-Object
 if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM records overridden: $($eamOverrides -join ' '); expected $($expectOverrides -join ' ')" }
-$own = { param([string]$group, [string]$hex) Read-Text (Find-Record $tree $group $hex) }
-$src = { param([string]$group, [string]$hex) Read-Text (Find-Record $eamTree $group $hex) }
-$keyLine = { param([string]$hex) "- Item:`n    Item: ${hex}:$EAM`n    Count: 1`n" }
-if ((& $own 'Npcs' '0BE5E0') -ne ((& $src 'Npcs' '0BE5E0').Replace("Items:`n" + (& $keyLine '02B32A'), ''))) { $fail += 'the Arcanist 0BE5E0 differs from EAM by more than losing the Abbot''s Room Key' }
-if ((& $own 'Npcs' '0A228A') -ne ((& $src 'Npcs' '0A228A').Replace("Items:`n", "Items:`n" + (& $keyLine '043BE5')))) { $fail += 'Maren''s body 0A228A differs from EAM by more than gaining the cabinet key' }
-if ((& $own 'Keys' '043BE5') -ne ((& $src 'Keys' '043BE5').Replace('  Value: Unknown Key', "  Value: Maren's Key"))) { $fail += 'the key 043BE5 differs from EAM by more than its name' }
-$libOurs = Read-Text (Join-Path $tree "Cells\7\2\EAMsmallhouse1 - 0074E7_$EAM\RecordData.yaml")
-if (([regex]::Matches($libOurs, '(?m)^  FormKey: ')).Count -ne 1 -or $libOurs -notmatch "(?m)^  FormKey: 043BE6:$([regex]::Escape($EAM))\n(?:  [^\n]*\n)*?  Base: 02B32A:$([regex]::Escape($EAM))\n") { $fail += 'the Library override is not exactly ref 043BE6 re-based to the Abbot''s Room Key' }
-# every other EAM cell override carries only refs of our own
-foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") -and $_.FullName -notmatch 'EAMsmallhouse1' })) {
+# every EAM cell override carries only refs of our own
+foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") })) {
   $body = (Read-Text $f.FullName); $cut = [regex]::Match($body, '(?m)^(Persistent|Temporary):\n')
   foreach ($m in [regex]::Matches($body.Substring($cut.Index), '(?m)^  FormKey: ([0-9A-F]{6}:.+)$')) { if (-not $m.Groups[1].Value.EndsWith(":$ESP")) { $fail += "$($f.Directory.Name) re-lists EAM's ref $($m.Groups[1].Value)" } }
 }

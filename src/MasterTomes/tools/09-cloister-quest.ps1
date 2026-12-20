@@ -775,58 +775,17 @@ Persistent:
 $dock = Eam-Cell 'EAMdockshop'; $dockText = Read-Text $dock.File
 $corpse = Ref-Of $dockText '0A228B'
 if ($corpse.Text -notmatch "(?m)^  Base: 0A228A:$([regex]::Escape($EAM))$" -or $corpse.Text -notmatch '(?m)^  - StartsDead$') { throw 'EAM ref 0A228B is no longer the dead Apothecarius' }
-# ---------------------------------------------------------------- THE KEY ORDER (user, round 5)
-# EAM's own order is: Warmth Room (Arcanist: Abbot's Room Key) -> Abbot's Room (Chapel Key) ->
-# Chapel (Abbot: Dock Tower Key), with the "Unknown Key" to the dormitory's secret cabinet lying
-# in the Library for anyone. The user asked for: Library (Abbot's Room Key) -> Abbot's Room ->
-# Chapel -> Dock Tower -> docks, where Maren's body carries the key to the cabinet, so that the
-# Ancient Chamber comes last. Four EAM records are overridden for it, each the whole record from
-# EAM with one change, and each asserted here and again in verify-tsc.ps1:
-#   NPC  0BE5E0  the dead Arcanist in the Warmth Room: loses the Abbot's Room Key (his only item)
-#   REFR 043BE6  the "Unknown Key" on the Library's upper floor: becomes the Abbot's Room Key
-#   NPC  0A228A  the dead Apothecarius in the Dock Storage (Maren): gains the cabinet key
-#   KEYM 043BE5  that key: "Unknown Key" becomes "Maren's Key"
-# The Curarium's Grotesque Apothecarius 042F55 keeps his Dock Tower Key: EAM is left alone
-# there, and the quest takes a tower key from either corpse.
-function Assert-OnlyEam([string]$hex) {
-  foreach ($m in (Get-ChildItem (Join-Path $repo 'reference\mods') -Directory | Where-Object { $_.Name -ne 'EAM' })) {
-    if (Get-ChildItem -LiteralPath $m.FullName -Recurse -Filter "*${hex}_$EAM*" -ErrorAction SilentlyContinue) { throw "$($m.Name) also carries EAM's $hex" }
-  }
-}
-$itemBlock = { param([string]$hex) "- Item:`n    Item: ${hex}:$EAM`n    Count: 1`n" }
-# 1. the Arcanist
-Assert-OnlyEam '0BE5E0'
-$arcFile = Find-Record $eamTree 'Npcs' '0BE5E0'
-$arc = Sub $arcanist ('^Items:\n' + [regex]::Escape((& $itemBlock '02B32A'))) ''
-if ($arc -match '(?m)^Items:' -or $arc.Contains("02B32A:$EAM")) { throw 'the Arcanist still carries something' }
-Write-Text (Join-Path $tree ('Npcs\' + [IO.Path]::GetFileName($arcFile))) $arc
-# 2. the key in the Library
-$lib = Eam-Cell 'EAMsmallhouse1'; $libText = Read-Text $lib.File
-if ($libText -notmatch '(?m)^  Value: Monastery, Library$') { throw 'EAMsmallhouse1 is no longer the Library' }
-$libKey = [regex]::Match($libText, "(?m)^- MutagenObjectType: PlacedObject\n  FormKey: 043BE6:$esc\n(?:  [^\n]*\n|    [^\n]*\n)*?(?=^- MutagenObjectType: |\z)")
-if (-not $libKey.Success -or $libKey.Index -lt $libText.IndexOf("`nTemporary:`n") -or ([regex]::Matches($libKey.Value, '(?m)^  Base: ')).Count -ne 1) { throw "EAM's Unknown Key ref 043BE6 is not a temporary ref of the Library any more" }
-if (([regex]::Matches($libText, "Base: 043BE5:$esc")).Count -ne 1) { throw 'the Library holds more than one Unknown Key' }
-$libKeyNew = Sub $libKey.Value "^  Base: 043BE5:$esc$" "  Base: 02B32A:$EAM"
-Write-Text $lib.Out ((Cell-Header $lib.File) + "Temporary:`n" + $libKeyNew)
-# 3. Maren's body. Its base must be hers alone, or every copy would carry the key.
-Assert-OnlyEam '0A228A'
-$uses = 0; foreach ($cf in (Get-ChildItem -LiteralPath $eamTree -Recurse -Filter 'RecordData.yaml')) { $uses += ([regex]::Matches((Read-Text $cf.FullName), "Base: 0A228A:$esc")).Count }
-if ($uses -ne 1) { throw "NPC 0A228A is placed $uses times, not once" }
-$marenFile = Find-Record $eamTree 'Npcs' '0A228A'; $maren = Read-Text $marenFile
-if ($maren.Contains("043BE5:$EAM")) { throw 'EAM already gives the cabinet key to 0A228A' }
-$maren = Sub $maren '^Items:\n' ("Items:`n" + (& $itemBlock '043BE5'))
-Write-Text (Join-Path $tree ('Npcs\' + [IO.Path]::GetFileName($marenFile))) $maren
-# 4. the key's name, and that it still opens the cabinet and nothing else
-Assert-OnlyEam '043BE5'
-$keyFile = Find-Record $eamTree 'Keys' '043BE5'
-$cabKey = Sub (Read-Text $keyFile) '^  Value: Unknown Key$' "  Value: Maren's Key"
-Write-Text (Join-Path $tree ('Keys\' + [IO.Path]::GetFileName($keyFile))) $cabKey
+# ---------------------------------------------------------------- THE KEY ORDER
+# EAM's own order is kept: Warmth Room (Arcanist: Abbot's Room Key) -> Abbot's Room (Chapel Key)
+# -> Chapel (Abbot: Dock Tower Key), with the "Unknown Key" 043BE5 to the dormitory's secret
+# cabinet on the Library's upper floor. A round-5 reorder (Library key, Maren's Key on her body)
+# was reverted on 2026-12-20; no EAM NPC, key or Library record is overridden.
 $locks = 0; foreach ($cf in (Get-ChildItem -LiteralPath $eamTree -Recurse -Filter 'RecordData.yaml')) { $locks += ([regex]::Matches((Read-Text $cf.FullName), "    Key: 043BE5:$esc")).Count }
 $dormSrc = Read-Text (Eam-Cell 'EAMdormitory').File
 if ($locks -ne 1 -or $dormSrc -notmatch "(?m)^  FormKey: 0148CA:$esc\n(?:  [^\n]*\n|    [^\n]*\n)*?    Key: 043BE5:$esc\n") { throw 'key 043BE5 no longer opens exactly the cabinet panel 0148CA' }
 # What the quest script looks up by FormID from stage 26 on, and what each must be.
 $scriptText = Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')
-foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x09223E', '0x043BE5', '0x0A228B') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
+foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x09223E', '0x043BE5') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
 if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID.WallRef, $ESP))) { throw '_TSC_CloisterQuest.psc no longer looks up the wall activator by its FormID' }
 foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE', 'EAMdockshop'))) {
   $dm = [regex]::Match($eamVyn, "(?m)^    FormKey: $($pair[0]):$esc\n(?:    [^\n]*\n)*?    TeleportDestination:\n      Door: $($pair[1]):$esc\n")
