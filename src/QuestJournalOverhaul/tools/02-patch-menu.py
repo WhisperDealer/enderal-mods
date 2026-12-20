@@ -7,6 +7,11 @@ completed. Enderal finishes quests with optional or alternative-branch objective
 that rule files correctly finished quests as failed. Only an explicitly FAILED last objective
 counts here. Verified in game 2026-12-20.
 
+Main Quests draw the sun knotwork (frame 13) instead of the vanilla dragon, and Companions the
+skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
+was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds keep QJO's
+plain Factions shield.
+
 The location banner needs no change: Enderal quests carry no location (decided 2026-12-20; Enderal's
 regions are not holds), and QJO's own "none" path already leaves it empty.
 
@@ -22,6 +27,9 @@ from swfpatch import HERE, MOD, patch_swf, replace_once, tools  # noqa: E402
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
 OUT = MOD / "interface" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
+SUN = "DLC01Dawnguard"  # knotwork frame 13, the sun / compass rose
+SKULL = "DarkBrotherhood"  # knotwork frame 4, the skull: the Companions emblem
+EYE = "MagesGuild"  # knotwork frame 2, the eye: the Bounties emblem
 
 
 def patch(t):
@@ -54,7 +62,7 @@ def patch(t):
         '      this.FactionQuestHeader.QuestHeaderText.textField.text = "$FACTIONS";\n'
         '      this.CompanionQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
         '"CompanionQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
-        '      this.CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");\n'
+        '      this.CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");\n' % SKULL +
         '      this.CompanionQuestHeader.QuestHeaderText.textField.text = "$COMPANIONS";\n'
         '      this.GuildQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
         '"GuildQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
@@ -101,6 +109,24 @@ def patch(t):
         "      this.PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader,this.aCompanionQuests,false);\n"
         "      this.PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader,this.aGuildQuests,false);\n",
         "SetQuests: Companions and Guilds between Main and Side")
+
+    # --- Main Quests emblem (decided 2026-12-20): the vanilla dragon is Skyrim's. QJO's knotwork
+    # movie also carries the Dawnguard sun (frame 13), which reads as Enderal's sun: the Holy Order,
+    # the Sun Temple, the Sunfire. The header and the empty-journal default point at it here; each
+    # main quest's own title knotwork comes from enderal.json ("type": 13, 03-text-and-categories.py).
+    for old_line, what in (
+            ('this.MainQuestHeader.QuestHeaderKnotwork.gotoAndStop("Main");', "Main header"),
+            ('this.TitleKnotwork.gotoAndStop("main");', "title default"),
+            ('this.BackgroundKnotwork.gotoAndStop("main");', "background default"),
+            ('this.TitleKnotwork.gotoAndStop("Main");', "title, no quests"),
+            ('this.BackgroundKnotwork.gotoAndStop("Main");', "background, no quests")):
+        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % SUN)
+                         .replace('("main")', '("%s")' % SUN), "sun knotwork: " + what)
+    # Bounties (QJO's own Factions header): the eye, for tracking down a mark. The Companions and
+    # Guilds headers are duplicates of it but set their own frame, so this changes only Bounties.
+    t = replace_once(t, 'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");',
+                     'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % EYE,
+                     "eye knotwork: Bounties header")
     return t
 
 
@@ -108,13 +134,15 @@ def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
               must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
-                              '"$COMPANIONS"', '"$GUILDS"', 'qjoCategory == "companion"',
+                              '"$COMPANIONS"', '"$GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
+                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE, 'qjoCategory == "companion"',
                               'qjoCategory == "guild"', 'qjoCategory == "bounty"',
                               "PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader",
                               "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",
                               "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
                               "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader"]},
-              must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"']})
+              must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"',
+                                  'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
 
 
 if __name__ == "__main__":

@@ -2,57 +2,57 @@
   "Enderal - Forgotten Stories.esm": {
     "NQ_Bounty03": {
       "category": "bounty",
-      "type": 8
+      "type": 2
     }
   },
   "Skyrim.esm": {
     "CQC01": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQC02": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQC03": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQC04": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQC05": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQC06": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQJ01": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQJ02": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQJ03": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQJ04": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQJ05": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQJ06": {
       "category": "companion",
-      "type": 8
+      "type": 4
     },
     "CQ_D_01": {
       "category": "guild",
@@ -60,7 +60,10 @@
     },
     "FS_CQT01": {
       "category": "companion",
-      "type": 8
+      "type": 4
+    },
+    "FS_MQ18c": {
+      "type": 13
     },
     "FS_NQR01": {
       "category": "guild",
@@ -82,17 +85,110 @@
       "category": "guild",
       "type": 8
     },
+    "MQ01": {
+      "type": 13
+    },
+    "MQ02": {
+      "type": 13
+    },
+    "MQ03": {
+      "type": 13
+    },
+    "MQ04": {
+      "type": 13
+    },
+    "MQ05": {
+      "type": 13
+    },
+    "MQ05Prologue": {
+      "type": 13
+    },
+    "MQ06": {
+      "type": 13
+    },
+    "MQ07": {
+      "type": 13
+    },
+    "MQ07A": {
+      "type": 13
+    },
+    "MQ07b": {
+      "type": 13
+    },
+    "MQ08Prologue": {
+      "type": 13
+    },
+    "MQ09a": {
+      "type": 13
+    },
+    "MQ10b": {
+      "type": 13
+    },
+    "MQ11a": {
+      "type": 13
+    },
+    "MQ11b": {
+      "type": 13
+    },
+    "MQ11c": {
+      "type": 13
+    },
+    "MQ12a": {
+      "type": 13
+    },
+    "MQ12b": {
+      "type": 13
+    },
+    "MQ12c": {
+      "type": 13
+    },
+    "MQ13a": {
+      "type": 13
+    },
+    "MQ13b": {
+      "type": 13
+    },
+    "MQ13c": {
+      "type": 13
+    },
+    "MQ14": {
+      "type": 13
+    },
+    "MQ15": {
+      "type": 13
+    },
+    "MQ16": {
+      "type": 13
+    },
+    "MQ17": {
+      "type": 13
+    },
+    "MQ18a": {
+      "type": 13
+    },
+    "MQ18b": {
+      "type": 13
+    },
+    "MQP01": {
+      "type": 13
+    },
+    "MQP02": {
+      "type": 13
+    },
+    "MQP03": {
+      "type": 13
+    },
     "NQ31": {
       "category": "side",
       "type": 8
     },
     "NQ_Bounty01": {
       "category": "bounty",
-      "type": 8
+      "type": 2
     },
     "NQ_Bounty02": {
       "category": "bounty",
-      "type": 8
+      "type": 2
     },
     "NQ_G_00": {
       "category": "guild"
