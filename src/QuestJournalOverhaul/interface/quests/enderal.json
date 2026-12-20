@@ -56,7 +56,7 @@
     },
     "CQ_D_01": {
       "category": "guild",
-      "type": 8
+      "type": 16
     },
     "FS_CQT01": {
       "category": "companion",
@@ -67,23 +67,23 @@
     },
     "FS_NQR01": {
       "category": "guild",
-      "type": 8
+      "type": 16
     },
     "FS_NQR02": {
       "category": "guild",
-      "type": 8
+      "type": 16
     },
     "FS_NQR03": {
       "category": "guild",
-      "type": 8
+      "type": 16
     },
     "FS_NQR04": {
       "category": "guild",
-      "type": 8
+      "type": 16
     },
     "FS_NQR05": {
       "category": "guild",
-      "type": 8
+      "type": 16
     },
     "MQ01": {
       "type": 13
@@ -191,31 +191,40 @@
       "type": 2
     },
     "NQ_G_00": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     },
     "NQ_G_01": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     },
     "NQ_G_02": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     },
     "NQ_G_03": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     },
     "NQ_G_04": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     },
     "NQ_G_05": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     },
     "NQ_G_06": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     },
     "NQ_G_07Dijaam": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     },
     "NQ_G_07Mael": {
-      "category": "guild"
+      "category": "guild",
+      "type": 16
     }
   }
 }

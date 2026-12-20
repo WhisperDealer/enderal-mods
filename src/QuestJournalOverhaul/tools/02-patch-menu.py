@@ -10,7 +10,7 @@ counts here. Verified in game 2026-12-20.
 Main Quests draw the sun knotwork (frame 13) instead of the vanilla dragon, and Companions the
 skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
 was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds keep QJO's
-plain Factions shield.
+plain Factions shield. Long quest titles shrink to fit instead of being cut off.
 
 The location banner needs no change: Enderal quests carry no location (decided 2026-12-20; Enderal's
 regions are not holds), and QJO's own "none" path already leaves it empty.
@@ -127,6 +127,20 @@ def patch(t):
     t = replace_once(t, 'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");',
                      'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % EYE,
                      "eye knotwork: Bounties header")
+
+    # --- Long titles (seen in game 2026-12-20): the list's title field (~625 px) and the selected
+    # quest's title (~360 px) are single-line with no shrink, so "ASK FOR WORK AT THE GOLDEN
+    # SICKLE" showed as "...SICKL" and "...SI". Enderal has many titles that long ("Part of
+    # Something Momentous, Part III", "Every Day like the Last, Part III"). Scaleform's
+    # textAutoSize "shrink" scales the font down to fit, as QJO already does for the description.
+    t = replace_once(t, "      this.QuestTitle.textField.text = quest.title.toUpperCase();\n",
+                     '      this.QuestTitle.textField.textAutoSize = "shrink";\n'
+                     "      this.QuestTitle.textField.text = quest.title.toUpperCase();\n",
+                     "shrink the selected quest's title to fit")
+    t = replace_once(t, "         _loc2_.textField.text = _loc5_;\n",
+                     '         _loc2_.textField.textAutoSize = "shrink";\n'
+                     "         _loc2_.textField.text = _loc5_;\n",
+                     "shrink list titles to fit")
     return t
 
 
@@ -135,7 +149,9 @@ def main():
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
               must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"$COMPANIONS"', '"$GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
-                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE, 'qjoCategory == "companion"',
+                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
+                              'this.QuestTitle.textField.textAutoSize = "shrink";',
+                              '_loc2_.textField.textAutoSize = "shrink";', 'qjoCategory == "companion"',
                               'qjoCategory == "guild"', 'qjoCategory == "bounty"',
                               "PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader",
                               "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",

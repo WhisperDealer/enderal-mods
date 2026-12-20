@@ -34,7 +34,9 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   are pointed at frame 13, the sun (the vanilla dragon is Skyrim's; decided 2026-12-20). Type 3
   (the guild, a key) is left alone. Every quest in COMPANIONS draws frame 4, the skull, whatever its type
   (every companion comes back from death; frame 10, the moon, shows a vampire's face).
-  Every quest in BOUNTIES draws frame 2, the eye.
+  Every quest in BOUNTIES draws frame 2, the eye, and every quest in GUILDS frame 16, the shield of
+  the Guilds header (the Golden Sickle's ThievesGuild type had drawn a key, the Rhalata arena's
+  the plain side-quest piece).
   Keyed by the DEFINING plugin, because the DLL looks quests up by GetFile(0).
   Read from reference/base/{Skyrim,EnderalFS}/Quests (gitignored; regenerate it with
   /spriggit-decompile-reference if it is missing). FS's copy of an overridden quest wins.
@@ -63,6 +65,7 @@ NEUTRAL_KNOTWORK_FRAME = 8
 SUN_KNOTWORK_FRAME = 13  # the Dawnguard sun, standing in for the main-quest dragon
 SKULL_KNOTWORK_FRAME = 4  # the skull, the Companions emblem (decided 2026-12-20)
 EYE_KNOTWORK_FRAME = 2  # the eye, the Bounties emblem (decided 2026-12-20)
+SHIELD_KNOTWORK_FRAME = 16  # QJO's plain Factions shield, the Guilds emblem (decided 2026-12-20)
 PLUGINS = {"Skyrim.esm", "Enderal - Forgotten Stories.esm"}
 
 
@@ -128,7 +131,7 @@ def knotwork():
             quests[edid] = (plugin, ty.group(1) if ty else "None", fl.group(1) if fl else "")
 
     out = {p: {} for p in sorted(PLUGINS)}
-    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "type": 0, "sun": 0, "skull": 0, "eye": 0}
+    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "type": 0, "sun": 0, "skull": 0, "eye": 0, "shield": 0}
     for edid, (plugin, ty, fl) in sorted(quests.items()):
         entry = {}
         cat = category(edid, ty, fl)
@@ -141,6 +144,9 @@ def knotwork():
         elif cat == "bounty":
             entry["type"] = EYE_KNOTWORK_FRAME
             counts["eye"] += 1
+        elif cat == "guild":
+            entry["type"] = SHIELD_KNOTWORK_FRAME
+            counts["shield"] += 1
         elif ty in NEUTRAL_KNOTWORK_TYPES:
             entry["type"] = NEUTRAL_KNOTWORK_FRAME
             counts["type"] += 1
@@ -150,7 +156,7 @@ def knotwork():
         if entry:
             out[plugin][edid] = entry
     # exact totals for Enderal SE 2.1.4.4: a change means the game data or the rules moved
-    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "type": 7, "sun": 32, "skull": 13, "eye": 3}
+    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "type": 1, "sun": 32, "skull": 13, "eye": 3, "shield": 15}
     if counts != expected:
         die(f"category/knotwork counts {counts}, expected {expected}")
     n = sum(len(v) for v in out.values())
