@@ -46,12 +46,12 @@ $ID = [ordered]@{
   # --- D70-D7F: quest items and what is placed in the monastery (09)
   Paper          = 0xD70   # MISC _TSC_PaperAndCharcoal
   Rubbing        = 0xD71   # MISC _TSC_InscriptionRubbing
-  Tablet         = 0xD72   # MISC _TSC_InscriptionTablet
+  # D72 burned: MISC _TSC_InscriptionTablet, retired 2026-12-20 (the Ancient Note replaces it)
   Letter         = 0xD73   # BOOK _TSC_UnsentLetter
   WallAct        = 0xD74   # ACTI _TSC_InscriptionAct
   WallRef        = 0xD75   # REFR over EAM's wall 08C8BC, in EAMritual
-  TabletRef      = 0xD76   # REFR on the altar in EAMlongtower
-  LetterRef      = 0xD77   # REFR beside the corpse in EAMdockshop
+  AncientNoteRef = 0xD76   # REFR of EAM's Ancient Note 0A6D57, persistent, over EAM's 0A6D58 on the altar in EAMlongtower
+  # D77 burned: the letter's ref beside the corpse, retired 2026-12-20 (the letter is on her body)
   SpellEffect    = 0xD78   # MGEF _TSC_WrittenFireME
   Spell          = 0xD79   # SPEL _TSC_WrittenFire
   Note           = 0xD7A   # BOOK _TSC_MarenNote
@@ -95,8 +95,12 @@ $ID = [ordered]@{
   ShockTopic     = 0xDCD; ShockInfo = 0xDCE
   DeclineTopic   = 0xDCF; DeclineInfo = 0xDD0                    # "I can't promise that now."
   ReaskBranch    = 0xDD1; ReaskTopic = 0xDD2; ReaskInfo = 0xDD3  # "You asked for my help."
+  # --- DD4-DDF: markers placed in the monastery, round 7 (09)
+  Year3Marker    = 0xDD4   # REFR XMarker at Adila's Year 3 diary 02B320 behind the cabinet in EAMdormitory
+  ChamberTopMarker = 0xDD5 # REFR XMarker at the drop off the entrance ledge in EAMritual (its own navmesh island)
+  ChamberStepMarker = 0xDD6 # REFR XMarker at the drop off the step below it (a second island)
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {

@@ -6,6 +6,12 @@ VirtualMachineAdapter:
   - Name: _TSC_CloisterQuest
     Properties:
     - MutagenObjectType: ScriptObjectProperty
+      Name: AncientNote
+      Object: 0A6D57:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AncientNoteRef
+      Object: 000D76:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
       Name: CastTarget
       Object: 000D6B:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
@@ -36,12 +42,6 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: StandMarker
       Object: 000D6A:Master Tomes.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Tablet
-      Object: 000D72:Master Tomes.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: TabletRef
-      Object: 000D76:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: TaliaRef
       Object: 0F83F2:Skyrim.esm
@@ -132,7 +132,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
+        String: "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her. Her journal says an old note in the lower tower holds a secret she needed for her work."
 - Index: 27
   LogEntries:
   - Flags: []
@@ -141,6 +141,14 @@ Stages:
       Values:
       - Language: English
         String: "I am in the Dock Tower. Maren came down this way to the docks, or near enough; she should be somewhere below."
+- Index: 28
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I found Maren dead in the dock storage. On her body were a letter to her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia with the old note from the tower."
 - Index: 30
   LogEntries:
   - Flags: []
@@ -148,7 +156,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I found Maren dead in the dock storage, with a letter to her sister and the key to the old way behind the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia with the piece that broke from it."
+        String: "Behind the cabinet in the dormitory I found the last of Adila's diaries. The way down to the Ancient Chamber is open, and the wall Maren was copying lies at the bottom of it."
 - Index: 40
   LogEntries:
   - Flags: []
@@ -156,7 +164,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have Maren's letter, a rubbing of the inscription and the piece that completes it. She believed it holds a cure for the Red Madness. I should bring it all to Talia in the Sun Temple."
+        String: "I have Maren's letter, a rubbing of the inscription and the old note from the Dock Tower. She believed they hold a cure for the Red Madness. I should bring it all to Talia in the Sun Temple."
 - Index: 45
   LogEntries:
   - Flags: []
@@ -246,6 +254,15 @@ Objectives:
       String: "Find Maren"
   Targets:
   - AliasID: 6
+- Index: 28
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Find the secret cabinet in the dormitory"
+  Targets:
+  - AliasID: 6
 - Index: 30
   Flags: []
   DisplayText:
@@ -261,7 +278,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Recover the missing piece from the Dock Tower"
+      String: "Find the Ancient Note in the Dock Tower"
   Targets:
   - AliasID: 3
     Conditions:
@@ -310,7 +327,7 @@ Aliases:
   ForcedReference: 000D75:Master Tomes.esp
   VoiceTypes: Null
 - ID: 3
-  Name: Tablet
+  Name: AncientNote
   Flags:
   - AllowDisabled
   ForcedReference: 000D76:Master Tomes.esp
@@ -318,8 +335,7 @@ Aliases:
 - ID: 4
   Name: Letter
   Flags:
-  - QuestObject
-  ForcedReference: 000D77:Master Tomes.esp
+  - Optional
   VoiceTypes: Null
 - ID: 5
   Name: Note

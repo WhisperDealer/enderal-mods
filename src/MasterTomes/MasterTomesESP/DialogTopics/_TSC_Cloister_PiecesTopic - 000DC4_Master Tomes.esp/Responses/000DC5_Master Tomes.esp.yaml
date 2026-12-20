@@ -7,8 +7,8 @@ VirtualMachineAdapter:
       Name: Rubbing
       Object: 000D71:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: Tablet
-      Object: 000D72:Master Tomes.esp
+      Name: AncientNote
+      Object: 0A6D57:EAM SE - Enderal Apothecarii Monastery.esp
   ScriptFragments:
     MutagenObjectType: ScriptFragments
     FileName: _TSC_TIF_CloisterHandIn
@@ -90,5 +90,5 @@ Conditions:
     MutagenObjectType: GetItemCountConditionData
     RunOnType: Reference
     Reference: 000014:Skyrim.esm
-    ItemOrList: 000D72:Master Tomes.esp
+    ItemOrList: 0A6D57:EAM SE - Enderal Apothecarii Monastery.esp
   ComparisonValue: 1

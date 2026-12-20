@@ -49,5 +49,5 @@ Conditions:
     MutagenObjectType: GetItemCountConditionData
     RunOnType: Reference
     Reference: 000014:Skyrim.esm
-    ItemOrList: 000D72:Master Tomes.esp
+    ItemOrList: 0A6D57:EAM SE - Enderal Apothecarii Monastery.esp
   ComparisonValue: 1

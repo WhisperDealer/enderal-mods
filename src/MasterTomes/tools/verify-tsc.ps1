@@ -128,6 +128,7 @@ foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Fu
   $body = (Read-Text $f.FullName); $cut = [regex]::Match($body, '(?m)^(Persistent|Temporary):\n')
   foreach ($m in [regex]::Matches($body.Substring($cut.Index), '(?m)^  FormKey: ([0-9A-F]{6}:.+)$')) {
     if ($m.Groups[1].Value -eq "043BE6:$EAM" -and $f.Directory.Name -like 'EAMsmallhouse1 - *') { continue }
+    if ($m.Groups[1].Value -eq "0A6D58:$EAM" -and $f.Directory.Name -like 'EAMlongtower - *') { continue }
     if (-not $m.Groups[1].Value.EndsWith(":$ESP")) { $fail += "$($f.Directory.Name) re-lists EAM's ref $($m.Groups[1].Value)" }
   }
 }
@@ -137,6 +138,9 @@ $arcO = & $npcOf '0BE5E0'; $groO = & $npcOf '042F55'; $marO = & $npcOf '0A228A'
 if (-not $arcO -or $arcO.Contains("02B32A:$EAM")) { $fail += "the Arcanist 0BE5E0 still carries the Abbot's Room Key" }
 if (-not $groO -or $groO.Contains("06D586:$EAM") -or $groO -notmatch '(?m)^Items:') { $fail += 'the Grotesque Apothecarius 042F55 still carries the Dock Tower Key, or lost the rest' }
 if (-not $marO -or $marO -notmatch "(?m)^    Item: 043BE5:$([regex]::Escape($EAM))$") { $fail += 'Maren 0A228A does not carry the cabinet key 043BE5' }
+if (-not $marO -or $marO -notmatch "(?m)^    Item: 000D73:$([regex]::Escape($ESP))$") { $fail += 'Maren 0A228A does not carry her Unsent Letter' }
+$towO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMlongtower - *' })
+if ($towO.Count -ne 1 -or (Read-Text $towO[0].FullName) -notmatch "(?m)^  FormKey: 0A6D58:[^\n]*\n  MajorRecordFlagsRaw: 536872960\n(?:  [^\n]*\n|    [^\n]*\n)*?  MajorFlags:\n  - InitiallyDisabled\n") { $fail += 'EAM''s Ancient Note 0A6D58 is not overridden as initially disabled' }
 $libO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMsmallhouse1 - *' })
 if ($libO.Count -ne 1 -or (Read-Text $libO[0].FullName) -notmatch "(?m)^  FormKey: 043BE6:[^\n]*\n  MajorRecordFlagsRaw: 536872960\n(?:  [^\n]*\n|    [^\n]*\n)*?  MajorFlags:\n  - InitiallyDisabled\n") { $fail += 'the Library cabinet key 043BE6 is not overridden as initially disabled' }
 $dormO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMdormitory - *' })
