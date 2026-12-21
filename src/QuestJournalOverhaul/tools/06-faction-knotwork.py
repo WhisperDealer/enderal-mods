@@ -62,6 +62,8 @@ BRACKET_PX = 160         # the bracket's height in the bitmap that is traced
 GREY = "#999999"
 
 # label -> (art file, the fraction of the ink's width, from the left, that is thin tail[, scale]).
+# (2026-12-21: every emblem now sits where the Holy Order eye does, ~5 bracket heights from the right edge;
+# the Enderal side piece dropped its 0.8 scale, which would pull the orb off that line.)
 # scale < 1 draws a piece whose bracket is small beside its emblem smaller than the stock bracket,
 # centred on it, instead of crushing its tail: the Enderal side piece at full size is 2659 px against
 # the 1814 that fit, which would squash the braid 3x
@@ -71,7 +73,7 @@ ART = {
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
     "Calia": ("knotwork-calia.png", 0.5),  # 0.5: the whole smoke trail, so its wisps are not squashed
     "Jespar": ("knotwork-jespar.png", 0.45),  # 0.45: the whole ember trail
-    "Enderal": ("knotwork-enderal.png", 0.45, 0.8),
+    "Enderal": ("knotwork-enderal.png", 0.45),
     "EnderalMisc": ("knotwork-enderal-misc.png", 0.4),
     "Guilds": ("knotwork-guilds.png", 0.5),  # 0.5: the whole streamer
     "Bounty": ("knotwork-bounty.png", 0.3),
