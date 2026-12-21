@@ -50,7 +50,8 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from swfpatch import MOD, REPO, die  # noqa: E402
+from emblems import EMBLEMS, PLAIN_FRAME  # noqa: E402
+from swfpatch import MOD, REPO, die, translation_lines  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
 OUT = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
@@ -61,20 +62,12 @@ DROP_PREFIXES = ("$SKYRIM", "$MORROWIND", "$CYRODIIL", "$OBLIVION")
 DROP_SUFFIXES = ("_HOLD", "_TERRITORIES", "_COUNTY", "_PLANE")
 
 NEUTRAL_KNOTWORK_TYPES = {"DarkBrotherhood", "CompanionQuests", "CivilWar"}
-NEUTRAL_KNOTWORK_FRAME = 8
-SUN_KNOTWORK_FRAME = 13  # the Dawnguard sun, standing in for the main-quest dragon
-SKULL_KNOTWORK_FRAME = 4  # the skull, the Companions emblem (decided 2026-12-20)
-EYE_KNOTWORK_FRAME = 2  # the eye, the Bounties emblem (decided 2026-12-20)
-SHIELD_KNOTWORK_FRAME = 16  # QJO's plain Factions shield, the Guilds emblem (decided 2026-12-20)
 PLUGINS = {"Skyrim.esm", "Enderal - Forgotten Stories.esm"}
 
 
 def translations():
-    raw = SRC.read_bytes()
-    if raw[:2] != b"\xff\xfe":
-        die("upstream translation is not UTF-16LE with BOM")
     out, dropped, retitled = [], 0, 0
-    for ln in raw.decode("utf-16").split("\r\n"):
+    for ln in translation_lines(SRC):
         k = ln.split("\t", 1)[0]
         if k.startswith(DROP_PREFIXES) or k.endswith(DROP_SUFFIXES):
             dropped += 1
@@ -131,32 +124,25 @@ def knotwork():
             quests[edid] = (plugin, ty.group(1) if ty else "None", fl.group(1) if fl else "")
 
     out = {p: {} for p in sorted(PLUGINS)}
-    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "type": 0, "sun": 0, "skull": 0, "eye": 0, "shield": 0}
+    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "plain": 0, "main": 0}
     for edid, (plugin, ty, fl) in sorted(quests.items()):
         entry = {}
         cat = category(edid, ty, fl)
         if cat:
             entry["category"] = cat
             counts[cat] += 1
-        if cat == "companion":
-            entry["type"] = SKULL_KNOTWORK_FRAME
-            counts["skull"] += 1
-        elif cat == "bounty":
-            entry["type"] = EYE_KNOTWORK_FRAME
-            counts["eye"] += 1
-        elif cat == "guild":
-            entry["type"] = SHIELD_KNOTWORK_FRAME
-            counts["shield"] += 1
+        if cat in EMBLEMS:  # a section's own emblem, whatever the quest's type
+            entry["type"] = EMBLEMS[cat][0]
         elif ty in NEUTRAL_KNOTWORK_TYPES:
-            entry["type"] = NEUTRAL_KNOTWORK_FRAME
-            counts["type"] += 1
+            entry["type"] = PLAIN_FRAME
+            counts["plain"] += 1
         elif ty == "MainQuest":
-            entry["type"] = SUN_KNOTWORK_FRAME
-            counts["sun"] += 1
+            entry["type"] = EMBLEMS["main"][0]
+            counts["main"] += 1
         if entry:
             out[plugin][edid] = entry
     # exact totals for Enderal SE 2.1.4.4: a change means the game data or the rules moved
-    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "type": 1, "sun": 32, "skull": 13, "eye": 3, "shield": 15}
+    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "plain": 1, "main": 32}
     if counts != expected:
         die(f"category/knotwork counts {counts}, expected {expected}")
     n = sum(len(v) for v in out.values())

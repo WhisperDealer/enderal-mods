@@ -28,7 +28,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from swfpatch import HERE, MOD, die, patch_swf, replace_once, tools  # noqa: E402
+from swfpatch import HERE, MOD, apply_edits, as2_functions, die, patch_swf, tools, translation_table  # noqa: E402
 import journalheader  # noqa: E402
 import tavern  # noqa: E402
 
@@ -174,16 +174,7 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
          title._y = at.y;
          title.label.autoSize = "left";
          title.label.textColor = 16777215;
-         var rule = aPage.createEmptyMovieClip("QJO_Rule_mc",15992);
-         var a = this.QJO_ToLocal(aPage,625,140);
-         var b = this.QJO_ToLocal(aPage,1189,142);
-         rule.beginFill(10066329,99);
-         rule.moveTo(a.x,a.y);
-         rule.lineTo(b.x,a.y);
-         rule.lineTo(b.x,b.y);
-         rule.lineTo(a.x,b.y);
-         rule.lineTo(a.x,a.y);
-         rule.endFill();
+         this.QJO_Rect(aPage.createEmptyMovieClip("QJO_Rule_mc",15992),625,140,1189,142,10066329,99);
       }
       list.UpdateList();
    }
@@ -207,27 +198,12 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
          row._y = i * 40;
          hit = row.createEmptyMovieClip("hit",1);
          hit.beginFill(0,0);
-         hit.moveTo(-330,0);
-         hit.lineTo(0,0);
-         hit.lineTo(0,27);
-         hit.lineTo(-330,27);
-         hit.lineTo(-330,0);
-         hit.endFill();
+         this.QJO_Box(hit,-330,0,0,27);
          bar = row.createEmptyMovieClip("bar",2);
          bar.beginGradientFill("linear",[16777215,16777215],[0,55],[0,255],{matrixType:"box",x:-330,y:0,w:327,h:27,r:0});
-         bar.moveTo(-330,0);
-         bar.lineTo(-3,0);
-         bar.lineTo(-3,27);
-         bar.lineTo(-330,27);
-         bar.lineTo(-330,0);
-         bar.endFill();
+         this.QJO_Box(bar,-330,0,-3,27);
          bar.beginFill(16777215,100);
-         bar.moveTo(-3,0);
-         bar.lineTo(0,0);
-         bar.lineTo(0,27);
-         bar.lineTo(-3,27);
-         bar.lineTo(-3,0);
-         bar.endFill();
+         this.QJO_Box(bar,-3,0,0,27);
          row.tag = row.attachMovie("QJO_TabLabel","tag",3);
          row.tag._xscale = 67;
          row.tag._yscale = 67;
@@ -332,10 +308,7 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
    }
 '''
 
-LIST_MUST_HAVE = ["function QJO_LayoutPages()", "function QJO_AttachPills(aPage, abTitle)",
-                  "function QJO_BuildPills(aList)", "function QJO_PaintPills(aList)",
-                  "function QJO_PillPress(aList, aiIndex)", "function QJO_ShowPills()",
-                  "this.QJO_LayoutPages();", "this.QJO_ShowPills();", "beginGradientFill("]
+LIST_MUST_HAVE = as2_functions(LIST_METHODS) + ["this.QJO_LayoutPages();", "this.QJO_ShowPills();", "beginGradientFill("]
 
 QJ_EDITS = [
     ("ShiftTab: landing on the Quests tab opens QJO's menu",
@@ -345,8 +318,7 @@ QJ_EDITS = [
      "      if(this.iCurrentTab >= this.TabButtonGroup.length)\n      {\n"
      "         this.iCurrentTab = 0;\n      }\n"
      "      if(this.iCurrentTab == 0)\n      {\n"
-     '         skse.CloseMenu("Journal Menu");\n'
-     '         skse.OpenMenu("QuestMenu");\n'
+     "         this.QJO_OpenQuestMenu();\n"
      "      }\n"
      "      this.SwitchPageToFront(this.iCurrentTab,false);\n"),
 
@@ -354,8 +326,7 @@ QJ_EDITS = [
      "         if(event.item == this.QuestsTab)\n         {\n"
      "            this.iCurrentTab = 0;\n         }\n",
      "         if(event.item == this.QuestsTab)\n         {\n"
-     '            skse.CloseMenu("Journal Menu");\n'
-     '            skse.OpenMenu("QuestMenu");\n'
+     "            this.QJO_OpenQuestMenu();\n"
      "            return undefined;\n"
      "         }\n"),
 
@@ -417,34 +388,37 @@ QJ_EDITS = [
      "      if(aiTab == 0)\n      {\n"
      "         this.PageArray[this.iCurrentTab].endPage();\n"
      "         this.iCurrentTab = 0;\n"
-     '         skse.CloseMenu("Journal Menu");\n'
-     '         skse.OpenMenu("QuestMenu");\n'
+     "         this.QJO_OpenQuestMenu();\n"
      "         return undefined;\n      }\n"
      "      this.QJO_OpenTab(aiTab);\n"
      "   }\n"
-     "   function QJO_Rect(aClip, aX1, aY1, aX2, aY2, aColor, aAlpha)\n   {\n"
-     "      var _loc2_ = this.QJO_ToLocal(this,aX1,aY1);\n"
-     "      var _loc3_ = this.QJO_ToLocal(this,aX2,aY2);\n"
-     "      aClip.beginFill(aColor,aAlpha);\n"
-     "      aClip.moveTo(_loc2_.x,_loc2_.y);\n"
-     "      aClip.lineTo(_loc3_.x,_loc2_.y);\n"
-     "      aClip.lineTo(_loc3_.x,_loc3_.y);\n"
-     "      aClip.lineTo(_loc2_.x,_loc3_.y);\n"
-     "      aClip.lineTo(_loc2_.x,_loc2_.y);\n"
+     "   function QJO_OpenQuestMenu()\n   {\n"
+     '      skse.CloseMenu("Journal Menu");\n'
+     '      skse.OpenMenu("QuestMenu");\n'
+     "   }\n"
+     # one filled box, in aClip's own coordinates; the caller begins the fill
+     "   function QJO_Box(aClip, aX1, aY1, aX2, aY2)\n   {\n"
+     "      aClip.moveTo(aX1,aY1);\n"
+     "      aClip.lineTo(aX2,aY1);\n"
+     "      aClip.lineTo(aX2,aY2);\n"
+     "      aClip.lineTo(aX1,aY2);\n"
+     "      aClip.lineTo(aX1,aY1);\n"
      "      aClip.endFill();\n"
+     "   }\n"
+     # a box given in STAGE coordinates, mapped into aClip
+     "   function QJO_Rect(aClip, aX1, aY1, aX2, aY2, aColor, aAlpha)\n   {\n"
+     "      var _loc2_ = this.QJO_ToLocal(aClip,aX1,aY1);\n"
+     "      var _loc3_ = this.QJO_ToLocal(aClip,aX2,aY2);\n"
+     "      aClip.beginFill(aColor,aAlpha);\n"
+     "      this.QJO_Box(aClip,_loc2_.x,_loc2_.y,_loc3_.x,_loc3_.y);\n"
      "   }\n"
      # a gutter rule as QJO's quest page draws it (its shape 47): grey 153, full at the top rule and
      # fading to nothing by y 560 (measured off the user's screenshots, 2026-12-21)
      "   function QJO_Gutter(aClip, aX1, aX2)\n   {\n"
-     "      var _loc2_ = this.QJO_ToLocal(this,aX1,73);\n"
-     "      var _loc3_ = this.QJO_ToLocal(this,aX2,560);\n"
+     "      var _loc2_ = this.QJO_ToLocal(aClip,aX1,73);\n"
+     "      var _loc3_ = this.QJO_ToLocal(aClip,aX2,560);\n"
      '      aClip.beginGradientFill("linear",[10066329,10066329],[100,0],[0,255],{matrixType:"box",x:_loc2_.x,y:_loc2_.y,w:_loc3_.x - _loc2_.x,h:_loc3_.y - _loc2_.y,r:1.5707963267948966});\n'
-     "      aClip.moveTo(_loc2_.x,_loc2_.y);\n"
-     "      aClip.lineTo(_loc3_.x,_loc2_.y);\n"
-     "      aClip.lineTo(_loc3_.x,_loc3_.y);\n"
-     "      aClip.lineTo(_loc2_.x,_loc3_.y);\n"
-     "      aClip.lineTo(_loc2_.x,_loc2_.y);\n"
-     "      aClip.endFill();\n"
+     "      this.QJO_Box(aClip,_loc2_.x,_loc2_.y,_loc3_.x,_loc3_.y);\n"
      "   }\n"
      "   function QJO_BuildChrome()\n   {\n"
      "      this.JournalFrame_mc._visible = false;\n"
@@ -529,6 +503,7 @@ QJ_EDITS = [
 # Strings the re-exported result must contain, per file.
 MUST_HAVE = {
     "StatsPage.as": [f'text:this.QJO_TavernSplit("${tavern.STATS[0]}").prefix', "function QJO_TavernRank(aName)",
+                     "function QJO_IndexOf(aList, aValue)",
                      "function QJO_TavernSplit(aKey)", "function QJO_IsDeadStat(aName)",
                      '"Standing Stones Found"', '"Dragon Souls Collected"',
                      "function QJO_AddTavernStat(aName, aValue)", "this.QJO_AddTavernStat(",
@@ -539,9 +514,13 @@ MUST_HAVE = {
                          "this.iCurrentTab = _root.QJO_PendingTab;", "case gfx.ui.NavigationCode.GAMEPAD_R1:",
                          "this.QJO_BuildChrome();", "this.QJO_PaintTabs(this.iCurrentTab);",
                          "this.JournalFrame_mc._visible = false;", "function QJO_SelectTab(aiTab)",
-                         "function QJO_SetHints(aiPlatform)", "this.QJO_SetHints(aiPlatform);",
+                         "function QJO_SetHints(aiPlatform)", "function QJO_OpenQuestMenu()",
+                         "this.QJO_OpenQuestMenu();", "function QJO_Box(aClip, aX1, aY1, aX2, aY2)", "this.QJO_SetHints(aiPlatform);",
                          'this.attachMovie(prefix + "LB","QJO_HintLB",16001);']
                         + journalheader.MUST_HAVE + LIST_MUST_HAVE,
+    "JournalBottomBar.as": ["function QJO_NoEra(aDate)", 'lastIndexOf(", 4E ")',
+                            "this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));",
+                            "this.LevelMeterRect.LevelNumberLabel.SetText(arguments[1]);"],
 }
 MUST_NOT_HAVE = {
     "QuestsPage.as": ["completedQuestSort);", "toUpperCase()"],
@@ -569,8 +548,7 @@ DEAD_EXTRA = ("Standing Stones Found", "Misc Objectives Completed")
 
 
 def dead_stats():
-    raw = (pathlib.Path(tools("gameDataDir")["gameDataDir"]) / "interface" / "translate_english.txt").read_bytes()
-    table = dict(ln.split("\t", 1) for ln in raw.decode("utf-16").splitlines() if "\t" in ln)
+    table = translation_table(pathlib.Path(tools("gameDataDir")["gameDataDir"]) / "interface" / "translate_english.txt")
     unused = sorted(k[1:] for k, v in table.items() if v.strip() == "Not in use")
     if len(unused) != 11 or "Dragon Souls Collected" not in unused:
         die(f"Enderal's 'Not in use' stats changed: {unused}")
@@ -597,20 +575,16 @@ SP_EDITS = [
      "         }\n"),
     ("the tavern helpers",
      "   function onCategoryHighlight()\n",
-     "   function QJO_IsDeadStat(aName)\n   {\n"
-     "      var dead = [" + ",".join(f'"{k}"' for k in DEAD_STATS) + "];\n"
+     "   function QJO_IndexOf(aList, aValue)\n   {\n"
      "      var i = 0;\n"
-     "      while(i < dead.length)\n      {\n"
-     "         if(dead[i] == aName)\n         {\n            return true;\n         }\n"
-     "         i += 1;\n      }\n"
-     "      return false;\n   }\n"
-     "   function QJO_TavernRank(aName)\n   {\n"
-     "      var order = [" + ",".join(f'"{k}"' for k in tavern.STATS) + "];\n"
-     "      var i = 0;\n"
-     "      while(i < order.length)\n      {\n"
-     "         if(order[i] == aName)\n         {\n            return i;\n         }\n"
+     "      while(i < aList.length)\n      {\n"
+     "         if(aList[i] == aValue)\n         {\n            return i;\n         }\n"
      "         i += 1;\n      }\n"
      "      return -1;\n   }\n"
+     "   function QJO_IsDeadStat(aName)\n   {\n"
+     "      return this.QJO_IndexOf([" + ",".join(f'"{k}"' for k in DEAD_STATS) + "],aName) >= 0;\n   }\n"
+     "   function QJO_TavernRank(aName)\n   {\n"
+     "      return this.QJO_IndexOf([" + ",".join(f'"{k}"' for k in tavern.STATS) + "],aName);\n   }\n"
      # Enderal's translated text, "<prefix> - <rest>", read back off a hidden field (assigning a $key
      # to a text field translates it; reading the field returns the translation)
      "   function QJO_TavernSplit(aKey)\n   {\n"
@@ -642,26 +616,13 @@ SP_EDITS = [
 ]
 
 
-def patch_stats_page(sp):
-    for what, old, new in SP_EDITS:
-        sp = replace_once(sp, old, new, "StatsPage " + what)
-    return sp
-
-
 def patch_quests_page(qp):
-    for what, old, new in QP_EDITS:
-        qp = replace_once(qp, old, new, "QuestsPage " + what)
+    qp = apply_edits(qp, QP_EDITS, "QuestsPage")
     a = qp.find(QP_DATA_OLD_START)
     b = qp.find(QP_DATA_OLD_END)
     if a < 0 or b < a or qp.count(QP_DATA_OLD_START) != 1:
         die("QuestsPage onQuestsDataComplete: anchors not found once")
     return qp[:a] + QP_DATA_NEW + qp[b:]
-
-
-def patch_quest_journal(qj):
-    for what, old, new in QJ_EDITS:
-        qj = replace_once(qj, old, new, "Quest_Journal " + what)
-    return qj
 
 
 # The engine writes the date as "..., 17. of the Summer Night, 4E 8234": SkyrimSE.exe appends the
@@ -671,19 +632,19 @@ def patch_quest_journal(qj):
 # A method, not inline: SetPlayerInfo takes no parameters and reads `arguments`, and FFDec's import put
 # an inline local in the register `arguments` lives in, which broke the level number (caught by the
 # must_have check, 2026-12-21).
-BB_DATE_OLD = "      this.DateText.SetText(arguments[0]);\n"
-BB_DATE_NEW = "      this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));\n"
-BB_METHOD_OLD = "   function SetPlayerInfo()\n"
-BB_METHOD_NEW = ("   function QJO_NoEra(aDate)\n   {\n"
-                 '      var _loc2_ = aDate.lastIndexOf(", 4E ");\n'
-                 "      if(_loc2_ < 0)\n      {\n         return aDate;\n      }\n"
-                 '      return aDate.substring(0,_loc2_) + ", " + aDate.substring(_loc2_ + 5);\n'
-                 "   }\n" + BB_METHOD_OLD)
-
-
-def patch_bottom_bar(bb):
-    bb = replace_once(bb, BB_DATE_OLD, BB_DATE_NEW, "JournalBottomBar date without the era")
-    return replace_once(bb, BB_METHOD_OLD, BB_METHOD_NEW, "JournalBottomBar QJO_NoEra")
+BB_EDITS = [
+    ("date without the era",
+     "      this.DateText.SetText(arguments[0]);\n",
+     "      this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));\n"),
+    ("QJO_NoEra",
+     "   function SetPlayerInfo()\n",
+     "   function QJO_NoEra(aDate)\n   {\n"
+     '      var _loc2_ = aDate.lastIndexOf(", 4E ");\n'
+     "      if(_loc2_ < 0)\n      {\n         return aDate;\n      }\n"
+     '      return aDate.substring(0,_loc2_) + ", " + aDate.substring(_loc2_ + 5);\n'
+     "   }\n"
+     "   function SetPlayerInfo()\n"),
+]
 
 
 def main():
@@ -693,13 +654,10 @@ def main():
         die(f"no stock journal at {stock}")
     patch_swf(cfg, stock, OUT_SWF, HERE / "quest_journal.stock.sha256",
               {f"{PKG}/QuestsPage.as": patch_quests_page,
-               f"{PKG}/Quest_Journal.as": patch_quest_journal,
-               f"{PKG}/StatsPage.as": patch_stats_page,
-               f"{PKG}/JournalBottomBar.as": patch_bottom_bar},
-              must_have=dict({f"{PKG}/{k}": v for k, v in MUST_HAVE.items()},
-                             **{f"{PKG}/JournalBottomBar.as": ["function QJO_NoEra(aDate)", 'lastIndexOf(", 4E ")',
-                                                                 "this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));",
-                                                                 "this.LevelMeterRect.LevelNumberLabel.SetText(arguments[1]);"]}),
+               f"{PKG}/Quest_Journal.as": lambda t: apply_edits(t, QJ_EDITS, "Quest_Journal"),
+               f"{PKG}/StatsPage.as": lambda t: apply_edits(t, SP_EDITS, "StatsPage"),
+               f"{PKG}/JournalBottomBar.as": lambda t: apply_edits(t, BB_EDITS, "JournalBottomBar")},
+              must_have={f"{PKG}/{k}": v for k, v in MUST_HAVE.items()},
               must_not_have={f"{PKG}/{k}": v for k, v in MUST_NOT_HAVE.items()},
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE])
 

@@ -41,6 +41,14 @@ namespace {
         }
     }
 
+    // Shows journal tab a_tab (1 General Stats, 2 System) through the patched journal's QJO_OpenTab.
+    void OpenJournalTab(const RE::GPtr<RE::IMenu>& a_journal, int a_tab) {
+        RE::GFxValue tabArg;
+        tabArg = a_tab;
+        logger::info("Opening journal tab {}", a_tab);
+        a_journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.QJO_OpenTab", nullptr, &tabArg, 1);
+    }
+
     void NoteInputDevice(bool a_gamepad) {
         if (a_gamepad == lastInputGamepad) {
             return;
@@ -90,11 +98,7 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
 
                     if (pendingJournalTab >= 0) {
                         // Enderal: QJO's menu handed over to this tab (QuestMenu::SwitchJournalTab).
-                        std::array<RE::GFxValue, 1> tabArg;
-                        tabArg[0] = pendingJournalTab;
-                        logger::info("Opening journal tab {}", pendingJournalTab);
-                        journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.QJO_OpenTab", nullptr,
-                                                 tabArg.data(), tabArg.size());
+                        OpenJournalTab(journal, pendingJournalTab);
                         pendingJournalTab = -1;
                         journalHotkey = false;
                     } else if (ui->IsMenuOpen(RE::MapMenu::MENU_NAME)) {
@@ -110,10 +114,7 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
                     } else if (journalHotkey) {
                         // QJO called SwitchPageToFront(2), but Enderal's SkyUI 6.11 ignores that argument and shows
                         // whatever tab the journal last closed on - the empty stock Quests page if that was tab 0.
-                        std::array<RE::GFxValue, 1> tabArg;
-                        tabArg[0] = 2;
-                        journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.QJO_OpenTab", nullptr,
-                                                 tabArg.data(), tabArg.size());
+                        OpenJournalTab(journal, 2);
                         journalHotkey = false;
                     }
                 }

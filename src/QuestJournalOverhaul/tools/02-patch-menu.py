@@ -33,15 +33,15 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from swfpatch import HERE, MOD, die, patch_swf, replace_once, tools  # noqa: E402
+from emblems import EMBLEMS  # noqa: E402
+from swfpatch import HERE, MOD, die, patch_swf, replace_once, tools, translation_table  # noqa: E402
 import journalheader  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
 OUT = MOD / "interface" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
-SUN = "DLC01Dawnguard"  # knotwork frame 13, the sun / compass rose
-SKULL = "DarkBrotherhood"  # knotwork frame 4, the skull: the Companions emblem
-EYE = "MagesGuild"  # knotwork frame 2, the eye: the Bounties emblem
+SUN, SKULL, SHIELD, EYE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
+LIST_DROP = 5  # px the quest list sits lower (see patch())
 STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
 ENDERAL_KEYS = {"$QUESTS", "$LEVEL", "$MISCELLANEOUS"}  # in Enderal's translate_english.txt
 # Each key's uses as a script literal and in field HTML, in the upstream menu (a change fails the run).
@@ -52,10 +52,9 @@ USES = {"$MAIN": (1, 0), "$SIDE": (1, 0), "$FACTIONS": (1, 0), "$COMPANIONS": (1
 
 
 def strings():
-    raw = STRINGS.read_bytes()
-    if raw[:2] != b"\xff\xfe":
-        die(f"{STRINGS.name}: not UTF-16LE with a BOM (run 03 first)")
-    table = dict(ln.split("\t", 1) for ln in raw.decode("utf-16").split("\r\n") if "\t" in ln)
+    if not STRINGS.is_file():
+        die(f"no {STRINGS.name}: run 03 first")
+    table = translation_table(STRINGS)
     keys = set(table) - ENDERAL_KEYS
     if keys != set(USES):
         die(f"string table keys {sorted(keys)} != the known uses {sorted(USES)}")
@@ -64,10 +63,7 @@ def strings():
 
 def bake_strings(t):
     for key, (n_script, _n_field) in USES.items():
-        lit = '"%s"' % key
-        if t.count(lit) != n_script:
-            die(f"{key}: {t.count(lit)} script uses, expected {n_script}")
-        t = t.replace(lit, '"%s"' % STRING_TABLE[key])
+        t = replace_once(t, '"%s"' % key, '"%s"' % STRING_TABLE[key], key + " script uses", count=n_script)
     return t
 
 
@@ -141,7 +137,7 @@ def patch(t):
         '      this.CompanionQuestHeader.QuestHeaderText.textField.text = "$COMPANIONS";\n'
         '      this.GuildQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
         '"GuildQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
-        '      this.GuildQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");\n'
+        '      this.GuildQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");\n' % SHIELD +
         '      this.GuildQuestHeader.QuestHeaderText.textField.text = "$GUILDS";\n',
         "constructor: Companions and Guilds headers")
 
@@ -328,16 +324,11 @@ def patch(t):
                             ("this.QuestsList_mc._y = -210 - ", "this.QuestsList_mc._y = %d - " % (-210 + LIST_DROP), 1),
                             ("this.QuestsList_mc._y < -236)", "this.QuestsList_mc._y < %d)" % (-236 + LIST_DROP), 3),
                             ("this.QuestsList_mc._y = -236 - ", "this.QuestsList_mc._y = %d - " % (-236 + LIST_DROP), 3)):
-        if t.count(old) != count:
-            die(f"quest list drop: {old!r} found {t.count(old)} times, expected {count}")
-        t = t.replace(old, new)
+        t = replace_once(t, old, new, "quest list drop", count=count)
     t = replace_once(t, "      this.QJO_ShowHints();\n   }\n   function QJO_ShowHints()",
                      "      this.QJO_ShowHints();\n      this.QuestsList_mc._y += %d;\n   }\n   function QJO_ShowHints()" % LIST_DROP,
                      "onLoad: the quest list starts lower")
     return bake_strings(t)
-
-
-LIST_DROP = 5
 
 
 # QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.

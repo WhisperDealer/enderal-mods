@@ -12,6 +12,8 @@ positions, read off questjournal.swf (MenuHeader_mc at (12,79), its "$QUESTS" ti
 LevelMeterRect at (571,20), DateText at (917,28), 300 wide).
 """
 
+from swfpatch import as2_functions
+
 TAB_KEYS = ("$QUESTS", "$GENERAL STATS", "$SYSTEM")  # the stock JournalTab labelIDs, so they translate
 
 # The tab labels are attached from LABEL_SPRITE, a sprite the generators add to each SWF (swfpatch
@@ -42,7 +44,7 @@ AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
    }
    function QJO_BuildTabs(aContainer, aiActive)
    {
-      var _loc8_ = ["$QUESTS","$GENERAL STATS","$SYSTEM"];
+      var _loc8_ = [''' + ",".join('"%s"' % k for k in TAB_KEYS) + r'''];
       var _loc7_ = aContainer.createEmptyMovieClip("QJO_Tabs_mc",aContainer.getNextHighestDepth());
       var _loc6_ = this.QJO_ToLocal(aContainer,110,21.5);
       _loc7_._x = _loc6_.x;
@@ -162,7 +164,4 @@ AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
 '''
 
 # Every method above must survive FFDec's import.
-MUST_HAVE = ["function QJO_BuildTabs(aContainer, aiActive)", 'attachMovie("QJO_TabLabel",', "function QJO_PaintTabs(aiActive)",
-             "function QJO_PlaceHeader(aMeter, aDate, aTabsRight)", "function QJO_TabClickable(aiTab)",
-             "function QJO_FitIcon(aClip, aX, aCY, aH, abRight)", "function QJO_PlaceHints(aLB, aRB, aTabsRight)",
-             '"$GENERAL STATS"']
+MUST_HAVE = as2_functions(AS2_METHODS) + ['attachMovie("QJO_TabLabel",', '"$GENERAL STATS"']
