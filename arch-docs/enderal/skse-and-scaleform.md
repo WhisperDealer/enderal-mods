@@ -124,10 +124,11 @@
   finds its font by name, and the movies only import `gfxfontlib.swf`'s fonts as IDs. Add a sprite
   holding a `DefineEditText` bound to the imported font's ID and `attachMovie` it
   (`swfpatch._add_label_sprite`, through FFDec's `-swf2xml`/`-xml2swf`). Set size and colour with
-  `setNewTextFormat`, never the font. **But size and alignment did not take** on a field given a `$key`
-  (in game 2026-12-21: neither `setNewTextFormat` nor `setTextFormat` after the text): only `textColor`
-  works. Scale the attached sprite instead, and right-align with `autoSize = "right"`; placing it from
-  `textWidth` ran long labels past their mark.
+  `setNewTextFormat`, never the font. **A size set on a field given a `$key` depends on the list**: it
+  was ignored with ScaleformTranslationPP enabled and applied without it (in game 2026-12-21), so a
+  size plus a scale drew labels tiny on plain Enderal. Set no TextFormat on such a field: scale the
+  attached sprite, colour with `textColor`, right-align with `autoSize = "right"` (placing it from
+  `textWidth` ran long labels past their mark). Test a UI change with that plugin on AND off.
 - **Assigning a `$key` to a text field translates it, and reading `.text` back returns the
   translation.** That is how to reuse Enderal's own strings (all 11 languages) without a file: the
   Tavern Games category (tools/tavern.py) translates Enderal's keys through a hidden field and cuts off
@@ -136,8 +137,8 @@
   `Translation.cpp` walks `plugins.txt`). A mod with no plugin gets no translation file loaded: a new
   `Quest Journal Overhaul Tavern_ENGLISH.txt` drew raw `$keys` in game. QJO's own
   `Quest Journal Overhaul_ENGLISH.txt` ($COMPANIONS, $GUILDS, BOUNTIES) shows on Basenderal only because
-  another plugin there loads every file (probably ScaleformTranslationPP); on plain Enderal it very
-  probably does not load [unverified]. **Do not write keys into the engine's translator from a DLL**:
+  another plugin there loads every file (probably ScaleformTranslationPP). QJO's menu now has its
+  strings written in (tools/02), verified with that plugin unticked 2026-12-21. **Do not write keys into the engine's translator from a DLL**:
   `BSScaleformTranslator::translator.translationMap.emplace` at kDataLoaded crashed at startup on
   Basenderal, where another plugin had replaced the translator (a `LocaleManager` in the crash log).
 - **A shape cannot be named for AS2.** Naming a placed `DefineShape` gives scripts nothing to reach;
@@ -147,6 +148,9 @@
   `_visible = false`, keep it as the input driver (keyboard, gamepad, every page state), wrap its
   `UpdateList` per instance to repaint your own drawing, and hold `bPointerHighlight = true` so its
   selection is always the centred entry. Used for the General Stats and System lists.
+- **QJO's Hide Completed removes every runtime clip in `QuestsList_mc`** before it rebuilds. A header
+  added there with `duplicateMovieClip` (Companions, Guilds) must be spared, or toggling deletes it;
+  QJO's own headers survive only because they are placed on the timeline.
 - **PrtScn while hovering a System settings slider locks the journal** - stock Enderal too (tested
   with the mod off, 2026-12-21). Not ours; nothing to fix.
 - **QJO's `QuestMenu` must always declare `kUsesCursor`.** QJO set it only when no gamepad was active

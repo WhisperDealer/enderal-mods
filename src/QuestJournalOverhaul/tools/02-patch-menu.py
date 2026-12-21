@@ -17,14 +17,23 @@ Enderal).
 The location banner needs no change: Enderal quests carry no location (decided 2026-12-20; Enderal's
 regions are not holds), and QJO's own "none" path already leaves it empty.
 
+The menu's own strings are written in, not looked up (decided 2026-12-21). QJO names them by
+translation key ("$MAIN", "$TOGGLE_ACTIVE", ...) and ships them in Quest Journal Overhaul_ENGLISH.txt,
+but SKSE reads Interface/Translations/<name>_<LANGUAGE>.txt only for enabled PLUGINS and this
+conversion ships none: the file loaded on the test list only because another plugin there loads
+every file. So every key Enderal's own translate_english.txt does not define is replaced by its
+English text, taken from the table 03 writes (run 03 first): in the script, and in the HTML of the
+text fields that show one before any script runs. $QUESTS, $LEVEL and $MISCELLANEOUS stay keys;
+Enderal translates those.
+
 Source: upstream/interface/questjournal.swf (QJO 1.3 as shipped). Output: interface/questjournal.swf.
-Run:  py -I src/QuestJournalOverhaul/tools/02-patch-menu.py
+Run:  py -I src/QuestJournalOverhaul/tools/02-patch-menu.py   (after 03)
 """
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from swfpatch import HERE, MOD, patch_swf, replace_once, tools  # noqa: E402
+from swfpatch import HERE, MOD, die, patch_swf, replace_once, tools  # noqa: E402
 import journalheader  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
@@ -33,6 +42,37 @@ QJ = "scripts/__Packages/QuestJournal.as"
 SUN = "DLC01Dawnguard"  # knotwork frame 13, the sun / compass rose
 SKULL = "DarkBrotherhood"  # knotwork frame 4, the skull: the Companions emblem
 EYE = "MagesGuild"  # knotwork frame 2, the eye: the Bounties emblem
+STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
+ENDERAL_KEYS = {"$QUESTS", "$LEVEL", "$MISCELLANEOUS"}  # in Enderal's translate_english.txt
+# Each key's uses as a script literal and in field HTML, in the upstream menu (a change fails the run).
+USES = {"$MAIN": (1, 0), "$SIDE": (1, 0), "$FACTIONS": (1, 0), "$COMPANIONS": (1, 0), "$GUILDS": (1, 0),
+        "$COMPLETED": (1, 0), "$FAILED": (1, 0), "$MISC_TITLE": (0, 1), "$MISC_BUTTON_SHOW": (1, 1),
+        "$MISC_BUTTON_HIDE": (1, 0), "$TOGGLE_ACTIVE": (0, 1), "$SHOW_MAP": (0, 1),
+        "$HIDE_COMPLETE": (1, 1), "$SHOW_COMPLETE": (1, 0)}
+
+
+def strings():
+    raw = STRINGS.read_bytes()
+    if raw[:2] != b"\xff\xfe":
+        die(f"{STRINGS.name}: not UTF-16LE with a BOM (run 03 first)")
+    table = dict(ln.split("\t", 1) for ln in raw.decode("utf-16").split("\r\n") if "\t" in ln)
+    keys = set(table) - ENDERAL_KEYS
+    if keys != set(USES):
+        die(f"string table keys {sorted(keys)} != the known uses {sorted(USES)}")
+    return table
+
+
+def bake_strings(t):
+    for key, (n_script, _n_field) in USES.items():
+        lit = '"%s"' % key
+        if t.count(lit) != n_script:
+            die(f"{key}: {t.count(lit)} script uses, expected {n_script}")
+        t = t.replace(lit, '"%s"' % STRING_TABLE[key])
+    return t
+
+
+STRING_TABLE = strings()
+FIELD_TEXTS = [(f">{k}<", f">{STRING_TABLE[k]}<", n) for k, (_s, n) in USES.items() if n]
 
 
 def patch(t):
@@ -203,7 +243,22 @@ def patch(t):
         "      this.QJO_PlaceHeader(this.MenuHeader_mc.LevelMeterRect,this.MenuHeader_mc.DateText,this.QJO_BuildTabs(this,0));\n"
         "   }\n",
         "build the shared header in onLoad")
-    return t
+
+    # --- Hide Completed (in game 2026-12-21): the toggle removes every clip in QuestsList_mc before
+    # rebuilding, and the Companions and Guilds headers are runtime duplicates living there (QJO's own
+    # headers are timeline-placed, which removeMovieClip cannot remove), so toggling took both
+    # sections away for good. Spare them.
+    t = replace_once(
+        t,
+        "            for(var _loc4_ in this.QuestsList_mc)\n            {\n"
+        "               this.QuestsList_mc[_loc4_].removeMovieClip();\n            }\n",
+        "            for(var _loc4_ in this.QuestsList_mc)\n            {\n"
+        "               if(this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader)\n"
+        "               {\n"
+        "                  this.QuestsList_mc[_loc4_].removeMovieClip();\n"
+        "               }\n            }\n",
+        "Hide Completed keeps the Companions and Guilds headers")
+    return bake_strings(t)
 
 
 # QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.
@@ -213,9 +268,9 @@ INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
-              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE],
+              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS,
               must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
-                              '"$COMPANIONS"', '"$GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
+                              '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
                               'this.QuestTitle.textField.textAutoSize = "shrink";',
                               '_loc2_.textField.textAutoSize = "shrink";',
@@ -227,9 +282,10 @@ def main():
                               "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
                               "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader",
                               'GameDelegate.call("SwitchJournalTab",',
-                              "this.MenuHeader_mc.PageTitle._visible = false;", "function QJO_SelectTab(aiTab)"]
+                              "this.MenuHeader_mc.PageTitle._visible = false;", "function QJO_SelectTab(aiTab)",
+                              "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader"]
                              + journalheader.MUST_HAVE},
-              must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"',
+              must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
 
 

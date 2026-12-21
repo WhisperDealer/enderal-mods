@@ -171,12 +171,8 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
          var at = this.QJO_ToLocal(aPage,625,96);
          title._x = at.x;
          title._y = at.y;
-         var fmt = new TextFormat();
-         fmt.size = 28;
-         fmt.letterSpacing = 1;
-         fmt.color = 16777215;
          title.label.autoSize = "left";
-         title.fmt = fmt;
+         title.label.textColor = 16777215;
          var rule = aPage.createEmptyMovieClip("QJO_Rule_mc",15992);
          var a = this.QJO_ToLocal(aPage,625,140);
          var b = this.QJO_ToLocal(aPage,1189,142);
@@ -204,7 +200,6 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
       var row;
       var hit;
       var bar;
-      var fmt;
       while(i < box.count)
       {
          row = box.createEmptyMovieClip("row" + i,i + 1);
@@ -238,12 +233,6 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
          row.tag._x = -221;
          row.tag._y = 1;
          row.tag.label.autoSize = "right";
-         fmt = new TextFormat();
-         fmt.size = 20;
-         fmt.letterSpacing = 1;
-         fmt.align = "right";
-         fmt.color = 10066329;
-         row.fmt = fmt;
          row.owner = this;
          row.list = aList;
          row.index = i;
@@ -294,7 +283,6 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
             row.key = entry.text;
             row.tag.label.text = entry.text;
             row.tag.label.text = row.tag.label.text.toUpperCase();
-            row.tag.label.setTextFormat(row.fmt);
          }
          row.bar._visible = i == sel;
          row.bar._alpha = !idle ? 100 : 45;
@@ -314,7 +302,6 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
       {
          page.QJO_Title_mc.label.text = aList.entryList[sel].text;
          page.QJO_Title_mc.label.text = page.QJO_Title_mc.label.text.toUpperCase();
-         page.QJO_Title_mc.label.setTextFormat(page.QJO_Title_mc.fmt);
       }
    }
    function QJO_PillPress(aList, aiIndex)
@@ -471,10 +458,11 @@ QJ_EDITS = [
     # it is held in "pointer highlight" mode so the selected entry is always the centred one (the
     # mouse can no longer reach it). A click on a row centres that entry and raises the list's own
     # listMovedDown and itemPress events, which is what the stock pages already answer.
-    # In game (2026-12-21) neither setNewTextFormat nor setTextFormat changed the label sprite's size or
-    # alignment (the text is a $ translation key), so each row label is SCALED to 67%, and right-aligned
-    # by autoSize "right" (its 300-wide field keeps its right edge, 20 short of the bar's end-cap). Placing
-    # it from textWidth instead ran long labels into the end-cap.
+    # Each row label is SCALED to 67%, and right-aligned by autoSize "right" (its 300-wide field keeps its
+    # right edge, 20 short of the bar's end-cap); placing it from textWidth ran long labels into the
+    # end-cap. No TextFormat: on the test list a size set on a field given a $key was ignored while
+    # ScaleformTranslationPP was enabled and applied without it (2026-12-21), so a size plus the scale
+    # drew the rows tiny on plain Enderal. Only textColor is set, which works either way.
     ("the left-list methods",
      "   function SwitchPageToFront(aiTab, abForceFade)\n",
      LIST_METHODS + "   function SwitchPageToFront(aiTab, abForceFade)\n"),

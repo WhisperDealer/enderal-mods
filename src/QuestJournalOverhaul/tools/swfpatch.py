@@ -124,7 +124,7 @@ def _add_label_sprite(root, font_name, linkage):
     return sprite_id
 
 
-def name_instances(cfg, src, dst, names, tmp, labels=()):
+def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=()):
     """Give unnamed placed objects instance names, so scripts can reach them.
 
     names: [(sprite id, depth, character id, new name)]. Each placement must exist exactly once in that
@@ -156,6 +156,16 @@ def name_instances(cfg, src, dst, names, tmp, labels=()):
             continue
         p.set("placeFlagHasName", "true")
         p.set("name", new_name)
+    # field_texts: [(old, new, count)] replaced inside DefineEditText initialText (the HTML a field
+    # shows before any script sets it); each must match exactly `count` times across the SWF.
+    fields = [t for t in tree.getroot().iter("item") if t.get("type") == "DefineEditTextTag"]
+    for old, new, count in field_texts:
+        hits = [f for f in fields if old in (f.get("initialText") or "")]
+        n = sum((f.get("initialText") or "").count(old) for f in hits)
+        if n != count:
+            die(f"field text {old!r}: {n} matches, expected {count}")
+        for f in hits:
+            f.set("initialText", f.get("initialText").replace(old, new))
     added = {linkage: _add_label_sprite(tree.getroot(), font_name, linkage) for font_name, linkage in labels}
     xml_out = tmp / (src.stem + ".named.xml")
     tree.write(xml_out, encoding="utf-8", xml_declaration=True)
@@ -174,22 +184,27 @@ def name_instances(cfg, src, dst, names, tmp, labels=()):
                and [x.text for x in t.find("names")] == [linkage]]
         if len(exp) != 1 or [x.text for x in exp[0].find("tags")] != [str(sprite_id)]:
             die(f"export {linkage} -> {sprite_id} missing after round trip")
+    texts = "".join(t.get("initialText") or "" for t in croot.iter("item") if t.get("type") == "DefineEditTextTag")
+    for old, new, _count in field_texts:
+        if old in texts or new not in texts:
+            die(f"field text {old!r} -> {new!r} did not land")
 
 
 def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None, instance_names=None,
-              label_sprites=()):
+              label_sprites=(), field_texts=()):
     """edits: {script path relative to the export root (e.g. 'scripts/__Packages/X.as'): fn(text) -> text}
     instance_names: see name_instances(); label_sprites: [(imported font name, linkage)], see
-    _add_label_sprite(). Both are applied to the source before the scripts are imported."""
+    _add_label_sprite(); field_texts: see name_instances(). All are applied to the source before the
+    scripts are imported."""
     pin_source(src, pin_file)
     with tempfile.TemporaryDirectory(prefix="qjo-swf-") as tmp:
         tmp = pathlib.Path(tmp)
         stock = tmp / "stock"
         export(cfg, src, stock)
         base = src
-        if instance_names or label_sprites:
+        if instance_names or label_sprites or field_texts:
             base = tmp / ("named-" + src.name)
-            name_instances(cfg, src, base, instance_names or [], tmp, label_sprites)
+            name_instances(cfg, src, base, instance_names or [], tmp, label_sprites, field_texts)
 
         imp = tmp / "import"
         for rel, fn in edits.items():
