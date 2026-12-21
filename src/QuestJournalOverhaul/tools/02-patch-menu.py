@@ -161,6 +161,22 @@ def patch(t):
         "         else if((details.code == 81 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_X) && this.MiscQuestsScreen._visible == false)\n",
         "         else if((details.code == 81 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_X) && this.MiscQuestsScreen._visible == false && this.aMiscQuestClipsContainer.length > 0)\n",
         "ignore the Misc Objectives key while the list is empty")
+
+    # --- Tabs (decided 2026-12-20): QJO's menu is a separate menu from the journal, and it had no way
+    # back to General Stats or System. LB/RB (unused by QJO; LT/RT keep scrolling the objectives) hand
+    # over to the journal at the neighbouring tab: RB -> General Stats (1), LB -> System (2), the same
+    # order the journal's own tab row cycles in. The DLL's SwitchJournalTab saves this menu's state,
+    # closes it and opens the journal on that page.
+    t = replace_once(
+        t,
+        "         else if(details.navEquivalent == gfx.ui.NavigationCode.UP)\n",
+        "         else if((details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_L1 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_R1) && this.MiscQuestsScreen._visible == false)\n"
+        "         {\n"
+        '            gfx.io.GameDelegate.call("SwitchJournalTab",[details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L1 ? 1 : 2]);\n'
+        "            _loc3_ = true;\n"
+        "         }\n"
+        "         else if(details.navEquivalent == gfx.ui.NavigationCode.UP)\n",
+        "LB/RB hand over to the journal's other tabs")
     return t
 
 
@@ -178,7 +194,8 @@ def main():
                               "PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader",
                               "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",
                               "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
-                              "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader"]},
+                              "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader",
+                              'GameDelegate.call("SwitchJournalTab",']},
               must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"',
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
 

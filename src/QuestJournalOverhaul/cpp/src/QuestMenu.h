@@ -24,7 +24,7 @@ namespace Scaleform {
 
         static void Register();
         static void Show();
-        static void Hide();
+        static void Hide(bool a_playSound = true);
 
         struct QuestObjective {
             std::string text;
@@ -60,6 +60,7 @@ namespace Scaleform {
         static void ToggleQuestActive(const RE::FxDelegateArgs& a_params);
         static void RequestQuestLocation(const RE::FxDelegateArgs& a_params);
         static void ShowQuestOnMap(const RE::FxDelegateArgs& a_params);
+        static void SwitchJournalTab(const RE::FxDelegateArgs& a_params);
     };
 
     constexpr std::string_view QuestMenu::Name() { return QuestMenu::MENU_NAME; }

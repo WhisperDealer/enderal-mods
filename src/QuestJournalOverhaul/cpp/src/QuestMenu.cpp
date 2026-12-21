@@ -4,6 +4,7 @@
 #include "RE/L/Location.h"
 
 #include "QuestMenu.h"
+#include "EventProcessor.h"
 #include "Scaleform.h"
 #include "Utility.h"
 
@@ -53,11 +54,13 @@ namespace Scaleform {
         }
     }
 
-    void QuestMenu::Hide() {
+    void QuestMenu::Hide(bool a_playSound) {
         auto uiMessageQueue = RE::UIMessageQueue::GetSingleton();
         if (uiMessageQueue) {
             uiMessageQueue->AddMessage(QuestMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr);
-            RE::PlaySound("UIJournalClose");
+            if (a_playSound) {
+                RE::PlaySound("UIJournalClose");
+            }
             RE::UIBlurManager::GetSingleton()->DecrementBlurCount();
         }
     }
@@ -67,6 +70,27 @@ namespace Scaleform {
         a_cbReg->Process("ToggleQuestActive", ToggleQuestActive);
         a_cbReg->Process("RequestQuestLocation", RequestQuestLocation);
         a_cbReg->Process("ShowQuestOnMap", ShowQuestOnMap);
+        a_cbReg->Process("SwitchJournalTab", SwitchJournalTab);
+    }
+
+    // Enderal: QJO's menu is a separate menu from the journal, and had no way back to its other pages.
+    // Save this menu's state, close it, and open the journal; the journal-open handler in
+    // EventProcessor.cpp hands it the tab through QJO_OpenTab.
+    void QuestMenu::SwitchJournalTab(const RE::FxDelegateArgs& a_params) {
+        if (a_params.GetArgCount() != 1 || !a_params[0].IsNumber()) {
+            logger::warn("SwitchJournalTab: expected one number");
+            return;
+        }
+        const int tab = static_cast<int>(a_params[0].GetNumber());
+        if (tab != 1 && tab != 2) {
+            logger::warn("SwitchJournalTab: no journal tab {}", tab);
+            return;
+        }
+        logger::info("Handing over to journal tab {}", tab);
+        SaveQuestMenuState();
+        pendingJournalTab = tab;
+        QuestMenu::Hide(false);
+        ThisFunctionMightOpenIt(false);
     }
 
     void QuestMenu::PlaySound(const RE::FxDelegateArgs& a_params) {

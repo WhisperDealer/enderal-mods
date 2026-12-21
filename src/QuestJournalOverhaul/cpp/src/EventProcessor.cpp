@@ -10,7 +10,9 @@ std::string dt;
 bool hideCompletedState;
 bool Scaleform::showOnMapStatus;
 bool journalHotkey;
+bool journalHotkeyFromGamepad;
 uint32_t Scaleform::questTargetID;
+int pendingJournalTab = -1;
 
 RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEvent* event,
                                                       RE::BSTEventSource<RE::MenuOpenCloseEvent>*) {
@@ -40,20 +42,32 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
                         titleList.GetMember("entryList", &entryList);
                     }
 
-                    if (ui->IsMenuOpen(RE::MapMenu::MENU_NAME)) {
+                    if (pendingJournalTab >= 0) {
+                        // Enderal: QJO's menu handed over to this tab (QuestMenu::SwitchJournalTab).
+                        std::array<RE::GFxValue, 1> tabArg;
+                        tabArg[0] = pendingJournalTab;
+                        logger::info("Opening journal tab {}", pendingJournalTab);
+                        journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.QJO_OpenTab", nullptr,
+                                                 tabArg.data(), tabArg.size());
+                        pendingJournalTab = -1;
+                        journalHotkey = false;
+                    } else if (ui->IsMenuOpen(RE::MapMenu::MENU_NAME)) {
                         journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.QuestsFader.Page_mc.QJO_EndPage",
                                                  nullptr, nullptr, 0);
                     }
-                    if (journalHotkey && !RE::BSInputDeviceManager::GetSingleton()->IsGamepadEnabled()) {
+                    // Enderal: the device that PRESSED the journal key decides, not whether a gamepad is active.
+                    // J on the keyboard opens QJO's quest page; the gamepad's journal button opens System.
+                    if (journalHotkey && !journalHotkeyFromGamepad) {
                         journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.QuestsFader.Page_mc.QJO_EndPage",
                                                  nullptr, nullptr, 0);
                         journalHotkey = false;
-                    } else if (journalHotkey && RE::BSInputDeviceManager::GetSingleton()->IsGamepadEnabled()) {
-                        std::array<RE::GFxValue, 2> switchArgs;
-                        switchArgs[0] = 2;
-                        switchArgs[1] = true;
-                        journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.SwitchPageToFront", nullptr,
-                                                 switchArgs.data(), switchArgs.size());
+                    } else if (journalHotkey) {
+                        // QJO called SwitchPageToFront(2), but Enderal's SkyUI 6.11 ignores that argument and shows
+                        // whatever tab the journal last closed on - the empty stock Quests page if that was tab 0.
+                        std::array<RE::GFxValue, 1> tabArg;
+                        tabArg[0] = 2;
+                        journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.QJO_OpenTab", nullptr,
+                                                 tabArg.data(), tabArg.size());
                         journalHotkey = false;
                     }
                 }
@@ -137,69 +151,52 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(RE::InputEvent* const* eve
             if (buttonEvent->QUserEvent() == userEvent->cancel || buttonEvent->QUserEvent() == userEvent->tweenMenu ||
                 buttonEvent->QUserEvent() == userEvent->journal) {
                 if (ui->IsMenuOpen(Scaleform::QuestMenu::MENU_NAME)) {
-                    if (auto menu = ui->GetMenu(Scaleform::QuestMenu::MENU_NAME); menu) {
-                        logger::info("Saving last quest displayed.");
-                        RE::GFxValue lastQuest1;
-                        RE::GFxValue lastQuest2;
-                        menu->uiMovie->GetVariable(&lastQuest1, "_root.QuestJournal_mc.currentQuest");
-                        if (lastQuest1.HasMember("formID")) {
-                            lastQuest1.GetMember("formID", &lastQuest2);
-                            lastQuestFormID = lastQuest2.GetString();
-                            logger::info("Last displayed quest: {}", lastQuestFormID);
-                        }
-                        logger::info("Saving viewed quests.");
-                        RE::GFxValue viewedQuestsList;
-                        menu->uiMovie->GetVariable(&viewedQuestsList, "_root.QuestJournal_mc.aViewedQuests");
-                        for (std::uint32_t i = 0; i < viewedQuestsList.GetArraySize(); ++i) {
-                            RE::GFxValue viewedEntry;
-                            viewedQuestsList.GetElement(i, &viewedEntry);
-                            Serialization::ViewedQuests.insert(viewedEntry.GetString());
-                        }
-                        logger::info("Saving Hide Completed state.");
-                        RE::GFxValue hideCompletedQuests;
-                        menu->uiMovie->GetVariable(&hideCompletedQuests, "_root.QuestJournal_mc.bHideCompleted");
-                        hideCompletedState = hideCompletedQuests.GetBool();
-                    } else {
-                        logger::warn("Couldn't get last displayed quest.");
-                    }
+                    SaveQuestMenuState();
                     Scaleform::QuestMenu::Hide();
                     return RE::BSEventNotifyControl::kContinue;
                 } else if (buttonEvent->QUserEvent() == userEvent->journal) {
                     journalHotkey = true;
+                    journalHotkeyFromGamepad = buttonEvent->GetDevice() == RE::INPUT_DEVICE::kGamepad;
                 }
             //gamepad Y returns the dx code 32768 for some reason
             } else if (dxScanCode == 50 || dxScanCode == 279 || dxScanCode == 32768) {
                 if (ui->IsMenuOpen(Scaleform::QuestMenu::MENU_NAME)) {
-                    if (auto menu = ui->GetMenu(Scaleform::QuestMenu::MENU_NAME); menu) {
-                        logger::info("Saving last quest displayed.");
-                        RE::GFxValue lastQuest1;
-                        RE::GFxValue lastQuest2;
-                        menu->uiMovie->GetVariable(&lastQuest1, "_root.QuestJournal_mc.currentQuest");
-                        if (lastQuest1.HasMember("formID")) {
-                            lastQuest1.GetMember("formID", &lastQuest2);
-                            lastQuestFormID = lastQuest2.GetString();
-                            logger::info("Last displayed quest: {}", lastQuestFormID);
-                        }
-                        logger::info("Saving viewed quests.");
-                        RE::GFxValue viewedQuestsList;
-                        menu->uiMovie->GetVariable(&viewedQuestsList, "_root.QuestJournal_mc.aViewedQuests");
-                        for (std::uint32_t i = 0; i < viewedQuestsList.GetArraySize(); ++i) {
-                            RE::GFxValue viewedEntry;
-                            viewedQuestsList.GetElement(i, &viewedEntry);
-                            Serialization::ViewedQuests.insert(viewedEntry.GetString());
-                        }
-                        logger::info("Saving Hide Completed state.");
-                        RE::GFxValue hideCompletedQuests;
-                        menu->uiMovie->GetVariable(&hideCompletedQuests, "_root.QuestJournal_mc.bHideCompleted");
-                        hideCompletedState = hideCompletedQuests.GetBool();
-                    } else {
-                        logger::warn("Couldn't get last displayed quest.");
-                    }
+                    SaveQuestMenuState();
                 }
             }
         }
     }
     return RE::BSEventNotifyControl::kContinue;
+}
+
+void SaveQuestMenuState() {
+    auto ui = RE::UI::GetSingleton();
+    auto menu = ui ? ui->GetMenu(Scaleform::QuestMenu::MENU_NAME) : nullptr;
+    if (!menu) {
+        logger::warn("Couldn't get last displayed quest.");
+        return;
+    }
+    logger::info("Saving last quest displayed.");
+    RE::GFxValue lastQuest1;
+    RE::GFxValue lastQuest2;
+    menu->uiMovie->GetVariable(&lastQuest1, "_root.QuestJournal_mc.currentQuest");
+    if (lastQuest1.HasMember("formID")) {
+        lastQuest1.GetMember("formID", &lastQuest2);
+        lastQuestFormID = lastQuest2.GetString();
+        logger::info("Last displayed quest: {}", lastQuestFormID);
+    }
+    logger::info("Saving viewed quests.");
+    RE::GFxValue viewedQuestsList;
+    menu->uiMovie->GetVariable(&viewedQuestsList, "_root.QuestJournal_mc.aViewedQuests");
+    for (std::uint32_t i = 0; i < viewedQuestsList.GetArraySize(); ++i) {
+        RE::GFxValue viewedEntry;
+        viewedQuestsList.GetElement(i, &viewedEntry);
+        Serialization::ViewedQuests.insert(viewedEntry.GetString());
+    }
+    logger::info("Saving Hide Completed state.");
+    RE::GFxValue hideCompletedQuests;
+    menu->uiMovie->GetVariable(&hideCompletedQuests, "_root.QuestJournal_mc.bHideCompleted");
+    hideCompletedState = hideCompletedQuests.GetBool();
 }
 
 void GetInGameDate() {

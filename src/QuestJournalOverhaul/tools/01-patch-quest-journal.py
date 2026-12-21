@@ -11,8 +11,11 @@ all of that, so this script transplants QJO's edits into Enderal's movie instead
                  sort, divider or upper-casing, which would hand the DLL a different list)
                - startPage no longer requests the quest data itself (the DLL does, via
                  QJO_LoadQuests); the title-list listeners move to onLoad as in QJO
-  Quest_Journal - switching to the Quests tab (mouse, LB/RB, tab focus) closes the journal and
+  Quest_Journal - switching to the Quests tab (mouse, LT/RT, tab focus) closes the journal and
                  opens QJO's "QuestMenu" instead; no close sound when leaving from that tab
+               - QJO_OpenTab / RestoreSavedSettings: QJO's menu hands back to General Stats or
+                 System through _root.QJO_PendingTab (the DLL's SwitchJournalTab)
+               - LB/RB switch tabs too, as they do in QJO's menu
 
 Every edit is anchored on Enderal's decompiled text and must match exactly once. After the import
 the result is re-exported and every other script is checked to be byte-identical to stock.
@@ -141,6 +144,48 @@ QJ_EDITS = [
      "            return undefined;\n"
      "         }\n"),
 
+    # Handing back from QJO's menu (decided 2026-12-20). The DLL opens the journal and calls
+    # QJO_OpenTab(n); the engine separately calls RestoreSavedSettings with the tab the journal last
+    # closed on. Their order is not known, so both go through _root.QJO_PendingTab: whichever runs
+    # second applies it. iCurrentTab is undefined until RestoreSavedSettings has run.
+    ("RestoreSavedSettings: a tab handed over from QJO's menu wins over the saved one",
+     "      this.bTabsDisabled = abTabsDisabled;\n"
+     "      if(this.bTabsDisabled)\n",
+     "      this.bTabsDisabled = abTabsDisabled;\n"
+     "      if(_root.QJO_PendingTab != undefined && !abTabsDisabled)\n      {\n"
+     "         this.iCurrentTab = _root.QJO_PendingTab;\n"
+     "      }\n"
+     "      delete _root.QJO_PendingTab;\n"
+     "      if(this.bTabsDisabled)\n"),
+
+    ("QJO_OpenTab: the DLL's half of the hand-over",
+     "   function SwitchPageToFront(aiTab, abForceFade)\n",
+     "   function QJO_OpenTab(aiTab)\n   {\n"
+     "      _root.QJO_PendingTab = aiTab;\n"
+     "      if(this.iCurrentTab == undefined)\n      {\n"
+     "         return undefined;\n      }\n"
+     "      delete _root.QJO_PendingTab;\n"
+     "      if(this.bTabsDisabled || this.iCurrentTab == aiTab)\n      {\n"
+     "         return undefined;\n      }\n"
+     "      this.PageArray[this.iCurrentTab].endPage();\n"
+     "      this.iCurrentTab = aiTab;\n"
+     "      this.SwitchPageToFront(this.iCurrentTab,true);\n"
+     "      this.TabButtonGroup.setSelectedButton(this.TabButtonGroup.getButtonAt(this.iCurrentTab));\n"
+     "   }\n"
+     "   function SwitchPageToFront(aiTab, abForceFade)\n"),
+
+    # LB/RB switch tabs on every page, as they do in QJO's menu (where LT/RT scroll the objectives).
+    # The journal keeps LT/RT; on a remote device it already uses LB/RB.
+    ("handleInput: LB/RB also switch tabs",
+     "            case _loc5_:\n            case _loc6_:\n"
+     "               this.ShiftTab(details.navEquivalent != _loc5_ ? 1 : -1);\n",
+     "            case _loc5_:\n            case _loc6_:\n"
+     "               this.ShiftTab(details.navEquivalent != _loc5_ ? 1 : -1);\n"
+     "               break;\n"
+     "            case gfx.ui.NavigationCode.GAMEPAD_L1:\n"
+     "            case gfx.ui.NavigationCode.GAMEPAD_R1:\n"
+     "               this.ShiftTab(details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L1 ? 1 : -1);\n"),
+
     ("CloseMenu: silent when handing over to QJO's menu",
      "      if(abForceClose != true)\n      {\n"
      '         gfx.io.GameDelegate.call("PlaySound",["UIJournalClose"]);\n',
@@ -152,7 +197,8 @@ QJ_EDITS = [
 MUST_HAVE = {
     "QuestsPage.as": ["function QJO_LoadQuests()", "function QJO_EndPage()", "function QJO_ShowOnMap(",
                       'skse.OpenMenu("QuestMenu")', 'GameDelegate.call("RequestObjectivesData",[])'],
-    "Quest_Journal.as": ['skse.OpenMenu("QuestMenu")', "this.iCurrentTab != 0"],
+    "Quest_Journal.as": ['skse.OpenMenu("QuestMenu")', "this.iCurrentTab != 0", "function QJO_OpenTab(aiTab)",
+                         "this.iCurrentTab = _root.QJO_PendingTab;", "case gfx.ui.NavigationCode.GAMEPAD_R1:"],
 }
 MUST_NOT_HAVE = {
     "QuestsPage.as": ["completedQuestSort);", "toUpperCase()"],

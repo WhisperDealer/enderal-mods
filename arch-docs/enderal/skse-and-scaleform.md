@@ -93,6 +93,30 @@
   alternative branches (NQ_G_01's three hand-ins). Any UI rule of the form "completed but last
   objective not completed ⇒ failed" misfiles them; QJO had exactly that. Only an explicitly FAILED
   objective means failure here.
+- **QJO's menu and the journal are two menus; hand over between them, do not merge.** (Decided
+  2026-12-20; verified in game 2026-12-21.) QJO's `questjournal.swf` is its own modal `QuestMenu`
+  with no tab row, so once there you could not reach General Stats or System. LB/RB in its
+  `handleInput` call the DLL's `SwitchJournalTab(n)`, which saves the menu's state, hides it silently
+  and opens the journal (`ThisFunctionMightOpenIt`). The journal-open handler then invokes
+  `QJO_OpenTab(n)`. The engine's `RestoreSavedSettings` also picks a tab, in an unknown order, so both
+  go through `_root.QJO_PendingTab` and whichever runs second applies it (`iCurrentTab` is
+  undefined until `RestoreSavedSettings` has run).
+- **Enderal's SkyUI 6.11 `SwitchPageToFront(aiTab, ...)` ignores `aiTab`**; it shows `iCurrentTab`.
+  QJO's gamepad journal-key path relied on the argument, so with a gamepad active, pressing J opened
+  the stock Quests page (always empty under QJO). Set the tab first (`QJO_OpenTab`), and decide by the
+  **device that pressed the key** (`ButtonEvent::GetDevice()`), not `IsGamepadEnabled()`: keyboard J
+  opens QJO's quest page, the gamepad's journal button opens System.
+- **The XP bar must read Enderal's globals, not the engine's skill XP.** Enderal's experience is
+  `PlayerExp` (`012596`), a running total; the bar is `(PlayerExp - Needed(level-1)) /
+  (Needed(level) - Needed(level-1))` with `PlayerLevel` `012595`, `EXPMultSlope` `0D0EDB`, `EXPMult`
+  `008D2B` and `ComputeNeededExpPoints` copied from `fs_src.zip`'s `Util.h`, exactly as SureAI's
+  `HeroMenuPatch.cpp` does. Matched the Hero Menu in game.
+- **Enderal pushes its own rows into General Stats on every journal open.** `_SAG_PC_StatsTrack_
+  PlayerScript` (card game) and `_sag_activ_newstatsscripts` (Dice Jack) call
+  `StatsFader.Page_mc.PopulateStatsList` with category `"0"`. A Stats-page rewrite must keep that
+  function's signature. Both scripts' "victory ratio" rows are built wrong (the card game's never
+  sets a category), so they may never show. Enderal's autosave script only re-arms its timer on
+  journal close, so repeated tab hand-overs cause no extra saves.
 - **`completequest` only sets the flag**: no stage runs and the objectives stay as they were, so it
   tests category sorting, not a real finish. `setobjectivedisplayed <quest> <n> 1` shows an objective
   that a quest's stage fragment would not (the bounties show theirs from the board script).

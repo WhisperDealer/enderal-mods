@@ -21,5 +21,9 @@ public:
 };
 
 void GetInGameDate();
+// Copies QJO's menu state (last quest shown, viewed quests, hide-completed) out of its movie before it closes.
+void SaveQuestMenuState();
+// The journal tab QJO's menu handed over to (1 General Stats, 2 System), or -1 for none.
+extern int pendingJournalTab;
 
 #endif  // EVENT_PROCESSOR_H

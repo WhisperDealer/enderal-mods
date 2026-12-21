@@ -177,12 +177,49 @@ int GetPlayerLevel() {
     return playerLevel;
 }
 
+// Enderal: copied from EnderalSE.dll's Util.h (fs_src.zip), ComputeNeededExpPoints. The TOTAL experience
+// needed to reach CurrentLevel + 1, counting every earlier level.
+static float ComputeNeededExpPoints(std::uint32_t CurrentLevel, float Slope, float Mult) {
+    constexpr float fExpAcc = 1.0f, fExpAcc_Level20 = 1.2f, fExpAcc_Level30 = 1.5f, fExpAcc_Level40 = 2.0f;
+    Mult *= fExpAcc;
+    if (CurrentLevel <= 20) {
+        return std::pow(static_cast<float>(CurrentLevel), Slope) * Mult;
+    }
+    float result = std::pow(20.0f, Slope) * Mult;
+    if (CurrentLevel <= 30) {
+        return result + (std::pow(static_cast<float>(CurrentLevel), Slope) - std::pow(20.0f, Slope)) * Mult * fExpAcc_Level20;
+    }
+    if (CurrentLevel <= 40) {
+        result += (std::pow(30.0f, Slope) - std::pow(20.0f, Slope)) * Mult * fExpAcc_Level20;
+        result += (std::pow(static_cast<float>(CurrentLevel), Slope) - std::pow(30.0f, Slope)) * Mult * fExpAcc_Level30;
+        return result;
+    }
+    result += (std::pow(30.0f, Slope) - std::pow(20.0f, Slope)) * Mult * fExpAcc_Level20;
+    result += (std::pow(40.0f, Slope) - std::pow(30.0f, Slope)) * Mult * fExpAcc_Level30;
+    result += (std::pow(static_cast<float>(CurrentLevel), Slope) - std::pow(40.0f, Slope)) * Mult * fExpAcc_Level40;
+    return result;
+}
+
 float GetPlayerXPProgression() {
-    auto player = RE::PlayerCharacter::GetSingleton();
-    auto playerXP = player->GetInfoRuntimeData().skills->data->xp;
-    auto playerLevelThreshold = player->GetInfoRuntimeData().skills->data->levelThreshold;
-    float levelProgression = round((playerXP / playerLevelThreshold) * 140); //LevelProgresssBar movieclip is made of 140 frames and not 100 for some reason...
-    return levelProgression;
+    // Enderal does not use the engine's skill XP: its experience is the PlayerExp global, a running total.
+    // Progress within the level is measured the way SureAI's Hero Menu does (HeroMenuPatch.cpp).
+    const auto dataHandler = RE::TESDataHandler::GetSingleton();
+    auto* playerLevel = dataHandler->LookupForm<RE::TESGlobal>(0x12595, "Skyrim.esm");
+    auto* playerExp = dataHandler->LookupForm<RE::TESGlobal>(0x12596, "Skyrim.esm");
+    auto* expMultSlope = dataHandler->LookupForm<RE::TESGlobal>(0xD0EDB, "Skyrim.esm");
+    auto* expMult = dataHandler->LookupForm<RE::TESGlobal>(0x8D2B, "Skyrim.esm");
+    if (!playerLevel || !playerExp || !expMultSlope || !expMult) {
+        logger::warn("Enderal experience globals not found; level bar left empty.");
+        return 0.0f;
+    }
+    const auto level = static_cast<std::uint32_t>(playerLevel->value);
+    const float floor = level > 0 ? ComputeNeededExpPoints(level - 1, expMultSlope->value, expMult->value) : 0.0f;
+    const float ceiling = ComputeNeededExpPoints(level, expMultSlope->value, expMult->value);
+    if (ceiling <= floor) {
+        return 0.0f;
+    }
+    const float progress = std::clamp((playerExp->value - floor) / (ceiling - floor), 0.0f, 1.0f);
+    return std::round(progress * 140);  // LevelProgresssBar movieclip is made of 140 frames and not 100 for some reason...
 }
 
 void ListActiveQuestFlags(RE::TESQuest* quest) {
