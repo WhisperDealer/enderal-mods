@@ -23,6 +23,11 @@ and a key to hide completed and failed quests. The controls are the same as the 
   "Wanted" quests), and companion, arena and bounty quests get a plain knotwork in place of
   Skyrim's faction emblems. Skyrim's quest data and its hold/province banner are removed:
   Enderal's regions are not holds, so the banner stays empty.
+- **Collections on the Miscellaneous Objectives screen.** Enderal has no miscellaneous objectives of
+  its own, so the screen would always be empty. The open objectives of Enderal's collection quests
+  (Strange Horizons, Myths and Legends, Lost Hearts, The Butcher of Ark) are listed there instead of
+  under Side Quests; once finished they move to Completed as usual. The quests themselves are not
+  changed. The screen's button only shows while it has something to list.
 - **Finished quests are not shown as failed.** The original files a finished quest under *Failed*
   whenever its last objective is still open. Enderal finishes many quests with optional or
   alternative objectives open, so here only a quest whose last objective actually failed goes there.

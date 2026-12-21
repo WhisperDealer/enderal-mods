@@ -11,8 +11,9 @@ Main Quests draw the sun knotwork (frame 13) instead of the vanilla dragon, and 
 skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
 was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds keep QJO's
 plain Factions shield. Long quest titles shrink to fit instead of being cut off.
-The Misc Objectives button and key are hidden while there are no misc objectives (always, in stock
-Enderal).
+The Misc Objectives screen lists the OPEN objectives of Enderal's collection quests (WD-129: NQ02,
+NQ25, NQ29, NQ36, by enderal.json "category": "misc"), which then leave Side Quests; the quests
+themselves are not retyped. Its button and key stay hidden while the screen would be empty.
 
 The location banner needs no change: Enderal quests carry no location (decided 2026-12-20; Enderal's
 regions are not holds), and QJO's own "none" path already leaves it empty.
@@ -34,7 +35,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from emblems import EMBLEMS  # noqa: E402
-from swfpatch import HERE, MOD, die, patch_swf, replace_once, tools, translation_table  # noqa: E402
+from swfpatch import HERE, MOD, as2_functions, die, patch_swf, replace_once, tools, translation_table  # noqa: E402
 import journalheader  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
@@ -101,6 +102,57 @@ FRAME_MATRICES = [("242", 274, 3, 224, QJO_SCALE + (159, 149), LB_FIT + (151, 13
                   ("242", 274, 2, 224, QJO_SCALE + (175, 161), LB_FIT + (165, 144)),
                   ("242", 275, 3, 225, QJO_SCALE + (146, 149), RB_FIT + (137, 134)),
                   ("242", 275, 2, 225, QJO_SCALE + (162, 161), RB_FIT + (152, 143))]
+
+# WD-129: the Misc screen's helpers (see patch()). Objective fields arrive as strings ("0"/"1",
+# "true"/"false"; onQuestsDataComplete converts every one).
+MISC_METHODS = r'''   function QJO_TakeMisc(quest)
+   {
+      var open = [];
+      var i = 0;
+      var o;
+      while(i < quest.objectives.length)
+      {
+         o = quest.objectives[i];
+         if(o.completed == "0" && o.failed == "0")
+         {
+            o.formID = quest.formID;
+            o.active = quest.active;
+            open.push(o);
+         }
+         i += 1;
+      }
+      if(open.length == 0)
+      {
+         return false;
+      }
+      this.QJO_aMisc = this.QJO_aMisc.concat(open);
+      return true;
+   }
+   function QJO_SyncMiscActive(objective)
+   {
+      var i = 0;
+      var row;
+      while(i < this.aMiscQuestClipsContainer.length)
+      {
+         row = this.aMiscQuestClipsContainer[i];
+         if(row.objective != objective && row.objective.formID == objective.formID)
+         {
+            row.objective.active = objective.active;
+            row.ObjectiveStatus.gotoAndStop(objective.active == "true" ? "miscActive" : "displayed");
+         }
+         i += 1;
+      }
+      i = 0;
+      while(i < this.QuestsList.length)
+      {
+         if(this.QuestsList[i].formID == objective.formID)
+         {
+            this.QuestsList[i].active = objective.active;
+         }
+         i += 1;
+      }
+   }
+'''
 
 
 def patch(t):
@@ -213,11 +265,55 @@ def patch(t):
                      "         _loc2_.textField.text = _loc5_;\n",
                      "shrink list titles to fit")
 
-    # --- Misc Objectives (decided 2026-12-20): the screen lists the "Miscellaneous" entry, which the
-    # engine fills from Misc-typed quests. None of Enderal's 23 Misc quests (nor FS's, ours, or the
-    # Enderal mods in reference/mods/) has objectives, so it always opened empty. Hide its button,
-    # and ignore its key (Q / gamepad X), while the list is empty; a mod that adds Misc objectives
-    # (perhaps a later rework of Enderal's own collection quests) brings it back.
+    # --- Misc Objectives. The screen lists the "Miscellaneous" entry, which the engine fills from
+    # Misc-typed quests. None of Enderal's 23 Misc quests (nor FS's, ours, or the Enderal mods in
+    # reference/mods/) has objectives, so in stock Enderal it is always empty.
+    # WD-129 (user, 2026-12-21): Enderal's collection quests (enderal.json "category": "misc", from 03)
+    # list their OPEN objectives here instead of appearing under Side Quests. A collection quest with
+    # no open objective falls through to the ordinary rules (Side), so a running quest never vanishes;
+    # a finished one goes to Completed as before. SetMiscObjectives rebuilds the screen from ONE
+    # quest, so the rows are gathered during the loop (the engine's own Miscellaneous entry too) and
+    # the screen is built once after it. Each row carries its quest's formID and active state, which
+    # the screen's toggle sends to ToggleQuestActive; toggling one row updates its siblings.
+    # The engine lists quests newest first; the rows are reversed so the oldest is at the top
+    # (user, after testing in game 2026-12-21).
+    t = replace_once(t, "   var aMiscQuestClipsContainer = new Array();\n",
+                     "   var aMiscQuestClipsContainer = new Array();\n   var QJO_aMisc = new Array();\n",
+                     "declare the gathered misc rows")
+    t = replace_once(t, "                  this.SetMiscObjectives(_loc2_);\n",
+                     "                  this.QJO_aMisc = this.QJO_aMisc.concat(_loc2_.objectives);\n",
+                     "SetQuests: gather the engine's misc rows")
+    t = replace_once(
+        t,
+        '               else if(this.QuestsList[_loc3_].qjoCategory == "main")\n',
+        '               else if(this.QuestsList[_loc3_].qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))\n'
+        "               {\n"
+        '                  _loc2_.category = "misc";\n'
+        "               }\n"
+        '               else if(this.QuestsList[_loc3_].qjoCategory == "main")\n',
+        "SetQuests: collection quests go to the Misc screen")
+    t = replace_once(
+        t,
+        "            _loc3_ = _loc3_ + 1;\n         }\n      }\n"
+        "      this.PopulateQuestCategory(this.MainQuestHeader,this.aMainQuests,undefined,undefined,false);\n",
+        "            _loc3_ = _loc3_ + 1;\n         }\n"
+        "         if(this.QJO_aMisc.length > 0)\n         {\n"
+        "            this.QJO_aMisc.reverse();\n"
+        "            this.SetMiscObjectives({objectives:this.QJO_aMisc});\n"
+        "         }\n      }\n"
+        "      this.PopulateQuestCategory(this.MainQuestHeader,this.aMainQuests,undefined,undefined,false);\n",
+        "SetQuests: build the Misc screen once")
+    t = replace_once(
+        t,
+        "   function SetMiscObjectives(quest)\n",
+        MISC_METHODS + "   function SetMiscObjectives(quest)\n",
+        "the misc helpers")
+    t = replace_once(
+        t,
+        '      gfx.io.GameDelegate.call("ToggleQuestActive",[objective.formID]);\n   }\n',
+        '      gfx.io.GameDelegate.call("ToggleQuestActive",[objective.formID]);\n'
+        "      this.QJO_SyncMiscActive(objective);\n   }\n",
+        "OnMiscObjectiveSelected: keep the quest's other rows in step")
     t = replace_once(
         t,
         "      this.PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader,this.aSideQuests,false);\n",
@@ -356,9 +452,10 @@ def main():
                               "this.MenuHeader_mc.PageTitle._visible = false;", "function QJO_SelectTab(aiTab)",
                               "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader",
                               '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
-                              "_loc4_._x = _loc6_.x;"]
-                             + journalheader.MUST_HAVE},
-              must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
+                              "_loc4_._x = _loc6_.x;", 'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
+                              "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);"]
+                             + as2_functions(MISC_METHODS) + journalheader.MUST_HAVE},
+              must_not_have={QJ: [".completed == 0)", "this.SetMiscObjectives(_loc2_);", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
 
 

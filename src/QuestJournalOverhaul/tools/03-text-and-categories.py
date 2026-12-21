@@ -25,6 +25,12 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
     bounty    = the "Wanted in ...!" quests (type CivilWar in the Bounty folder). NOT NQ18 "Find
                 Max Niceblood!" (Bounty folder but a SideQuest: user's call).
     side      = NQ31 "The Art of Combat": typed CompanionQuests, filed as a Collectible.
+    misc      = the other "Side Quests\Collectibles\" quests (WD-129, user's call 2026-12-21): NQ02
+                Strange Horizons, NQ25 The Butcher of Ark, NQ29 Myths and Legends, NQ36 Lost Hearts.
+                Their OPEN objectives are listed on the Misc Objectives screen and the quest is left
+                out of Side Quests (02-patch-menu.py); the quests' records are not retyped. NOT
+                FS_NQ10 "Home of the Forsaken" (user's call)
+                nor NQ31.
   The DLL copies "category" onto the journal entry as qjoCategory (cpp/src/Utility.cpp).
   Knotwork: QJO draws a quest's title knotwork from the frame numbered by
   its quest TYPE: 4 is the Dark Brotherhood skull, 5 the Companions wolf, 9 the Imperial dragon.
@@ -63,6 +69,10 @@ DROP_SUFFIXES = ("_HOLD", "_TERRITORIES", "_COUNTY", "_PLANE")
 
 NEUTRAL_KNOTWORK_TYPES = {"DarkBrotherhood", "CompanionQuests", "CivilWar"}
 PLUGINS = {"Skyrim.esm", "Enderal - Forgotten Stories.esm"}
+# Collectibles that stay quests rather than Misc objectives (WD-129): FS_NQ10 by the user's call,
+# NQ31 (already "side" above) is listed too so the rule reads on its own.
+NOT_MISC = {"FS_NQ10", "NQ31"}
+MISC_QUESTS = {"NQ02", "NQ25", "NQ29", "NQ36"}
 
 
 def translations():
@@ -100,6 +110,8 @@ def category(edid, ty, fl):
         return "guild"
     if edid == "NQ31":
         return "side"
+    if fl.startswith("Side Quests\\Collectibles\\") and edid not in NOT_MISC:
+        return "misc"
     return None
 
 
@@ -124,13 +136,16 @@ def knotwork():
             quests[edid] = (plugin, ty.group(1) if ty else "None", fl.group(1) if fl else "")
 
     out = {p: {} for p in sorted(PLUGINS)}
-    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "plain": 0, "main": 0}
+    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "misc": 0, "plain": 0, "main": 0}
+    misc = set()
     for edid, (plugin, ty, fl) in sorted(quests.items()):
         entry = {}
         cat = category(edid, ty, fl)
         if cat:
             entry["category"] = cat
             counts[cat] += 1
+            if cat == "misc":
+                misc.add(edid)
         if cat in EMBLEMS:  # a section's own emblem, whatever the quest's type
             entry["type"] = EMBLEMS[cat][0]
         elif ty in NEUTRAL_KNOTWORK_TYPES:
@@ -142,9 +157,11 @@ def knotwork():
         if entry:
             out[plugin][edid] = entry
     # exact totals for Enderal SE 2.1.4.4: a change means the game data or the rules moved
-    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "plain": 1, "main": 32}
+    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "misc": 4, "plain": 1, "main": 32}
     if counts != expected:
         die(f"category/knotwork counts {counts}, expected {expected}")
+    if misc != MISC_QUESTS:
+        die(f"misc quests {sorted(misc)} != {sorted(MISC_QUESTS)}")
     n = sum(len(v) for v in out.values())
     ENDERAL_JSON.parent.mkdir(parents=True, exist_ok=True)
     with open(ENDERAL_JSON, "w", encoding="utf-8", newline="\n") as fh:
