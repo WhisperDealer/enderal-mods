@@ -26,7 +26,7 @@ and a key to hide completed and failed quests. The controls are the same as the 
   and Tharael's "Brothers") the faction's own eye-and-wings symbol with eye-budding branches, Calia's her face mark trailing dark smoke (her second soul) and Jespar's his two
   iron daggers over split firewood trailing embers. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
   collection quests a cut-off version of it, the arc over the orb's top half. The Guilds header
-  carries a hanging guild banner, deliberately naming no faction so that any guild fits under it,
+  carries a hanging guild banner with a long streamer unfurling from its pole, deliberately naming no faction so that any guild fits under it,
   and the Bounties header and the bounty quests a coin purse stabbed through by a dagger. The
   Companions header carries two forearms clasped in a warrior's grip with two trails of footprints drawing together into it, the Completed header an hourglass, and the Failed header the same hourglass shattered.
   All are drawn after

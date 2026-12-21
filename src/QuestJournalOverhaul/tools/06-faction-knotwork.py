@@ -73,7 +73,7 @@ ART = {
     "Jespar": ("knotwork-jespar.png", 0.45),  # 0.45: the whole ember trail
     "Enderal": ("knotwork-enderal.png", 0.45, 0.8),
     "EnderalMisc": ("knotwork-enderal-misc.png", 0.4),
-    "Guilds": ("knotwork-guilds.png", 0.35),
+    "Guilds": ("knotwork-guilds.png", 0.5),  # 0.5: the whole streamer
     "Bounty": ("knotwork-bounty.png", 0.3),
     "Hourglass": ("knotwork-hourglass.png", 0.3),
     "HourglassBroken": ("knotwork-hourglass-broken.png", 0.3),
