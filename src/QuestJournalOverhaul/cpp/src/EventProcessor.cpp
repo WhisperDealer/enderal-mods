@@ -19,6 +19,28 @@ int pendingJournalTab = -1;
 bool lastInputGamepad = false;
 
 namespace {
+    // The journal shows the mouse cursor only for a mouse player; QJO's menu kept it on screen with a
+    // controller, and the right stick moved it (user, 2026-12-21). Follow the last-used device: drop the
+    // cursor flag and close the CursorMenu for a gamepad, restore both for the mouse.
+    void ShowQuestMenuCursor(bool a_show) {
+        auto ui = RE::UI::GetSingleton();
+        auto menu = ui->GetMenu(Scaleform::QuestMenu::MENU_NAME);
+        if (!menu) {
+            return;
+        }
+        if (a_show) {
+            menu->menuFlags.set(RE::UI_MENU_FLAGS::kUsesCursor);
+        } else {
+            menu->menuFlags.reset(RE::UI_MENU_FLAGS::kUsesCursor);
+        }
+        if (a_show != ui->IsMenuOpen(RE::CursorMenu::MENU_NAME)) {
+            if (auto queue = RE::UIMessageQueue::GetSingleton(); queue) {
+                queue->AddMessage(RE::CursorMenu::MENU_NAME,
+                                  a_show ? RE::UI_MESSAGE_TYPE::kShow : RE::UI_MESSAGE_TYPE::kHide, nullptr);
+            }
+        }
+    }
+
     void NoteInputDevice(bool a_gamepad) {
         if (a_gamepad == lastInputGamepad) {
             return;
@@ -29,6 +51,7 @@ namespace {
         }
         SKSE::GetTaskInterface()->AddUITask([a_gamepad]() {
             auto menu = RE::UI::GetSingleton()->GetMenu(Scaleform::QuestMenu::MENU_NAME);
+            ShowQuestMenuCursor(!a_gamepad);
             if (menu && menu->uiMovie) {
                 RE::GFxValue arg(a_gamepad);
                 menu->uiMovie->Invoke("_root.QuestJournal_mc.SetGamepad", nullptr, &arg, 1);
@@ -99,15 +122,9 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
             }
         } else if (event->menuName == Scaleform::QuestMenu::MENU_NAME) {
             if (auto menu = ui->GetMenu(Scaleform::QuestMenu::MENU_NAME); menu) {
-                // Enderal: the journal's leftover cursor is only hidden for a gamepad player; hiding it for a
-                // mouse player left the quest page with no cursor.
-                if (RE::BSInputDeviceManager::GetSingleton()->IsGamepadEnabled() &&
-                    ui->IsMenuOpen(RE::CursorMenu::MENU_NAME)) {
-                    auto uiMessageQueue = RE::UIMessageQueue::GetSingleton();
-                    if (uiMessageQueue) {
-                        uiMessageQueue->AddMessage(RE::CursorMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr);
-                    }
-                }
+                // Enderal: the cursor follows the LAST-used device, not IsGamepadEnabled() (true whenever a
+                // pad is connected); hiding it for a mouse player left the quest page with no cursor.
+                ShowQuestMenuCursor(!lastInputGamepad);
                 logger::info("Sending quests list");
                 std::array<RE::GFxValue, 4> configArgs;
                 std::array<RE::GFxValue, 3> headerInfo;
@@ -169,6 +186,8 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(RE::InputEvent* const* eve
     for (auto* e = *eventPtr; e; e = e->next) {
         if (e->eventType == RE::INPUT_EVENT_TYPE::kButton) {
             NoteInputDevice(e->GetDevice() == RE::INPUT_DEVICE::kGamepad);
+        } else if (e->eventType == RE::INPUT_EVENT_TYPE::kThumbstick) {
+            NoteInputDevice(true);
         } else if (e->eventType == RE::INPUT_EVENT_TYPE::kMouseMove) {
             NoteInputDevice(false);
         }
