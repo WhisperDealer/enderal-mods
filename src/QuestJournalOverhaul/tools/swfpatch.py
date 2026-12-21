@@ -75,13 +75,113 @@ def _code(p):
     return [ln for ln in read(p).split("\n") if not re.fullmatch(r"\s*var \w+;", ln)]
 
 
-def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None):
-    """edits: {script path relative to the export root (e.g. 'scripts/__Packages/X.as'): fn(text) -> text}"""
+def _sprite(root, sprite_id):
+    for t in root.iter("item"):
+        if t.get("type") == "DefineSpriteTag" and t.get("spriteId") == sprite_id:
+            return t
+    die(f"no sprite {sprite_id}")
+
+
+def _add_label_sprite(root, font_name, linkage):
+    """Add an exported sprite holding one text field ("label") bound BY ID to the imported font
+    font_name, for attachMovie. A text field made at runtime with createTextField finds its font by
+    name, and in game that drew boxes (2026-12-21); a field defined in the SWF is bound by ID."""
+    import xml.etree.ElementTree as ET
+    tags_el = root.find("tags")
+    tags = tags_el.findall("item")
+    imp = [i for i, t in enumerate(tags) if t.get("type", "").startswith("ImportAssets")
+           and [x.text for x in t.find("names")] == [font_name]]
+    if len(imp) != 1:
+        die(f"{len(imp)} imports of {font_name}, expected 1")
+    font_id = tags[imp[0]].find("tags").find("item").text
+    if any(t.get("type") == "ExportAssetsTag" and linkage in [x.text for x in t.find("names")] for t in tags):
+        die(f"linkage {linkage} already exported")
+    used = [int(v) for t in root.iter("item") for k in ("characterID", "spriteId", "shapeId", "fontId",
+            "fontID", "buttonId", "characterId") for v in [t.get(k)] if v and v.isdigit()]
+    edit_id, sprite_id = max(used) + 1, max(used) + 2
+    edit = ET.fromstring(
+        f'<item type="DefineEditTextTag" align="0" autoSize="false" border="false" characterID="{edit_id}" '
+        f'fontHeight="600" fontId="{font_id}" forceWriteAsLong="true" hasFont="true" hasFontClass="false" '
+        'hasLayout="true" hasMaxLength="false" hasText="true" hasTextColor="true" html="false" indent="0" '
+        'initialText="" leading="40" leftMargin="0" multiline="false" noSelect="true" password="false" '
+        'readOnly="true" rightMargin="0" useOutlines="true" variableName="" wasStatic="false" wordWrap="false">'
+        '<bounds type="RECT" Xmax="6000" Xmin="-40" Ymax="900" Ymin="-40" nbits="14" />'
+        '<textColor type="RGBA" alpha="255" blue="255" green="255" red="255" /></item>')
+    sprite = ET.fromstring(
+        f'<item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="1" hasEndTag="true" spriteId="{sprite_id}">'
+        f'<subTags><item type="PlaceObject2Tag" characterId="{edit_id}" depth="1" forceWriteAsLong="false" '
+        'name="label" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" '
+        'placeFlagHasColorTransform="false" placeFlagHasMatrix="true" placeFlagHasName="true" '
+        'placeFlagHasRatio="false" placeFlagMove="false">'
+        '<matrix type="MATRIX" hasRotate="false" hasScale="false" nRotateBits="0" nScaleBits="0" '
+        'nTranslateBits="0" translateX="0" translateY="0" /></item>'
+        '<item type="ShowFrameTag" forceWriteAsLong="false" /></subTags></item>')
+    export = ET.fromstring(f'<item type="ExportAssetsTag" forceWriteAsLong="true"><tags><item>{sprite_id}</item>'
+                           f'</tags><names><item>{linkage}</item></names></item>')
+    at = list(tags_el).index(tags[imp[0]]) + 1
+    for k, el in enumerate((edit, sprite, export)):
+        tags_el.insert(at + k, el)
+    return sprite_id
+
+
+def name_instances(cfg, src, dst, names, tmp, labels=()):
+    """Give unnamed placed objects instance names, so scripts can reach them.
+
+    names: [(sprite id, depth, character id, new name)]. Each placement must exist exactly once in that
+    sprite at that depth, place that character, and be unnamed; anything else fails. The SWF goes
+    through FFDec's XML round trip (-swf2xml / -xml2swf); nothing else in it is touched.
+    """
+    import xml.etree.ElementTree as ET
+    xml_in = tmp / (src.stem + ".xml")
+    ffdec(cfg, "-swf2xml", str(src), str(xml_in))
+    tree = ET.parse(xml_in)
+    for sprite_id, depth, char_id, new_name in names:
+        hits = [p for p in _sprite(tree.getroot(), sprite_id).find("subTags").findall("item")
+                if p.get("type", "").startswith("PlaceObject") and p.get("depth") == str(depth)
+                and p.get("characterId")]
+        if len(hits) != 1:
+            die(f"sprite {sprite_id} depth {depth}: {len(hits)} placements, expected 1")
+        p = hits[0]
+        if p.get("characterId") != str(char_id):
+            die(f"sprite {sprite_id} depth {depth} places character {p.get('characterId')}, expected {char_id}")
+        if p.get("placeFlagHasName") == "true":
+            die(f"sprite {sprite_id} depth {depth} is already named {p.get('name')!r}")
+        p.set("placeFlagHasName", "true")
+        p.set("name", new_name)
+    added = {linkage: _add_label_sprite(tree.getroot(), font_name, linkage) for font_name, linkage in labels}
+    xml_out = tmp / (src.stem + ".named.xml")
+    tree.write(xml_out, encoding="utf-8", xml_declaration=True)
+    ffdec(cfg, "-xml2swf", str(xml_out), str(dst))
+    # prove the names landed
+    check = tmp / (src.stem + ".check.xml")
+    ffdec(cfg, "-swf2xml", str(dst), str(check))
+    croot = ET.parse(check).getroot()
+    for sprite_id, depth, _char, new_name in names:
+        got = [p.get("name") for p in _sprite(croot, sprite_id).find("subTags").findall("item")
+               if p.get("type", "").startswith("PlaceObject") and p.get("depth") == str(depth)]
+        if got != [new_name]:
+            die(f"sprite {sprite_id} depth {depth}: names after round trip {got}, expected [{new_name!r}]")
+    for linkage, sprite_id in added.items():
+        exp = [t for t in croot.iter("item") if t.get("type") == "ExportAssetsTag"
+               and [x.text for x in t.find("names")] == [linkage]]
+        if len(exp) != 1 or [x.text for x in exp[0].find("tags")] != [str(sprite_id)]:
+            die(f"export {linkage} -> {sprite_id} missing after round trip")
+
+
+def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None, instance_names=None,
+              label_sprites=()):
+    """edits: {script path relative to the export root (e.g. 'scripts/__Packages/X.as'): fn(text) -> text}
+    instance_names: see name_instances(); label_sprites: [(imported font name, linkage)], see
+    _add_label_sprite(). Both are applied to the source before the scripts are imported."""
     pin_source(src, pin_file)
     with tempfile.TemporaryDirectory(prefix="qjo-swf-") as tmp:
         tmp = pathlib.Path(tmp)
         stock = tmp / "stock"
         export(cfg, src, stock)
+        base = src
+        if instance_names or label_sprites:
+            base = tmp / ("named-" + src.name)
+            name_instances(cfg, src, base, instance_names or [], tmp, label_sprites)
 
         imp = tmp / "import"
         for rel, fn in edits.items():
@@ -91,7 +191,7 @@ def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None
             write(dst, text)
 
         out.parent.mkdir(parents=True, exist_ok=True)
-        ffdec(cfg, "-importScript", str(src), str(out), str(imp / "scripts"))
+        ffdec(cfg, "-importScript", str(base), str(out), str(imp / "scripts"))
 
         check = tmp / "check"
         export(cfg, out, check)

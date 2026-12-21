@@ -28,6 +28,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from swfpatch import HERE, MOD, die, patch_swf, replace_once, tools  # noqa: E402
+import journalheader  # noqa: E402
 
 OUT_SWF = MOD / "interface" / "quest_journal.swf"
 PKG = "scripts/__Packages"
@@ -186,6 +187,61 @@ QJ_EDITS = [
      "            case gfx.ui.NavigationCode.GAMEPAD_R1:\n"
      "               this.ShiftTab(details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L1 ? 1 : -1);\n"),
 
+    # The header (decided 2026-12-21): General Stats and System wear QJO's look. The bevelled frame
+    # (unnamed in the SWF; INSTANCE_NAMES calls it JournalFrame_mc), the stock tab buttons and their
+    # LT/RT hint are hidden - the ButtonGroup behind the buttons still drives the pages - and
+    # QJO_BuildChrome draws QJO's backdrop (black 85%) and top band (black 60%, grey rule at y 71),
+    # builds the shared tabs (journalheader.py), moves the level meter and date up into the band, and
+    # raises the bottom bar so its rule sits where QJO's does (y 631, from 663).
+    ("declare the header's members",
+     "class Quest_Journal extends MovieClip\n{\n",
+     "class Quest_Journal extends MovieClip\n{\n   var QJO_Tabs;\n   var QJO_iActiveTab;\n   var JournalFrame_mc;\n"),
+    ("QJO_BuildChrome and the shared header methods",
+     "   function SwitchPageToFront(aiTab, abForceFade)\n",
+     journalheader.AS2_METHODS
+     + "   function QJO_SelectTab(aiTab)\n   {\n"
+     "      if(aiTab == 0)\n      {\n"
+     "         this.PageArray[this.iCurrentTab].endPage();\n"
+     "         this.iCurrentTab = 0;\n"
+     '         skse.CloseMenu("Journal Menu");\n'
+     '         skse.OpenMenu("QuestMenu");\n'
+     "         return undefined;\n      }\n"
+     "      this.QJO_OpenTab(aiTab);\n"
+     "   }\n"
+     "   function QJO_Rect(aClip, aX1, aY1, aX2, aY2, aColor, aAlpha)\n   {\n"
+     "      var _loc2_ = this.QJO_ToLocal(this,aX1,aY1);\n"
+     "      var _loc3_ = this.QJO_ToLocal(this,aX2,aY2);\n"
+     "      aClip.beginFill(aColor,aAlpha);\n"
+     "      aClip.moveTo(_loc2_.x,_loc2_.y);\n"
+     "      aClip.lineTo(_loc3_.x,_loc2_.y);\n"
+     "      aClip.lineTo(_loc3_.x,_loc3_.y);\n"
+     "      aClip.lineTo(_loc2_.x,_loc3_.y);\n"
+     "      aClip.lineTo(_loc2_.x,_loc2_.y);\n"
+     "      aClip.endFill();\n"
+     "   }\n"
+     "   function QJO_BuildChrome()\n   {\n"
+     "      this.JournalFrame_mc._visible = false;\n"
+     "      this.TabButtonHelp._visible = false;\n"
+     "      this.QuestsTab._visible = false;\n"
+     "      this.StatsTab._visible = false;\n"
+     "      this.SystemTab._visible = false;\n"
+     '      var _loc2_ = this.createEmptyMovieClip("QJO_Chrome_mc",this.getNextHighestDepth());\n'
+     "      _loc2_.swapDepths(-16384);\n"
+     "      this.QJO_Rect(_loc2_,-1000,-1000,2280,1720,0,85);\n"
+     "      this.QJO_Rect(_loc2_,-1000,-1000,2280,71,0,60);\n"
+     "      this.QJO_Rect(_loc2_,-1000,71,2280,73,10066329,99);\n"
+     "      this.BottomBar_mc._y -= 32;\n"
+     "      this.QJO_PlaceHeader(this.BottomBar_mc.LevelMeterRect,this.BottomBar_mc.DateText,this.QJO_BuildTabs(this,this.iCurrentTab));\n"
+     "   }\n"
+     "   function SwitchPageToFront(aiTab, abForceFade)\n"),
+    ("InitExtensions: build the header",
+     "      this.InitSkyUIExtensions();\n",
+     "      this.InitSkyUIExtensions();\n      this.QJO_BuildChrome();\n"),
+    ("SwitchPageToFront: repaint the tabs",
+     "      this.BottomBar_mc.SetMode(this.iCurrentTab);\n      this.UpdateFocusVisuals();\n",
+     "      this.BottomBar_mc.SetMode(this.iCurrentTab);\n      this.UpdateFocusVisuals();\n"
+     "      this.QJO_PaintTabs(this.iCurrentTab);\n"),
+
     ("CloseMenu: silent when handing over to QJO's menu",
      "      if(abForceClose != true)\n      {\n"
      '         gfx.io.GameDelegate.call("PlaySound",["UIJournalClose"]);\n',
@@ -198,11 +254,17 @@ MUST_HAVE = {
     "QuestsPage.as": ["function QJO_LoadQuests()", "function QJO_EndPage()", "function QJO_ShowOnMap(",
                       'skse.OpenMenu("QuestMenu")', 'GameDelegate.call("RequestObjectivesData",[])'],
     "Quest_Journal.as": ['skse.OpenMenu("QuestMenu")', "this.iCurrentTab != 0", "function QJO_OpenTab(aiTab)",
-                         "this.iCurrentTab = _root.QJO_PendingTab;", "case gfx.ui.NavigationCode.GAMEPAD_R1:"],
+                         "this.iCurrentTab = _root.QJO_PendingTab;", "case gfx.ui.NavigationCode.GAMEPAD_R1:",
+                         "this.QJO_BuildChrome();", "this.QJO_PaintTabs(this.iCurrentTab);",
+                         "this.JournalFrame_mc._visible = false;", "function QJO_SelectTab(aiTab)"]
+                        + journalheader.MUST_HAVE,
 }
 MUST_NOT_HAVE = {
     "QuestsPage.as": ["completedQuestSort);", "toUpperCase()"],
 }
+
+# The journal base sprite (635) places its bevelled frame (630) unnamed.
+INSTANCE_NAMES = [("635", 1, 630, "JournalFrame_mc")]
 
 
 def patch_quests_page(qp):
@@ -230,7 +292,8 @@ def main():
               {f"{PKG}/QuestsPage.as": patch_quests_page,
                f"{PKG}/Quest_Journal.as": patch_quest_journal},
               must_have={f"{PKG}/{k}": v for k, v in MUST_HAVE.items()},
-              must_not_have={f"{PKG}/{k}": v for k, v in MUST_NOT_HAVE.items()})
+              must_not_have={f"{PKG}/{k}": v for k, v in MUST_NOT_HAVE.items()},
+              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE])
 
 
 if __name__ == "__main__":

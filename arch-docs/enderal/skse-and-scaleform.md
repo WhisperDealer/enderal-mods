@@ -114,9 +114,21 @@
 - **Enderal pushes its own rows into General Stats on every journal open.** `_SAG_PC_StatsTrack_
   PlayerScript` (card game) and `_sag_activ_newstatsscripts` (Dice Jack) call
   `StatsFader.Page_mc.PopulateStatsList` with category `"0"`. A Stats-page rewrite must keep that
-  function's signature. Both scripts' "victory ratio" rows are built wrong (the card game's never
-  sets a category), so they may never show. Enderal's autosave script only re-arms its timer on
-  journal close, so repeated tab hand-overs cause no extra saves.
+  function's signature. In game they read `Tavern Games - "Battle for Treomar": …` (the card game)
+  and `Tavern Games - "Morala's Dice": …` (Dice Jack), victory ratios included, at the END of General.
+  (The card game's ratio row reuses an old array for its category, and still shows.) Enderal's
+  autosave script only re-arms its timer on journal close, so repeated tab hand-overs cause no extra
+  saves.
+- **A text field made at runtime (`createTextField`) draws every glyph as a box** in both menus, with
+  `embedFonts` and `TextFormat.font = "$EverywhereBoldFont"`, bold or not (in game 2026-12-21): it
+  finds its font by name, and the movies only import `gfxfontlib.swf`'s fonts as IDs. Add a sprite
+  holding a `DefineEditText` bound to the imported font's ID and `attachMovie` it
+  (`swfpatch._add_label_sprite`, through FFDec's `-swf2xml`/`-xml2swf`). Set size and colour with
+  `setNewTextFormat`, never the font.
+- **QJO's `QuestMenu` must always declare `kUsesCursor`.** QJO set it only when no gamepad was active
+  at construction, and hid the journal's leftover `CursorMenu` for everyone, so after a gamepad press
+  the quest page had no mouse. Always set it (with `kUpdateUsesCursor`) and hide the leftover cursor
+  only for a gamepad player.
 - **`completequest` only sets the flag**: no stage runs and the objectives stay as they were, so it
   tests category sorting, not a real finish. `setobjectivedisplayed <quest> <n> 1` shows an objective
   that a quest's stage fragment would not (the bounties show theirs from the board script).

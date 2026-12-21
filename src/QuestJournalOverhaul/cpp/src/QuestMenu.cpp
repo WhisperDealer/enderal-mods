@@ -32,9 +32,11 @@ namespace Scaleform {
                       RE::UI_MENU_FLAGS::kUsesMovementToDirection, RE::UI_MENU_FLAGS::kFreezeFrameBackground,
                       RE::UI_MENU_FLAGS::kRequiresUpdate, RE::UI_MENU_FLAGS::kUpdateUsesCursor);
 
-        if (!RE::BSInputDeviceManager::GetSingleton()->IsGamepadEnabled()) {
-            menuFlags |= RE::UI_MENU_FLAGS::kUsesCursor;
-        }
+        // Enderal: always declare the cursor, as the journal does; kUpdateUsesCursor lets the game follow the
+        // active device. QJO set it only when no gamepad was active at construction, so after a gamepad
+        // press the menu had no mouse at all, even once the player picked the mouse up (seen in game
+        // 2026-12-21, opening it by tab hand-over after using LB/RB).
+        menuFlags |= RE::UI_MENU_FLAGS::kUsesCursor;
     }
 
     void QuestMenu::Register() {

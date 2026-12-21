@@ -25,6 +25,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from swfpatch import HERE, MOD, patch_swf, replace_once, tools  # noqa: E402
+import journalheader  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
 OUT = MOD / "interface" / "questjournal.swf"
@@ -177,12 +178,42 @@ def patch(t):
         "         }\n"
         "         else if(details.navEquivalent == gfx.ui.NavigationCode.UP)\n",
         "LB/RB hand over to the journal's other tabs")
+
+    # --- The header (decided 2026-12-21): the tab row replaces QJO's "QUESTS" title, so this menu and
+    # the journal's General Stats and System pages share one header (journalheader.py). The title and
+    # the quest icon beside it are unnamed in the SWF; INSTANCE_NAMES names them PageTitle / PageIcon.
+    # The icon becomes the page emblem, left of the tabs.
+    t = replace_once(t, "class QuestJournal extends MovieClip\n{\n",
+                     "class QuestJournal extends MovieClip\n{\n"
+                     "   var QJO_Tabs;\n   var QJO_iActiveTab;\n   var bTabsDisabled;\n",
+                     "declare the header's members")
+    t = replace_once(
+        t,
+        "   function onLoad()\n   {\n   }\n",
+        journalheader.AS2_METHODS
+        + "   function QJO_SelectTab(aiTab)\n   {\n"
+        "      if(aiTab != 0 && this.MiscQuestsScreen._visible == false)\n      {\n"
+        '         gfx.io.GameDelegate.call("SwitchJournalTab",[aiTab]);\n'
+        "      }\n   }\n"
+        "   function onLoad()\n   {\n"
+        "      this.MenuHeader_mc.PageTitle._visible = false;\n"
+        "      var _loc2_ = this.QJO_ToLocal(this.MenuHeader_mc,40,34);\n"
+        "      this.MenuHeader_mc.PageIcon._x = _loc2_.x;\n"
+        "      this.MenuHeader_mc.PageIcon._y = _loc2_.y;\n"
+        "      this.QJO_PlaceHeader(this.MenuHeader_mc.LevelMeterRect,this.MenuHeader_mc.DateText,this.QJO_BuildTabs(this,0));\n"
+        "   }\n",
+        "build the shared header in onLoad")
     return t
+
+
+# QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.
+INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 
 
 def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
+              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE],
               must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"$COMPANIONS"', '"$GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
@@ -195,7 +226,9 @@ def main():
                               "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",
                               "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
                               "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader",
-                              'GameDelegate.call("SwitchJournalTab",']},
+                              'GameDelegate.call("SwitchJournalTab",',
+                              "this.MenuHeader_mc.PageTitle._visible = false;", "function QJO_SelectTab(aiTab)"]
+                             + journalheader.MUST_HAVE},
               must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"',
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
 

@@ -76,7 +76,10 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
             }
         } else if (event->menuName == Scaleform::QuestMenu::MENU_NAME) {
             if (auto menu = ui->GetMenu(Scaleform::QuestMenu::MENU_NAME); menu) {
-                if (ui->IsMenuOpen(RE::CursorMenu::MENU_NAME)) {
+                // Enderal: the journal's leftover cursor is only hidden for a gamepad player; hiding it for a
+                // mouse player left the quest page with no cursor.
+                if (RE::BSInputDeviceManager::GetSingleton()->IsGamepadEnabled() &&
+                    ui->IsMenuOpen(RE::CursorMenu::MENU_NAME)) {
                     auto uiMessageQueue = RE::UIMessageQueue::GetSingleton();
                     if (uiMessageQueue) {
                         uiMessageQueue->AddMessage(RE::CursorMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr);
