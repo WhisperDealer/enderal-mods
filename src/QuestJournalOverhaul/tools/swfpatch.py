@@ -124,6 +124,17 @@ def _add_label_sprite(root, font_name, linkage):
     return sprite_id
 
 
+_MULTS = ("redMultTerm", "greenMultTerm", "blueMultTerm", "alphaMultTerm")
+
+
+def _mults(place):
+    """(r, g, b, a) multiply terms of a placement's colour transform; 256 each when it has none."""
+    ct = place.find("colorTransform")
+    if ct is None or ct.get("hasMultTerms") != "true":
+        return (256, 256, 256, 256)
+    return tuple(int(ct.get(k)) for k in _MULTS)
+
+
 def _frame_placements(sprite, frame, depth, char_id):
     """PlaceObject tags in `sprite` on `frame` (1-based) at `depth` placing `char_id`."""
     hits, f = [], 1
@@ -137,7 +148,7 @@ def _frame_placements(sprite, frame, depth, char_id):
     return hits
 
 
-def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_drops=()):
+def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_colors=(), csm_settings=()):
     """Give unnamed placed objects instance names, so scripts can reach them.
 
     names: [(sprite id, depth, character id, new name)]. Each placement must exist exactly once in that
@@ -179,14 +190,39 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_d
             die(f"field text {old!r}: {n} matches, expected {count}")
         for f in hits:
             f.set("initialText", f.get("initialText").replace(old, new))
-    # frame_drops: [(sprite id, frame, depth, character id)] - remove that one placement from that frame
-    # of a multi-frame sprite (a layer a frame draws that we do not want, e.g. a drop shadow).
-    for sprite_id, frame, depth, char_id in frame_drops:
+    # frame_colors: [(sprite id, frame, depth, character id, old (r,g,b,a), new (r,g,b,a))] - set the
+    # colour transform's multiply terms (256 = x1) on that one placement in that frame of a multi-frame
+    # sprite. The current terms must be `old`, so a changed upstream SWF fails here instead of drifting.
+    for sprite_id, frame, depth, char_id, old, new in frame_colors:
         sprite = _sprite(tree.getroot(), sprite_id)
         hits = _frame_placements(sprite, frame, depth, char_id)
         if len(hits) != 1:
             die(f"sprite {sprite_id} frame {frame} depth {depth} char {char_id}: {len(hits)} placements, expected 1")
-        sprite.find("subTags").remove(hits[0])
+        p = hits[0]
+        if _mults(p) != tuple(old):
+            die(f"sprite {sprite_id} frame {frame} depth {depth}: colour {_mults(p)}, expected {tuple(old)}")
+        ct = p.find("colorTransform")
+        if ct is None:
+            ct = ET.SubElement(p, "colorTransform", {"type": "CXFORMWITHALPHA", "hasAddTerms": "false"})
+        p.set("placeFlagHasColorTransform", "true")
+        ct.set("hasMultTerms", "true")
+        ct.set("nbits", "10")
+        for k, v in zip(_MULTS, new):
+            ct.set(k, str(v))
+    # csm_settings: [(text field id, gridFit)] - give a text field a CSMSettings tag (how the renderer
+    # anti-aliases and pixel-snaps its glyphs; 1 = snap to pixels, 2 = to sub-pixels), right after its
+    # definition, as Flash writes it. The field must not have one already.
+    top = tree.getroot().find("tags")
+    for text_id, grid_fit in csm_settings:
+        tl = list(top)
+        if any(t.get("type") == "CSMSettingsTag" and t.get("textID") == str(text_id) for t in tl):
+            die(f"text field {text_id} already has CSMSettings")
+        at = [i for i, t in enumerate(tl) if t.get("type") == "DefineEditTextTag" and t.get("characterID") == str(text_id)]
+        if len(at) != 1:
+            die(f"text field {text_id}: {len(at)} definitions, expected 1")
+        top.insert(at[0] + 1, ET.fromstring(
+            f'<item type="CSMSettingsTag" forceWriteAsLong="true" gridFit="{grid_fit}" reserved="0" reserved2="0" '
+            f'sharpness="0.0" textID="{text_id}" thickness="0.0" useFlashType="1"/>'))
     added = {linkage: _add_label_sprite(tree.getroot(), font_name, linkage) for font_name, linkage in labels}
     xml_out = tmp / (src.stem + ".named.xml")
     tree.write(xml_out, encoding="utf-8", xml_declaration=True)
@@ -205,9 +241,15 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_d
                and [x.text for x in t.find("names")] == [linkage]]
         if len(exp) != 1 or [x.text for x in exp[0].find("tags")] != [str(sprite_id)]:
             die(f"export {linkage} -> {sprite_id} missing after round trip")
-    for sprite_id, frame, depth, char_id in frame_drops:
-        if _frame_placements(_sprite(croot, sprite_id), frame, depth, char_id):
-            die(f"sprite {sprite_id} frame {frame} depth {depth}: placement still there after round trip")
+    for sprite_id, frame, depth, char_id, _old, new in frame_colors:
+        got = [_mults(p) for p in _frame_placements(_sprite(croot, sprite_id), frame, depth, char_id)]
+        if got != [tuple(new)]:
+            die(f"sprite {sprite_id} frame {frame} depth {depth}: colour after round trip {got}, expected {tuple(new)}")
+    for text_id, grid_fit in csm_settings:
+        got = [t.get("gridFit") for t in croot.find("tags") if t.get("type") == "CSMSettingsTag"
+               and t.get("textID") == str(text_id)]
+        if got != [str(grid_fit)]:
+            die(f"text field {text_id}: CSMSettings after round trip {got}, expected gridFit {grid_fit}")
     texts = "".join(t.get("initialText") or "" for t in croot.iter("item") if t.get("type") == "DefineEditTextTag")
     for old, new, _count in field_texts:
         if old in texts or new not in texts:
@@ -215,10 +257,10 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_d
 
 
 def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None, instance_names=None,
-              label_sprites=(), field_texts=(), frame_drops=()):
+              label_sprites=(), field_texts=(), frame_colors=(), csm_settings=()):
     """edits: {script path relative to the export root (e.g. 'scripts/__Packages/X.as'): fn(text) -> text}
     instance_names: see name_instances(); label_sprites: [(imported font name, linkage)], see
-    _add_label_sprite(); field_texts, frame_drops: see name_instances(). All are applied to the source before the
+    _add_label_sprite(); field_texts, frame_colors, csm_settings: see name_instances(). All are applied to the source before the
     scripts are imported."""
     pin_source(src, pin_file)
     with tempfile.TemporaryDirectory(prefix="qjo-swf-") as tmp:
@@ -226,9 +268,10 @@ def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None
         stock = tmp / "stock"
         export(cfg, src, stock)
         base = src
-        if instance_names or label_sprites or field_texts or frame_drops:
+        if instance_names or label_sprites or field_texts or frame_colors or csm_settings:
             base = tmp / ("named-" + src.name)
-            name_instances(cfg, src, base, instance_names or [], tmp, label_sprites, field_texts, frame_drops)
+            name_instances(cfg, src, base, instance_names or [], tmp, label_sprites, field_texts, frame_colors,
+                           csm_settings)
 
         imp = tmp / "import"
         for rel, fn in edits.items():

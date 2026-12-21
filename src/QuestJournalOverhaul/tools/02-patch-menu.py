@@ -81,10 +81,20 @@ FIELD_TEXTS.append(('letterSpacing="1.000000" kerning="1">$LEVEL<', 'letterSpaci
 FIELD_TEXTS.append(('<font face="$EverywhereBoldFont" size="24" color="#ffffff" letterSpacing="0.000000" kerning="1"><b>10</b></font>', '', 1))
 
 # The LB/RB hint uses QJO's key-icon sprite (242) on frames 274/275, which no QJO button uses (QJO's own
-# take 16, 28, 35, 50, 273, 276, 278, 279). Those frames draw the glyph twice, a black copy nudged down
-# and right as a drop shadow under the white one; the journal's 360_LB/RB have no shadow, so the hint
-# looked heavier on the Quests page (user, 2026-12-21). Drop the shadow layer (depth 2) on both frames.
-FRAME_DROPS = [("242", 274, 2, 224), ("242", 275, 2, 225)]
+# take 16, 28, 35, 50, 273, 276, 278, 279), so recolouring those two frames touches nothing else. The
+# hint looked heavier on the Quests page than the journal's 360_LB/RB (user, 2026-12-21), and the art
+# says why: both rings are placed at alpha 154, but the journal's ring shape (152) also carries alpha 153
+# in its own fills, QJO's (92) is opaque, so QJO's border drew at 60% where the journal's draws at 36%.
+# Its glyph is a lighter grey (204 against the journal's 187). Both frames keep their drop shadow: the
+# journal's glyph shape (162) has one built in.
+GLYPH = (235, 237, 240, 256)  # 187/189/191 over 204, x256
+FRAME_COLORS = [("242", 274, 1, 92, (256, 256, 256, 154), (256, 256, 256, 92)),  # 154 * 153/255
+                ("242", 274, 3, 224, (256, 256, 256, 256), GLYPH),
+                ("242", 275, 3, 225, (256, 256, 256, 256), GLYPH)]
+# "Level" (86) and the level number (87) carry no CSMSettings; the journal's (619, 620) do, gridFit 2
+# and 1. Without them the number drew 20 px tall on the Quests page against 22 px on General Stats and
+# System (measured off the user's screenshots, 2026-12-21). Give QJO's fields the journal's settings.
+CSM_SETTINGS = [(86, 2), (87, 1)]
 
 
 def patch(t):
@@ -307,7 +317,8 @@ INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
-              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_drops=FRAME_DROPS,
+              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
+              csm_settings=CSM_SETTINGS,
               must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
