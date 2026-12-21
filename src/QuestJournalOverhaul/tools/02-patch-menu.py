@@ -15,8 +15,10 @@ The Misc Objectives screen lists the OPEN objectives of Enderal's collection que
 NQ25, NQ29, NQ36, by enderal.json "category": "misc"), which then leave Side Quests; the quests
 themselves are not retyped. Its button and key stay hidden while the screen would be empty.
 
-The location banner needs no change: Enderal quests carry no location (decided 2026-12-20; Enderal's
-regions are not holds), and QJO's own "none" path already leaves it empty.
+Enderal quests carry no location (decided 2026-12-20; Enderal's regions are not holds), so QJO's
+own "none" path leaves the location banner empty. Its two text lines show the quest's DIFFICULTY
+instead (user, 2026-12-21): SureAI ends objectives with a (*) to (****) mark, in every language,
+and the menu reads it off the objective text. No DLL or enderal.json data is involved.
 
 The menu's own strings are written in, not looked up (decided 2026-12-21). QJO names them by
 translation key ("$MAIN", "$TOGGLE_ACTIVE", ...) and ships them in Quest Journal Overhaul_ENGLISH.txt,
@@ -153,6 +155,70 @@ MISC_METHODS = r'''   function QJO_TakeMisc(quest)
       }
    }
 '''
+
+# Difficulty banner (user, 2026-12-21). SureAI marks objectives, not quests: 175 of 744 objectives in
+# Skyrim.esm + FS end in (*) to (****), across 49 quests, and in 9 of those the mark changes from
+# step to step (NQ_Bounty02 runs (**) to (****), one per contract). So the banner shows the HIGHEST
+# mark among the OPEN objectives (what lies ahead), or, once none is open, the highest the quest
+# carried. A quest with no mark (62 have none: the companions, MQ12 onwards) keeps the banner empty.
+# The tier names come from the community's reading of the marks; the game never explains them,
+# so no level range is shown.
+DIFFICULTY_TIERS = ("VERY EASY", "EASY", "NORMAL", "HARD")
+DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
+   {
+      var s = String(text);
+      var e = s.length;
+      while(e > 0 && s.charAt(e - 1) == " ")
+      {
+         e -= 1;
+      }
+      if(e < 3 || s.charAt(e - 1) != ")")
+      {
+         return 0;
+      }
+      var b = s.lastIndexOf("(",e - 1);
+      var n = e - b - 2;
+      if(b < 0 || n < 1 || n > 4 || s.substring(b + 1,e - 1) != "****".substr(0,n))
+      {
+         return 0;
+      }
+      return n;
+   }
+   function QJO_ShowDifficulty(quest)
+   {
+      var open = 0;
+      var all = 0;
+      var i = 0;
+      var n;
+      var o;
+      while(i < quest.objectives.length)
+      {
+         o = quest.objectives[i];
+         n = this.QJO_Stars(o.text);
+         if(n > all)
+         {
+            all = n;
+         }
+         if(n > open && o.completed == "0" && o.failed == "0")
+         {
+            open = n;
+         }
+         i += 1;
+      }
+      if(open > 0)
+      {
+         all = open;
+      }
+      if(all == 0)
+      {
+         return undefined;
+      }
+      this.LocationText.textField.text = [%s][all - 1];
+      this.LocationText.textField.textAutoSize = "shrink";
+      this.ProvinceText.textField.text = "****".substr(0,all);
+      this.ProvinceText.textField.textAutoSize = "shrink";
+   }
+""" % ",".join('"%s"' % s for s in DIFFICULTY_TIERS)
 
 
 def patch(t):
@@ -424,6 +490,13 @@ def patch(t):
     t = replace_once(t, "      this.QJO_ShowHints();\n   }\n   function QJO_ShowHints()",
                      "      this.QJO_ShowHints();\n      this.QuestsList_mc._y += %d;\n   }\n   function QJO_ShowHints()" % LIST_DROP,
                      "onLoad: the quest list starts lower")
+    # --- Difficulty in the empty location banner (see DIFFICULTY_METHODS).
+    t = replace_once(t, "      this.SetLocationText(quest.location);\n",
+                     "      this.SetLocationText(quest.location);\n      this.QJO_ShowDifficulty(quest);\n",
+                     "DisplayQuestData: difficulty banner")
+    t = replace_once(t, "   function SetLocationText(location)\n",
+                     DIFFICULTY_METHODS + "   function SetLocationText(location)\n",
+                     "the difficulty helpers")
     return bake_strings(t)
 
 
@@ -453,8 +526,9 @@ def main():
                               "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader",
                               '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
                               "_loc4_._x = _loc6_.x;", 'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
-                              "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);"]
-                             + as2_functions(MISC_METHODS) + journalheader.MUST_HAVE},
+                              "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);",
+                              "this.QJO_ShowDifficulty(quest);"]
+                             + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + journalheader.MUST_HAVE},
               must_not_have={QJ: [".completed == 0)", "this.SetMiscObjectives(_loc2_);", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
 
