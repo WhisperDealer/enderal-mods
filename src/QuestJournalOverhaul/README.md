@@ -1,8 +1,8 @@
 # Quest Journal Overhaul - Enderal Conversion
 
 A conversion of **Quest Journal Overhaul** by **jpsteel** for **Enderal: Forgotten Stories (Special
-Edition) 2.1.4.4**. All credit for the mod goes to jpsteel. This conversion was made with the author's
-permission (requested on the mod page).
+Edition) 2.1.4.4**. All credit for the mod goes to jpsteel. The original's permissions are open; the
+author is also being asked directly before this is uploaded to Nexus.
 
 - Original mod: https://www.nexusmods.com/skyrimspecialedition/mods/141295
 - Original source: https://github.com/jpsteel/skyrim-questjournal
