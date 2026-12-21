@@ -316,7 +316,28 @@ def patch(t):
         "   function SetGamepad(gamepad)\n   {\n      this.bGamepad = gamepad;\n"
         "      this.QJO_ShowHints();\n",
         "SetGamepad: the LB/RB hint shows for a gamepad only")
+
+    # --- The quest list sits LIST_DROP px lower (user, 2026-12-21): its top edge lay on the scroll mask's
+    # edge, so the MAIN QUESTS box lost its top border (it drew at 15 against Companions' 120). QJO
+    # hard-codes where the list rests (-50 = the mask's top + 155) and where scrolling pins the current
+    # row at the top (-210, -236); move all of them, and the placed list itself in onLoad. The bottom
+    # pins (260, 264) keep the last row inside the mask and stay.
+    for old, new, count in ((" = -50;", " = %d;" % (-50 + LIST_DROP), 1),
+                            ("this.QuestsScrollMask_mc._y + 155", "this.QuestsScrollMask_mc._y + %d" % (155 + LIST_DROP), 3),
+                            ("this.QuestsList_mc._y < -210)", "this.QuestsList_mc._y < %d)" % (-210 + LIST_DROP), 1),
+                            ("this.QuestsList_mc._y = -210 - ", "this.QuestsList_mc._y = %d - " % (-210 + LIST_DROP), 1),
+                            ("this.QuestsList_mc._y < -236)", "this.QuestsList_mc._y < %d)" % (-236 + LIST_DROP), 3),
+                            ("this.QuestsList_mc._y = -236 - ", "this.QuestsList_mc._y = %d - " % (-236 + LIST_DROP), 3)):
+        if t.count(old) != count:
+            die(f"quest list drop: {old!r} found {t.count(old)} times, expected {count}")
+        t = t.replace(old, new)
+    t = replace_once(t, "      this.QJO_ShowHints();\n   }\n   function QJO_ShowHints()",
+                     "      this.QJO_ShowHints();\n      this.QuestsList_mc._y += %d;\n   }\n   function QJO_ShowHints()" % LIST_DROP,
+                     "onLoad: the quest list starts lower")
     return bake_strings(t)
+
+
+LIST_DROP = 5
 
 
 # QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.

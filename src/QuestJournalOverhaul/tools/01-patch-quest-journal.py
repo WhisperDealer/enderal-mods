@@ -126,7 +126,8 @@ QP_DATA_NEW = (
 # Quest_Journal
 # ---------------------------------------------------------------------------------------------
 # The General Stats and System layouts, in STAGE coordinates taken from QJO's quest page: the list's
-# rows end at x 453 (QJO's selector bar), 40 apart from y 120, with QJO's two gutter rules at x 510 and
+# rows end at x 453 (QJO's selector bar), 40 apart, the block centred between the rules (y 351.5; the
+# user's call, 2026-12-21: it started at y 120), with QJO's two gutter rules at x 510 and
 # 570 (drawn in QJO_BuildChrome). The right-hand content (the stat rows, every System panel) moves
 # 140 right, so it starts past the gutter where QJO's quest text does (x ~627), and General Stats gets
 # QJO's section title and rule above its rows. The stock double divider goes, and with it the stats
@@ -191,10 +192,10 @@ LIST_METHODS = r'''   function QJO_LayoutPages()
       var page = aList.QJO_Page;
       page.QJO_Pills_mc.removeMovieClip();
       var box = page.createEmptyMovieClip("QJO_Pills_mc",15990);
-      var at = this.QJO_ToLocal(page,453,120);
+      box.count = aList.entryList.length;
+      var at = this.QJO_ToLocal(page,453,Math.max(80,351.5 - ((box.count - 1) * 40 + 27) / 2));
       box._x = at.x;
       box._y = at.y;
-      box.count = aList.entryList.length;
       box._visible = this.PageArray[this.iCurrentTab] == page;
       var i = 0;
       var row;
