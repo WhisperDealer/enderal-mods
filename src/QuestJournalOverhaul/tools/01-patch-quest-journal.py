@@ -11,6 +11,7 @@ all of that, so this script transplants QJO's edits into Enderal's movie instead
                  sort, divider or upper-casing, which would hand the DLL a different list)
                - startPage no longer requests the quest data itself (the DLL does, via
                  QJO_LoadQuests); the title-list listeners move to onLoad as in QJO
+  StatsPage    - a Tavern Games category for the rows Enderal's Papyrus adds (tavern.py)
   Quest_Journal - switching to the Quests tab (mouse, LT/RT, tab focus) closes the journal and
                  opens QJO's "QuestMenu" instead; no close sound when leaving from that tab
                - QJO_OpenTab / RestoreSavedSettings: QJO's menu hands back to General Stats or
@@ -29,6 +30,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from swfpatch import HERE, MOD, die, patch_swf, replace_once, tools  # noqa: E402
 import journalheader  # noqa: E402
+import tavern  # noqa: E402
 
 OUT_SWF = MOD / "interface" / "quest_journal.swf"
 PKG = "scripts/__Packages"
@@ -123,6 +125,230 @@ QP_DATA_NEW = (
 # ---------------------------------------------------------------------------------------------
 # Quest_Journal
 # ---------------------------------------------------------------------------------------------
+# The General Stats and System layouts, in STAGE coordinates taken from QJO's quest page: the list's
+# rows end at x 453 (QJO's selector bar), 40 apart from y 120, with QJO's two gutter rules at x 510 and
+# 570 (drawn in QJO_BuildChrome). The right-hand content (the stat rows, every System panel) moves
+# 140 right, so it starts past the gutter where QJO's quest text does (x ~627), and General Stats gets
+# QJO's section title and rule above its rows. The stock double divider goes, and with it the stats
+# page's glow behind the carousel (both unnamed in the SWF; see INSTANCE_NAMES).
+SYSTEM_PANELS = ("ConfirmPanel", "SettingsPanel", "OptionsListsPanel", "InputMappingPanel", "PCQuitPanel",
+                 "SaveLoadPanel", "ErrorText", "HelpListPanel", "HelpTextPanel", "CreationListPanel",
+                 "CreationTextPanel", "PanelRect")
+
+LIST_METHODS = r'''   function QJO_LayoutPages()
+   {
+      var stats = this.PageArray[1];
+      var sys = this.PageArray[2];
+      stats.QJO_Glow_mc._visible = false;
+      stats.StatsList_mc._x += 140;
+      sys.SystemDivider._visible = false;
+      var panels = [''' + ",".join(f'"{p}"' for p in SYSTEM_PANELS) + r'''];
+      var i = 0;
+      while(i < panels.length)
+      {
+         sys[panels[i]]._x += 140;
+         i += 1;
+      }
+      this.QJO_AttachPills(stats,true);
+      this.QJO_AttachPills(sys,false);
+   }
+   function QJO_AttachPills(aPage, abTitle)
+   {
+      var list = aPage.CategoryList;
+      aPage.CategoryList_mc._x = -4000;
+      list.QJO_Owner = this;
+      list.QJO_Page = aPage;
+      list.QJO_UpdateList = list.UpdateList;
+      list.UpdateList = function()
+      {
+         this.bPointerHighlight = true;
+         this.QJO_UpdateList();
+         this.QJO_Owner.QJO_PaintPills(this);
+      };
+      if(abTitle)
+      {
+         var title = aPage.attachMovie("QJO_TabLabel","QJO_Title_mc",15991);
+         var at = this.QJO_ToLocal(aPage,625,96);
+         title._x = at.x;
+         title._y = at.y;
+         var fmt = new TextFormat();
+         fmt.size = 28;
+         fmt.letterSpacing = 1;
+         fmt.color = 16777215;
+         title.label.autoSize = "left";
+         title.fmt = fmt;
+         var rule = aPage.createEmptyMovieClip("QJO_Rule_mc",15992);
+         var a = this.QJO_ToLocal(aPage,625,140);
+         var b = this.QJO_ToLocal(aPage,1189,142);
+         rule.beginFill(10066329,99);
+         rule.moveTo(a.x,a.y);
+         rule.lineTo(b.x,a.y);
+         rule.lineTo(b.x,b.y);
+         rule.lineTo(a.x,b.y);
+         rule.lineTo(a.x,a.y);
+         rule.endFill();
+      }
+      list.UpdateList();
+   }
+   function QJO_BuildPills(aList)
+   {
+      var page = aList.QJO_Page;
+      page.QJO_Pills_mc.removeMovieClip();
+      var box = page.createEmptyMovieClip("QJO_Pills_mc",15990);
+      var at = this.QJO_ToLocal(page,453,120);
+      box._x = at.x;
+      box._y = at.y;
+      box.count = aList.entryList.length;
+      box._visible = this.PageArray[this.iCurrentTab] == page;
+      var i = 0;
+      var row;
+      var hit;
+      var bar;
+      var fmt;
+      while(i < box.count)
+      {
+         row = box.createEmptyMovieClip("row" + i,i + 1);
+         row._y = i * 40;
+         hit = row.createEmptyMovieClip("hit",1);
+         hit.beginFill(0,0);
+         hit.moveTo(-330,0);
+         hit.lineTo(0,0);
+         hit.lineTo(0,27);
+         hit.lineTo(-330,27);
+         hit.lineTo(-330,0);
+         hit.endFill();
+         bar = row.createEmptyMovieClip("bar",2);
+         bar.beginGradientFill("linear",[16777215,16777215],[0,55],[0,255],{matrixType:"box",x:-330,y:0,w:327,h:27,r:0});
+         bar.moveTo(-330,0);
+         bar.lineTo(-3,0);
+         bar.lineTo(-3,27);
+         bar.lineTo(-330,27);
+         bar.lineTo(-330,0);
+         bar.endFill();
+         bar.beginFill(16777215,100);
+         bar.moveTo(-3,0);
+         bar.lineTo(0,0);
+         bar.lineTo(0,27);
+         bar.lineTo(-3,27);
+         bar.lineTo(-3,0);
+         bar.endFill();
+         row.tag = row.attachMovie("QJO_TabLabel","tag",3);
+         row.tag._xscale = 67;
+         row.tag._yscale = 67;
+         row.tag._x = -221;
+         row.tag._y = 1;
+         row.tag.label.autoSize = "right";
+         fmt = new TextFormat();
+         fmt.size = 20;
+         fmt.letterSpacing = 1;
+         fmt.align = "right";
+         fmt.color = 10066329;
+         row.fmt = fmt;
+         row.owner = this;
+         row.list = aList;
+         row.index = i;
+         row.onRollOver = function()
+         {
+            this.hover = true;
+            if(!this.list.bDisableInput && !this.list.entryList[this.index].disabled && this.index != this.list.iScrollPosition)
+            {
+               gfx.io.GameDelegate.call("PlaySound",["UIMenuFocus"]);
+            }
+            this.owner.QJO_PaintPills(this.list);
+         };
+         row.onRollOut = function()
+         {
+            this.hover = false;
+            this.owner.QJO_PaintPills(this.list);
+         };
+         row.onReleaseOutside = row.onRollOut;
+         row.onRelease = function()
+         {
+            this.owner.QJO_PillPress(this.list,this.index);
+         };
+         i += 1;
+      }
+      return box;
+   }
+   function QJO_PaintPills(aList)
+   {
+      var page = aList.QJO_Page;
+      var n = aList.entryList.length;
+      var box = page.QJO_Pills_mc;
+      if(box == undefined || box.count != n)
+      {
+         box = this.QJO_BuildPills(aList);
+      }
+      var sel = aList.iScrollPosition;
+      var idle = aList.bDisableInput == true;
+      var i = 0;
+      var row;
+      var entry;
+      var color;
+      while(i < n)
+      {
+         row = box["row" + i];
+         entry = aList.entryList[i];
+         if(row.key != entry.text)
+         {
+            row.key = entry.text;
+            row.tag.label.text = entry.text;
+            row.tag.label.text = row.tag.label.text.toUpperCase();
+            row.tag.label.setTextFormat(row.fmt);
+         }
+         row.bar._visible = i == sel;
+         row.bar._alpha = !idle ? 100 : 45;
+         color = 10066329;
+         if(entry.disabled)
+         {
+            color = 5592405;
+         }
+         else if(i == sel || row.hover && !idle)
+         {
+            color = 16777215;
+         }
+         row.tag.label.textColor = color;
+         i += 1;
+      }
+      if(page.QJO_Title_mc != undefined && aList.entryList[sel] != undefined)
+      {
+         page.QJO_Title_mc.label.text = aList.entryList[sel].text;
+         page.QJO_Title_mc.label.text = page.QJO_Title_mc.label.text.toUpperCase();
+         page.QJO_Title_mc.label.setTextFormat(page.QJO_Title_mc.fmt);
+      }
+   }
+   function QJO_PillPress(aList, aiIndex)
+   {
+      if(this.PageArray[this.iCurrentTab] != aList.QJO_Page || aList.bDisableInput || aList.bDisableSelection)
+      {
+         return undefined;
+      }
+      if(aList.entryList[aiIndex].disabled)
+      {
+         gfx.io.GameDelegate.call("PlaySound",["UIMenuCancel"]);
+         return undefined;
+      }
+      gfx.managers.FocusHandler.instance.setFocus(aList,0);
+      if(aList.iScrollPosition != aiIndex)
+      {
+         aList.iScrollPosition = aiIndex;
+         aList.UpdateList();
+         aList.dispatchEvent({type:"listMovedDown",index:aList.iSelectedIndex,scrollChanged:false});
+      }
+      aList.dispatchEvent({type:"itemPress",index:aList.iSelectedIndex,entry:aList.entryList[aList.iSelectedIndex],keyboardOrMouse:0});
+   }
+   function QJO_ShowPills()
+   {
+      this.PageArray[1].QJO_Pills_mc._visible = this.iCurrentTab == 1;
+      this.PageArray[2].QJO_Pills_mc._visible = this.iCurrentTab == 2;
+   }
+'''
+
+LIST_MUST_HAVE = ["function QJO_LayoutPages()", "function QJO_AttachPills(aPage, abTitle)",
+                  "function QJO_BuildPills(aList)", "function QJO_PaintPills(aList)",
+                  "function QJO_PillPress(aList, aiIndex)", "function QJO_ShowPills()",
+                  "this.QJO_LayoutPages();", "this.QJO_ShowPills();", "beginGradientFill("]
+
 QJ_EDITS = [
     ("ShiftTab: landing on the Quests tab opens QJO's menu",
      "      if(this.iCurrentTab >= this.TabButtonGroup.length)\n      {\n"
@@ -230,17 +456,36 @@ QJ_EDITS = [
      "      this.QJO_Rect(_loc2_,-1000,-1000,2280,1720,0,85);\n"
      "      this.QJO_Rect(_loc2_,-1000,-1000,2280,71,0,60);\n"
      "      this.QJO_Rect(_loc2_,-1000,71,2280,73,10066329,99);\n"
+     "      this.QJO_Rect(_loc2_,509,73,511,631,10066329,40);\n"
+     "      this.QJO_Rect(_loc2_,569,73,571,631,10066329,40);\n"
+     "      this.QJO_LayoutPages();\n"
      "      this.BottomBar_mc._y -= 32;\n"
      "      this.QJO_PlaceHeader(this.BottomBar_mc.LevelMeterRect,this.BottomBar_mc.DateText,this.QJO_BuildTabs(this,this.iCurrentTab));\n"
      "   }\n"
      "   function SwitchPageToFront(aiTab, abForceFade)\n"),
+    # The left lists (decided 2026-12-21): the stat categories and the System entries wear QJO's quest
+    # rows - right-aligned capitals, the current one white on QJO's selector bar (a gradient with a
+    # white end-cap), the rest grey, disabled ones dark. The stock carousel is NOT replaced: it is
+    # moved off screen and keeps driving keyboard, gamepad, Enderal's PopulateStatsList and every
+    # SystemPage state; its UpdateList is wrapped per instance so each change repaints the rows, and
+    # it is held in "pointer highlight" mode so the selected entry is always the centred one (the
+    # mouse can no longer reach it). A click on a row centres that entry and raises the list's own
+    # listMovedDown and itemPress events, which is what the stock pages already answer.
+    # In game (2026-12-21) neither setNewTextFormat nor setTextFormat changed the label sprite's size or
+    # alignment (the text is a $ translation key), so each row label is SCALED to 67%, and right-aligned
+    # by autoSize "right" (its 300-wide field keeps its right edge, 20 short of the bar's end-cap). Placing
+    # it from textWidth instead ran long labels into the end-cap.
+    ("the left-list methods",
+     "   function SwitchPageToFront(aiTab, abForceFade)\n",
+     LIST_METHODS + "   function SwitchPageToFront(aiTab, abForceFade)\n"),
     ("InitExtensions: build the header",
      "      this.InitSkyUIExtensions();\n",
      "      this.InitSkyUIExtensions();\n      this.QJO_BuildChrome();\n"),
     ("SwitchPageToFront: repaint the tabs",
      "      this.BottomBar_mc.SetMode(this.iCurrentTab);\n      this.UpdateFocusVisuals();\n",
      "      this.BottomBar_mc.SetMode(this.iCurrentTab);\n      this.UpdateFocusVisuals();\n"
-     "      this.QJO_PaintTabs(this.iCurrentTab);\n"),
+     "      this.QJO_PaintTabs(this.iCurrentTab);\n"
+     "      this.QJO_ShowPills();\n"),
 
     ("CloseMenu: silent when handing over to QJO's menu",
      "      if(abForceClose != true)\n      {\n"
@@ -251,20 +496,89 @@ QJ_EDITS = [
 
 # Strings the re-exported result must contain, per file.
 MUST_HAVE = {
+    "StatsPage.as": [f'text:this.QJO_TavernSplit("${tavern.STATS[0]}").prefix', "function QJO_TavernRank(aName)",
+                     "function QJO_TavernSplit(aKey)",
+                     "function QJO_AddTavernStat(aName, aValue)", "this.QJO_AddTavernStat(",
+                     f'"{tavern.STATS[-1]}"'],
     "QuestsPage.as": ["function QJO_LoadQuests()", "function QJO_EndPage()", "function QJO_ShowOnMap(",
                       'skse.OpenMenu("QuestMenu")', 'GameDelegate.call("RequestObjectivesData",[])'],
     "Quest_Journal.as": ['skse.OpenMenu("QuestMenu")', "this.iCurrentTab != 0", "function QJO_OpenTab(aiTab)",
                          "this.iCurrentTab = _root.QJO_PendingTab;", "case gfx.ui.NavigationCode.GAMEPAD_R1:",
                          "this.QJO_BuildChrome();", "this.QJO_PaintTabs(this.iCurrentTab);",
                          "this.JournalFrame_mc._visible = false;", "function QJO_SelectTab(aiTab)"]
-                        + journalheader.MUST_HAVE,
+                        + journalheader.MUST_HAVE + LIST_MUST_HAVE,
 }
 MUST_NOT_HAVE = {
     "QuestsPage.as": ["completedQuestSort);", "toUpperCase()"],
 }
 
 # The journal base sprite (635) places its bevelled frame (630) unnamed.
-INSTANCE_NAMES = [("635", 1, 630, "JournalFrame_mc")]
+# The stats page (508) places its double divider (shape 474, which no script can reach, so it is
+# removed) and the glow behind the carousel (sprite 506, named so it can be hidden) unnamed.
+INSTANCE_NAMES = [("635", 1, 630, "JournalFrame_mc"),
+                  ("508", 3, 474, None), ("508", 4, 506, "QJO_Glow_mc")]
+
+
+# ---------------------------------------------------------------------------------------------
+# StatsPage: the Tavern Games category (see tavern.py)
+# ---------------------------------------------------------------------------------------------
+TAVERN_INDEX = 6  # after the six stock categories
+SP_EDITS = [
+    ("onLoad: a seventh category, Tavern Games",
+     '      this.CategoryList.entryList.push({text:"$CRIME",stats:new Array(),savedHighlight:0});\n',
+     '      this.CategoryList.entryList.push({text:"$CRIME",stats:new Array(),savedHighlight:0});\n'
+     f'      this.CategoryList.entryList.push({{text:this.QJO_TavernSplit("${tavern.STATS[0]}").prefix,stats:new Array(),savedHighlight:0}});\n'),
+    ("PopulateStatsList: Enderal's tavern rows go to Tavern Games",
+     "         this.CategoryList.entryList[arguments[_loc8_ + _loc5_]].stats.push(_loc9_);\n",
+     "         if(this.QJO_TavernRank(arguments[_loc8_ + _loc3_]) >= 0)\n         {\n"
+     "            this.QJO_AddTavernStat(arguments[_loc8_ + _loc3_],arguments[_loc8_ + _loc4_]);\n"
+     "         }\n         else\n         {\n"
+     "            this.CategoryList.entryList[arguments[_loc8_ + _loc5_]].stats.push(_loc9_);\n"
+     "         }\n"),
+    ("the tavern helpers",
+     "   function onCategoryHighlight()\n",
+     "   function QJO_TavernRank(aName)\n   {\n"
+     "      var order = [" + ",".join(f'"{k}"' for k in tavern.STATS) + "];\n"
+     "      var i = 0;\n"
+     "      while(i < order.length)\n      {\n"
+     "         if(order[i] == aName)\n         {\n            return i;\n         }\n"
+     "         i += 1;\n      }\n"
+     "      return -1;\n   }\n"
+     # Enderal's translated text, "<prefix> - <rest>", read back off a hidden field (assigning a $key
+     # to a text field translates it; reading the field returns the translation)
+     "   function QJO_TavernSplit(aKey)\n   {\n"
+     "      if(this.QJO_Probe == undefined)\n      {\n"
+     '         this.createTextField("QJO_Probe",this.getNextHighestDepth(),0,0,10,10);\n'
+     "         this.QJO_Probe._visible = false;\n"
+     "      }\n"
+     "      this.QJO_Probe.text = aKey;\n"
+     "      var text = this.QJO_Probe.text;\n"
+     '      var at = text.indexOf(" - ");\n'
+     "      var skip = 3;\n"
+     "      if(at < 0)\n      {\n"
+     '         at = text.indexOf("-");\n'
+     "         skip = 1;\n"
+     "      }\n"
+     "      if(at <= 0)\n      {\n"
+     f'         return {{prefix:"{tavern.FALLBACK_TITLE}",rest:text}};\n'
+     "      }\n"
+     "      return {prefix:text.substr(0,at),rest:text.substr(at + skip)};\n"
+     "   }\n"
+     "   function QJO_AddTavernStat(aName, aValue)\n   {\n"
+     f"      var stats = this.CategoryList.entryList[{TAVERN_INDEX}].stats;\n"
+     "      var rank = this.QJO_TavernRank(aName);\n"
+     "      var i = 0;\n"
+     "      while(i < stats.length && stats[i].qjoRank <= rank)\n      {\n         i += 1;\n      }\n"
+     '      stats.splice(i,0,{text:this.QJO_TavernSplit("$" + aName).rest,value:aValue,qjoRank:rank});\n'
+     "   }\n"
+     "   function onCategoryHighlight()\n"),
+]
+
+
+def patch_stats_page(sp):
+    for what, old, new in SP_EDITS:
+        sp = replace_once(sp, old, new, "StatsPage " + what)
+    return sp
 
 
 def patch_quests_page(qp):
@@ -290,7 +604,8 @@ def main():
         die(f"no stock journal at {stock}")
     patch_swf(cfg, stock, OUT_SWF, HERE / "quest_journal.stock.sha256",
               {f"{PKG}/QuestsPage.as": patch_quests_page,
-               f"{PKG}/Quest_Journal.as": patch_quest_journal},
+               f"{PKG}/Quest_Journal.as": patch_quest_journal,
+               f"{PKG}/StatsPage.as": patch_stats_page},
               must_have={f"{PKG}/{k}": v for k, v in MUST_HAVE.items()},
               must_not_have={f"{PKG}/{k}": v for k, v in MUST_NOT_HAVE.items()},
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE])

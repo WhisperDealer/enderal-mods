@@ -128,7 +128,9 @@ def name_instances(cfg, src, dst, names, tmp, labels=()):
     """Give unnamed placed objects instance names, so scripts can reach them.
 
     names: [(sprite id, depth, character id, new name)]. Each placement must exist exactly once in that
-    sprite at that depth, place that character, and be unnamed; anything else fails. The SWF goes
+    sprite at that depth, place that character, and be unnamed; anything else fails. A new name of None
+    REMOVES the placement instead: a shape cannot be named (AS2 cannot reach it), so a stock shape that
+    must go is taken out of its single-frame sprite. The SWF goes
     through FFDec's XML round trip (-swf2xml / -xml2swf); nothing else in it is touched.
     """
     import xml.etree.ElementTree as ET
@@ -146,6 +148,12 @@ def name_instances(cfg, src, dst, names, tmp, labels=()):
             die(f"sprite {sprite_id} depth {depth} places character {p.get('characterId')}, expected {char_id}")
         if p.get("placeFlagHasName") == "true":
             die(f"sprite {sprite_id} depth {depth} is already named {p.get('name')!r}")
+        if new_name is None:
+            sprite = _sprite(tree.getroot(), sprite_id)
+            if sprite.get("frameCount") != "1":
+                die(f"sprite {sprite_id} has {sprite.get('frameCount')} frames; removal is only safe in one")
+            sprite.find("subTags").remove(p)
+            continue
         p.set("placeFlagHasName", "true")
         p.set("name", new_name)
     added = {linkage: _add_label_sprite(tree.getroot(), font_name, linkage) for font_name, linkage in labels}
@@ -159,7 +167,7 @@ def name_instances(cfg, src, dst, names, tmp, labels=()):
     for sprite_id, depth, _char, new_name in names:
         got = [p.get("name") for p in _sprite(croot, sprite_id).find("subTags").findall("item")
                if p.get("type", "").startswith("PlaceObject") and p.get("depth") == str(depth)]
-        if got != [new_name]:
+        if got != ([] if new_name is None else [new_name]):
             die(f"sprite {sprite_id} depth {depth}: names after round trip {got}, expected [{new_name!r}]")
     for linkage, sprite_id in added.items():
         exp = [t for t in croot.iter("item") if t.get("type") == "ExportAssetsTag"

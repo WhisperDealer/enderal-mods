@@ -124,7 +124,31 @@
   finds its font by name, and the movies only import `gfxfontlib.swf`'s fonts as IDs. Add a sprite
   holding a `DefineEditText` bound to the imported font's ID and `attachMovie` it
   (`swfpatch._add_label_sprite`, through FFDec's `-swf2xml`/`-xml2swf`). Set size and colour with
-  `setNewTextFormat`, never the font.
+  `setNewTextFormat`, never the font. **But size and alignment did not take** on a field given a `$key`
+  (in game 2026-12-21: neither `setNewTextFormat` nor `setTextFormat` after the text): only `textColor`
+  works. Scale the attached sprite instead, and right-align with `autoSize = "right"`; placing it from
+  `textWidth` ran long labels past their mark.
+- **Assigning a `$key` to a text field translates it, and reading `.text` back returns the
+  translation.** That is how to reuse Enderal's own strings (all 11 languages) without a file: the
+  Tavern Games category (tools/tavern.py) translates Enderal's keys through a hidden field and cuts off
+  their "Tavern Games - " prefix.
+- **SKSE reads `Interface\Translations\<name>_<LANGUAGE>.txt` only for enabled PLUGINS** (skse64
+  `Translation.cpp` walks `plugins.txt`). A mod with no plugin gets no translation file loaded: a new
+  `Quest Journal Overhaul Tavern_ENGLISH.txt` drew raw `$keys` in game. QJO's own
+  `Quest Journal Overhaul_ENGLISH.txt` ($COMPANIONS, $GUILDS, BOUNTIES) shows on Basenderal only because
+  another plugin there loads every file (probably ScaleformTranslationPP); on plain Enderal it very
+  probably does not load [unverified]. **Do not write keys into the engine's translator from a DLL**:
+  `BSScaleformTranslator::translator.translationMap.emplace` at kDataLoaded crashed at startup on
+  Basenderal, where another plugin had replaced the translator (a `LocaleManager` in the crash log).
+- **A shape cannot be named for AS2.** Naming a placed `DefineShape` gives scripts nothing to reach;
+  to drop a stock shape, remove its placement in the XML round trip (`swfpatch.name_instances` with
+  a new name of `None`, single-frame sprites only).
+- **Hiding a stock list without breaking it:** move it off screen (`_x = -4000`) rather than
+  `_visible = false`, keep it as the input driver (keyboard, gamepad, every page state), wrap its
+  `UpdateList` per instance to repaint your own drawing, and hold `bPointerHighlight = true` so its
+  selection is always the centred entry. Used for the General Stats and System lists.
+- **PrtScn while hovering a System settings slider locks the journal** - stock Enderal too (tested
+  with the mod off, 2026-12-21). Not ours; nothing to fix.
 - **QJO's `QuestMenu` must always declare `kUsesCursor`.** QJO set it only when no gamepad was active
   at construction, and hid the journal's leftover `CursorMenu` for everyone, so after a gamepad press
   the quest page had no mouse. Always set it (with `kUpdateUsesCursor`) and hide the leftover cursor
