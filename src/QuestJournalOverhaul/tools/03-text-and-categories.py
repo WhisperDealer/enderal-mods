@@ -37,7 +37,8 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   Enderal uses those types for Calia/Rhalata, Jespar and the bounties, so their knotwork is pointed
   at the plain side-quest frame 8. A JSON "type" changes only the drawing (the category comes from
   the real type), and an entry with no "location" makes the DLL send "none". MainQuest-typed quests
-  are pointed at frame 13, the sun (the vanilla dragon is Skyrim's; decided 2026-12-20). Type 3
+  are pointed at the HolyOrder frame that 06 adds: the Holy Order's eye and sword, also the Main
+  header's emblem (user 2026-12-21; frame 13, the Dawnguard sun, until then). Type 3
   (the guild, a key) is left alone. Every quest in COMPANIONS draws frame 4, the skull, whatever its type
   (every companion comes back from death; frame 10, the moon, shows a vampire's face).
   Every quest in BOUNTIES draws frame 2, the eye, and every quest in GUILDS frame 16, the shield of
@@ -61,7 +62,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from emblems import EMBLEMS, FACTION_KNOTWORK, PLAIN_FRAME  # noqa: E402
+from emblems import EMBLEMS, FACTION_KNOTWORK, MAIN_KNOTWORK, PLAIN_FRAME  # noqa: E402
 from swfpatch import MOD, REPO, die, translation_lines  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
@@ -170,8 +171,8 @@ def knotwork():
         elif ty in NEUTRAL_KNOTWORK_TYPES:
             entry["type"] = PLAIN_FRAME
             counts["plain"] += 1
-        elif ty == "MainQuest":
-            entry["type"] = EMBLEMS["main"][0]
+        elif ty == "MainQuest":  # the Holy Order's piece, as on the Main header
+            entry["type"] = MAIN_KNOTWORK[1]
             counts["main"] += 1
         if entry:
             out[plugin][edid] = entry

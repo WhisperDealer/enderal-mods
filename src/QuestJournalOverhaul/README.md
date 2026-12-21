@@ -20,9 +20,10 @@ and a key to hide completed and failed quests. The controls are the same as the 
   hooks are ported into Enderal's file.
 - **Enderal's quests.** Quests are sorted into Main Quests, Companions (Jespar, Calia,
   Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena), Side Quests and Bounties (the
-  "Wanted" quests), each with its own knotwork in place of Skyrim's faction emblems. The Golden
-  Sickle's quests carry a new sickle-and-wheat knotwork, and the Rhalâta's (the arena and Tharael's
-  "Brothers") a crested eye between clawed wings, both drawn after the factions' own emblems with
+  "Wanted" quests), each with its own knotwork in place of Skyrim's faction emblems. The main
+  questline carries a new Holy Order knotwork (the order's eye and sword, with sun-flames), the
+  Golden Sickle's quests a sickle-and-wheat knotwork, and the Rhalâta's (the arena and Tharael's
+  "Brothers") a crested eye between clawed wings, all drawn after the factions' own emblems with
   Artlist's image generator. Skyrim's quest data and its hold/province locations are removed:
   Enderal's regions are not holds.
 - **Difficulty in the banner.** Where QJO showed the hold, the quest's difficulty is shown instead:

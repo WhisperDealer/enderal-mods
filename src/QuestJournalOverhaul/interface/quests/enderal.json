@@ -63,7 +63,7 @@
       "type": "Rhalata"
     },
     "FS_MQ18c": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "FS_NQR01": {
       "category": "guild",
@@ -86,97 +86,97 @@
       "type": "Rhalata"
     },
     "MQ01": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ02": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ03": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ04": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ05": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ05Prologue": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ06": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ07": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ07A": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ07b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ08Prologue": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ09a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ10b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ11a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ11b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ11c": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ12a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ12b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ12c": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ13a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ13b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ13c": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ14": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ15": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ16": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ17": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ18a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ18b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQP01": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQP02": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQP03": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "NQ02": {
       "category": "misc"

@@ -65,7 +65,10 @@
 
   The QJO conversion uses one per section, on the header and on every quest in it (user's choice
   2026-12-20): Main = sun (13), Companions = skull (4; every companion comes back from death),
-  Guilds = shield (16), Side = plain (8), Bounties = eye (2).
+  Guilds = shield (16), Side = plain (8), Bounties = eye (2). On 2026-12-21 `tools/06` added new
+  vector frames after the 16: `GoldenSickle` (17) and `Rhalata` (18) on those factions' quests
+  (headers keep the section emblem), and `HolyOrder` (19), which replaced the sun on the Main header
+  and every main quest.
 - **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
   selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
   "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting

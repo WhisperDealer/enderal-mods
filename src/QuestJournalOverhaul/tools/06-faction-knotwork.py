@@ -1,9 +1,10 @@
-"""Faction knotworks for the quest title (user, 2026-12-21): one endpiece each for the Golden Sickle
-and the Rhalata, added to QJO's knotwork_endpieces.swf as frames labelled GoldenSickle and Rhalata.
-03 points each faction's quests at its label (the menu calls gotoAndStop(quest.type)).
+"""Faction and main-quest knotworks for the quest title (user, 2026-12-21): one endpiece each for the
+Golden Sickle, the Rhalata and the Holy Order (the main questline), added to QJO's
+knotwork_endpieces.swf as frames labelled GoldenSickle, Rhalata and HolyOrder. 03 points each
+faction's quests, and every Main-section quest, at its label (the menu calls gotoAndStop(quest.type)).
 
-Art: art/knotwork-golden-sickle.png and art/knotwork-rhalata.png, generated with Artlist (Nano Banana
-3) on 2026-12-21 from QJO's own endpieces and the factions' emblems on the SureAI wiki: black ink on
+Art: art/knotwork-golden-sickle.png, art/knotwork-rhalata.png and art/knotwork-holy-order.png, generated with Artlist (Nano Banana
+3) on 2026-12-21 from QJO's own endpieces and the factions' and the Holy Order's emblems: black ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -34,7 +35,7 @@ import potrace
 from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import FACTION_KNOTWORK  # noqa: E402
+from emblems import FACTION_KNOTWORK, MAIN_KNOTWORK  # noqa: E402
 from swfpatch import HERE, MOD, REPO, die, ffdec, pin_source, tools  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "resources" / "knotwork_endpieces.swf"
@@ -53,6 +54,7 @@ GREY = "#999999"
 ART = {
     "GoldenSickle": ("knotwork-golden-sickle.png", 0.28),
     "Rhalata": ("knotwork-rhalata.png", 0.38),
+    "HolyOrder": ("knotwork-holy-order.png", 0.35),
 }
 
 
@@ -200,8 +202,9 @@ def main():
     cfg = tools()
     pin_source(SRC, PIN)
     labels = list(ART)
-    if labels != [label for _, label in FACTION_KNOTWORK.values()]:
-        die(f"ART labels {labels} do not match emblems.FACTION_KNOTWORK")
+    knots = list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK]
+    if labels != [label for _, label in knots]:
+        die(f"ART labels {labels} do not match emblems.FACTION_KNOTWORK + MAIN_KNOTWORK")
     with tempfile.TemporaryDirectory(prefix="qjo-knot-") as tmp:
         tmp = pathlib.Path(tmp)
         svgs, targets = [], []
@@ -229,9 +232,9 @@ def main():
         # verify: the stock labels then ours, each new shape filled grey and placed on its box, every
         # stock shape untouched, no bitmap anywhere, the compression kept
         ffdec(cfg, "-swf2xml", str(tmp / "d.swf"), str(tmp / "check.xml"))
-        numbers = [n for n, _ in FACTION_KNOTWORK.values()]
+        numbers = [n for n, _ in knots]
         if numbers != list(range(17, 17 + len(labels))):
-            die(f"emblems.FACTION_KNOTWORK frame numbers {numbers} are not the frames after the stock 16")
+            die(f"emblems knotwork frame numbers {numbers} are not the frames after the stock 16")
         ffdec(cfg, "-swf2xml", str(SRC), str(tmp / "stock.xml"))
         root = ET.parse(tmp / "check.xml").getroot()
         stock = ET.parse(tmp / "stock.xml").getroot()

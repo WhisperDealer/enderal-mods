@@ -7,7 +7,8 @@ completed. Enderal finishes quests with optional or alternative-branch objective
 that rule files correctly finished quests as failed. Only an explicitly FAILED last objective
 counts here. Verified in game 2026-12-20.
 
-Main Quests draw the sun knotwork (frame 13) instead of the vanilla dragon, and Companions the
+Main Quests draw the Holy Order knotwork (frame HolyOrder, added by 06; the Dawnguard sun until
+2026-12-21) instead of the vanilla dragon, and Companions the
 skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
 was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds keep QJO's
 plain Factions shield. Long quest titles shrink to fit instead of being cut off.
@@ -45,7 +46,7 @@ import journalheader  # noqa: E402
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
 OUT = MOD / "interface" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
-SUN, SKULL, SHIELD, EYE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
+HOLY, SKULL, SHIELD, EYE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
 LIST_DROP = 5  # px the quest list sits lower (see patch())
 STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
 ENDERAL_KEYS = {"$QUESTS", "$LEVEL", "$MISCELLANEOUS"}  # in Enderal's translate_english.txt
@@ -302,18 +303,18 @@ def patch(t):
         "      this.PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader,this.aGuildQuests,false);\n",
         "SetQuests: Companions and Guilds between Main and Side")
 
-    # --- Main Quests emblem (decided 2026-12-20): the vanilla dragon is Skyrim's. QJO's knotwork
-    # movie also carries the Dawnguard sun (frame 13), which reads as Enderal's sun: the Holy Order,
-    # the Sun Temple, the Sunfire. The header and the empty-journal default point at it here; each
-    # main quest's own title knotwork comes from enderal.json ("type": 13, 03-text-and-categories.py).
+    # --- Main Quests emblem: the vanilla dragon is Skyrim's. The Holy Order's eye and sword (frame
+    # HolyOrder, added by 06; user 2026-12-21; the Dawnguard sun until then). The header and the
+    # empty-journal default point at it here; each main quest's own title knotwork comes from
+    # enderal.json ("type": "HolyOrder", 03-text-and-categories.py).
     for old_line, what in (
             ('this.MainQuestHeader.QuestHeaderKnotwork.gotoAndStop("Main");', "Main header"),
             ('this.TitleKnotwork.gotoAndStop("main");', "title default"),
             ('this.BackgroundKnotwork.gotoAndStop("main");', "background default"),
             ('this.TitleKnotwork.gotoAndStop("Main");', "title, no quests"),
             ('this.BackgroundKnotwork.gotoAndStop("Main");', "background, no quests")):
-        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % SUN)
-                         .replace('("main")', '("%s")' % SUN), "sun knotwork: " + what)
+        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % HOLY)
+                         .replace('("main")', '("%s")' % HOLY), "Holy Order knotwork: " + what)
     # Bounties (QJO's own Factions header): the eye, for tracking down a mark. The Companions and
     # Guilds headers are duplicates of it but set their own frame, so this changes only Bounties.
     t = replace_once(t, 'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");',
