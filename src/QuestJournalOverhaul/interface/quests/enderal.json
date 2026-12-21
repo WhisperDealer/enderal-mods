@@ -56,34 +56,34 @@
     },
     "CQ_D_01": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "FS_CQT01": {
       "category": "companion",
-      "type": 4
+      "type": "Rhalata"
     },
     "FS_MQ18c": {
       "type": 13
     },
     "FS_NQR01": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "FS_NQR02": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "FS_NQR03": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "FS_NQR04": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "FS_NQR05": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "MQ01": {
       "type": 13
@@ -204,39 +204,39 @@
     },
     "NQ_G_00": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_01": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_02": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_03": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_04": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_05": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_06": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_07Dijaam": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_07Mael": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     }
   }
 }

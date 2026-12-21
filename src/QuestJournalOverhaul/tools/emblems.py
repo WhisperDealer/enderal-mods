@@ -18,3 +18,11 @@ EMBLEMS = {
     "bounty": (2, "MagesGuild"),
 }
 PLAIN_FRAME = 8  # the plain side-quest knotwork
+
+# Faction knotworks (user, 2026-12-21): new frames that 06 adds to knotwork_endpieces.swf after the
+# 16 stock ones; 03 points a faction's quests at the frame's LABEL (the menu's gotoAndStop takes it).
+# The Guilds header keeps the plain shield. faction -> (frame number, frame label)
+FACTION_KNOTWORK = {
+    "golden_sickle": (17, "GoldenSickle"),
+    "rhalata": (18, "Rhalata"),
+}
