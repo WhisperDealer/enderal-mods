@@ -4,8 +4,11 @@ QJO's knotwork movie names its frames after Skyrim's questlines; 02 sends a sect
 by label, and 03 points each QUEST's title knotwork at a frame by number, so each emblem carries both.
   main      the Holy Order's eye and sword (MAIN_KNOTWORK, a frame 06 adds; user 2026-12-21). Until
             then the sun, Dawnguard's frame 13, stood in for the vanilla dragon
-  companion the skull: every companion comes back from death (the moon, frame 10, was tried first and
-            shows a vampire's face)
+  companion two forearms clasped in a warrior's grip (COMPANION_KNOTWORK, a frame 06 adds; user
+            2026-12-21): a sworn bond, naming no companion, so a modded one fits under it too. Only
+            the Companions header draws it: every companion quest has its own piece (Calia's mark,
+            Jespar's daggers, the Rhalata piece for Brothers). Until then the skull, frame 4 (every
+            companion comes back from death; the moon, frame 10, was tried first and shows a vampire's face)
   guild     a hanging swallowtail guild banner (GUILD_KNOTWORK, a frame 06
             adds; user 2026-12-21). Only the Guilds header draws it: every guild quest has its
             questline's own knotwork. Until then QJO's plain Factions shield, frame 16
@@ -41,10 +44,15 @@ BOUNTY_KNOTWORK = (25, "Bounty")
 COMPLETED_KNOTWORK = (26, "Hourglass")
 FAILED_KNOTWORK = (27, "HourglassBroken")
 
+# Companions header (user, 2026-12-21): two forearms clasped in a warrior's grip, leather bracers (concept 3
+# of 4). Ideas weighed: a campfire, raised tankards, staffs and bedroll, interlocked rings. A frame 06 adds
+# after the hourglasses.
+COMPANION_KNOTWORK = (28, "Fellowship")
+
 # section -> (frame number, frame label)
 EMBLEMS = {
     "main": MAIN_KNOTWORK,
-    "companion": (4, "DarkBrotherhood"),
+    "companion": COMPANION_KNOTWORK,
     "guild": GUILD_KNOTWORK,
     "bounty": BOUNTY_KNOTWORK,
 }

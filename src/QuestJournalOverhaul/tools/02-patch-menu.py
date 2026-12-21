@@ -9,9 +9,9 @@ counts here, or a quest the engine failed, which the DLL adds to the list tagged
 engine's journal drops failed quests; in game 2026-12-21). Verified in game 2026-12-20.
 
 Main Quests draw the Holy Order knotwork (frame HolyOrder, added by 06; the Dawnguard sun until
-2026-12-21) instead of the vanilla dragon, and Companions the
-skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
-was tried first and shows a vampire's face), and Bounties a coin purse stabbed through by a dagger (frame Bounty, added by 06;
+2026-12-21) instead of the vanilla dragon, and Companions two clasped forearms (frame
+Fellowship, added by 06; until 2026-12-21 the skull, frame 4, and before it the moon, frame 10,
+which shows a vampire's face), and Bounties a coin purse stabbed through by a dagger (frame Bounty, added by 06;
 QJO's eye, frame 2, until 2026-12-21). Guilds draw a hanging
 guild banner (frame Guilds, added by 06; QJO's plain Factions shield until 2026-12-21). Long quest titles shrink to fit instead of being cut off.
 The Misc Objectives screen lists the OPEN objectives of Enderal's collection quests (WD-129: NQ02,
@@ -48,7 +48,7 @@ import journalheader  # noqa: E402
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
 OUT = MOD / "interface" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
-HOLY, SKULL, SHIELD, PURSE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
+HOLY, FELLOWSHIP, SHIELD, PURSE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
 ENDERAL, ENDERAL_MISC = SIDE_KNOTWORK[1], MISC_KNOTWORK[1]
 HOURGLASS, HOURGLASS_BROKEN = COMPLETED_KNOTWORK[1], FAILED_KNOTWORK[1]
 LIST_DROP = 5  # px the quest list sits lower (see patch())
@@ -261,7 +261,7 @@ def patch(t):
         '      this.FactionQuestHeader.QuestHeaderText.textField.text = "$FACTIONS";\n'
         '      this.CompanionQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
         '"CompanionQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
-        '      this.CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");\n' % SKULL +
+        '      this.CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");\n' % FELLOWSHIP +
         '      this.CompanionQuestHeader.QuestHeaderText.textField.text = "$COMPANIONS";\n'
         '      this.GuildQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
         '"GuildQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
@@ -552,7 +552,7 @@ def main():
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
               csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS,
               must_have={QJ: ["if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
-                              '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
+                              '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % FELLOWSHIP,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % PURSE,
                               'CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS,
                               'FailedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS_BROKEN,

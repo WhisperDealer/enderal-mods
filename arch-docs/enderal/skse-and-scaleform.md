@@ -78,7 +78,8 @@
   and `Bounty` (25, a coin purse stabbed through by a dagger), which replaced the eye on the
   Bounties header and the three bounty quests, then `Hourglass` (26) and `HourglassBroken` (27, the
   same hourglass shattered, generated as an edit of it) on the Completed and Failed headers, which
-  drew the stock 14 and 15 (a tick and a cross). **`backgroundKnot` is not the
+  drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two forearms clasped in a
+  warrior's grip), which replaced the skull on the Companions header (no companion quest drew it). **`backgroundKnot` is not the
   shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
   missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
