@@ -95,6 +95,16 @@ FRAME_COLORS = [("242", 274, 1, 92, (256, 256, 256, 154), (256, 256, 256, 92)), 
 # and 1. Without them the number drew 20 px tall on the Quests page against 22 px on General Stats and
 # System (measured off the user's screenshots, 2026-12-21). Give QJO's fields the journal's settings.
 CSM_SETTINGS = [(86, 2), (87, 1)]
+# The letters were still smaller than the journal's (user, 2026-12-21): QJO draws its glyph at 0.93,
+# the journal's sit unscaled in their shapes. Fit QJO's glyph (224 is 218 x 256 twips, 225 246 x 256)
+# to the journal's letter box, measured off its shapes rendered 1 px per twip: LB (162) 223 x 263 at
+# (151, 136), RB (154) 272 x 283 at (137, 134); and put the shadow at the journal's offset (14,8 / 15,9).
+LB_FIT, RB_FIT = (round(223 / 218, 4), round(263 / 256, 4)), (round(272 / 246, 4), round(283 / 256, 4))
+QJO_SCALE = (0.9293, 0.9326)
+FRAME_MATRICES = [("242", 274, 3, 224, QJO_SCALE + (159, 149), LB_FIT + (151, 136)),
+                  ("242", 274, 2, 224, QJO_SCALE + (175, 161), LB_FIT + (165, 144)),
+                  ("242", 275, 3, 225, QJO_SCALE + (146, 149), RB_FIT + (137, 134)),
+                  ("242", 275, 2, 225, QJO_SCALE + (162, 161), RB_FIT + (152, 143))]
 
 
 def patch(t):
@@ -244,7 +254,8 @@ def patch(t):
     # --- The header (decided 2026-12-21): the tab row replaces QJO's "QUESTS" title, so this menu and
     # the journal's General Stats and System pages share one header (journalheader.py). The title and
     # the quest icon beside it are unnamed in the SWF; INSTANCE_NAMES names them PageTitle / PageIcon.
-    # The icon becomes the page emblem, left of the tabs.
+    # The icon (a quest marker) is hidden too: the user did not want it (2026-12-21), and General Stats
+    # and System have nothing in that corner.
     t = replace_once(t, "class QuestJournal extends MovieClip\n{\n",
                      "class QuestJournal extends MovieClip\n{\n"
                      "   var QJO_Tabs;\n   var QJO_iActiveTab;\n   var bTabsDisabled;\n",
@@ -259,9 +270,7 @@ def patch(t):
         "      }\n   }\n"
         "   function onLoad()\n   {\n"
         "      this.MenuHeader_mc.PageTitle._visible = false;\n"
-        "      var _loc2_ = this.QJO_ToLocal(this.MenuHeader_mc,40,34);\n"
-        "      this.MenuHeader_mc.PageIcon._x = _loc2_.x;\n"
-        "      this.MenuHeader_mc.PageIcon._y = _loc2_.y;\n"
+        "      this.MenuHeader_mc.PageIcon._visible = false;\n"
         "      var _loc3_ = this.QJO_BuildTabs(this,0);\n"
         "      this.QJO_PlaceHeader(this.MenuHeader_mc.LevelMeterRect,this.MenuHeader_mc.DateText,_loc3_);\n"
         # the LB/RB hint (journalheader.py): copies of QJO's own key-icon sprite on frames 274/275
@@ -318,7 +327,7 @@ def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
-              csm_settings=CSM_SETTINGS,
+              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES,
               must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,

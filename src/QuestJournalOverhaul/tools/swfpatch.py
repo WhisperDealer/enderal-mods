@@ -135,6 +135,15 @@ def _mults(place):
     return tuple(int(ct.get(k)) for k in _MULTS)
 
 
+def _matrix(place):
+    """(scaleX, scaleY, translateX, translateY) of a placement with no rotation; scale 1 when unscaled."""
+    m = place.find("matrix")
+    if m is None or m.get("hasRotate") == "true":
+        die("placement has no matrix, or a rotated one")
+    sx, sy = ((float(m.get("scaleX")), float(m.get("scaleY"))) if m.get("hasScale") == "true" else (1.0, 1.0))
+    return (round(sx, 4), round(sy, 4), int(m.get("translateX")), int(m.get("translateY")))
+
+
 def _frame_placements(sprite, frame, depth, char_id):
     """PlaceObject tags in `sprite` on `frame` (1-based) at `depth` placing `char_id`."""
     hits, f = [], 1
@@ -148,7 +157,8 @@ def _frame_placements(sprite, frame, depth, char_id):
     return hits
 
 
-def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_colors=(), csm_settings=()):
+def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_colors=(), csm_settings=(),
+                   frame_matrices=()):
     """Give unnamed placed objects instance names, so scripts can reach them.
 
     names: [(sprite id, depth, character id, new name)]. Each placement must exist exactly once in that
@@ -209,6 +219,22 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_c
         ct.set("nbits", "10")
         for k, v in zip(_MULTS, new):
             ct.set(k, str(v))
+    # frame_matrices: [(sprite id, frame, depth, character id, old (sx,sy,tx,ty), new (sx,sy,tx,ty))] -
+    # rescale and move that one placement (translate in twips); `old` must match as frame_colors' does.
+    for sprite_id, frame, depth, char_id, old, new in frame_matrices:
+        hits = _frame_placements(_sprite(tree.getroot(), sprite_id), frame, depth, char_id)
+        if len(hits) != 1:
+            die(f"sprite {sprite_id} frame {frame} depth {depth} char {char_id}: {len(hits)} placements, expected 1")
+        if _matrix(hits[0]) != tuple(old):
+            die(f"sprite {sprite_id} frame {frame} depth {depth}: matrix {_matrix(hits[0])}, expected {tuple(old)}")
+        m = hits[0].find("matrix")
+        m.set("hasScale", "true")
+        m.set("nScaleBits", "20")
+        m.set("scaleX", repr(float(new[0])))
+        m.set("scaleY", repr(float(new[1])))
+        m.set("nTranslateBits", "12")
+        m.set("translateX", str(new[2]))
+        m.set("translateY", str(new[3]))
     # csm_settings: [(text field id, gridFit)] - give a text field a CSMSettings tag (how the renderer
     # anti-aliases and pixel-snaps its glyphs; 1 = snap to pixels, 2 = to sub-pixels), right after its
     # definition, as Flash writes it. The field must not have one already.
@@ -245,6 +271,10 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_c
         got = [_mults(p) for p in _frame_placements(_sprite(croot, sprite_id), frame, depth, char_id)]
         if got != [tuple(new)]:
             die(f"sprite {sprite_id} frame {frame} depth {depth}: colour after round trip {got}, expected {tuple(new)}")
+    for sprite_id, frame, depth, char_id, _old, new in frame_matrices:
+        got = [_matrix(p) for p in _frame_placements(_sprite(croot, sprite_id), frame, depth, char_id)]
+        if len(got) != 1 or any(abs(a - b) > 0.001 for a, b in zip(got[0], new)):
+            die(f"sprite {sprite_id} frame {frame} depth {depth}: matrix after round trip {got}, expected {tuple(new)}")
     for text_id, grid_fit in csm_settings:
         got = [t.get("gridFit") for t in croot.find("tags") if t.get("type") == "CSMSettingsTag"
                and t.get("textID") == str(text_id)]
@@ -257,10 +287,11 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_c
 
 
 def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None, instance_names=None,
-              label_sprites=(), field_texts=(), frame_colors=(), csm_settings=()):
+              label_sprites=(), field_texts=(), frame_colors=(), csm_settings=(), frame_matrices=()):
     """edits: {script path relative to the export root (e.g. 'scripts/__Packages/X.as'): fn(text) -> text}
     instance_names: see name_instances(); label_sprites: [(imported font name, linkage)], see
-    _add_label_sprite(); field_texts, frame_colors, csm_settings: see name_instances(). All are applied to the source before the
+    _add_label_sprite(); field_texts, frame_colors, csm_settings, frame_matrices: see
+    name_instances(). All are applied to the source before the
     scripts are imported."""
     pin_source(src, pin_file)
     with tempfile.TemporaryDirectory(prefix="qjo-swf-") as tmp:
@@ -268,10 +299,10 @@ def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None
         stock = tmp / "stock"
         export(cfg, src, stock)
         base = src
-        if instance_names or label_sprites or field_texts or frame_colors or csm_settings:
+        if instance_names or label_sprites or field_texts or frame_colors or csm_settings or frame_matrices:
             base = tmp / ("named-" + src.name)
             name_instances(cfg, src, base, instance_names or [], tmp, label_sprites, field_texts, frame_colors,
-                           csm_settings)
+                           csm_settings, frame_matrices)
 
         imp = tmp / "import"
         for rel, fn in edits.items():
