@@ -45,7 +45,8 @@ COMPLETED_KNOTWORK = (26, "Hourglass")
 FAILED_KNOTWORK = (27, "HourglassBroken")
 
 # Companions header (user, 2026-12-21): two forearms clasped in a warrior's grip, leather bracers (concept 3
-# of 4). Ideas weighed: a campfire, raised tankards, staffs and bedroll, interlocked rings. A frame 06 adds
+# of 4); reworked the same day: the grip drawn 1.3x, moved in line with the Holy Order eye, with two trails of
+# boot prints drawing together from the left into it (the road travelled together). Ideas weighed: a campfire, raised tankards, staffs and bedroll, interlocked rings. A frame 06 adds
 # after the hourglasses.
 COMPANION_KNOTWORK = (28, "Fellowship")
 

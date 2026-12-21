@@ -14,7 +14,8 @@ over split firewood, embers and flames trailing off (the wood he went to fetch w
 triangular iris under a fan of spines, a fringe of rays below, hooked dripping wings) with branches
 budding eyeballs to its left, as on the walls of the faction's last-mission temple (reworked 2026-12-21); the Enderal logo, whole for side quests and cut through the orb for misc; for Guilds a hanging swallowtail banner
 with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger; for Completed an hourglass, for Failed the same one
-shattered; for the Companions header two clasped forearms): ink on
+shattered; for the Companions header two clasped forearms, with two trails of
+boot prints drawing together into them): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -76,7 +77,7 @@ ART = {
     "Bounty": ("knotwork-bounty.png", 0.3),
     "Hourglass": ("knotwork-hourglass.png", 0.3),
     "HourglassBroken": ("knotwork-hourglass-broken.png", 0.3),
-    "Fellowship": ("knotwork-fellowship.png", 0.3),
+    "Fellowship": ("knotwork-fellowship.png", 0.5),  # 0.5: the whole footprint trail, so the prints stay round
 }
 
 
