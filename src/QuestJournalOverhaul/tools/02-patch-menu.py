@@ -5,7 +5,8 @@ QJO files a completed quest under FAILED when its last objective is failed OR me
 completed. Enderal finishes quests with optional or alternative-branch objectives still open
 (MQ03's "(optional) reach level 6", NQ_G_01's three mutually exclusive hand-ins 115/215/315), so
 that rule files correctly finished quests as failed. Only an explicitly FAILED last objective
-counts here. Verified in game 2026-12-20.
+counts here, or a quest the engine failed, which the DLL adds to the list tagged qjoFailed (the
+engine's journal drops failed quests; in game 2026-12-21). Verified in game 2026-12-20.
 
 Main Quests draw the Holy Order knotwork (frame HolyOrder, added by 06; the Dawnguard sun until
 2026-12-21) instead of the vanilla dragon, and Companions the
@@ -40,7 +41,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import EMBLEMS, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
+from emblems import COMPLETED_KNOTWORK, EMBLEMS, FAILED_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
 from swfpatch import HERE, MOD, as2_functions, die, patch_swf, replace_once, tools, translation_table  # noqa: E402
 import journalheader  # noqa: E402
 
@@ -49,6 +50,7 @@ OUT = MOD / "interface" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
 HOLY, SKULL, SHIELD, PURSE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
 ENDERAL, ENDERAL_MISC = SIDE_KNOTWORK[1], MISC_KNOTWORK[1]
+HOURGLASS, HOURGLASS_BROKEN = COMPLETED_KNOTWORK[1], FAILED_KNOTWORK[1]
 LIST_DROP = 5  # px the quest list sits lower (see patch())
 STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
 ENDERAL_KEYS = {"$QUESTS", "$LEVEL", "$MISCELLANEOUS"}  # in Enderal's translate_english.txt
@@ -232,8 +234,10 @@ def patch(t):
         t,
         "if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1 || "
         "_loc2_.objectives[_loc2_.objectives.length - 1].completed == 0)",
-        "if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
-        "SetQuests: failed only when the last objective is failed")
+        "if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
+        "SetQuests: failed when the quest failed or its last objective is failed")
+    # qjoFailed: the DLL adds the engine's FAILED quests (which its journal leaves out) as completed
+    # entries tagged qjoFailed (EventProcessor.cpp, AddFailedQuests; user 2026-12-21).
 
     # --- Sections (decided 2026-12-20). Order on screen:
     #     Main -> Companions -> Guilds -> Side -> Bounties -> Completed -> Failed
@@ -322,6 +326,14 @@ def patch(t):
     t = replace_once(t, 'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");',
                      'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % PURSE,
                      "purse knotwork: Bounties header")
+    # Completed and Failed: an hourglass, whole and shattered (the Cycle's time run out); QJO's stock
+    # Completed and Failed frames until 2026-12-21. Each finished quest keeps its own section's knotwork.
+    t = replace_once(t, 'this.CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("Completed");',
+                     'this.CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % HOURGLASS,
+                     "hourglass knotwork: Completed header")
+    t = replace_once(t, 'this.FailedQuestHeader.QuestHeaderKnotwork.gotoAndStop("Failed");',
+                     'this.FailedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % HOURGLASS_BROKEN,
+                     "broken hourglass knotwork: Failed header")
     # Side Quests: the Enderal logo (frame Enderal, added by 06; user 2026-12-21), in place of the plain
     # stock endpiece; each side quest's own knotwork comes from enderal.json (03).
     t = replace_once(t, 'this.SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("Misc");',
@@ -539,9 +551,11 @@ def main():
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
               csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS,
-              must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
+              must_have={QJ: ["if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % PURSE,
+                              'CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS,
+                              'FailedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS_BROKEN,
                               'SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % ENDERAL,
                               'MiscQuestsScreen.header.gotoAndStop("%s")' % ENDERAL_MISC,
                               'MiscQuestsScreen.backgroundKnot.gotoAndStop("%s")' % ENDERAL_MISC,

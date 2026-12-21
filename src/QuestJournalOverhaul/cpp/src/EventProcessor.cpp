@@ -4,6 +4,8 @@
 #include "Scaleform.h"
 #include "Serialization.h"
 
+#include <unordered_set>
+
 RE::GFxValue entryList;
 std::string lastQuestFormID; 
 std::string dt;
@@ -47,6 +49,114 @@ namespace {
         tabArg = a_tab;
         logger::info("Opening journal tab {}", a_tab);
         a_journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.QJO_OpenTab", nullptr, &tabArg, 1);
+    }
+
+    // Enderal: the engine's RequestQuestsData leaves every FAILED quest out of the journal list (Skyrim's
+    // journal never shows one), so QJO's Failed section stayed empty: Enderal's 22 failable quests (Calia's
+    // and Jespar's, Brothers, MQ16...) all end through a FailQuest log entry, which sets kFailed. Clearing
+    // kFailed and setting kCompleted for the call did NOT make the engine list them (in game 2026-12-21:
+    // "1 failed quests, 0 listed"), so the DLL builds their entries itself, as the engine's look: the
+    // title, the log text of the player's latest log entry for the quest (the player's questLog), and the
+    // objectives the player was shown (the player's objective list), tagged qjoFailed; the menu files
+    // qjoFailed entries under Failed.
+    RE::GFxValue MakeFailedQuestEntry(RE::GFxMovieView* a_movie, RE::TESQuest* a_quest) {
+        auto player = RE::PlayerCharacter::GetSingleton();
+        RE::GFxValue objectives;
+        a_movie->CreateArray(&objectives);
+        std::uint32_t shown = 0;
+        for (auto& inst : player->GetPlayerRuntimeData().objectives) {
+            auto* obj = inst.Objective;
+            if (!obj || obj->ownerQuest != a_quest) {
+                continue;
+            }
+            const auto state = inst.InstanceState;
+            if (state != RE::QUEST_OBJECTIVE_STATE::kDisplayed && state != RE::QUEST_OBJECTIVE_STATE::kCompletedDisplayed &&
+                state != RE::QUEST_OBJECTIVE_STATE::kFailedDisplayed && state != RE::QUEST_OBJECTIVE_STATE::kFailed &&
+                state != RE::QUEST_OBJECTIVE_STATE::kCompleted) {
+                continue;
+            }
+            RE::GFxValue o;
+            a_movie->CreateObject(&o);
+            o.SetMember("text", obj->displayText.c_str());
+            o.SetMember("formID", static_cast<double>(a_quest->GetFormID()));
+            o.SetMember("instance", static_cast<double>(inst.instanceID));
+            o.SetMember("active", false);
+            const bool done = state == RE::QUEST_OBJECTIVE_STATE::kCompletedDisplayed || state == RE::QUEST_OBJECTIVE_STATE::kCompleted;
+            o.SetMember("completed", done ? 1.0 : 0.0);
+            // a quest that failed fails what was still open: anything not completed reads as failed
+            o.SetMember("failed", done ? 0.0 : 1.0);
+            objectives.PushBack(o);
+            ++shown;
+        }
+
+        // the description: the log entry of the latest stage the player logged for this quest
+        std::string description;
+        std::uint16_t latest = 0;
+        for (auto* item : player->GetQuestLog()) {
+            if (!item || item->owner != a_quest || !item->owningStage) {
+                continue;
+            }
+            if (description.empty() || item->owningStage->data.index >= latest) {
+                if (const char* text = item->GetLogEntry(a_quest); text && *text) {
+                    description = text;
+                    latest = item->owningStage->data.index;
+                }
+            }
+        }
+
+        RE::GFxValue entry;
+        if (shown == 0 && description.empty()) {
+            return entry;  // never shown to the player: nothing to list
+        }
+        a_movie->CreateObject(&entry);
+        entry.SetMember("text", a_quest->GetName());
+        entry.SetMember("description", description.c_str());
+        entry.SetMember("formID", static_cast<double>(a_quest->GetFormID()));
+        entry.SetMember("instance", 0.0);
+        entry.SetMember("completed", 1.0);
+        entry.SetMember("active", false);
+        entry.SetMember("type", static_cast<double>(a_quest->GetType()));
+        entry.SetMember("timeIndex", 0.0);
+        entry.SetMember("objectives", objectives);
+        entry.SetMember("qjoFailed", true);
+        return entry;
+    }
+
+    void AddFailedQuests(RE::GFxMovieView* a_movie, RE::GFxValue& a_entryList) {
+        auto dataHandler = RE::TESDataHandler::GetSingleton();
+        if (!dataHandler || !a_entryList.IsArray()) {
+            return;
+        }
+        std::unordered_set<RE::FormID> listed;
+        for (std::uint32_t i = 0; i < a_entryList.GetArraySize(); ++i) {
+            RE::GFxValue entry, formID;
+            a_entryList.GetElement(i, &entry);
+            if (entry.IsObject() && entry.HasMember("formID")) {
+                entry.GetMember("formID", &formID);
+                if (formID.IsNumber()) {
+                    listed.insert(static_cast<RE::FormID>(formID.GetNumber()));
+                }
+            }
+        }
+        std::uint32_t failed = 0, added = 0;
+        for (auto* quest : dataHandler->GetFormArray<RE::TESQuest>()) {
+            if (!quest || !quest->data.flags.all(RE::QuestFlag::kFailed)) {
+                continue;
+            }
+            ++failed;
+            if (listed.contains(quest->GetFormID())) {
+                continue;
+            }
+            auto entry = MakeFailedQuestEntry(a_movie, quest);
+            if (entry.IsObject()) {
+                a_entryList.PushBack(entry);
+                ++added;
+                logger::info("Failed quest listed: {} ({})", quest->GetName(), quest->GetFormEditorID());
+            } else {
+                logger::info("Failed quest never shown to the player, not listed: {}", quest->GetFormEditorID());
+            }
+        }
+        logger::info("{} failed quests, {} added under Failed.", failed, added);
     }
 
     void NoteInputDevice(bool a_gamepad) {
@@ -95,6 +205,7 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
                         logger::info("Retrieving quests data");
                         titleList.GetMember("entryList", &entryList);
                     }
+                    AddFailedQuests(journal->uiMovie.get(), entryList);
 
                     if (pendingJournalTab >= 0) {
                         // Enderal: QJO's menu handed over to this tab (QuestMenu::SwitchJournalTab).

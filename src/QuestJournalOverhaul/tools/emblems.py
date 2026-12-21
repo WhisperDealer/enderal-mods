@@ -12,6 +12,8 @@ by label, and 03 points each QUEST's title knotwork at a frame by number, so eac
   bounty    a coin purse with a dagger stabbed through it (BOUNTY_KNOTWORK, a frame 06 adds; user
             2026-12-21): the reward and the kill. The Bounties header and the three bounty quests draw
             it. Until then QJO's eye, frame 2 (MagesGuild)
+  completed / failed  an hourglass, whole and shattered (COMPLETED_KNOTWORK, FAILED_KNOTWORK, frames 06
+            adds; user 2026-12-21), on the two headers only. Until then the stock 14 and 15
   side      the Enderal logo (SIDE_KNOTWORK, a frame 06 adds; user 2026-12-21). Until then the plain
             frame 8
 """
@@ -31,6 +33,13 @@ GUILD_KNOTWORK = (24, "Guilds")
 # too tall over the knotwork. The purse, dagger and coins are drawn 1.5x the generated art's size (the
 # knot cut back around them) to stand as large beside the bracket as the other emblems. A frame 06 adds after Guilds.
 BOUNTY_KNOTWORK = (25, "Bounty")
+
+# Completed and Failed headers (user, 2026-12-21): an hourglass, the Cycle's time running out. Completed draws
+# it whole, Failed cracked open with its sand spilling out (generated as an edit of the whole one, so the
+# two pieces share one knot), the emblem drawn 1.3x the generated size (1.5x stood too tall). Only the two headers draw them; each finished quest keeps its own section's
+# knotwork. Until then QJO's stock Completed and Failed frames, 14 and 15. Frames 06 adds after Bounty.
+COMPLETED_KNOTWORK = (26, "Hourglass")
+FAILED_KNOTWORK = (27, "HourglassBroken")
 
 # section -> (frame number, frame label)
 EMBLEMS = {

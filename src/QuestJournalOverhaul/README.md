@@ -27,7 +27,8 @@ and a key to hide completed and failed quests. The controls are the same as the 
   iron daggers. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
   collection quests a cut-off version of it, the arc over the orb's top half. The Guilds header
   carries a hanging guild banner, deliberately naming no faction so that any guild fits under it,
-  and the Bounties header and the bounty quests a coin purse stabbed through by a dagger.
+  and the Bounties header and the bounty quests a coin purse stabbed through by a dagger. The
+  Completed header carries an hourglass, and the Failed header the same hourglass shattered.
   All are drawn after
   the emblems with
   Artlist's image generator. Skyrim's quest data and its hold/province locations are removed:
@@ -45,6 +46,9 @@ and a key to hide completed and failed quests. The controls are the same as the 
 - **Finished quests are not shown as failed.** The original files a finished quest under *Failed*
   whenever its last objective is still open. Enderal finishes many quests with optional or
   alternative objectives open, so here only a quest whose last objective actually failed goes there.
+- **Failed quests are listed.** Skyrim's journal drops a quest once it fails, so in the original a
+  failed Enderal quest (a companion quest, Brothers, ...) simply disappeared. Here it is listed under
+  *Failed*, with its last journal entry and the objectives you were shown.
 - The "Stay at the System Page" part of the original is left out: Enderal SE already does exactly that.
 
 ## Install

@@ -76,7 +76,9 @@
   `Guilds` (24, a hanging swallowtail banner bearing a ring and dot), which replaced the shield on
   the Guilds header; no quest drew the shield, since every guild quest has its questline's piece;
   and `Bounty` (25, a coin purse stabbed through by a dagger), which replaced the eye on the
-  Bounties header and the three bounty quests. **`backgroundKnot` is not the
+  Bounties header and the three bounty quests, then `Hourglass` (26) and `HourglassBroken` (27, the
+  same hourglass shattered, generated as an edit of it) on the Completed and Failed headers, which
+  drew the stock 14 and 15 (a tick and a cross). **`backgroundKnot` is not the
   shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
   missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
@@ -114,6 +116,16 @@
   alternative branches (NQ_G_01's three hand-ins). Any UI rule of the form "completed but last
   objective not completed ⇒ failed" misfiles them; QJO had exactly that. Only an explicitly FAILED
   objective means failure here.
+- **The engine's journal list never contains a FAILED quest.** (In game 2026-12-21.) A quest that
+  ends through a `FailQuest` log entry (all 22 of Enderal's failable quests: CQC01-06, CQJ01-06,
+  FS_CQT01 "Brothers", MQ16, NQ01, ...) is flagged `kFailed` and dropped from `RequestQuestsData`'s
+  `TitleList`, so it is in neither Completed nor Failed. Clearing `kFailed` and setting `kCompleted`
+  around the call does NOT bring it back: the list is built from the player's own quest log and
+  objective list, not the flags. QJO's DLL therefore builds the entries itself
+  (`EventProcessor.cpp`, `AddFailedQuests`): title, the player's latest `questLog` entry for the
+  quest (`TESQuestStageItem::GetLogEntry`), the objectives in the player's objective list, tagged
+  `qjoFailed`, which the menu files under Failed. Test with `setstage FS_CQT01 100` (Brothers' fail
+  stage; it also sets FS_NQR04 to 85, so use a throwaway save).
 - **QJO's menu and the journal are two menus; hand over between them, do not merge.** (Decided
   2026-12-20; verified in game 2026-12-21.) QJO's `questjournal.swf` is its own modal `QuestMenu`
   with no tab row, so once there you could not reach General Stats or System. LB/RB in its
