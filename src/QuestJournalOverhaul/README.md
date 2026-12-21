@@ -24,9 +24,9 @@ and a key to hide completed and failed quests. The controls are the same as the 
   Skyrim's faction emblems. Skyrim's quest data and its hold/province locations are removed:
   Enderal's regions are not holds.
 - **Difficulty in the banner.** Where QJO showed the hold, the quest's difficulty is shown instead:
-  a fire shield (candle, torch, blaze, inferno) beside VERY EASY, EASY, NORMAL or HARD, with
-  Enderal's own (*) to (****) mark beneath. The shields were made with Artlist's image generator. It is read from the
-  quest's objectives: the hardest open one, or once none is open, the hardest the quest had. Quests
+  a fire shield (candle, torch, blaze, inferno) with VERY EASY, EASY, NORMAL or HARD beneath it,
+  read from Enderal's own (*) to (****) objective marks: the hardest open objective, or once none is
+  open, the hardest the quest had. The shields were made with Artlist's image generator. Quests
   Enderal never marked (the companions, the late main quest) show a blank shield.
 - **Collections on the Miscellaneous Objectives screen.** Enderal has no miscellaneous objectives of
   its own, so the screen would always be empty. The open objectives of Enderal's collection quests

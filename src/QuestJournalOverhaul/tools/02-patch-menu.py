@@ -16,9 +16,11 @@ NQ25, NQ29, NQ36, by enderal.json "category": "misc"), which then leave Side Que
 themselves are not retyped. Its button and key stay hidden while the screen would be empty.
 
 Enderal quests carry no location (decided 2026-12-20; Enderal's regions are not holds), so QJO's
-own "none" path leaves the location banner empty. Its two text lines show the quest's DIFFICULTY
-instead (user, 2026-12-21): SureAI ends objectives with a (*) to (****) mark, in every language,
-and the menu reads it off the objective text. No DLL or enderal.json data is involved.
+own "none" path leaves the location banner empty. It shows the quest's DIFFICULTY instead (user,
+2026-12-21): a fire shield and the tier's name beneath it; the province line stays empty (the
+stars it showed at first were dropped by the user, 2026-12-21). SureAI ends objectives with a (*)
+to (****) mark, in every language, and the menu reads it off the objective text. No DLL or
+enderal.json data is involved.
 
 The menu's own strings are written in, not looked up (decided 2026-12-21). QJO names them by
 translation key ("$MAIN", "$TOGGLE_ACTIVE", ...) and ships them in Quest Journal Overhaul_ENGLISH.txt,
@@ -218,8 +220,6 @@ DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
       }
       this.LocationText.textField.text = [%s][all - 1];
       this.LocationText.textField.textAutoSize = "shrink";
-      this.ProvinceText.textField.text = "****".substr(0,all);
-      this.ProvinceText.textField.textAutoSize = "shrink";
    }
 """ % ",".join('"%s"' % s for s in DIFFICULTY_TIERS)
 
