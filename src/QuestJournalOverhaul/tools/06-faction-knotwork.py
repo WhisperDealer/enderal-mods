@@ -1,10 +1,10 @@
 """Faction and main-quest knotworks for the quest title (user, 2026-12-21): one endpiece each for the
-Golden Sickle, the Rhalata and the Holy Order (the main questline), added to QJO's
-knotwork_endpieces.swf as frames labelled GoldenSickle, Rhalata and HolyOrder. 03 points each
-faction's quests, and every Main-section quest, at its label (the menu calls gotoAndStop(quest.type)).
+Golden Sickle, the Rhalata, the Holy Order (the main questline), Calia and Jespar, added to QJO's
+knotwork_endpieces.swf as frames labelled GoldenSickle, Rhalata, HolyOrder, Calia and Jespar. 03
+points each questline's quests, and every Main-section quest, at its label (the menu calls gotoAndStop(quest.type)).
 
-Art: art/knotwork-golden-sickle.png, art/knotwork-rhalata.png and art/knotwork-holy-order.png, generated with Artlist (Nano Banana
-3) on 2026-12-21 from QJO's own endpieces and the factions' and the Holy Order's emblems: black ink on
+Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia and -jespar.png, generated with Artlist (Nano Banana
+3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face mark; Jespar's two daggers): black ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -55,6 +55,8 @@ ART = {
     "GoldenSickle": ("knotwork-golden-sickle.png", 0.28),
     "Rhalata": ("knotwork-rhalata.png", 0.38),
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
+    "Calia": ("knotwork-calia.png", 0.3),
+    "Jespar": ("knotwork-jespar.png", 0.3),
 }
 
 
@@ -202,7 +204,7 @@ def main():
     cfg = tools()
     pin_source(SRC, PIN)
     labels = list(ART)
-    knots = list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK]
+    knots = sorted(list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK])
     if labels != [label for _, label in knots]:
         die(f"ART labels {labels} do not match emblems.FACTION_KNOTWORK + MAIN_KNOTWORK")
     with tempfile.TemporaryDirectory(prefix="qjo-knot-") as tmp:

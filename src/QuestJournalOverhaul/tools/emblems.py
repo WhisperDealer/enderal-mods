@@ -23,10 +23,13 @@ EMBLEMS = {
 }
 PLAIN_FRAME = 8  # the plain side-quest knotwork
 
-# Faction knotworks (user, 2026-12-21): new frames that 06 adds to knotwork_endpieces.swf after the
-# 16 stock ones; 03 points a faction's quests at the frame's LABEL (the menu's gotoAndStop takes it).
-# The Guilds header keeps the plain shield. faction -> (frame number, frame label)
+# Questline knotworks (user, 2026-12-21): new frames that 06 adds to knotwork_endpieces.swf after the
+# 16 stock ones; 03 points a questline's quests at the frame's LABEL (the menu's gotoAndStop takes it).
+# The Guilds and Companions headers keep their section emblems. Calia's is her face mark, Jespar's his
+# two iron daggers. questline -> (frame number, frame label); 19 is MAIN_KNOTWORK
 FACTION_KNOTWORK = {
     "golden_sickle": (17, "GoldenSickle"),
     "rhalata": (18, "Rhalata"),
+    "calia": (20, "Calia"),
+    "jespar": (21, "Jespar"),
 }

@@ -8,51 +8,51 @@
   "Skyrim.esm": {
     "CQC01": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC02": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC03": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC04": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC05": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC06": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQJ01": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ02": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ03": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ04": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ05": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ06": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQ_D_01": {
       "category": "guild",

@@ -127,6 +127,10 @@ def faction(edid, ty, fl):
         return "golden_sickle"
     if (fl.startswith("Side Quests\\Rhalata\\") and ty == "DarkBrotherhood") or edid == "FS_CQT01":
         return "rhalata"
+    if fl.startswith("Characters\\Calia\\"):
+        return "calia"
+    if fl.startswith("Characters\\Jespar\\"):
+        return "jespar"
     return None
 
 
@@ -184,6 +188,8 @@ def knotwork():
         "golden_sickle": {"NQ_G_00", "NQ_G_01", "NQ_G_02", "NQ_G_03", "NQ_G_04", "NQ_G_05", "NQ_G_06",
                           "NQ_G_07Dijaam", "NQ_G_07Mael", "CQ_D_01"},
         "rhalata": {"FS_NQR01", "FS_NQR02", "FS_NQR03", "FS_NQR04", "FS_NQR05", "FS_CQT01"},
+        "calia": {f"CQC0{n}" for n in range(1, 7)},
+        "jespar": {f"CQJ0{n}" for n in range(1, 7)},
     }
     if factions != want:
         die(f"faction knotworks {factions} != {want}")
