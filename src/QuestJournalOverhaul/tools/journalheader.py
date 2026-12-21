@@ -31,6 +31,8 @@ LABEL_SPRITE = ("$EverywhereBoldFont", "QJO_TabLabel")
 # Each menu supplies its own art: the journal attaches its exported 360_/PS3_/PS5_ LB and RB symbols,
 # QJO's menu duplicates its own key-icon sprite (frames are key codes: 274 LB, 275 RB). Hidden for
 # keyboard and mouse.
+# The tab row sits at y 21.5 (was 17) so the labels' baseline (stage 45.2) lines up with the bottom of
+# the level bar (45.3) and the labels centre on LB/RB (37), as the user asked (2026-12-21).
 
 AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
    {
@@ -42,7 +44,7 @@ AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
    {
       var _loc8_ = ["$QUESTS","$GENERAL STATS","$SYSTEM"];
       var _loc7_ = aContainer.createEmptyMovieClip("QJO_Tabs_mc",aContainer.getNextHighestDepth());
-      var _loc6_ = this.QJO_ToLocal(aContainer,110,17);
+      var _loc6_ = this.QJO_ToLocal(aContainer,110,21.5);
       _loc7_._x = _loc6_.x;
       _loc7_._y = _loc6_.y;
       var _loc5_ = 0;

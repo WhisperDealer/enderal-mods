@@ -432,6 +432,19 @@ QJ_EDITS = [
      "      aClip.lineTo(_loc2_.x,_loc2_.y);\n"
      "      aClip.endFill();\n"
      "   }\n"
+     # a gutter rule as QJO's quest page draws it (its shape 47): grey 153, full at the top rule and
+     # fading to nothing by y 560 (measured off the user's screenshots, 2026-12-21)
+     "   function QJO_Gutter(aClip, aX1, aX2)\n   {\n"
+     "      var _loc2_ = this.QJO_ToLocal(this,aX1,73);\n"
+     "      var _loc3_ = this.QJO_ToLocal(this,aX2,560);\n"
+     '      aClip.beginGradientFill("linear",[10066329,10066329],[100,0],[0,255],{matrixType:"box",x:_loc2_.x,y:_loc2_.y,w:_loc3_.x - _loc2_.x,h:_loc3_.y - _loc2_.y,r:1.5707963267948966});\n'
+     "      aClip.moveTo(_loc2_.x,_loc2_.y);\n"
+     "      aClip.lineTo(_loc3_.x,_loc2_.y);\n"
+     "      aClip.lineTo(_loc3_.x,_loc3_.y);\n"
+     "      aClip.lineTo(_loc2_.x,_loc3_.y);\n"
+     "      aClip.lineTo(_loc2_.x,_loc2_.y);\n"
+     "      aClip.endFill();\n"
+     "   }\n"
      "   function QJO_BuildChrome()\n   {\n"
      "      this.JournalFrame_mc._visible = false;\n"
      "      this.TabButtonHelp._visible = false;\n"
@@ -443,8 +456,14 @@ QJ_EDITS = [
      "      this.QJO_Rect(_loc2_,-1000,-1000,2280,1720,0,85);\n"
      "      this.QJO_Rect(_loc2_,-1000,-1000,2280,71,0,60);\n"
      "      this.QJO_Rect(_loc2_,-1000,71,2280,73,10066329,99);\n"
-     "      this.QJO_Rect(_loc2_,509,73,511,631,10066329,40);\n"
-     "      this.QJO_Rect(_loc2_,569,73,571,631,10066329,40);\n"
+     # gutters and bottom rule as on QJO's quest page (user, 2026-12-21): fading gutters at its x
+     # (509-511, 570-572), and its bottom rule at 630-632, the top rule's twin, over a 60% black band;
+     # the journal's own bottom-bar art (shape 606: a dimmer, thicker rule 3 px lower) is removed by
+     # INSTANCE_NAMES
+     "      this.QJO_Gutter(_loc2_,509,511);\n"
+     "      this.QJO_Gutter(_loc2_,570,572);\n"
+     "      this.QJO_Rect(_loc2_,-1000,630,2280,632,10066329,99);\n"
+     "      this.QJO_Rect(_loc2_,-1000,632,2280,1720,0,60);\n"
      "      this.QJO_LayoutPages();\n"
      "      this.BottomBar_mc._y -= 32;\n"
      "      this.QJO_TabsRight = this.QJO_BuildTabs(this,this.iCurrentTab);\n"
@@ -531,7 +550,8 @@ MUST_NOT_HAVE = {
 # The stats page (508) places its double divider (shape 474, which no script can reach, so it is
 # removed) and the glow behind the carousel (sprite 506, named so it can be hidden) unnamed.
 INSTANCE_NAMES = [("635", 1, 630, "JournalFrame_mc"),
-                  ("508", 3, 474, None), ("508", 4, 506, "QJO_Glow_mc")]
+                  ("508", 3, 474, None), ("508", 4, 506, "QJO_Glow_mc"),
+                  ("622", 1, 606, None)]
 
 
 # ---------------------------------------------------------------------------------------------
