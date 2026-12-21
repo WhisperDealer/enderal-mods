@@ -7,7 +7,10 @@ gotoAndStop(quest.type)); 02 points the Main, Companions, Side, Guilds, Bounties
 
 Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds, -bounty, -hourglass, -hourglass-broken and -fellowship.png,
 generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
-mark; Jespar's two daggers; the Enderal logo, whole for side quests and cut through the orb for misc; for Guilds a hanging swallowtail banner
+mark; Jespar's two daggers; the Golden Sickle's sickle and wheat with a stream of gold coins spilling
+from it to the left (reworked 2026-12-21); the Rhalata's emblem as SureAI draws it (an almond eye with a
+triangular iris under a fan of spines, a fringe of rays below, hooked dripping wings) with branches
+budding eyeballs to its left, as on the walls of the faction's last-mission temple (reworked 2026-12-21); the Enderal logo, whole for side quests and cut through the orb for misc; for Guilds a hanging swallowtail banner
 with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger; for Completed an hourglass, for Failed the same one
 shattered; for the Companions header two clasped forearms): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
@@ -60,7 +63,7 @@ GREY = "#999999"
 # centred on it, instead of crushing its tail: the Enderal side piece at full size is 2659 px against
 # the 1814 that fit, which would squash the braid 3x
 ART = {
-    "GoldenSickle": ("knotwork-golden-sickle.png", 0.28),
+    "GoldenSickle": ("knotwork-golden-sickle.png", 0.48),  # 0.48: the whole coin stream, or its tip coins squash to ovals
     "Rhalata": ("knotwork-rhalata.png", 0.38),
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
     "Calia": ("knotwork-calia.png", 0.3),

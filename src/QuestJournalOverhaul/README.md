@@ -22,8 +22,8 @@ and a key to hide completed and failed quests. The controls are the same as the 
   Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena), Side Quests and Bounties (the
   "Wanted" quests), each with its own knotwork in place of Skyrim's faction emblems. The main
   questline carries a new Holy Order knotwork (the order's eye and sword, with sun-flames), the
-  Golden Sickle's quests a sickle-and-wheat knotwork, the Rhalâta's (the arena and Tharael's
-  "Brothers") a crested eye between clawed wings, Calia's her face mark and Jespar's his two
+  Golden Sickle's quests a sickle-and-wheat knotwork trailing gold coins, the Rhalâta's (the arena
+  and Tharael's "Brothers") the faction's own eye-and-wings symbol with eye-budding branches, Calia's her face mark and Jespar's his two
   iron daggers. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
   collection quests a cut-off version of it, the arc over the orb's top half. The Guilds header
   carries a hanging guild banner, deliberately naming no faction so that any guild fits under it,
