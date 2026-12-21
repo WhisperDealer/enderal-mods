@@ -42,6 +42,9 @@ BOUNTY_KNOTWORK = (25, "Bounty")
 # it whole, Failed cracked open with its sand spilling out (generated as an edit of the whole one, so the
 # two pieces share one knot), the emblem drawn 1.3x the generated size (1.5x stood too tall). Only the two headers draw them; each finished quest keeps its own section's
 # knotwork. Until then QJO's stock Completed and Failed frames, 14 and 15. Frames 06 adds after Bounty.
+# Reworked the same day (concept 4, then the clean-snap edit): the knot replaced by streams of sand on both
+# sides and the hourglass moved in line with the Holy Order eye; on Failed the right stream runs as on
+# Completed and the left one is a third as long and snaps off abruptly.
 COMPLETED_KNOTWORK = (26, "Hourglass")
 FAILED_KNOTWORK = (27, "HourglassBroken")
 

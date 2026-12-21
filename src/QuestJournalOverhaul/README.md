@@ -28,7 +28,7 @@ and a key to hide completed and failed quests. The controls are the same as the 
   collection quests a cut-off version of it, the arc over the orb's top half. The Guilds header
   carries a hanging guild banner with a long streamer unfurling from its pole, deliberately naming no faction so that any guild fits under it,
   and the Bounties header and the bounty quests a coin purse stabbed through by a dagger. The
-  Companions header carries two forearms clasped in a warrior's grip with two trails of footprints drawing together into it, the Completed header an hourglass, and the Failed header the same hourglass shattered.
+  Companions header carries two forearms clasped in a warrior's grip with two trails of footprints drawing together into it, the Completed header an hourglass between two streams of sand, and the Failed header the same hourglass shattered, its left stream snapped off short.
   All are drawn after
   the emblems with
   Artlist's image generator. Skyrim's quest data and its hold/province locations are removed:
