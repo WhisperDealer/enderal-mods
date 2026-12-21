@@ -20,6 +20,18 @@ TAB_KEYS = ("$QUESTS", "$GENERAL STATS", "$SYSTEM")  # the stock JournalTab labe
 # (2026-12-21), with or without TextFormat.bold.
 LABEL_SPRITE = ("$EverywhereBoldFont", "QJO_TabLabel")
 
+# The LB/RB hint (decided 2026-12-21): a gamepad player sees the two shoulder buttons, which switch tabs
+# on every page, LB just left of "Quests" and RB just right of "System" (user's call, after a first try
+# put both right of the tabs, too close to the level meter), scaled to 26 and centred on the labels.
+# The tabs start at x 110 to make room for LB beside the quest page's emblem (x 40), and the level
+# meter keeps 200 clear of the tabs' end. QJO_FitIcon measures and moves in the icon's PARENT: mixing
+# getBounds(_root) with globalToLocal misplaced them. Only the journal uses QJO_PlaceHints: QJO's menu
+# places its two copies from fixed geometry (02-patch-menu.py), because getBounds on a fresh duplicate
+# sent to another frame returns a stale box on its first frame.
+# Each menu supplies its own art: the journal attaches its exported 360_/PS3_/PS5_ LB and RB symbols,
+# QJO's menu duplicates its own key-icon sprite (frames are key codes: 274 LB, 275 RB). Hidden for
+# keyboard and mouse.
+
 AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
    {
       var _loc1_ = {x:aX,y:aY};
@@ -30,7 +42,7 @@ AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
    {
       var _loc8_ = ["$QUESTS","$GENERAL STATS","$SYSTEM"];
       var _loc7_ = aContainer.createEmptyMovieClip("QJO_Tabs_mc",aContainer.getNextHighestDepth());
-      var _loc6_ = this.QJO_ToLocal(aContainer,70,17);
+      var _loc6_ = this.QJO_ToLocal(aContainer,110,17);
       _loc7_._x = _loc6_.x;
       _loc7_._y = _loc6_.y;
       var _loc5_ = 0;
@@ -77,7 +89,7 @@ AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
       }
       this.QJO_Tabs = _loc7_;
       this.QJO_PaintTabs(aiActive);
-      return 70 + _loc5_ - 34;
+      return 110 + _loc5_ - 34;
    }
    function QJO_TabClickable(aiTab)
    {
@@ -107,9 +119,38 @@ AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
          _loc2_ += 1;
       }
    }
+   function QJO_FitIcon(aClip, aX, aCY, aH, abRight)
+   {
+      var parent = aClip._parent;
+      var p0 = this.QJO_ToLocal(parent,0,0);
+      var p1 = this.QJO_ToLocal(parent,100,100);
+      var kx = (p1.x - p0.x) / 100;
+      var ky = (p1.y - p0.y) / 100;
+      var b = aClip.getBounds(parent);
+      var h = b.yMax - b.yMin;
+      if(!(h > 0) || h > 100000)
+      {
+         return aX;
+      }
+      aClip._xscale *= aH * ky / h;
+      aClip._yscale *= aH * ky / h;
+      b = aClip.getBounds(parent);
+      var w = (b.xMax - b.xMin) / kx;
+      var left = !abRight ? aX : aX - w;
+      var at = this.QJO_ToLocal(parent,left,aCY - aH / 2);
+      aClip._x += at.x - b.xMin;
+      aClip._y += at.y - b.yMin;
+      aClip.QJO_Placed = true;
+      return left + w;
+   }
+   function QJO_PlaceHints(aLB, aRB, aTabsRight)
+   {
+      this.QJO_FitIcon(aLB,98,37,26,true);
+      this.QJO_FitIcon(aRB,aTabsRight + 12,37,26,false);
+   }
    function QJO_PlaceHeader(aMeter, aDate, aTabsRight)
    {
-      var _loc2_ = this.QJO_ToLocal(aMeter._parent,Math.max(571,aTabsRight + 180),20);
+      var _loc2_ = this.QJO_ToLocal(aMeter._parent,Math.max(571,aTabsRight + 200),20);
       aMeter._x = _loc2_.x;
       aMeter._y = _loc2_.y;
       var _loc3_ = this.QJO_ToLocal(aDate._parent,1215 - aDate._width,28);
@@ -121,4 +162,5 @@ AS2_METHODS = r'''   function QJO_ToLocal(aClip, aX, aY)
 # Every method above must survive FFDec's import.
 MUST_HAVE = ["function QJO_BuildTabs(aContainer, aiActive)", 'attachMovie("QJO_TabLabel",', "function QJO_PaintTabs(aiActive)",
              "function QJO_PlaceHeader(aMeter, aDate, aTabsRight)", "function QJO_TabClickable(aiTab)",
+             "function QJO_FitIcon(aClip, aX, aCY, aH, abRight)", "function QJO_PlaceHints(aLB, aRB, aTabsRight)",
              '"$GENERAL STATS"']

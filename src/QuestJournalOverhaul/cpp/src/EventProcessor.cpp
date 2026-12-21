@@ -13,6 +13,29 @@ bool journalHotkey;
 bool journalHotkeyFromGamepad;
 uint32_t Scaleform::questTargetID;
 int pendingJournalTab = -1;
+// Enderal: the device the player used LAST (a button press or a mouse move; thumbsticks are ignored so
+// drift cannot flip it). QJO told its menu IsGamepadEnabled(), which only says a controller is plugged
+// in, so a mouse player with a controller attached saw gamepad buttons and no keyboard keys.
+bool lastInputGamepad = false;
+
+namespace {
+    void NoteInputDevice(bool a_gamepad) {
+        if (a_gamepad == lastInputGamepad) {
+            return;
+        }
+        lastInputGamepad = a_gamepad;
+        if (!RE::UI::GetSingleton()->IsMenuOpen(Scaleform::QuestMenu::MENU_NAME)) {
+            return;
+        }
+        SKSE::GetTaskInterface()->AddUITask([a_gamepad]() {
+            auto menu = RE::UI::GetSingleton()->GetMenu(Scaleform::QuestMenu::MENU_NAME);
+            if (menu && menu->uiMovie) {
+                RE::GFxValue arg(a_gamepad);
+                menu->uiMovie->Invoke("_root.QuestJournal_mc.SetGamepad", nullptr, &arg, 1);
+            }
+        });
+    }
+}
 
 RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEvent* event,
                                                       RE::BSTEventSource<RE::MenuOpenCloseEvent>*) {
@@ -102,7 +125,7 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
                 headerInfo[1] = GetPlayerXPProgression();
                 GetInGameDate();
                 headerInfo[2] = dt;
-                gamepad[0] = RE::BSInputDeviceManager::GetSingleton()->IsGamepadEnabled();
+                gamepad[0] = lastInputGamepad;
                 lastDisplayed[0] = lastQuestFormID;
                 auto player = RE::PlayerCharacter::GetSingleton();
                 // Enderal: the Stormcloak / Volkihar knotwork variants never apply. DLC1VampireFaction does not
@@ -141,6 +164,14 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(RE::InputEvent* const* eve
                                                       RE::BSTEventSource<RE::InputEvent*>*) {
     if (!eventPtr || !*eventPtr || !RE::Main::GetSingleton()->gameActive) {
         return RE::BSEventNotifyControl::kContinue;
+    }
+
+    for (auto* e = *eventPtr; e; e = e->next) {
+        if (e->eventType == RE::INPUT_EVENT_TYPE::kButton) {
+            NoteInputDevice(e->GetDevice() == RE::INPUT_DEVICE::kGamepad);
+        } else if (e->eventType == RE::INPUT_EVENT_TYPE::kMouseMove) {
+            NoteInputDevice(false);
+        }
     }
 
     auto* event = *eventPtr;

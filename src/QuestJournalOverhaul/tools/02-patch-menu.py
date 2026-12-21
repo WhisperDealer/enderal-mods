@@ -73,6 +73,18 @@ def bake_strings(t):
 
 STRING_TABLE = strings()
 FIELD_TEXTS = [(f">{k}<", f">{STRING_TABLE[k]}<", n) for k, (_s, n) in USES.items() if n]
+# "Level" beside the level meter: QJO letter-spaced it (1.0), the journal's General Stats and System
+# do not (0); match the journal so the header reads the same on all three pages (user, 2026-12-21).
+FIELD_TEXTS.append(('letterSpacing="1.000000" kerning="1">$LEVEL<', 'letterSpacing="0.000000" kerning="1">$LEVEL<', 1))
+# The level NUMBER: QJO's field starts as a bold "10", and a number written into it keeps that bold run;
+# the journal's starts empty. Start it empty too, so "1" draws the same on all three pages.
+FIELD_TEXTS.append(('<font face="$EverywhereBoldFont" size="24" color="#ffffff" letterSpacing="0.000000" kerning="1"><b>10</b></font>', '', 1))
+
+# The LB/RB hint uses QJO's key-icon sprite (242) on frames 274/275, which no QJO button uses (QJO's own
+# take 16, 28, 35, 50, 273, 276, 278, 279). Those frames draw the glyph twice, a black copy nudged down
+# and right as a drop shadow under the white one; the journal's 360_LB/RB have no shadow, so the hint
+# looked heavier on the Quests page (user, 2026-12-21). Drop the shadow layer (depth 2) on both frames.
+FRAME_DROPS = [("242", 274, 2, 224), ("242", 275, 2, 225)]
 
 
 def patch(t):
@@ -240,7 +252,28 @@ def patch(t):
         "      var _loc2_ = this.QJO_ToLocal(this.MenuHeader_mc,40,34);\n"
         "      this.MenuHeader_mc.PageIcon._x = _loc2_.x;\n"
         "      this.MenuHeader_mc.PageIcon._y = _loc2_.y;\n"
-        "      this.QJO_PlaceHeader(this.MenuHeader_mc.LevelMeterRect,this.MenuHeader_mc.DateText,this.QJO_BuildTabs(this,0));\n"
+        "      var _loc3_ = this.QJO_BuildTabs(this,0);\n"
+        "      this.QJO_PlaceHeader(this.MenuHeader_mc.LevelMeterRect,this.MenuHeader_mc.DateText,_loc3_);\n"
+        # the LB/RB hint (journalheader.py): copies of QJO's own key-icon sprite on frames 274/275
+        '      var _loc4_ = this.toggleActiveButton.duplicateMovieClip("QJO_HintLB",this.getNextHighestDepth());\n'
+        '      var _loc5_ = this.toggleActiveButton.duplicateMovieClip("QJO_HintRB",this.getNextHighestDepth());\n'
+        "      _loc4_.gotoAndStop(274);\n"
+        "      _loc5_.gotoAndStop(275);\n"
+        # QJO's key icon is 26 x 26 from its top-left corner at scale 100, so the hints are placed from
+        # that, not measured: getBounds on a duplicate sent to another frame returns a stale box on its
+        # first frame (seen in game 2026-12-21: it reported the original's box, and the icons landed off
+        # screen). LB ends 12 short of the tabs (x 110), RB starts 12 past their end; centred on y 37.
+        "      var _loc6_ = this.QJO_ToLocal(this,72,24);\n"
+        "      _loc4_._x = _loc6_.x;\n"
+        "      _loc4_._y = _loc6_.y;\n"
+        "      _loc6_ = this.QJO_ToLocal(this,_loc3_ + 12,24);\n"
+        "      _loc5_._x = _loc6_.x;\n"
+        "      _loc5_._y = _loc6_.y;\n"
+        "      this.QJO_ShowHints();\n"
+        "   }\n"
+        "   function QJO_ShowHints()\n   {\n"
+        "      this.QJO_HintLB._visible = this.bGamepad == true;\n"
+        "      this.QJO_HintRB._visible = this.bGamepad == true;\n"
         "   }\n",
         "build the shared header in onLoad")
 
@@ -258,6 +291,12 @@ def patch(t):
         "                  this.QuestsList_mc[_loc4_].removeMovieClip();\n"
         "               }\n            }\n",
         "Hide Completed keeps the Companions and Guilds headers")
+    t = replace_once(
+        t,
+        "   function SetGamepad(gamepad)\n   {\n      this.bGamepad = gamepad;\n",
+        "   function SetGamepad(gamepad)\n   {\n      this.bGamepad = gamepad;\n"
+        "      this.QJO_ShowHints();\n",
+        "SetGamepad: the LB/RB hint shows for a gamepad only")
     return bake_strings(t)
 
 
@@ -268,7 +307,7 @@ INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
-              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS,
+              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_drops=FRAME_DROPS,
               must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
@@ -283,7 +322,9 @@ def main():
                               "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader",
                               'GameDelegate.call("SwitchJournalTab",',
                               "this.MenuHeader_mc.PageTitle._visible = false;", "function QJO_SelectTab(aiTab)",
-                              "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader"]
+                              "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader",
+                              '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
+                              "_loc4_._x = _loc6_.x;"]
                              + journalheader.MUST_HAVE},
               must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})

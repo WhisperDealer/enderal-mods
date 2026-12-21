@@ -124,7 +124,20 @@ def _add_label_sprite(root, font_name, linkage):
     return sprite_id
 
 
-def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=()):
+def _frame_placements(sprite, frame, depth, char_id):
+    """PlaceObject tags in `sprite` on `frame` (1-based) at `depth` placing `char_id`."""
+    hits, f = [], 1
+    for x in sprite.find("subTags").findall("item"):
+        ty = x.get("type", "")
+        if ty == "ShowFrameTag":
+            f += 1
+        elif f == frame and ty.startswith("PlaceObject") and x.get("depth") == str(depth) \
+                and x.get("characterId") == str(char_id):
+            hits.append(x)
+    return hits
+
+
+def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=(), frame_drops=()):
     """Give unnamed placed objects instance names, so scripts can reach them.
 
     names: [(sprite id, depth, character id, new name)]. Each placement must exist exactly once in that
@@ -166,6 +179,14 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=()):
             die(f"field text {old!r}: {n} matches, expected {count}")
         for f in hits:
             f.set("initialText", f.get("initialText").replace(old, new))
+    # frame_drops: [(sprite id, frame, depth, character id)] - remove that one placement from that frame
+    # of a multi-frame sprite (a layer a frame draws that we do not want, e.g. a drop shadow).
+    for sprite_id, frame, depth, char_id in frame_drops:
+        sprite = _sprite(tree.getroot(), sprite_id)
+        hits = _frame_placements(sprite, frame, depth, char_id)
+        if len(hits) != 1:
+            die(f"sprite {sprite_id} frame {frame} depth {depth} char {char_id}: {len(hits)} placements, expected 1")
+        sprite.find("subTags").remove(hits[0])
     added = {linkage: _add_label_sprite(tree.getroot(), font_name, linkage) for font_name, linkage in labels}
     xml_out = tmp / (src.stem + ".named.xml")
     tree.write(xml_out, encoding="utf-8", xml_declaration=True)
@@ -184,6 +205,9 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=()):
                and [x.text for x in t.find("names")] == [linkage]]
         if len(exp) != 1 or [x.text for x in exp[0].find("tags")] != [str(sprite_id)]:
             die(f"export {linkage} -> {sprite_id} missing after round trip")
+    for sprite_id, frame, depth, char_id in frame_drops:
+        if _frame_placements(_sprite(croot, sprite_id), frame, depth, char_id):
+            die(f"sprite {sprite_id} frame {frame} depth {depth}: placement still there after round trip")
     texts = "".join(t.get("initialText") or "" for t in croot.iter("item") if t.get("type") == "DefineEditTextTag")
     for old, new, _count in field_texts:
         if old in texts or new not in texts:
@@ -191,10 +215,10 @@ def name_instances(cfg, src, dst, names, tmp, labels=(), field_texts=()):
 
 
 def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None, instance_names=None,
-              label_sprites=(), field_texts=()):
+              label_sprites=(), field_texts=(), frame_drops=()):
     """edits: {script path relative to the export root (e.g. 'scripts/__Packages/X.as'): fn(text) -> text}
     instance_names: see name_instances(); label_sprites: [(imported font name, linkage)], see
-    _add_label_sprite(); field_texts: see name_instances(). All are applied to the source before the
+    _add_label_sprite(); field_texts, frame_drops: see name_instances(). All are applied to the source before the
     scripts are imported."""
     pin_source(src, pin_file)
     with tempfile.TemporaryDirectory(prefix="qjo-swf-") as tmp:
@@ -202,9 +226,9 @@ def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None
         stock = tmp / "stock"
         export(cfg, src, stock)
         base = src
-        if instance_names or label_sprites or field_texts:
+        if instance_names or label_sprites or field_texts or frame_drops:
             base = tmp / ("named-" + src.name)
-            name_instances(cfg, src, base, instance_names or [], tmp, label_sprites, field_texts)
+            name_instances(cfg, src, base, instance_names or [], tmp, label_sprites, field_texts, frame_drops)
 
         imp = tmp / "import"
         for rel, fn in edits.items():

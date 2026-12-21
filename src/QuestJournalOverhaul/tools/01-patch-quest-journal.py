@@ -447,7 +447,28 @@ QJ_EDITS = [
      "      this.QJO_Rect(_loc2_,569,73,571,631,10066329,40);\n"
      "      this.QJO_LayoutPages();\n"
      "      this.BottomBar_mc._y -= 32;\n"
-     "      this.QJO_PlaceHeader(this.BottomBar_mc.LevelMeterRect,this.BottomBar_mc.DateText,this.QJO_BuildTabs(this,this.iCurrentTab));\n"
+     "      this.QJO_TabsRight = this.QJO_BuildTabs(this,this.iCurrentTab);\n"
+     "      this.QJO_PlaceHeader(this.BottomBar_mc.LevelMeterRect,this.BottomBar_mc.DateText,this.QJO_TabsRight);\n"
+     "      this.QJO_SetHints();\n"
+     "   }\n"
+     # the LB/RB hint (journalheader.py): this movie's own 360_/PS3_/PS5_ shoulder-button art, shown
+     # only on a gamepad platform (0 is keyboard and mouse); SetPlatform may come before or after
+     # QJO_BuildChrome, so both call it
+     "   function QJO_SetHints(aiPlatform)\n   {\n"
+     "      if(aiPlatform != undefined)\n      {\n         this.QJO_iPlatform = aiPlatform;\n      }\n"
+     "      if(this.QJO_TabsRight == undefined)\n      {\n         return undefined;\n      }\n"
+     '      var prefix = "360_";\n'
+     "      if(this.QJO_iPlatform == 3)\n      {\n"
+     '         prefix = "PS3_";\n'
+     "      }\n"
+     "      else if(this.QJO_iPlatform == 5)\n      {\n"
+     '         prefix = "PS5_";\n'
+     "      }\n"
+     '      var lb = this.attachMovie(prefix + "LB","QJO_HintLB",16001);\n'
+     '      var rb = this.attachMovie(prefix + "RB","QJO_HintRB",16002);\n'
+     "      this.QJO_PlaceHints(lb,rb,this.QJO_TabsRight);\n"
+     "      lb._visible = this.QJO_iPlatform != undefined && this.QJO_iPlatform != 0;\n"
+     "      rb._visible = lb._visible;\n"
      "   }\n"
      "   function SwitchPageToFront(aiTab, abForceFade)\n"),
     # The left lists (decided 2026-12-21): the stat categories and the System entries wear QJO's quest
@@ -466,6 +487,9 @@ QJ_EDITS = [
     ("the left-list methods",
      "   function SwitchPageToFront(aiTab, abForceFade)\n",
      LIST_METHODS + "   function SwitchPageToFront(aiTab, abForceFade)\n"),
+    ("SetPlatform: the LB/RB hint follows the input device",
+     "      this.TabButtonHelp.gotoAndStop(aiPlatform + 1);\n",
+     "      this.TabButtonHelp.gotoAndStop(aiPlatform + 1);\n      this.QJO_SetHints(aiPlatform);\n"),
     ("InitExtensions: build the header",
      "      this.InitSkyUIExtensions();\n",
      "      this.InitSkyUIExtensions();\n      this.QJO_BuildChrome();\n"),
@@ -485,7 +509,8 @@ QJ_EDITS = [
 # Strings the re-exported result must contain, per file.
 MUST_HAVE = {
     "StatsPage.as": [f'text:this.QJO_TavernSplit("${tavern.STATS[0]}").prefix', "function QJO_TavernRank(aName)",
-                     "function QJO_TavernSplit(aKey)",
+                     "function QJO_TavernSplit(aKey)", "function QJO_IsDeadStat(aName)",
+                     '"Standing Stones Found"', '"Dragon Souls Collected"',
                      "function QJO_AddTavernStat(aName, aValue)", "this.QJO_AddTavernStat(",
                      f'"{tavern.STATS[-1]}"'],
     "QuestsPage.as": ["function QJO_LoadQuests()", "function QJO_EndPage()", "function QJO_ShowOnMap(",
@@ -493,7 +518,9 @@ MUST_HAVE = {
     "Quest_Journal.as": ['skse.OpenMenu("QuestMenu")', "this.iCurrentTab != 0", "function QJO_OpenTab(aiTab)",
                          "this.iCurrentTab = _root.QJO_PendingTab;", "case gfx.ui.NavigationCode.GAMEPAD_R1:",
                          "this.QJO_BuildChrome();", "this.QJO_PaintTabs(this.iCurrentTab);",
-                         "this.JournalFrame_mc._visible = false;", "function QJO_SelectTab(aiTab)"]
+                         "this.JournalFrame_mc._visible = false;", "function QJO_SelectTab(aiTab)",
+                         "function QJO_SetHints(aiPlatform)", "this.QJO_SetHints(aiPlatform);",
+                         'this.attachMovie(prefix + "LB","QJO_HintLB",16001);']
                         + journalheader.MUST_HAVE + LIST_MUST_HAVE,
 }
 MUST_NOT_HAVE = {
@@ -511,6 +538,28 @@ INSTANCE_NAMES = [("635", 1, 630, "JournalFrame_mc"),
 # StatsPage: the Tavern Games category (see tavern.py)
 # ---------------------------------------------------------------------------------------------
 TAVERN_INDEX = 6  # after the six stock categories
+
+# Rows that can never count (decided 2026-12-21: hide only provably dead rows). Every key SureAI's own
+# translate_english.txt labels "Not in use" (Dragon Souls Collected and the ten Skyrim hold bounties),
+# plus two it left with their vanilla names: "Standing Stones Found", counted in vanilla only by
+# dunStoneFoundSCRIPT, which Enderal neither ships nor attaches to any record, and "Misc Objectives
+# Completed" (Enderal has no misc objectives; no script of its increments either).
+DEAD_EXTRA = ("Standing Stones Found", "Misc Objectives Completed")
+
+
+def dead_stats():
+    raw = (pathlib.Path(tools("gameDataDir")["gameDataDir"]) / "interface" / "translate_english.txt").read_bytes()
+    table = dict(ln.split("\t", 1) for ln in raw.decode("utf-16").splitlines() if "\t" in ln)
+    unused = sorted(k[1:] for k, v in table.items() if v.strip() == "Not in use")
+    if len(unused) != 11 or "Dragon Souls Collected" not in unused:
+        die(f"Enderal's 'Not in use' stats changed: {unused}")
+    for k in DEAD_EXTRA:
+        if "$" + k not in table:
+            die(f"no ${k} in translate_english.txt")
+    return unused + list(DEAD_EXTRA)
+
+
+DEAD_STATS = dead_stats()
 SP_EDITS = [
     ("onLoad: a seventh category, Tavern Games",
      '      this.CategoryList.entryList.push({text:"$CRIME",stats:new Array(),savedHighlight:0});\n',
@@ -518,13 +567,22 @@ SP_EDITS = [
      f'      this.CategoryList.entryList.push({{text:this.QJO_TavernSplit("${tavern.STATS[0]}").prefix,stats:new Array(),savedHighlight:0}});\n'),
     ("PopulateStatsList: Enderal's tavern rows go to Tavern Games",
      "         this.CategoryList.entryList[arguments[_loc8_ + _loc5_]].stats.push(_loc9_);\n",
-     "         if(this.QJO_TavernRank(arguments[_loc8_ + _loc3_]) >= 0)\n         {\n"
+     "         if(this.QJO_IsDeadStat(arguments[_loc8_ + _loc3_]))\n         {\n"
+     "         }\n"
+     "         else if(this.QJO_TavernRank(arguments[_loc8_ + _loc3_]) >= 0)\n         {\n"
      "            this.QJO_AddTavernStat(arguments[_loc8_ + _loc3_],arguments[_loc8_ + _loc4_]);\n"
      "         }\n         else\n         {\n"
      "            this.CategoryList.entryList[arguments[_loc8_ + _loc5_]].stats.push(_loc9_);\n"
      "         }\n"),
     ("the tavern helpers",
      "   function onCategoryHighlight()\n",
+     "   function QJO_IsDeadStat(aName)\n   {\n"
+     "      var dead = [" + ",".join(f'"{k}"' for k in DEAD_STATS) + "];\n"
+     "      var i = 0;\n"
+     "      while(i < dead.length)\n      {\n"
+     "         if(dead[i] == aName)\n         {\n            return true;\n         }\n"
+     "         i += 1;\n      }\n"
+     "      return false;\n   }\n"
      "   function QJO_TavernRank(aName)\n   {\n"
      "      var order = [" + ",".join(f'"{k}"' for k in tavern.STATS) + "];\n"
      "      var i = 0;\n"
