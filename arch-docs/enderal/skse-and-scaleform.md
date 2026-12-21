@@ -72,7 +72,9 @@
   their companion quests (the Companions header keeps the skull), then `Enderal` (22, the Enderal
   logo), which replaced the plain piece on the Side header and every side quest, and `EnderalMisc`
   (23, the logo cut off through the orb) on the four collection quests and on the Misc Objectives
-  screen (X), whose `header` and faded `backgroundKnot` drew the stock `Favor` scrollwork. **`backgroundKnot` is not the
+  screen (X), whose `header` and faded `backgroundKnot` drew the stock `Favor` scrollwork, and
+  `Guilds` (24, a hanging swallowtail banner bearing a ring and dot), which replaced the shield on
+  the Guilds header; no quest drew the shield, since every guild quest has its questline's piece. **`backgroundKnot` is not the
   shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
   missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is

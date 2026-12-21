@@ -10,8 +10,8 @@ counts here. Verified in game 2026-12-20.
 Main Quests draw the Holy Order knotwork (frame HolyOrder, added by 06; the Dawnguard sun until
 2026-12-21) instead of the vanilla dragon, and Companions the
 skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
-was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds keep QJO's
-plain Factions shield. Long quest titles shrink to fit instead of being cut off.
+was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds draw a hanging
+guild banner (frame Guilds, added by 06; QJO's plain Factions shield until 2026-12-21). Long quest titles shrink to fit instead of being cut off.
 The Misc Objectives screen lists the OPEN objectives of Enderal's collection quests (WD-129: NQ02,
 NQ25, NQ29, NQ36, by enderal.json "category": "misc"), which then leave Side Quests; the quests
 themselves are not retyped. Its button and key stay hidden while the screen would be empty.

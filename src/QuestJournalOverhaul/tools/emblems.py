@@ -6,7 +6,9 @@ by label, and 03 points each QUEST's title knotwork at a frame by number, so eac
             then the sun, Dawnguard's frame 13, stood in for the vanilla dragon
   companion the skull: every companion comes back from death (the moon, frame 10, was tried first and
             shows a vampire's face)
-  guild     QJO's own plain Factions shield
+  guild     a hanging swallowtail guild banner (GUILD_KNOTWORK, a frame 06
+            adds; user 2026-12-21). Only the Guilds header draws it: every guild quest has its
+            questline's own knotwork. Until then QJO's plain Factions shield, frame 16
   bounty    the eye, for tracking down a mark
   side      the Enderal logo (SIDE_KNOTWORK, a frame 06 adds; user 2026-12-21). Until then the plain
             frame 8
@@ -16,11 +18,17 @@ by label, and 03 points each QUEST's title knotwork at a frame by number, so eac
 # the faction ones. The Main header, the empty journal and every MainQuest-typed quest draw it.
 MAIN_KNOTWORK = (19, "HolyOrder")
 
+# The Guilds header (user, 2026-12-21): a hanging swallowtail guild banner, as Skyrim's Factions frame
+# was, bearing a ring and dot (the orbit glyph of Forgotten Stories' MysticRune.png); the cloth's colours
+# are flipped from the generated art (solid banner, the ring and border in the paper colour). Nothing names a
+# faction, so any (a modder's included) sits under it. A wax seal on a charter was tried first and dropped. A frame 06 adds after the side and misc ones.
+GUILD_KNOTWORK = (24, "Guilds")
+
 # section -> (frame number, frame label)
 EMBLEMS = {
     "main": MAIN_KNOTWORK,
     "companion": (4, "DarkBrotherhood"),
-    "guild": (16, "Factions"),
+    "guild": GUILD_KNOTWORK,
     "bounty": (2, "MagesGuild"),
 }
 PLAIN_FRAME = 8  # the plain side-quest knotwork

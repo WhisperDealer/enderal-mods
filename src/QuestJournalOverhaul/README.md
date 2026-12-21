@@ -25,7 +25,9 @@ and a key to hide completed and failed quests. The controls are the same as the 
   Golden Sickle's quests a sickle-and-wheat knotwork, the Rhalâta's (the arena and Tharael's
   "Brothers") a crested eye between clawed wings, Calia's her face mark and Jespar's his two
   iron daggers. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
-  collection quests a cut-off version of it, the arc over the orb's top half. All are drawn after
+  collection quests a cut-off version of it, the arc over the orb's top half. The Guilds header
+  carries a hanging guild banner, deliberately naming no faction so that any guild fits under it.
+  All are drawn after
   the emblems with
   Artlist's image generator. Skyrim's quest data and its hold/province locations are removed:
   Enderal's regions are not holds.

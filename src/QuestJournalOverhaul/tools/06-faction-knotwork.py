@@ -1,13 +1,14 @@
-"""Faction, main, side and misc knotworks for the quest title (user, 2026-12-21): one endpiece each for
+"""Faction, main, side, misc and Guilds-header knotworks for the quest title (user, 2026-12-21): one endpiece each for
 the Golden Sickle, the Rhalata, the Holy Order (the main questline), Calia, Jespar, the side quests and
-the collection (misc) quests, added to QJO's knotwork_endpieces.swf as frames labelled GoldenSickle,
-Rhalata, HolyOrder, Calia, Jespar, Enderal and EnderalMisc. 03 points each questline's quests, every
+the collection (misc) quests, and the Guilds header, added to QJO's knotwork_endpieces.swf as frames labelled GoldenSickle,
+Rhalata, HolyOrder, Calia, Jespar, Enderal, EnderalMisc and Guilds. 03 points each questline's quests, every
 Main-section and Side-section quest and the misc quests at its label (the menu calls
-gotoAndStop(quest.type)); 02 points the Main and Side headers at theirs.
+gotoAndStop(quest.type)); 02 points the Main, Side and Guilds headers at theirs.
 
-Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal and -enderal-misc.png,
+Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc and -guilds.png,
 generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
-mark; Jespar's two daggers; the Enderal logo, whole for side quests and cut through the orb for misc): ink on
+mark; Jespar's two daggers; the Enderal logo, whole for side quests and cut through the orb for misc; for Guilds a hanging swallowtail banner
+with a ring and dot, the orbit glyph of FS's MysticRune.png): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -38,7 +39,7 @@ import potrace
 from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import FACTION_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
+from emblems import FACTION_KNOTWORK, GUILD_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
 from swfpatch import HERE, MOD, REPO, die, ffdec, pin_source, tools  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "resources" / "knotwork_endpieces.swf"
@@ -65,6 +66,7 @@ ART = {
     "Jespar": ("knotwork-jespar.png", 0.3),
     "Enderal": ("knotwork-enderal.png", 0.45, 0.8),
     "EnderalMisc": ("knotwork-enderal-misc.png", 0.4),
+    "Guilds": ("knotwork-guilds.png", 0.35),
 }
 
 
@@ -212,7 +214,7 @@ def main():
     cfg = tools()
     pin_source(SRC, PIN)
     labels = list(ART)
-    knots = sorted(list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK, SIDE_KNOTWORK, MISC_KNOTWORK])
+    knots = sorted(list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK, SIDE_KNOTWORK, MISC_KNOTWORK, GUILD_KNOTWORK])
     if labels != [label for _, label in knots]:
         die(f"ART labels {labels} do not match the knotworks in emblems.py")
     with tempfile.TemporaryDirectory(prefix="qjo-knot-") as tmp:
