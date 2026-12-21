@@ -406,6 +406,9 @@ The rules; the full notes, with evidence, the knotwork frame table and the FFDec
 - **Enderal finishes quests with objectives still open**; only an explicitly failed objective
   means failure. Enderal has **no misc objectives**.
 - **Test a UI change against the longest titles**: fixed-width Scaleform fields clip them.
+- **New or redrawn UI emblem art** (knotworks, header emblems, icons): the `ui-emblem-art` skill
+  (Artlist concepts in the UI's own ink style, fitting with `tools/ui-art/`, tracing into the SWF); the
+  `ui-art-reviewer` agent checks size and legibility against the sibling frames.
 
 ## Testing
 
