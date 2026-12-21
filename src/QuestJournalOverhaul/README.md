@@ -27,7 +27,7 @@ and a key to hide completed and failed quests. The controls are the same as the 
   a fire shield (candle, torch, blaze, inferno) beside VERY EASY, EASY, NORMAL or HARD, with
   Enderal's own (*) to (****) mark beneath. The shields were made with Artlist's image generator. It is read from the
   quest's objectives: the hardest open one, or once none is open, the hardest the quest had. Quests
-  Enderal never marked (the companions, the late main quest) keep the banner empty.
+  Enderal never marked (the companions, the late main quest) show a blank shield.
 - **Collections on the Miscellaneous Objectives screen.** Enderal has no miscellaneous objectives of
   its own, so the screen would always be empty. The open objectives of Enderal's collection quests
   (Strange Horizons, Myths and Legends, Lost Hearts, The Butcher of Ark) are listed there instead of

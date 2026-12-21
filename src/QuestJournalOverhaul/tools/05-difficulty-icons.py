@@ -7,8 +7,9 @@ match QJO's hold icons: flat pale-grey shield, black emblem, dark outline. Left 
 torch, a blaze and an inferno that breaks over the shield's top edge.
 
 This script crops the four shields off the sheet, keys out the flat charcoal background, and adds
-them to QJO's location_icons.swf as bitmap shapes on four new frames of its LocationHolder sprite
-(the one the menu imports as LocationIconLarge_mc), labelled difficulty1 to difficulty4. They are
+them to QJO's location_icons.swf as bitmap shapes on new frames of its LocationHolder sprite
+(the one the menu imports as LocationIconLarge_mc), labelled difficulty1 to difficulty4, plus
+difficulty0: the candle shield with the candle painted out, for a quest SureAI never marked. They are
 sized like Bethesda's hold shields (42 px tall at scale 100, bottom on the same line, centred), so the
 menu's own 250% scale applies to them unchanged. The fourth is cropped taller only by its flame.
 
@@ -34,7 +35,8 @@ OUT = MOD / "interface" / "resources" / "location_icons.swf"
 PIN = HERE / "location_icons.upstream.sha256"
 HOLDER = "43"            # LocationHolder: one labelled frame per hold, three states each
 TEMPLATE_SHAPE = "13"    # whiterunHold's shield, copied as the placeholder each bitmap replaces
-TIERS = 4
+TIERS = 4                # shields on the sheet; the frames are difficulty0 (blank) to difficulty4
+FRAMES = TIERS + 1
 SHIELD_H = 840           # twips: a hold shield runs y -418..422 (shapes 16-39)
 SHIELD_BOTTOM = 422
 BITMAP_H = 320           # px of the plain shields' height in the bitmap: ~3x what 250% scale draws at 1080p
@@ -84,7 +86,49 @@ def shields():
         die("the first three shields differ in height: the sheet's layout changed")
     if out[3].height <= plain:
         die("the inferno does not rise above its shield: the sheet changed")
-    return out, plain
+    return [blank(out[0])] + out, plain
+
+
+def _grow(m):
+    n = m.copy()
+    n[1:, :] |= m[:-1, :]
+    n[:-1, :] |= m[1:, :]
+    n[:, 1:] |= m[:, :-1]
+    n[:, :-1] |= m[:, 1:]
+    return n
+
+
+def _flood(seed, allowed):
+    m = seed & allowed
+    while True:
+        n = _grow(m) & allowed
+        if (n == m).all():
+            return m
+        m = n
+
+
+def blank(im):
+    """The candle shield with its candle painted out in the shield's own face grey: the shield a quest
+    with no difficulty mark shows (user, 2026-12-21), so it matches the four exactly."""
+    a = np.asarray(im).astype(np.int16)
+    h, w = a.shape[:2]
+    grey = (a[..., :3].mean(axis=2) > 150) & (a[..., 3] > 0)
+    seed = np.zeros_like(grey)
+    seed[h // 4, w // 2] = True  # the face, above the candle
+    if not grey[h // 4, w // 2]:
+        die("blank shield: no face grey above the candle")
+    face = _flood(seed, grey)
+    border = np.zeros_like(grey)
+    border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
+    emblem = ~face & ~_flood(border, ~face)  # whatever the face encloses
+    if not 5000 < emblem.sum() < 60000:
+        die(f"blank shield: the candle is {emblem.sum()} px, not a candle")
+    for _ in range(6):  # take its antialiased edge too
+        emblem = _grow(emblem)
+    colour = np.median(a[face][:, :3], axis=0)
+    a[emblem, :3] = colour
+    a[emblem, 3] = 255
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
 def scaled(images, plain):
@@ -93,7 +137,7 @@ def scaled(images, plain):
 
 
 def placeholders_and_frames(xml_in, xml_out):
-    """Add one placeholder shape per tier and the four labelled frames that place them."""
+    """Add one placeholder shape per tier and the labelled frames that place them."""
     tree = ET.parse(xml_in)
     top = tree.getroot().find("tags")
     tags = list(top)
@@ -111,7 +155,7 @@ def placeholders_and_frames(xml_in, xml_out):
         die(f"LocationHolder's frames changed (last label {labels[-1]!r})")
     at = tags.index(holder)
     ids = []
-    for n in range(TIERS):
+    for n in range(FRAMES):
         shape = ET.fromstring(ET.tostring(tpl[0]))
         shape.set("shapeId", str(first + n))
         top.insert(at + n, shape)
@@ -119,8 +163,8 @@ def placeholders_and_frames(xml_in, xml_out):
     end = [x for x in sub if x.get("type") == "EndTag"]
     for x in end:
         sub.remove(x)
-    for n, sid in enumerate(ids, 1):
-        if n > 1:
+    for n, sid in enumerate(ids):
+        if n > 0:
             sub.append(ET.fromstring('<item type="RemoveObject2Tag" depth="1" forceWriteAsLong="false"/>'))
         sub.append(ET.fromstring(f'<item type="FrameLabelTag" forceWriteAsLong="false" name="difficulty{n}" namedAnchor="false"/>'))
         sub.append(ET.fromstring(
@@ -133,7 +177,7 @@ def placeholders_and_frames(xml_in, xml_out):
         sub.append(ET.fromstring('<item type="ShowFrameTag" forceWriteAsLong="false"/>'))
     for x in end:
         sub.append(x)
-    holder.set("frameCount", str(int(holder.get("frameCount")) + TIERS))
+    holder.set("frameCount", str(int(holder.get("frameCount")) + FRAMES))
     tree.write(xml_out, encoding="utf-8", xml_declaration=True)
     return ids
 
@@ -222,12 +266,12 @@ def main():
         def labels(r):
             return [x.get("name") for t in r.find("tags") if t.get("type") == "DefineSpriteTag"
                     and t.get("spriteId") == HOLDER for x in t.find("subTags") if x.get("type") == "FrameLabelTag"]
-        if labels(root) != labels(stock) + [f"difficulty{n}" for n in range(1, TIERS + 1)]:
+        if labels(root) != labels(stock) + [f"difficulty{n}" for n in range(FRAMES)]:
             die(f"LocationHolder labels after build: {labels(root)[-6:]}")
         shapes = {t.get("shapeId"): t for t in root.find("tags") if t.get("type", "").startswith("DefineShape")}
         bitmaps = {t.get("characterID") for t in root.find("tags") if t.get("type") == "DefineBitsLossless2Tag"}
-        if len(bitmaps) != TIERS:
-            die(f"{len(bitmaps)} lossless bitmaps after build, expected {TIERS}")
+        if len(bitmaps) != FRAMES:
+            die(f"{len(bitmaps)} lossless bitmaps after build, expected {FRAMES}")
         for sid in ids:
             fills = [f for f in shapes[str(sid)].iter("item") if f.get("bitmapId") in bitmaps]
             if not fills:
@@ -237,14 +281,14 @@ def main():
             h = int(b.get("Ymax")) - int(b.get("Ymin"))
             if int(b.get("Ymax")) != SHIELD_BOTTOM or abs(h - im.height * SHIELD_H / BITMAP_H) > 2:
                 die(f"shape {sid}: bounds {b.attrib} after build")
-        if len(_holder_places(root, ids)) != TIERS:
+        if len(_holder_places(root, ids)) != FRAMES:
             die("LocationHolder does not place every difficulty shape")
         built = (tmp / "d.swf").read_bytes()
         if built[:3] != SRC.read_bytes()[:3]:
             die(f"compression changed ({built[:3]} vs {SRC.read_bytes()[:3]})")
         OUT.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(tmp / "d.swf", OUT)
-    print(f"OK  {OUT.relative_to(REPO)}  ({OUT.stat().st_size} bytes); frames difficulty1-{TIERS} -> shapes {ids}")
+    print(f"OK  {OUT.relative_to(REPO)}  ({OUT.stat().st_size} bytes); frames difficulty0-{TIERS} -> shapes {ids}")
 
 
 if __name__ == "__main__":

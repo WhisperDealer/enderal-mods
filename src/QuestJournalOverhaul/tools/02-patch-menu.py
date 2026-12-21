@@ -160,10 +160,11 @@ MISC_METHODS = r'''   function QJO_TakeMisc(quest)
 # Skyrim.esm + FS end in (*) to (****), across 49 quests, and in 9 of those the mark changes from
 # step to step (NQ_Bounty02 runs (**) to (****), one per contract). So the banner shows the HIGHEST
 # mark among the OPEN objectives (what lies ahead), or, once none is open, the highest the quest
-# carried. A quest with no mark (62 have none: the companions, MQ12 onwards) keeps the banner empty.
+# carried. A quest with no mark (62 have none: the companions, MQ12 onwards) shows a blank shield
+# (difficulty0; user, 2026-12-21) and no text.
 # The tier names come from the community's reading of the marks; the game never explains them,
 # so no level range is shown. The big icon shows a fire shield per tier (candle, torch, blaze,
-# inferno; user, 2026-12-21), frames difficulty1-4 that 05 adds to location_icons.swf.
+# inferno; user, 2026-12-21), frames difficulty0-4 that 05 adds to location_icons.swf.
 DIFFICULTY_TIERS = ("VERY EASY", "EASY", "NORMAL", "HARD")
 DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
    {
@@ -210,11 +211,11 @@ DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
       {
          all = open;
       }
+      this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);
       if(all == 0)
       {
          return undefined;
       }
-      this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);
       this.LocationText.textField.text = [%s][all - 1];
       this.LocationText.textField.textAutoSize = "shrink";
       this.ProvinceText.textField.text = "****".substr(0,all);
