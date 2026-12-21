@@ -25,6 +25,8 @@
 
   "spriggitCli": "C:/Tools/SpriggitCLI/Spriggit.CLI.exe",
   "bsab": "C:/Tools/BSA Browser/bsab.exe",
+  "ffdec": "C:/Tools/ffdec/ffdec-cli.jar",
+  "_ffdec_help": "JPEXS Free Flash Decompiler CLI jar (github.com/jindrapetrik/jpexs-decompiler, 26.6.0). Run with: java -jar <ffdec> ... Decompiles/edits Scaleform SWF ActionScript.",
   "champollion": "C:/Tools/Champollion-x64/Champollion.exe",
   "papyrusCompiler": "C:/Gaming/steamapps/common/Skyrim Special Edition/Papyrus Compiler/PapyrusCompiler.exe",
   "creationKit": "C:/Gaming/steamapps/common/Skyrim Special Edition/CreationKit.exe",

@@ -20,7 +20,7 @@ The worked example is the Master Tomes workshop (`src/MasterTomes/tools/06-navme
 ## How to work
 
 1. **Get the inputs from the tree, not by guessing.** These are:
-   - the NAVM FormID, from the mod's allocation row in CLAUDE.md;
+   - the NAVM FormID, from the mod's allocation row (CLAUDE.md, or the allocation doc that row links to, such as `arch-docs/MasterTomes/formid-allocations.md`);
    - the load door ref;
    - the arrival point, from the other door's `TeleportDestination`;
    - every spot NPCs must reach: furniture origins and scene markers (grep the packages for
@@ -46,7 +46,7 @@ The worked example is the Master Tomes workshop (`src/MasterTomes/tools/06-navme
      meant to change may differ.
    - Build and deploy (`mod-test-loop`).
 7. **Prove it in game.** If the room's NPC has no wander switch, add one (a new Global and a
-   package; take the FormIDs from the mod's allocation block and record them in CLAUDE.md). Tell
+   package; take the FormIDs from the mod's allocation block and record them there). Tell
    the user exactly what to type and what to watch.
 
 ## Rules

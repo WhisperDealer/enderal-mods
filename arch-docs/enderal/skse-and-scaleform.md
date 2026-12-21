@@ -1,0 +1,174 @@
+# SKSE plugins and Scaleform menus (learned on Quest Journal Overhaul, 2026-12-20)
+
+> Moved out of [`CLAUDE.md`](../../CLAUDE.md) on 2026-12-20 to keep that file short; the text is
+> unchanged. "Above", "below" and "guardrail N" refer to `CLAUDE.md`, which keeps a
+> one-line summary of each rule here.
+
+**[verified in game 2026-12-20]** unless marked.
+
+- **A 1.5/1.6-era SKSE DLL fails on Enderal 2.1.4.4.** SKSE 2.3.1 says *"must be recompiled for new
+  address library"* and skips it. Rebuild it on **CommonLibSSE-GG** (eddoursul's MIT fork with native
+  1.7.99/1.7.104 support), copying the build of **EnderalSE.dll itself**: SureAI ship its source as
+  `Data/SKSE/Plugins/fs_src.zip` (CMake + FetchContent at a pinned commit, no vcpkg, static CRT).
+  `src/QuestJournalOverhaul/cpp/` is that pattern with nlohmann-json added. Build with `cpp/build.cmd`
+  (VS 2026 + CMake are installed); the first configure fetches everything and takes a few minutes.
+- **Read `fs_src.zip` before writing a hook.** EnderalSE.dll already patches the journal: its
+  `StayAtSystemPage` is the same `JournalMenu` vfunc 0x1/0x4 hook that "Stay at System Page NG"-style
+  mods (QJO included) carry, so drop theirs. Its `DialogueMenuPatch::OpenJournal` records
+  `REL::VariantID(52428, 53327, 0x92F0F0)` as checked through 1.7.104 — QJO's "open the map" call is
+  the same function.
+- **A committed DLL can go stale, like a `.pex`.** `cpp/build.cmd` runs
+  `tools/04-dll-provenance.py --record`, which ties the DLL's SHA-256 to a hash of `cpp/src`, the
+  CMake files and presets; run it without `--record` before committing to prove the DLL is current.
+- **Never put C++ source in a folder named `skse/` next to an `SKSE/` release folder.** Windows paths
+  are case-insensitive, so they are ONE folder: the release asset `SKSE` swallowed the whole CMake
+  build tree and the archive came out at **760 MB** instead of 767 KB. Check the archive listing.
+- **Enderal ships its own loose `interface/quest_journal.swf`: SkyUI 6.11 SE** with two real changes
+  (`SystemPage`: Save reordered, no "Installed Content"). A mod's `quest_journal.swf` built on an older
+  SkyUI reverts that, so **port the mod's script edits into Enderal's movie** rather than shipping its
+  copy. Basenderal also enables a separate SkyUI mod whose `quest_journal.swf` overrides Enderal's —
+  the CLAUDE.md rule against a second SkyUI, seen in practice.
+- **Editing Scaleform without Flash: JPEXS FFDec** (`$Tools.ffdec`, `C:/Tools/ffdec/ffdec-cli.jar`,
+  Java 8 is enough). `java -jar ffdec-cli.jar -export script <dir> <swf>` decompiles the AS2;
+  `-importScript <in.swf> <out.swf> <scriptsdir>` recompiles only the files present in `scriptsdir`
+  (same `scripts/__Packages/...` layout) and keeps `CWS` compression. `tools/swfpatch.py` wraps it:
+  anchored edits that must match once, a SHA-256 pin on the source SWF, and a re-export proving that
+  **only** the intended scripts changed. Two traps:
+  - a bare `var x;` class member emits no AS2 bytecode, so the decompiler invents those lines from
+    usage and they shift after a rebuild (`OptionStepper` gained six) — compare with them removed;
+  - QJO's `onTabClick` decompiled truncated. Read a decompile as evidence of intent, then write the
+    edit against the target movie's own text.
+  `-format sprite:png -export sprite` renders a sprite's frames, which is how to find which knotwork
+  frame is which.
+- **Quest TYPE drives anything a menu keys on, and Enderal reuses the vanilla types for its own
+  content:** DarkBrotherhood = Calia (`CQC*`) and Rhalâta (`FS_NQR*`), CompanionQuests = Jespar
+  (`CQJ*`), ThievesGuild = the guild (`NQ_G_*`), CivilWar = bounties (`NQ_Bounty*`). So a Skyrim UI mod
+  shows the DB skull, Companions wolf and Imperial dragon on them. QJO's JSON `"type"` override
+  redraws the knotwork only, leaving the category alone: the DLL sets it in `RequestQuestLocation`
+  on the menu's copy of the **selected** quest, after the list is already sorted.
+- **Enderal never redrew the Skyrim quest emblems.** Its own `quest_journal.swf` carries the vanilla
+  knotwork sprite unchanged (sprite 492, 11 frames: dragon, eye, key, skull, wolf, ...). So there is
+  nothing of SureAI's to copy, and new art means generating it, tracing it to SVG and importing it
+  as a shape: a bitmap blurs, because the same frame is drawn large as the faded background. QJO's
+  `knotwork_endpieces.swf` has 16 labelled frames, and a numeric string (`"13"`) selects by number:
+
+  | # | Label | Emblem | # | Label | Emblem |
+  |---|---|---|---|---|---|
+  | 1 | Main | dragon | 9 | CivilWarImperial | Imperial dragon |
+  | 2 | MagesGuild | eye | 10 | DLC01Vampires | moon and stars, **with a vampire face** |
+  | 3 | ThievesGuild | key | 11 | DLC02 | flowing wave |
+  | 4 | DarkBrotherhood | skull | 12 | CivilWarSons | bear |
+  | 5 | Companion | wolf | 13 | DLC01Dawnguard | sun / compass rose |
+  | 6 | Favor | scrollwork | 14, 15 | Completed, Failed | |
+  | 7 | Daedric | Oblivion sigil | 16 | Factions | plain shield |
+  | 8 | Misc | plain endpiece | | | |
+
+  The QJO conversion uses one per section, on the header and on every quest in it (user's choice
+  2026-12-20): Main = sun (13), Companions = skull (4; every companion comes back from death),
+  Guilds = shield (16), Side = plain (8), Bounties = eye (2).
+- **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
+  selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
+  "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting
+  `textField.textAutoSize = "shrink"` before the text (Scaleform's extension, already used by SkyUI
+  and QJO) shrinks the font to fit. Check a UI change against the longest titles, not a typical one.
+- **Enderal has no misc objectives.** The vanilla journal's "Miscellaneous" entry is filled from
+  Misc-typed quests (vanilla behaviour, not verified against Enderal's engine), and all 23 of
+  Enderal's are dialogue or ambient-scene holders with no objectives, as are those in our mods and
+  in `reference/mods/`. QJO's Misc Objectives screen is therefore hidden while its list is empty;
+  moving the Collectibles quests onto it is WD-129.
+- **A DLL that reads its data at load needs a game restart, not just a redeploy.** QJO reads
+  `interface/quests/*.json` once at data load, so a running game keeps the old data. Overwriting
+  files in an enabled MO2 mod needs no F5 (only added or removed files do).
+- **Type cannot sort Enderal's questlines; SureAI's journal `Filter:` field can.** One type covers
+  unrelated lines (DarkBrotherhood is Calia's companion line AND the Rhalâta arena), but every quest
+  record carries a `Filter:` folder naming its line: `Characters\Jespar\`, `Characters\Calia\`,
+  `Side Quests\Golden Sickle\`, `Side Quests\Bounty\`, `Main Quest\Act 2\`, ... Group by that, then
+  hand-place the exceptions. In QJO the DLL copies a per-quest JSON `"category"` onto the journal
+  entry (`ApplyCategoryOverrides`); the menu copies every member of an entry, so the extra field
+  reaches it with no further plumbing.
+- **A Scaleform section with no linkage ID can still be cloned:** `duplicateMovieClip` on an existing
+  header in the movie's constructor gives a working copy (QJO's Companions and Guilds headers).
+  Keep the movie's original last header as the last section, since its height code measures from it.
+- **Enderal finishes quests with objectives still open** — optional ones (MQ03's "reach level 6") and
+  alternative branches (NQ_G_01's three hand-ins). Any UI rule of the form "completed but last
+  objective not completed ⇒ failed" misfiles them; QJO had exactly that. Only an explicitly FAILED
+  objective means failure here.
+- **QJO's menu and the journal are two menus; hand over between them, do not merge.** (Decided
+  2026-12-20; verified in game 2026-12-21.) QJO's `questjournal.swf` is its own modal `QuestMenu`
+  with no tab row, so once there you could not reach General Stats or System. LB/RB in its
+  `handleInput` call the DLL's `SwitchJournalTab(n)`, which saves the menu's state, hides it silently
+  and opens the journal (`ThisFunctionMightOpenIt`). The journal-open handler then invokes
+  `QJO_OpenTab(n)`. The engine's `RestoreSavedSettings` also picks a tab, in an unknown order, so both
+  go through `_root.QJO_PendingTab` and whichever runs second applies it (`iCurrentTab` is
+  undefined until `RestoreSavedSettings` has run).
+- **Enderal's SkyUI 6.11 `SwitchPageToFront(aiTab, ...)` ignores `aiTab`**; it shows `iCurrentTab`.
+  QJO's gamepad journal-key path relied on the argument, so with a gamepad active, pressing J opened
+  the stock Quests page (always empty under QJO). Set the tab first (`QJO_OpenTab`), and decide by the
+  **device that pressed the key** (`ButtonEvent::GetDevice()`), not `IsGamepadEnabled()`: keyboard J
+  opens QJO's quest page, the gamepad's journal button opens System.
+- **The XP bar must read Enderal's globals, not the engine's skill XP.** Enderal's experience is
+  `PlayerExp` (`012596`), a running total; the bar is `(PlayerExp - Needed(level-1)) /
+  (Needed(level) - Needed(level-1))` with `PlayerLevel` `012595`, `EXPMultSlope` `0D0EDB`, `EXPMult`
+  `008D2B` and `ComputeNeededExpPoints` copied from `fs_src.zip`'s `Util.h`, exactly as SureAI's
+  `HeroMenuPatch.cpp` does. Matched the Hero Menu in game.
+- **Enderal pushes its own rows into General Stats on every journal open.** `_SAG_PC_StatsTrack_
+  PlayerScript` (card game) and `_sag_activ_newstatsscripts` (Dice Jack) call
+  `StatsFader.Page_mc.PopulateStatsList` with category `"0"`. A Stats-page rewrite must keep that
+  function's signature. In game they read `Tavern Games - "Battle for Treomar": …` (the card game)
+  and `Tavern Games - "Morala's Dice": …` (Dice Jack), victory ratios included, at the END of General.
+  (The card game's ratio row reuses an old array for its category, and still shows.) Enderal's
+  autosave script only re-arms its timer on journal close, so repeated tab hand-overs cause no extra
+  saves.
+- **A text field made at runtime (`createTextField`) draws every glyph as a box** in both menus, with
+  `embedFonts` and `TextFormat.font = "$EverywhereBoldFont"`, bold or not (in game 2026-12-21): it
+  finds its font by name, and the movies only import `gfxfontlib.swf`'s fonts as IDs. Add a sprite
+  holding a `DefineEditText` bound to the imported font's ID and `attachMovie` it
+  (`swfpatch._add_label_sprite`, through FFDec's `-swf2xml`/`-xml2swf`). Set size and colour with
+  `setNewTextFormat`, never the font. **A size set on a field given a `$key` depends on the list**: it
+  was ignored with ScaleformTranslationPP enabled and applied without it (in game 2026-12-21), so a
+  size plus a scale drew labels tiny on plain Enderal. Set no TextFormat on such a field: scale the
+  attached sprite, colour with `textColor`, right-align with `autoSize = "right"` (placing it from
+  `textWidth` ran long labels past their mark). Test a UI change with that plugin on AND off.
+- **Assigning a `$key` to a text field translates it, and reading `.text` back returns the
+  translation.** That is how to reuse Enderal's own strings (all 11 languages) without a file: the
+  Tavern Games category (tools/tavern.py) translates Enderal's keys through a hidden field and cuts off
+  their "Tavern Games - " prefix.
+- **SKSE reads `Interface\Translations\<name>_<LANGUAGE>.txt` only for enabled PLUGINS** (skse64
+  `Translation.cpp` walks `plugins.txt`). A mod with no plugin gets no translation file loaded: a new
+  `Quest Journal Overhaul Tavern_ENGLISH.txt` drew raw `$keys` in game. QJO's own
+  `Quest Journal Overhaul_ENGLISH.txt` ($COMPANIONS, $GUILDS, BOUNTIES) shows on Basenderal only because
+  another plugin there loads every file (probably ScaleformTranslationPP). QJO's menu now has its
+  strings written in (tools/02), verified with that plugin unticked 2026-12-21. **Do not write keys into the engine's translator from a DLL**:
+  `BSScaleformTranslator::translator.translationMap.emplace` at kDataLoaded crashed at startup on
+  Basenderal, where another plugin had replaced the translator (a `LocaleManager` in the crash log).
+- **A shape cannot be named for AS2.** Naming a placed `DefineShape` gives scripts nothing to reach;
+  to drop a stock shape, remove its placement in the XML round trip (`swfpatch.name_instances` with
+  a new name of `None`, single-frame sprites only).
+- **Hiding a stock list without breaking it:** move it off screen (`_x = -4000`) rather than
+  `_visible = false`, keep it as the input driver (keyboard, gamepad, every page state), wrap its
+  `UpdateList` per instance to repaint your own drawing, and hold `bPointerHighlight = true` so its
+  selection is always the centred entry. Used for the General Stats and System lists.
+- **QJO's Hide Completed removes every runtime clip in `QuestsList_mc`** before it rebuilds. A header
+  added there with `duplicateMovieClip` (Companions, Guilds) must be spared, or toggling deletes it;
+  QJO's own headers survive only because they are placed on the timeline.
+- **PrtScn while hovering a System settings slider locks the journal** - stock Enderal too (tested
+  with the mod off, 2026-12-21). Not ours; nothing to fix.
+- **QJO's `QuestMenu` must always declare `kUsesCursor`.** QJO set it only when no gamepad was active
+  at construction, and hid the journal's leftover `CursorMenu` for everyone, so after a gamepad press
+  the quest page had no mouse. Always set it (with `kUpdateUsesCursor`) and hide the leftover cursor
+  only for a gamepad player.
+- **`completequest` only sets the flag**: no stage runs and the objectives stay as they were, so it
+  tests category sorting, not a real finish. `setobjectivedisplayed <quest> <n> 1` shows an objective
+  that a quest's stage fragment would not (the bounties show theirs from the board script).
+- **The "4E" in every date is the engine's, not a page's.** `SkyrimSE.exe` 1.7.104 formats the date with
+  `"%s, %d:%02d %s, %d%s%s%s"` and then appends the literal `", 4E %d"`, so stock Enderal shows "4E 8234"
+  everywhere. QJO drops it in its two menus only: `JournalBottomBar.SetPlayerInfo` (generator 01) and
+  `GetInGameDate` in the DLL. Save/load and other engine screens still show it. [verified 2026-12-21]
+- **Do not add a local to an AS2 function that reads `arguments` and declares no parameters.** FFDec's
+  import put the new `_loc2_` in the register that holds `arguments`, which broke the level number
+  (`SetText(arguments[1])`). Call a new method instead. A `must_have` check on the untouched line
+  caught it. `patch_swf` now writes the SWF only after every check passes. [verified 2026-12-21]
+- **Matching QJO's art to the journal's: compare the shapes, not only the placements.** Both LB rings
+  are placed at alpha 154, but the journal's ring shape has alpha 153 in its own fills and QJO's is
+  opaque. Text fields also need the same `CSMSettings` (gridFit) to draw the same size.
+  `swfpatch` has `frame_colors`, `frame_matrices` and `csm_settings` for this. [verified in game 2026-12-21]

@@ -1,0 +1,366 @@
+"""Fix Quest Journal Overhaul's own menu (questjournal.swf) for Enderal: five quest sections, and
+how Enderal finishes quests.
+
+QJO files a completed quest under FAILED when its last objective is failed OR merely not
+completed. Enderal finishes quests with optional or alternative-branch objectives still open
+(MQ03's "(optional) reach level 6", NQ_G_01's three mutually exclusive hand-ins 115/215/315), so
+that rule files correctly finished quests as failed. Only an explicitly FAILED last objective
+counts here. Verified in game 2026-12-20.
+
+Main Quests draw the sun knotwork (frame 13) instead of the vanilla dragon, and Companions the
+skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
+was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds keep QJO's
+plain Factions shield. Long quest titles shrink to fit instead of being cut off.
+The Misc Objectives button and key are hidden while there are no misc objectives (always, in stock
+Enderal).
+
+The location banner needs no change: Enderal quests carry no location (decided 2026-12-20; Enderal's
+regions are not holds), and QJO's own "none" path already leaves it empty.
+
+The menu's own strings are written in, not looked up (decided 2026-12-21). QJO names them by
+translation key ("$MAIN", "$TOGGLE_ACTIVE", ...) and ships them in Quest Journal Overhaul_ENGLISH.txt,
+but SKSE reads Interface/Translations/<name>_<LANGUAGE>.txt only for enabled PLUGINS and this
+conversion ships none: the file loaded on the test list only because another plugin there loads
+every file. So every key Enderal's own translate_english.txt does not define is replaced by its
+English text, taken from the table 03 writes (run 03 first): in the script, and in the HTML of the
+text fields that show one before any script runs. $QUESTS, $LEVEL and $MISCELLANEOUS stay keys;
+Enderal translates those.
+
+Source: upstream/interface/questjournal.swf (QJO 1.3 as shipped). Output: interface/questjournal.swf.
+Run:  py -I src/QuestJournalOverhaul/tools/02-patch-menu.py   (after 03)
+"""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
+from emblems import EMBLEMS  # noqa: E402
+from swfpatch import HERE, MOD, die, patch_swf, replace_once, tools, translation_table  # noqa: E402
+import journalheader  # noqa: E402
+
+SRC = MOD / "upstream" / "interface" / "questjournal.swf"
+OUT = MOD / "interface" / "questjournal.swf"
+QJ = "scripts/__Packages/QuestJournal.as"
+SUN, SKULL, SHIELD, EYE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
+LIST_DROP = 5  # px the quest list sits lower (see patch())
+STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
+ENDERAL_KEYS = {"$QUESTS", "$LEVEL", "$MISCELLANEOUS"}  # in Enderal's translate_english.txt
+# Each key's uses as a script literal and in field HTML, in the upstream menu (a change fails the run).
+USES = {"$MAIN": (1, 0), "$SIDE": (1, 0), "$FACTIONS": (1, 0), "$COMPANIONS": (1, 0), "$GUILDS": (1, 0),
+        "$COMPLETED": (1, 0), "$FAILED": (1, 0), "$MISC_TITLE": (0, 1), "$MISC_BUTTON_SHOW": (1, 1),
+        "$MISC_BUTTON_HIDE": (1, 0), "$TOGGLE_ACTIVE": (0, 1), "$SHOW_MAP": (0, 1),
+        "$HIDE_COMPLETE": (1, 1), "$SHOW_COMPLETE": (1, 0)}
+
+
+def strings():
+    if not STRINGS.is_file():
+        die(f"no {STRINGS.name}: run 03 first")
+    table = translation_table(STRINGS)
+    keys = set(table) - ENDERAL_KEYS
+    if keys != set(USES):
+        die(f"string table keys {sorted(keys)} != the known uses {sorted(USES)}")
+    return table
+
+
+def bake_strings(t):
+    for key, (n_script, _n_field) in USES.items():
+        t = replace_once(t, '"%s"' % key, '"%s"' % STRING_TABLE[key], key + " script uses", count=n_script)
+    return t
+
+
+STRING_TABLE = strings()
+FIELD_TEXTS = [(f">{k}<", f">{STRING_TABLE[k]}<", n) for k, (_s, n) in USES.items() if n]
+# "Level" beside the level meter: QJO letter-spaced it (1.0), the journal's General Stats and System
+# do not (0); match the journal so the header reads the same on all three pages (user, 2026-12-21).
+FIELD_TEXTS.append(('letterSpacing="1.000000" kerning="1">$LEVEL<', 'letterSpacing="0.000000" kerning="1">$LEVEL<', 1))
+# The level NUMBER: QJO's field starts as a bold "10", and a number written into it keeps that bold run;
+# the journal's starts empty. Start it empty too, so "1" draws the same on all three pages.
+FIELD_TEXTS.append(('<font face="$EverywhereBoldFont" size="24" color="#ffffff" letterSpacing="0.000000" kerning="1"><b>10</b></font>', '', 1))
+
+# The LB/RB hint uses QJO's key-icon sprite (242) on frames 274/275, which no QJO button uses (QJO's own
+# take 16, 28, 35, 50, 273, 276, 278, 279), so recolouring those two frames touches nothing else. The
+# hint looked heavier on the Quests page than the journal's 360_LB/RB (user, 2026-12-21), and the art
+# says why: both rings are placed at alpha 154, but the journal's ring shape (152) also carries alpha 153
+# in its own fills, QJO's (92) is opaque, so QJO's border drew at 60% where the journal's draws at 36%.
+# Its glyph is a lighter grey (204 against the journal's 187). Both frames keep their drop shadow: the
+# journal's glyph shape (162) has one built in.
+GLYPH = (235, 237, 240, 256)  # 187/189/191 over 204, x256
+FRAME_COLORS = [("242", 274, 1, 92, (256, 256, 256, 154), (256, 256, 256, 92)),  # 154 * 153/255
+                ("242", 274, 3, 224, (256, 256, 256, 256), GLYPH),
+                ("242", 275, 3, 225, (256, 256, 256, 256), GLYPH)]
+# "Level" (86) and the level number (87) carry no CSMSettings; the journal's (619, 620) do, gridFit 2
+# and 1. Without them the number drew 20 px tall on the Quests page against 22 px on General Stats and
+# System (measured off the user's screenshots, 2026-12-21). Give QJO's fields the journal's settings.
+CSM_SETTINGS = [(86, 2), (87, 1)]
+# The letters were still smaller than the journal's (user, 2026-12-21): QJO draws its glyph at 0.93,
+# the journal's sit unscaled in their shapes. Fit QJO's glyph (224 is 218 x 256 twips, 225 246 x 256)
+# to the journal's letter box, measured off its shapes rendered 1 px per twip: LB (162) 223 x 263 at
+# (151, 136), RB (154) 272 x 283 at (137, 134); and put the shadow at the journal's offset (14,8 / 15,9).
+LB_FIT, RB_FIT = (round(223 / 218, 4), round(263 / 256, 4)), (round(272 / 246, 4), round(283 / 256, 4))
+QJO_SCALE = (0.9293, 0.9326)
+FRAME_MATRICES = [("242", 274, 3, 224, QJO_SCALE + (159, 149), LB_FIT + (151, 136)),
+                  ("242", 274, 2, 224, QJO_SCALE + (175, 161), LB_FIT + (165, 144)),
+                  ("242", 275, 3, 225, QJO_SCALE + (146, 149), RB_FIT + (137, 134)),
+                  ("242", 275, 2, 225, QJO_SCALE + (162, 161), RB_FIT + (152, 143))]
+
+
+def patch(t):
+    t = replace_once(
+        t,
+        "if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1 || "
+        "_loc2_.objectives[_loc2_.objectives.length - 1].completed == 0)",
+        "if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
+        "SetQuests: failed only when the last objective is failed")
+
+    # --- Sections (decided 2026-12-20). Order on screen:
+    #     Main -> Companions -> Guilds -> Side -> Bounties -> Completed -> Failed
+    # QJO's own Factions header becomes BOUNTIES: it stays the last section before Completed, which
+    # QJO's list-height code is written against. COMPANIONS and GUILDS are duplicates of it (the
+    # movie has no linkage ID to attach a new header). Quests are routed by the DLL's per-quest
+    # "qjoCategory" (ApplyCategoryOverrides in cpp/src/Utility.cpp), checked before the type rules,
+    # because quest TYPE cannot separate Calia and the Rhalata arena (both DarkBrotherhood).
+    # A quest with no override falls back by type: main IDs -> Main, types 2-5 (guild-like) ->
+    # Guilds, mapping.json "faction" IDs (9, the bounties' CivilWar) -> Bounties, else Side.
+    t = replace_once(t, "   var FactionQuestHeader;\n",
+                     "   var CompanionQuestHeader;\n   var GuildQuestHeader;\n   var FactionQuestHeader;\n",
+                     "declare the new headers")
+    t = replace_once(t, "   var aFactionQuests = new Array();\n",
+                     "   var aCompanionQuests = new Array();\n   var aGuildQuests = new Array();\n"
+                     "   var aFactionQuests = new Array();\n",
+                     "declare the new lists")
+    t = replace_once(
+        t,
+        '      this.FactionQuestHeader.QuestHeaderText.textField.text = "$FACTIONS";\n',
+        '      this.FactionQuestHeader.QuestHeaderText.textField.text = "$FACTIONS";\n'
+        '      this.CompanionQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
+        '"CompanionQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
+        '      this.CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");\n' % SKULL +
+        '      this.CompanionQuestHeader.QuestHeaderText.textField.text = "$COMPANIONS";\n'
+        '      this.GuildQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
+        '"GuildQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
+        '      this.GuildQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");\n' % SHIELD +
+        '      this.GuildQuestHeader.QuestHeaderText.textField.text = "$GUILDS";\n',
+        "constructor: Companions and Guilds headers")
+
+    def branch(cat, category, lst):
+        return ('               else if(this.QuestsList[_loc3_].qjoCategory == "%s")\n'
+                "               {\n"
+                '                  _loc2_.category = "%s";\n'
+                "                  this.%s.push(_loc2_);\n"
+                '                  this.%s.sortOn("timeIndex");\n'
+                "               }\n") % (cat, category, lst, lst)
+    t = replace_once(
+        t,
+        '                  _loc2_.category = "misc";\n'
+        "                  this.SetMiscObjectives(_loc2_);\n"
+        "               }\n",
+        '                  _loc2_.category = "misc";\n'
+        "                  this.SetMiscObjectives(_loc2_);\n"
+        "               }\n"
+        + branch("main", "main", "aMainQuests")
+        + branch("companion", "companion", "aCompanionQuests")
+        + branch("guild", "guild", "aGuildQuests")
+        + branch("side", "side", "aSideQuests")
+        + branch("bounty", "faction", "aFactionQuests"),
+        "SetQuests: per-quest category override")
+    t = replace_once(
+        t,
+        "               else if(this.containsElement(this.aFactionIDs,_loc2_.type))\n",
+        '               else if(this.containsElement(["2","3","4","5"],String(_loc2_.type)))\n'
+        "               {\n"
+        '                  _loc2_.category = "guild";\n'
+        "                  this.aGuildQuests.push(_loc2_);\n"
+        '                  this.aGuildQuests.sortOn("timeIndex");\n'
+        "               }\n"
+        "               else if(this.containsElement(this.aFactionIDs,_loc2_.type))\n",
+        "SetQuests: guild-like types fall back to Guilds")
+    t = replace_once(
+        t,
+        "      this.PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.MainQuestHeader,this.aMainQuests,false);\n",
+        "      this.PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader,this.aMainQuests,false);\n"
+        "      this.PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader,this.aCompanionQuests,false);\n"
+        "      this.PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader,this.aGuildQuests,false);\n",
+        "SetQuests: Companions and Guilds between Main and Side")
+
+    # --- Main Quests emblem (decided 2026-12-20): the vanilla dragon is Skyrim's. QJO's knotwork
+    # movie also carries the Dawnguard sun (frame 13), which reads as Enderal's sun: the Holy Order,
+    # the Sun Temple, the Sunfire. The header and the empty-journal default point at it here; each
+    # main quest's own title knotwork comes from enderal.json ("type": 13, 03-text-and-categories.py).
+    for old_line, what in (
+            ('this.MainQuestHeader.QuestHeaderKnotwork.gotoAndStop("Main");', "Main header"),
+            ('this.TitleKnotwork.gotoAndStop("main");', "title default"),
+            ('this.BackgroundKnotwork.gotoAndStop("main");', "background default"),
+            ('this.TitleKnotwork.gotoAndStop("Main");', "title, no quests"),
+            ('this.BackgroundKnotwork.gotoAndStop("Main");', "background, no quests")):
+        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % SUN)
+                         .replace('("main")', '("%s")' % SUN), "sun knotwork: " + what)
+    # Bounties (QJO's own Factions header): the eye, for tracking down a mark. The Companions and
+    # Guilds headers are duplicates of it but set their own frame, so this changes only Bounties.
+    t = replace_once(t, 'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");',
+                     'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % EYE,
+                     "eye knotwork: Bounties header")
+
+    # --- Long titles (seen in game 2026-12-20): the list's title field (~625 px) and the selected
+    # quest's title (~360 px) are single-line with no shrink, so "ASK FOR WORK AT THE GOLDEN
+    # SICKLE" showed as "...SICKL" and "...SI". Enderal has many titles that long ("Part of
+    # Something Momentous, Part III", "Every Day like the Last, Part III"). Scaleform's
+    # textAutoSize "shrink" scales the font down to fit, as QJO already does for the description.
+    t = replace_once(t, "      this.QuestTitle.textField.text = quest.title.toUpperCase();\n",
+                     '      this.QuestTitle.textField.textAutoSize = "shrink";\n'
+                     "      this.QuestTitle.textField.text = quest.title.toUpperCase();\n",
+                     "shrink the selected quest's title to fit")
+    t = replace_once(t, "         _loc2_.textField.text = _loc5_;\n",
+                     '         _loc2_.textField.textAutoSize = "shrink";\n'
+                     "         _loc2_.textField.text = _loc5_;\n",
+                     "shrink list titles to fit")
+
+    # --- Misc Objectives (decided 2026-12-20): the screen lists the "Miscellaneous" entry, which the
+    # engine fills from Misc-typed quests. None of Enderal's 23 Misc quests (nor FS's, ours, or the
+    # Enderal mods in reference/mods/) has objectives, so it always opened empty. Hide its button,
+    # and ignore its key (Q / gamepad X), while the list is empty; a mod that adds Misc objectives
+    # (perhaps a later rework of Enderal's own collection quests) brings it back.
+    t = replace_once(
+        t,
+        "      this.PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader,this.aSideQuests,false);\n",
+        "      this.PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader,this.aSideQuests,false);\n"
+        "      this.showMiscButton._visible = this.aMiscQuestClipsContainer.length > 0;\n"
+        "      this.showMiscText._visible = this.aMiscQuestClipsContainer.length > 0;\n",
+        "hide the Misc Objectives button while the list is empty")
+    t = replace_once(
+        t,
+        "         else if((details.code == 81 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_X) && this.MiscQuestsScreen._visible == false)\n",
+        "         else if((details.code == 81 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_X) && this.MiscQuestsScreen._visible == false && this.aMiscQuestClipsContainer.length > 0)\n",
+        "ignore the Misc Objectives key while the list is empty")
+
+    # --- Tabs (decided 2026-12-20): QJO's menu is a separate menu from the journal, and it had no way
+    # back to General Stats or System. LB/RB (unused by QJO; LT/RT keep scrolling the objectives) hand
+    # over to the journal at the neighbouring tab: RB -> General Stats (1), LB -> System (2), the same
+    # order the journal's own tab row cycles in. The DLL's SwitchJournalTab saves this menu's state,
+    # closes it and opens the journal on that page.
+    t = replace_once(
+        t,
+        "         else if(details.navEquivalent == gfx.ui.NavigationCode.UP)\n",
+        "         else if((details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_L1 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_R1) && this.MiscQuestsScreen._visible == false)\n"
+        "         {\n"
+        '            gfx.io.GameDelegate.call("SwitchJournalTab",[details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L1 ? 1 : 2]);\n'
+        "            _loc3_ = true;\n"
+        "         }\n"
+        "         else if(details.navEquivalent == gfx.ui.NavigationCode.UP)\n",
+        "LB/RB hand over to the journal's other tabs")
+
+    # --- The header (decided 2026-12-21): the tab row replaces QJO's "QUESTS" title, so this menu and
+    # the journal's General Stats and System pages share one header (journalheader.py). The title and
+    # the quest icon beside it are unnamed in the SWF; INSTANCE_NAMES names them PageTitle / PageIcon.
+    # The icon (a quest marker) is hidden too: the user did not want it (2026-12-21), and General Stats
+    # and System have nothing in that corner.
+    t = replace_once(t, "class QuestJournal extends MovieClip\n{\n",
+                     "class QuestJournal extends MovieClip\n{\n"
+                     "   var QJO_Tabs;\n   var QJO_iActiveTab;\n   var bTabsDisabled;\n",
+                     "declare the header's members")
+    t = replace_once(
+        t,
+        "   function onLoad()\n   {\n   }\n",
+        journalheader.AS2_METHODS
+        + "   function QJO_SelectTab(aiTab)\n   {\n"
+        "      if(aiTab != 0 && this.MiscQuestsScreen._visible == false)\n      {\n"
+        '         gfx.io.GameDelegate.call("SwitchJournalTab",[aiTab]);\n'
+        "      }\n   }\n"
+        "   function onLoad()\n   {\n"
+        "      this.MenuHeader_mc.PageTitle._visible = false;\n"
+        "      this.MenuHeader_mc.PageIcon._visible = false;\n"
+        "      var _loc3_ = this.QJO_BuildTabs(this,0);\n"
+        "      this.QJO_PlaceHeader(this.MenuHeader_mc.LevelMeterRect,this.MenuHeader_mc.DateText,_loc3_);\n"
+        # the LB/RB hint (journalheader.py): copies of QJO's own key-icon sprite on frames 274/275
+        '      var _loc4_ = this.toggleActiveButton.duplicateMovieClip("QJO_HintLB",this.getNextHighestDepth());\n'
+        '      var _loc5_ = this.toggleActiveButton.duplicateMovieClip("QJO_HintRB",this.getNextHighestDepth());\n'
+        "      _loc4_.gotoAndStop(274);\n"
+        "      _loc5_.gotoAndStop(275);\n"
+        # QJO's key icon is 26 x 26 from its top-left corner at scale 100, so the hints are placed from
+        # that, not measured: getBounds on a duplicate sent to another frame returns a stale box on its
+        # first frame (seen in game 2026-12-21: it reported the original's box, and the icons landed off
+        # screen). LB ends 12 short of the tabs (x 110), RB starts 12 past their end; centred on y 37.
+        "      var _loc6_ = this.QJO_ToLocal(this,72,24);\n"
+        "      _loc4_._x = _loc6_.x;\n"
+        "      _loc4_._y = _loc6_.y;\n"
+        "      _loc6_ = this.QJO_ToLocal(this,_loc3_ + 12,24);\n"
+        "      _loc5_._x = _loc6_.x;\n"
+        "      _loc5_._y = _loc6_.y;\n"
+        "      this.QJO_ShowHints();\n"
+        "   }\n"
+        "   function QJO_ShowHints()\n   {\n"
+        "      this.QJO_HintLB._visible = this.bGamepad == true;\n"
+        "      this.QJO_HintRB._visible = this.bGamepad == true;\n"
+        "   }\n",
+        "build the shared header in onLoad")
+
+    # --- Hide Completed (in game 2026-12-21): the toggle removes every clip in QuestsList_mc before
+    # rebuilding, and the Companions and Guilds headers are runtime duplicates living there (QJO's own
+    # headers are timeline-placed, which removeMovieClip cannot remove), so toggling took both
+    # sections away for good. Spare them.
+    t = replace_once(
+        t,
+        "            for(var _loc4_ in this.QuestsList_mc)\n            {\n"
+        "               this.QuestsList_mc[_loc4_].removeMovieClip();\n            }\n",
+        "            for(var _loc4_ in this.QuestsList_mc)\n            {\n"
+        "               if(this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader)\n"
+        "               {\n"
+        "                  this.QuestsList_mc[_loc4_].removeMovieClip();\n"
+        "               }\n            }\n",
+        "Hide Completed keeps the Companions and Guilds headers")
+    t = replace_once(
+        t,
+        "   function SetGamepad(gamepad)\n   {\n      this.bGamepad = gamepad;\n",
+        "   function SetGamepad(gamepad)\n   {\n      this.bGamepad = gamepad;\n"
+        "      this.QJO_ShowHints();\n",
+        "SetGamepad: the LB/RB hint shows for a gamepad only")
+
+    # --- The quest list sits LIST_DROP px lower (user, 2026-12-21): its top edge lay on the scroll mask's
+    # edge, so the MAIN QUESTS box lost its top border (it drew at 15 against Companions' 120). QJO
+    # hard-codes where the list rests (-50 = the mask's top + 155) and where scrolling pins the current
+    # row at the top (-210, -236); move all of them, and the placed list itself in onLoad. The bottom
+    # pins (260, 264) keep the last row inside the mask and stay.
+    for old, new, count in ((" = -50;", " = %d;" % (-50 + LIST_DROP), 1),
+                            ("this.QuestsScrollMask_mc._y + 155", "this.QuestsScrollMask_mc._y + %d" % (155 + LIST_DROP), 3),
+                            ("this.QuestsList_mc._y < -210)", "this.QuestsList_mc._y < %d)" % (-210 + LIST_DROP), 1),
+                            ("this.QuestsList_mc._y = -210 - ", "this.QuestsList_mc._y = %d - " % (-210 + LIST_DROP), 1),
+                            ("this.QuestsList_mc._y < -236)", "this.QuestsList_mc._y < %d)" % (-236 + LIST_DROP), 3),
+                            ("this.QuestsList_mc._y = -236 - ", "this.QuestsList_mc._y = %d - " % (-236 + LIST_DROP), 3)):
+        t = replace_once(t, old, new, "quest list drop", count=count)
+    t = replace_once(t, "      this.QJO_ShowHints();\n   }\n   function QJO_ShowHints()",
+                     "      this.QJO_ShowHints();\n      this.QuestsList_mc._y += %d;\n   }\n   function QJO_ShowHints()" % LIST_DROP,
+                     "onLoad: the quest list starts lower")
+    return bake_strings(t)
+
+
+# QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.
+INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
+
+
+def main():
+    cfg = tools()
+    patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
+              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
+              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES,
+              must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
+                              '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
+                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
+                              'this.QuestTitle.textField.textAutoSize = "shrink";',
+                              '_loc2_.textField.textAutoSize = "shrink";',
+                              "this.showMiscButton._visible = this.aMiscQuestClipsContainer.length > 0;",
+                              "this.MiscQuestsScreen._visible == false && this.aMiscQuestClipsContainer.length > 0)", 'qjoCategory == "companion"',
+                              'qjoCategory == "guild"', 'qjoCategory == "bounty"',
+                              "PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader",
+                              "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",
+                              "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
+                              "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader",
+                              'GameDelegate.call("SwitchJournalTab",',
+                              "this.MenuHeader_mc.PageTitle._visible = false;", "function QJO_SelectTab(aiTab)",
+                              "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader",
+                              '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
+                              "_loc4_._x = _loc6_.x;"]
+                             + journalheader.MUST_HAVE},
+              must_not_have={QJ: [".completed == 0)", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
+                                  'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
+
+
+if __name__ == "__main__":
+    main()

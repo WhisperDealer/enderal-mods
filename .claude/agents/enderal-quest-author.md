@@ -35,7 +35,7 @@ above. Copy their helpers and shapes. The design record is `arch-docs/MasterTome
    the YAML and asserts what it wrote (counts, FormIDs, conditions). Re-running from scratch must
    rebuild the tree (guardrail 12). Edit long generators with `.claude/scripts/patch-blocks.ps1`
    (exact-string blocks), not ad-hoc regex or `sed`.
-2. **Allocate FormIDs from the mod's reserved sub-blocks** and update its CLAUDE.md row. If you
+2. **Allocate FormIDs from the mod's reserved sub-blocks** and record them in its allocation row (CLAUDE.md, or the allocation doc that row links to, such as `arch-docs/MasterTomes/formid-allocations.md`). If you
    drop a record, burn its ID rather than letting later IDs shift.
 3. **Copy a SureAI archetype for every record** (packages, magic effects, quests). Read the
    original with the `oculory-rag` `game_search`/`game_read` tools (`game="enderal"`), or grep
