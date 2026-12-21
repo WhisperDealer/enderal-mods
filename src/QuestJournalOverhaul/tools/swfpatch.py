@@ -9,6 +9,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import shutil
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -311,11 +312,13 @@ def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None
             dst.parent.mkdir(parents=True, exist_ok=True)
             write(dst, text)
 
-        out.parent.mkdir(parents=True, exist_ok=True)
-        ffdec(cfg, "-importScript", str(base), str(out), str(imp / "scripts"))
+        # import into a temporary file and replace `out` only once every check passes, so a failed run
+        # never leaves a broken SWF where the build would ship it (it did, 2026-12-21)
+        built = tmp / ("built-" + out.name)
+        ffdec(cfg, "-importScript", str(base), str(built), str(imp / "scripts"))
 
         check = tmp / "check"
-        export(cfg, out, check)
+        export(cfg, built, check)
         for rel, needles in (must_have or {}).items():
             t = read(check / rel)
             for n in needles:
@@ -334,7 +337,9 @@ def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None
         changed = sorted(r for r in before if _code(stock / r) != _code(check / r))
         if changed != sorted(edits):
             die(f"changed scripts {changed}, expected exactly {sorted(edits)}")
+        if built.read_bytes()[:3] != src.read_bytes()[:3]:
+            die(f"{out.name}: compression changed ({built.read_bytes()[:3]} vs {src.read_bytes()[:3]})")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(built, out)
 
-    if out.read_bytes()[:3] != src.read_bytes()[:3]:
-        die(f"{out.name}: compression changed ({out.read_bytes()[:3]} vs {src.read_bytes()[:3]})")
     print(f"OK  {out.relative_to(REPO)}  ({out.stat().st_size} bytes); changed: {', '.join(changed)}")

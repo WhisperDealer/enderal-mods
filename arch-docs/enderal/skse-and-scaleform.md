@@ -160,3 +160,15 @@
 - **`completequest` only sets the flag**: no stage runs and the objectives stay as they were, so it
   tests category sorting, not a real finish. `setobjectivedisplayed <quest> <n> 1` shows an objective
   that a quest's stage fragment would not (the bounties show theirs from the board script).
+- **The "4E" in every date is the engine's, not a page's.** `SkyrimSE.exe` 1.7.104 formats the date with
+  `"%s, %d:%02d %s, %d%s%s%s"` and then appends the literal `", 4E %d"`, so stock Enderal shows "4E 8234"
+  everywhere. QJO drops it in its two menus only: `JournalBottomBar.SetPlayerInfo` (generator 01) and
+  `GetInGameDate` in the DLL. Save/load and other engine screens still show it. [verified 2026-12-21]
+- **Do not add a local to an AS2 function that reads `arguments` and declares no parameters.** FFDec's
+  import put the new `_loc2_` in the register that holds `arguments`, which broke the level number
+  (`SetText(arguments[1])`). Call a new method instead. A `must_have` check on the untouched line
+  caught it. `patch_swf` now writes the SWF only after every check passes. [verified 2026-12-21]
+- **Matching QJO's art to the journal's: compare the shapes, not only the placements.** Both LB rings
+  are placed at alpha 154, but the journal's ring shape has alpha 153 in its own fills and QJO's is
+  opaque. Text fields also need the same `CSMSettings` (gridFit) to draw the same size.
+  `swfpatch` has `frame_colors`, `frame_matrices` and `csm_settings` for this. [verified in game 2026-12-21]

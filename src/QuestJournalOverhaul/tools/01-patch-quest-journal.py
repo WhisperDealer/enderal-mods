@@ -643,6 +643,28 @@ def patch_quest_journal(qj):
     return qj
 
 
+# The engine writes the date as "..., 17. of the Summer Night, 4E 8234": SkyrimSE.exe appends the
+# literal ", 4E %d" after its format (read off the 1.7.104 exe, 2026-12-21), and Enderal has no eras.
+# Drop the "4E " where the journal shows the date (General Stats, System); the DLL does the same for
+# QJO's quest page (StripEra in EventProcessor.cpp).
+# A method, not inline: SetPlayerInfo takes no parameters and reads `arguments`, and FFDec's import put
+# an inline local in the register `arguments` lives in, which broke the level number (caught by the
+# must_have check, 2026-12-21).
+BB_DATE_OLD = "      this.DateText.SetText(arguments[0]);\n"
+BB_DATE_NEW = "      this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));\n"
+BB_METHOD_OLD = "   function SetPlayerInfo()\n"
+BB_METHOD_NEW = ("   function QJO_NoEra(aDate)\n   {\n"
+                 '      var _loc2_ = aDate.lastIndexOf(", 4E ");\n'
+                 "      if(_loc2_ < 0)\n      {\n         return aDate;\n      }\n"
+                 '      return aDate.substring(0,_loc2_) + ", " + aDate.substring(_loc2_ + 5);\n'
+                 "   }\n" + BB_METHOD_OLD)
+
+
+def patch_bottom_bar(bb):
+    bb = replace_once(bb, BB_DATE_OLD, BB_DATE_NEW, "JournalBottomBar date without the era")
+    return replace_once(bb, BB_METHOD_OLD, BB_METHOD_NEW, "JournalBottomBar QJO_NoEra")
+
+
 def main():
     cfg = tools("gameDataDir")
     stock = pathlib.Path(cfg["gameDataDir"]) / "interface" / "quest_journal.swf"
@@ -651,8 +673,12 @@ def main():
     patch_swf(cfg, stock, OUT_SWF, HERE / "quest_journal.stock.sha256",
               {f"{PKG}/QuestsPage.as": patch_quests_page,
                f"{PKG}/Quest_Journal.as": patch_quest_journal,
-               f"{PKG}/StatsPage.as": patch_stats_page},
-              must_have={f"{PKG}/{k}": v for k, v in MUST_HAVE.items()},
+               f"{PKG}/StatsPage.as": patch_stats_page,
+               f"{PKG}/JournalBottomBar.as": patch_bottom_bar},
+              must_have=dict({f"{PKG}/{k}": v for k, v in MUST_HAVE.items()},
+                             **{f"{PKG}/JournalBottomBar.as": ["function QJO_NoEra(aDate)", 'lastIndexOf(", 4E ")',
+                                                                 "this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));",
+                                                                 "this.LevelMeterRect.LevelNumberLabel.SetText(arguments[1]);"]}),
               must_not_have={f"{PKG}/{k}": v for k, v in MUST_NOT_HAVE.items()},
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE])
 

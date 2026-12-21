@@ -252,9 +252,18 @@ void SaveQuestMenuState() {
     hideCompletedState = hideCompletedQuests.GetBool();
 }
 
+// Enderal has no eras, but the engine appends a literal ", 4E %d" to the date (SkyrimSE.exe 1.7.104).
+// Drop the "4E " so the year reads "..., 8234", as the journal's patched date setter does.
+static std::string StripEra(std::string a_date) {
+    if (auto pos = a_date.rfind(", 4E "); pos != std::string::npos) {
+        a_date.erase(pos + 2, 3);
+    }
+    return a_date;
+}
+
 void GetInGameDate() {
     auto calendar = RE::Calendar::GetSingleton();
-    char datetime[504];
-    calendar->GetTimeDateString(datetime, 0x200u, 1);
-    dt = datetime;
+    char datetime[0x200];
+    calendar->GetTimeDateString(datetime, sizeof(datetime), 1);
+    dt = StripEra(datetime);
 }
