@@ -162,7 +162,8 @@ MISC_METHODS = r'''   function QJO_TakeMisc(quest)
 # mark among the OPEN objectives (what lies ahead), or, once none is open, the highest the quest
 # carried. A quest with no mark (62 have none: the companions, MQ12 onwards) keeps the banner empty.
 # The tier names come from the community's reading of the marks; the game never explains them,
-# so no level range is shown.
+# so no level range is shown. The big icon shows a fire shield per tier (candle, torch, blaze,
+# inferno; user, 2026-12-21), frames difficulty1-4 that 05 adds to location_icons.swf.
 DIFFICULTY_TIERS = ("VERY EASY", "EASY", "NORMAL", "HARD")
 DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
    {
@@ -213,6 +214,7 @@ DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
       {
          return undefined;
       }
+      this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);
       this.LocationText.textField.text = [%s][all - 1];
       this.LocationText.textField.textAutoSize = "shrink";
       this.ProvinceText.textField.text = "****".substr(0,all);
@@ -527,7 +529,8 @@ def main():
                               '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
                               "_loc4_._x = _loc6_.x;", 'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
                               "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);",
-                              "this.QJO_ShowDifficulty(quest);"]
+                              "this.QJO_ShowDifficulty(quest);",
+                              'this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);']
                              + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + journalheader.MUST_HAVE},
               must_not_have={QJ: [".completed == 0)", "this.SetMiscObjectives(_loc2_);", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
