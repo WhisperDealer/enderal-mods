@@ -191,7 +191,7 @@ def _frame_placement(root, sprite_id, frame, depth, char_id):
 
 
 def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_texts=(), frame_colors=(),
-              csm_settings=(), frame_matrices=()):
+              csm_settings=(), frame_matrices=(), character_swaps=()):
     """Edit the SWF's tags (not its scripts), each edit checked before and after FFDec's round trip.
 
     instance_names: [(sprite id, depth, character id, new name)] gives unnamed placed objects instance
@@ -200,7 +200,8 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
     REMOVES the placement instead: a shape cannot be named (AS2 cannot reach it), so a stock shape that
     must go is taken out of its single-frame sprite.
     label_sprites: [(imported font name, linkage)], see _add_label_sprite().
-    field_texts, frame_colors, frame_matrices, csm_settings: described where they are applied below.
+    field_texts, frame_colors, frame_matrices, csm_settings, character_swaps: described where they are
+    applied below.
     The SWF goes through FFDec's XML round trip (-swf2xml / -xml2swf); nothing else in it is touched.
     """
     import xml.etree.ElementTree as ET
@@ -226,6 +227,16 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
             continue
         p.set("placeFlagHasName", "true")
         p.set("name", new_name)
+    # character_swaps: [(sprite id, depth, instance name, old character id, new character id)] makes a
+    # named placement show another character, keeping its matrix; it must exist exactly once and place
+    # `old`. (The Misc screen's backgroundKnot was QJO's private copy of the endpieces, without our frames.)
+    for sprite_id, depth, name, old_id, new_id in character_swaps:
+        hits = [p for p in _sprite(tree.getroot(), sprite_id).find("subTags").findall("item")
+                if p.get("type", "").startswith("PlaceObject") and p.get("depth") == str(depth)
+                and p.get("name") == name]
+        if len(hits) != 1 or hits[0].get("characterId") != str(old_id):
+            die(f"sprite {sprite_id} depth {depth} {name!r}: {[h.get('characterId') for h in hits]}, expected [{old_id}]")
+        hits[0].set("characterId", str(new_id))
     # field_texts: [(old, new, count)] replaced inside DefineEditText initialText (the HTML a field
     # shows before any script sets it); each must match exactly `count` times across the SWF.
     fields = [t for t in tree.getroot().iter("item") if t.get("type") == "DefineEditTextTag"]
@@ -262,7 +273,7 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
         m.set("nScaleBits", "20")
         m.set("scaleX", repr(float(new[0])))
         m.set("scaleY", repr(float(new[1])))
-        m.set("nTranslateBits", "12")
+        m.set("nTranslateBits", str(max(12, max(abs(int(new[2])), abs(int(new[3]))).bit_length() + 1)))
         m.set("translateX", str(new[2]))
         m.set("translateY", str(new[3]))
     # csm_settings: [(text field id, gridFit)] - give a text field a CSMSettings tag (how the renderer

@@ -37,12 +37,22 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   Enderal uses those types for Calia/Rhalata, Jespar and the bounties, so their knotwork is pointed
   at the plain side-quest frame 8. A JSON "type" changes only the drawing (the category comes from
   the real type), and an entry with no "location" makes the DLL send "none". MainQuest-typed quests
-  are pointed at frame 13, the sun (the vanilla dragon is Skyrim's; decided 2026-12-20). Type 3
+  are pointed at the HolyOrder frame that 06 adds: the Holy Order's eye and sword, also the Main
+  header's emblem (user 2026-12-21; frame 13, the Dawnguard sun, until then). Type 3
   (the guild, a key) is left alone. Every quest in COMPANIONS draws frame 4, the skull, whatever its type
   (every companion comes back from death; frame 10, the moon, shows a vampire's face).
-  Every quest in BOUNTIES draws frame 2, the eye, and every quest in GUILDS frame 16, the shield of
-  the Guilds header (the Golden Sickle's ThievesGuild type had drawn a key, the Rhalata arena's
+  Every quest in BOUNTIES draws frame 25 (Bounty, added by 06), the stabbed coin purse of the
+  Bounties header (frame 2, the eye, until 2026-12-21), and every quest in GUILDS its section's emblem (the Golden Sickle's ThievesGuild type had drawn a key, the Rhalata arena's
   the plain side-quest piece).
+  Faction knotworks (user, 2026-12-21) override the section's emblem, by frame LABEL (06 adds them):
+    GoldenSickle = Filter "Side Quests\Golden Sickle\" and Dijaam's CQ_D_01 (a Golden Sickle story)
+    Rhalata      = the arena line (FS_NQR01-05) and Tharael's "Brothers" FS_CQT01 (the Rhalata's
+                   companion; it stays in COMPANIONS). NOT FS_NQR_SQ_01, which is a side quest.
+  So every quest in GUILDS now draws its faction's piece; the Guilds header keeps the shield.
+  The Enderal logo (user, 2026-12-21; frames 06 adds): every SIDE QUESTS quest (NQ31, and every
+  uncategorised quest of a type the menu files there: SideQuest, None, Misc) draws "Enderal", the whole
+  emblem, as the Side header does (02); until then the plain frame 8. The four misc (collection) quests
+  draw "EnderalMisc", the arc over the orb's top half.
   Keyed by the DEFINING plugin, because the DLL looks quests up by GetFile(0).
   Read from reference/base/{Skyrim,EnderalFS}/Quests (gitignored; regenerate it with
   /spriggit-decompile-reference if it is missing). FS's copy of an overridden quest wins.
@@ -56,7 +66,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from emblems import EMBLEMS, PLAIN_FRAME  # noqa: E402
+from emblems import EMBLEMS, FACTION_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, PLAIN_FRAME, SIDE_KNOTWORK  # noqa: E402
 from swfpatch import MOD, REPO, die, translation_lines  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
@@ -68,6 +78,8 @@ DROP_PREFIXES = ("$SKYRIM", "$MORROWIND", "$CYRODIIL", "$OBLIVION")
 DROP_SUFFIXES = ("_HOLD", "_TERRITORIES", "_COUNTY", "_PLANE")
 
 NEUTRAL_KNOTWORK_TYPES = {"DarkBrotherhood", "CompanionQuests", "CivilWar"}
+# Types the menu files under Side Quests when a quest has no category (0 and 6 fold into 8, SideQuest)
+SIDE_TYPES = {"None", "SideQuest", "Misc"}
 PLUGINS = {"Skyrim.esm", "Enderal - Forgotten Stories.esm"}
 # Collectibles that stay quests rather than Misc objectives (WD-129): FS_NQ10 by the user's call,
 # NQ31 (already "side" above) is listed too so the rule reads on its own.
@@ -115,6 +127,19 @@ def category(edid, ty, fl):
     return None
 
 
+def faction(edid, ty, fl):
+    """The faction knotwork a quest draws, or None."""
+    if fl.startswith("Side Quests\\Golden Sickle\\") or edid == "CQ_D_01":
+        return "golden_sickle"
+    if (fl.startswith("Side Quests\\Rhalata\\") and ty == "DarkBrotherhood") or edid == "FS_CQT01":
+        return "rhalata"
+    if fl.startswith("Characters\\Calia\\"):
+        return "calia"
+    if fl.startswith("Characters\\Jespar\\"):
+        return "jespar"
+    return None
+
+
 def knotwork():
     quests = {}  # EditorID -> (defining plugin, type); EnderalFS first so its overrides win
     for tree in ("EnderalFS", "Skyrim"):
@@ -136,7 +161,8 @@ def knotwork():
             quests[edid] = (plugin, ty.group(1) if ty else "None", fl.group(1) if fl else "")
 
     out = {p: {} for p in sorted(PLUGINS)}
-    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "misc": 0, "plain": 0, "main": 0}
+    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "misc": 0, "plain": 0, "main": 0, "enderal": 0}
+    factions = {f: set() for f in FACTION_KNOTWORK}
     misc = set()
     for edid, (plugin, ty, fl) in sorted(quests.items()):
         entry = {}
@@ -146,20 +172,38 @@ def knotwork():
             counts[cat] += 1
             if cat == "misc":
                 misc.add(edid)
-        if cat in EMBLEMS:  # a section's own emblem, whatever the quest's type
+        fac = faction(edid, ty, fl)
+        if fac:  # a faction's own piece, whatever the quest's section or type
+            entry["type"] = FACTION_KNOTWORK[fac][1]
+            factions[fac].add(edid)
+        elif cat in EMBLEMS:  # a section's own emblem, whatever the quest's type
             entry["type"] = EMBLEMS[cat][0]
+        elif cat == "misc":  # the cut-off Enderal logo
+            entry["type"] = MISC_KNOTWORK[1]
+        elif cat == "side" or (cat is None and ty in SIDE_TYPES):  # the Enderal logo
+            entry["type"] = SIDE_KNOTWORK[1]
+            counts["enderal"] += 1
         elif ty in NEUTRAL_KNOTWORK_TYPES:
             entry["type"] = PLAIN_FRAME
             counts["plain"] += 1
-        elif ty == "MainQuest":
-            entry["type"] = EMBLEMS["main"][0]
+        elif ty == "MainQuest":  # the Holy Order's piece, as on the Main header
+            entry["type"] = MAIN_KNOTWORK[1]
             counts["main"] += 1
         if entry:
             out[plugin][edid] = entry
     # exact totals for Enderal SE 2.1.4.4: a change means the game data or the rules moved
-    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "misc": 4, "plain": 1, "main": 32}
+    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "misc": 4, "plain": 0, "main": 32, "enderal": 44}
     if counts != expected:
         die(f"category/knotwork counts {counts}, expected {expected}")
+    want = {
+        "golden_sickle": {"NQ_G_00", "NQ_G_01", "NQ_G_02", "NQ_G_03", "NQ_G_04", "NQ_G_05", "NQ_G_06",
+                          "NQ_G_07Dijaam", "NQ_G_07Mael", "CQ_D_01"},
+        "rhalata": {"FS_NQR01", "FS_NQR02", "FS_NQR03", "FS_NQR04", "FS_NQR05", "FS_CQT01"},
+        "calia": {f"CQC0{n}" for n in range(1, 7)},
+        "jespar": {f"CQJ0{n}" for n in range(1, 7)},
+    }
+    if factions != want:
+        die(f"faction knotworks {factions} != {want}")
     if misc != MISC_QUESTS:
         die(f"misc quests {sorted(misc)} != {sorted(MISC_QUESTS)}")
     n = sum(len(v) for v in out.values())

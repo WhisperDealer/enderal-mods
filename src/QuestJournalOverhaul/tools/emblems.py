@@ -2,19 +2,77 @@
 
 QJO's knotwork movie names its frames after Skyrim's questlines; 02 sends a section HEADER to a frame
 by label, and 03 points each QUEST's title knotwork at a frame by number, so each emblem carries both.
-  main      the sun (Dawnguard's frame), standing in for the vanilla dragon: the Holy Order, the Sun
-            Temple, the Sunfire
-  companion the skull: every companion comes back from death (the moon, frame 10, was tried first and
-            shows a vampire's face)
-  guild     QJO's own plain Factions shield
-  bounty    the eye, for tracking down a mark
+  main      the Holy Order's eye and sword (MAIN_KNOTWORK, a frame 06 adds; user 2026-12-21). Until
+            then the sun, Dawnguard's frame 13, stood in for the vanilla dragon
+  companion two forearms clasped in a warrior's grip (COMPANION_KNOTWORK, a frame 06 adds; user
+            2026-12-21): a sworn bond, naming no companion, so a modded one fits under it too. Only
+            the Companions header draws it: every companion quest has its own piece (Calia's mark,
+            Jespar's daggers, the Rhalata piece for Brothers). Until then the skull, frame 4 (every
+            companion comes back from death; the moon, frame 10, was tried first and shows a vampire's face)
+  guild     a hanging swallowtail guild banner (GUILD_KNOTWORK, a frame 06
+            adds; user 2026-12-21). Only the Guilds header draws it: every guild quest has its
+            questline's own knotwork. Until then QJO's plain Factions shield, frame 16
+  bounty    a coin purse with a dagger stabbed through it (BOUNTY_KNOTWORK, a frame 06 adds; user
+            2026-12-21): the reward and the kill. The Bounties header and the three bounty quests draw
+            it. Until then QJO's eye, frame 2 (MagesGuild)
+  completed / failed  an hourglass, whole and shattered (COMPLETED_KNOTWORK, FAILED_KNOTWORK, frames 06
+            adds; user 2026-12-21), on the two headers only. Until then the stock 14 and 15
+  side      the Enderal logo (SIDE_KNOTWORK, a frame 06 adds; user 2026-12-21). Until then the plain
+            frame 8
 """
+
+# The main questline's knotwork (user, 2026-12-21): the Holy Order's eye and sword, a new frame after
+# the faction ones. The Main header, the empty journal and every MainQuest-typed quest draw it.
+MAIN_KNOTWORK = (19, "HolyOrder")
+
+# The Guilds header (user, 2026-12-21): a hanging swallowtail guild banner, as Skyrim's Factions frame
+# was, bearing a ring and dot (the orbit glyph of Forgotten Stories' MysticRune.png); the cloth's colours
+# are flipped from the generated art (solid banner, the ring and border in the paper colour). Nothing names a
+# faction, so any (a modder's included) sits under it. A wax seal on a charter was tried first and dropped. A frame 06 adds after the side and misc ones.
+GUILD_KNOTWORK = (24, "Guilds")
+
+# Bounties (user, 2026-12-21): a tied coin purse stabbed through by a dagger, coins spilling below.
+# A noticeboard (where Enderal hands out bounties, `_00E_NQ_Bounty01_Board`) was tried first and stood
+# too tall over the knotwork. The purse, dagger and coins are drawn 1.5x the generated art's size (the
+# knot cut back around them) to stand as large beside the bracket as the other emblems. A frame 06 adds after Guilds.
+BOUNTY_KNOTWORK = (25, "Bounty")
+
+# Completed and Failed headers (user, 2026-12-21): an hourglass, the Cycle's time running out. Completed draws
+# it whole, Failed cracked open with its sand spilling out (generated as an edit of the whole one, so the
+# two pieces share one knot), the emblem drawn 1.3x the generated size (1.5x stood too tall). Only the two headers draw them; each finished quest keeps its own section's
+# knotwork. Until then QJO's stock Completed and Failed frames, 14 and 15. Frames 06 adds after Bounty.
+COMPLETED_KNOTWORK = (26, "Hourglass")
+FAILED_KNOTWORK = (27, "HourglassBroken")
+
+# Companions header (user, 2026-12-21): two forearms clasped in a warrior's grip, leather bracers (concept 3
+# of 4). Ideas weighed: a campfire, raised tankards, staffs and bedroll, interlocked rings. A frame 06 adds
+# after the hourglasses.
+COMPANION_KNOTWORK = (28, "Fellowship")
 
 # section -> (frame number, frame label)
 EMBLEMS = {
-    "main": (13, "DLC01Dawnguard"),
-    "companion": (4, "DarkBrotherhood"),
-    "guild": (16, "Factions"),
-    "bounty": (2, "MagesGuild"),
+    "main": MAIN_KNOTWORK,
+    "companion": COMPANION_KNOTWORK,
+    "guild": GUILD_KNOTWORK,
+    "bounty": BOUNTY_KNOTWORK,
 }
 PLAIN_FRAME = 8  # the plain side-quest knotwork
+
+# Side and misc knotworks (user, 2026-12-21), frames 06 adds after the questline ones, both from the
+# Enderal logo (the torn arc over the cracked, crumbling orb). SIDE_KNOTWORK: the whole emblem, on the
+# Side Quests header and every Side quest (it replaces the plain frame 8 there). MISC_KNOTWORK: the
+# arc over the orb's top half, as if the emblem were cut off, on the four collection quests (category
+# "misc"), which show as quests once finished or with no objective open.
+SIDE_KNOTWORK = (22, "Enderal")
+MISC_KNOTWORK = (23, "EnderalMisc")
+
+# Questline knotworks (user, 2026-12-21): new frames that 06 adds to knotwork_endpieces.swf after the
+# 16 stock ones; 03 points a questline's quests at the frame's LABEL (the menu's gotoAndStop takes it).
+# The Guilds and Companions headers keep their section emblems. Calia's is her face mark, Jespar's his
+# two iron daggers. questline -> (frame number, frame label); 19 is MAIN_KNOTWORK
+FACTION_KNOTWORK = {
+    "golden_sickle": (17, "GoldenSickle"),
+    "rhalata": (18, "Rhalata"),
+    "calia": (20, "Calia"),
+    "jespar": (21, "Jespar"),
+}

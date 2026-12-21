@@ -20,8 +20,18 @@ and a key to hide completed and failed quests. The controls are the same as the 
   hooks are ported into Enderal's file.
 - **Enderal's quests.** Quests are sorted into Main Quests, Companions (Jespar, Calia,
   Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena), Side Quests and Bounties (the
-  "Wanted" quests), and companion, arena and bounty quests get a plain knotwork in place of
-  Skyrim's faction emblems. Skyrim's quest data and its hold/province locations are removed:
+  "Wanted" quests), each with its own knotwork in place of Skyrim's faction emblems. The main
+  questline carries a new Holy Order knotwork (the order's eye and sword, with sun-flames), the
+  Golden Sickle's quests a sickle-and-wheat knotwork, the Rhalâta's (the arena and Tharael's
+  "Brothers") a crested eye between clawed wings, Calia's her face mark and Jespar's his two
+  iron daggers. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
+  collection quests a cut-off version of it, the arc over the orb's top half. The Guilds header
+  carries a hanging guild banner, deliberately naming no faction so that any guild fits under it,
+  and the Bounties header and the bounty quests a coin purse stabbed through by a dagger. The
+  Companions header carries two forearms clasped in a warrior's grip, the Completed header an hourglass, and the Failed header the same hourglass shattered.
+  All are drawn after
+  the emblems with
+  Artlist's image generator. Skyrim's quest data and its hold/province locations are removed:
   Enderal's regions are not holds.
 - **Difficulty in the banner.** Where QJO showed the hold, the quest's difficulty is shown instead:
   a fire shield (candle, torch, blaze, inferno) with VERY EASY, EASY, NORMAL or HARD beneath it,
@@ -36,6 +46,9 @@ and a key to hide completed and failed quests. The controls are the same as the 
 - **Finished quests are not shown as failed.** The original files a finished quest under *Failed*
   whenever its last objective is still open. Enderal finishes many quests with optional or
   alternative objectives open, so here only a quest whose last objective actually failed goes there.
+- **Failed quests are listed.** Skyrim's journal drops a quest once it fails, so in the original a
+  failed Enderal quest (a companion quest, Brothers, ...) simply disappeared. Here it is listed under
+  *Failed*, with its last journal entry and the objectives you were shown.
 - The "Stay at the System Page" part of the original is left out: Enderal SE already does exactly that.
 
 ## Install

@@ -65,7 +65,26 @@
 
   The QJO conversion uses one per section, on the header and on every quest in it (user's choice
   2026-12-20): Main = sun (13), Companions = skull (4; every companion comes back from death),
-  Guilds = shield (16), Side = plain (8), Bounties = eye (2).
+  Guilds = shield (16), Side = plain (8), Bounties = eye (2). On 2026-12-21 `tools/06` added new
+  vector frames after the 16: `GoldenSickle` (17) and `Rhalata` (18) on those factions' quests
+  (headers keep the section emblem), `HolyOrder` (19), which replaced the sun on the Main header
+  and every main quest, and `Calia` (20, her face mark) and `Jespar` (21, two iron daggers) on
+  their companion quests (the Companions header keeps the skull), then `Enderal` (22, the Enderal
+  logo), which replaced the plain piece on the Side header and every side quest, and `EnderalMisc`
+  (23, the logo cut off through the orb) on the four collection quests and on the Misc Objectives
+  screen (X), whose `header` and faded `backgroundKnot` drew the stock `Favor` scrollwork, and
+  `Guilds` (24, a hanging swallowtail banner bearing a ring and dot), which replaced the shield on
+  the Guilds header; no quest drew the shield, since every guild quest has its questline's piece;
+  and `Bounty` (25, a coin purse stabbed through by a dagger), which replaced the eye on the
+  Bounties header and the three bounty quests, then `Hourglass` (26) and `HourglassBroken` (27, the
+  same hourglass shattered, generated as an edit of it) on the Completed and Failed headers, which
+  drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two forearms clasped in a
+  warrior's grip), which replaced the skull on the Companions header (no companion quest drew it). **`backgroundKnot` is not the
+  shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
+  missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
+  (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
+  small beside its emblem is drawn at a `scale` below 1 (the side piece at 0.8), its bracket centred
+  on the stock one, rather than crushing its tail to fit.
 - **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
   selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
   "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting
@@ -98,6 +117,16 @@
   alternative branches (NQ_G_01's three hand-ins). Any UI rule of the form "completed but last
   objective not completed ⇒ failed" misfiles them; QJO had exactly that. Only an explicitly FAILED
   objective means failure here.
+- **The engine's journal list never contains a FAILED quest.** (In game 2026-12-21.) A quest that
+  ends through a `FailQuest` log entry (all 22 of Enderal's failable quests: CQC01-06, CQJ01-06,
+  FS_CQT01 "Brothers", MQ16, NQ01, ...) is flagged `kFailed` and dropped from `RequestQuestsData`'s
+  `TitleList`, so it is in neither Completed nor Failed. Clearing `kFailed` and setting `kCompleted`
+  around the call does NOT bring it back: the list is built from the player's own quest log and
+  objective list, not the flags. QJO's DLL therefore builds the entries itself
+  (`EventProcessor.cpp`, `AddFailedQuests`): title, the player's latest `questLog` entry for the
+  quest (`TESQuestStageItem::GetLogEntry`), the objectives in the player's objective list, tagged
+  `qjoFailed`, which the menu files under Failed. Test with `setstage FS_CQT01 100` (Brothers' fail
+  stage; it also sets FS_NQR04 to 85, so use a throwaway save).
 - **QJO's menu and the journal are two menus; hand over between them, do not merge.** (Decided
   2026-12-20; verified in game 2026-12-21.) QJO's `questjournal.swf` is its own modal `QuestMenu`
   with no tab row, so once there you could not reach General Stats or System. LB/RB in its

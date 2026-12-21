@@ -5,12 +5,15 @@ QJO files a completed quest under FAILED when its last objective is failed OR me
 completed. Enderal finishes quests with optional or alternative-branch objectives still open
 (MQ03's "(optional) reach level 6", NQ_G_01's three mutually exclusive hand-ins 115/215/315), so
 that rule files correctly finished quests as failed. Only an explicitly FAILED last objective
-counts here. Verified in game 2026-12-20.
+counts here, or a quest the engine failed, which the DLL adds to the list tagged qjoFailed (the
+engine's journal drops failed quests; in game 2026-12-21). Verified in game 2026-12-20.
 
-Main Quests draw the sun knotwork (frame 13) instead of the vanilla dragon, and Companions the
-skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
-was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds keep QJO's
-plain Factions shield. Long quest titles shrink to fit instead of being cut off.
+Main Quests draw the Holy Order knotwork (frame HolyOrder, added by 06; the Dawnguard sun until
+2026-12-21) instead of the vanilla dragon, and Companions two clasped forearms (frame
+Fellowship, added by 06; until 2026-12-21 the skull, frame 4, and before it the moon, frame 10,
+which shows a vampire's face), and Bounties a coin purse stabbed through by a dagger (frame Bounty, added by 06;
+QJO's eye, frame 2, until 2026-12-21). Guilds draw a hanging
+guild banner (frame Guilds, added by 06; QJO's plain Factions shield until 2026-12-21). Long quest titles shrink to fit instead of being cut off.
 The Misc Objectives screen lists the OPEN objectives of Enderal's collection quests (WD-129: NQ02,
 NQ25, NQ29, NQ36, by enderal.json "category": "misc"), which then leave Side Quests; the quests
 themselves are not retyped. Its button and key stay hidden while the screen would be empty.
@@ -38,14 +41,16 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import EMBLEMS  # noqa: E402
+from emblems import COMPLETED_KNOTWORK, EMBLEMS, FAILED_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
 from swfpatch import HERE, MOD, as2_functions, die, patch_swf, replace_once, tools, translation_table  # noqa: E402
 import journalheader  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
 OUT = MOD / "interface" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
-SUN, SKULL, SHIELD, EYE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
+HOLY, FELLOWSHIP, SHIELD, PURSE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
+ENDERAL, ENDERAL_MISC = SIDE_KNOTWORK[1], MISC_KNOTWORK[1]
+HOURGLASS, HOURGLASS_BROKEN = COMPLETED_KNOTWORK[1], FAILED_KNOTWORK[1]
 LIST_DROP = 5  # px the quest list sits lower (see patch())
 STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
 ENDERAL_KEYS = {"$QUESTS", "$LEVEL", "$MISCELLANEOUS"}  # in Enderal's translate_english.txt
@@ -229,8 +234,10 @@ def patch(t):
         t,
         "if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1 || "
         "_loc2_.objectives[_loc2_.objectives.length - 1].completed == 0)",
-        "if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
-        "SetQuests: failed only when the last objective is failed")
+        "if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
+        "SetQuests: failed when the quest failed or its last objective is failed")
+    # qjoFailed: the DLL adds the engine's FAILED quests (which its journal leaves out) as completed
+    # entries tagged qjoFailed (EventProcessor.cpp, AddFailedQuests; user 2026-12-21).
 
     # --- Sections (decided 2026-12-20). Order on screen:
     #     Main -> Companions -> Guilds -> Side -> Bounties -> Completed -> Failed
@@ -254,7 +261,7 @@ def patch(t):
         '      this.FactionQuestHeader.QuestHeaderText.textField.text = "$FACTIONS";\n'
         '      this.CompanionQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
         '"CompanionQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
-        '      this.CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");\n' % SKULL +
+        '      this.CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");\n' % FELLOWSHIP +
         '      this.CompanionQuestHeader.QuestHeaderText.textField.text = "$COMPANIONS";\n'
         '      this.GuildQuestHeader = this.FactionQuestHeader.duplicateMovieClip('
         '"GuildQuestHeader_mc",this.QuestsList_mc.getNextHighestDepth());\n'
@@ -302,23 +309,42 @@ def patch(t):
         "      this.PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader,this.aGuildQuests,false);\n",
         "SetQuests: Companions and Guilds between Main and Side")
 
-    # --- Main Quests emblem (decided 2026-12-20): the vanilla dragon is Skyrim's. QJO's knotwork
-    # movie also carries the Dawnguard sun (frame 13), which reads as Enderal's sun: the Holy Order,
-    # the Sun Temple, the Sunfire. The header and the empty-journal default point at it here; each
-    # main quest's own title knotwork comes from enderal.json ("type": 13, 03-text-and-categories.py).
+    # --- Main Quests emblem: the vanilla dragon is Skyrim's. The Holy Order's eye and sword (frame
+    # HolyOrder, added by 06; user 2026-12-21; the Dawnguard sun until then). The header and the
+    # empty-journal default point at it here; each main quest's own title knotwork comes from
+    # enderal.json ("type": "HolyOrder", 03-text-and-categories.py).
     for old_line, what in (
             ('this.MainQuestHeader.QuestHeaderKnotwork.gotoAndStop("Main");', "Main header"),
             ('this.TitleKnotwork.gotoAndStop("main");', "title default"),
             ('this.BackgroundKnotwork.gotoAndStop("main");', "background default"),
             ('this.TitleKnotwork.gotoAndStop("Main");', "title, no quests"),
             ('this.BackgroundKnotwork.gotoAndStop("Main");', "background, no quests")):
-        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % SUN)
-                         .replace('("main")', '("%s")' % SUN), "sun knotwork: " + what)
-    # Bounties (QJO's own Factions header): the eye, for tracking down a mark. The Companions and
+        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % HOLY)
+                         .replace('("main")', '("%s")' % HOLY), "Holy Order knotwork: " + what)
+    # Bounties (QJO's own Factions header): the stabbed coin purse, the reward and the kill. The Companions and
     # Guilds headers are duplicates of it but set their own frame, so this changes only Bounties.
     t = replace_once(t, 'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");',
-                     'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % EYE,
-                     "eye knotwork: Bounties header")
+                     'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % PURSE,
+                     "purse knotwork: Bounties header")
+    # Completed and Failed: an hourglass, whole and shattered (the Cycle's time run out); QJO's stock
+    # Completed and Failed frames until 2026-12-21. Each finished quest keeps its own section's knotwork.
+    t = replace_once(t, 'this.CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("Completed");',
+                     'this.CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % HOURGLASS,
+                     "hourglass knotwork: Completed header")
+    t = replace_once(t, 'this.FailedQuestHeader.QuestHeaderKnotwork.gotoAndStop("Failed");',
+                     'this.FailedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % HOURGLASS_BROKEN,
+                     "broken hourglass knotwork: Failed header")
+    # Side Quests: the Enderal logo (frame Enderal, added by 06; user 2026-12-21), in place of the plain
+    # stock endpiece; each side quest's own knotwork comes from enderal.json (03).
+    t = replace_once(t, 'this.SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("Misc");',
+                     'this.SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % ENDERAL,
+                     "Enderal knotwork: Side header")
+    # Misc Objectives screen (X): its header and faded background knot drew the stock "Favor"
+    # scrollwork; now the cut-off Enderal logo, as on the collection quests themselves (user 2026-12-21).
+    for part in ("header", "backgroundKnot"):
+        t = replace_once(t, 'this.MiscQuestsScreen.%s.gotoAndStop("Favor");' % part,
+                         'this.MiscQuestsScreen.%s.gotoAndStop("%s");' % (part, ENDERAL_MISC),
+                         "EnderalMisc knotwork: Misc screen " + part)
 
     # --- Long titles (seen in game 2026-12-20): the list's title field (~625 px) and the selected
     # quest's title (~360 px) are single-line with no shrink, so "ASK FOR WORK AT THE GOLDEN
@@ -503,6 +529,19 @@ def patch(t):
     return bake_strings(t)
 
 
+# The Misc Objectives screen (sprite 274) draws its faded backgroundKnot from QJO's private copy of
+# the endpieces (sprite 272: the stock frames only, so gotoAndStop("EnderalMisc") missed and it played
+# through every frame, flickering; seen in game 2026-12-21). Point it at the shared imported endpiece
+# sprite (50), as the header beside it and the quest page's BackgroundKnotwork already are; the pieces
+# share one coordinate system (the plain Misc shape is identical in both).
+CHARACTER_SWAPS = [("274", 7, "backgroundKnot", 272, 50)]
+# ...and fit it inside the card (user, screenshots 2026-12-21). The card does NOT clip it: at stock size
+# (1271 px) its tail showed over the quest list and the arc's claws hung below the card. Scaled to 85%
+# (~1080 px), centred across the card (x 419-1499 of its inside 399-1519 at 1920x1080) and low, the
+# claws' tips at y ~850 just above the bottom border (860). Measured on ScreenShot86: one screen pixel
+# is ~13.4 twips in this sprite; the piece's right end sat at x 1487, its top at y 688.
+FRAME_MATRICES_MISC = [("274", 1, 7, 50, (5.1687, 5.1687, 19657, -1422), (4.392, 4.392, 17514, 1563))]
+
 # QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.
 INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 
@@ -511,10 +550,15 @@ def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
-              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES,
-              must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
-                              '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
-                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
+              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS,
+              must_have={QJ: ["if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
+                              '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % FELLOWSHIP,
+                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % PURSE,
+                              'CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS,
+                              'FailedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS_BROKEN,
+                              'SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % ENDERAL,
+                              'MiscQuestsScreen.header.gotoAndStop("%s")' % ENDERAL_MISC,
+                              'MiscQuestsScreen.backgroundKnot.gotoAndStop("%s")' % ENDERAL_MISC,
                               'this.QuestTitle.textField.textAutoSize = "shrink";',
                               '_loc2_.textField.textAutoSize = "shrink";',
                               "this.showMiscButton._visible = this.aMiscQuestClipsContainer.length > 0;",

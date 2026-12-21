@@ -1,242 +1,375 @@
 {
   "Enderal - Forgotten Stories.esm": {
+    "AffinityControl": {
+      "type": "Enderal"
+    },
+    "FS_NQ05": {
+      "type": "Enderal"
+    },
+    "FS_NQ07": {
+      "type": "Enderal"
+    },
+    "FS_NQ08": {
+      "type": "Enderal"
+    },
+    "FS_NQ09": {
+      "type": "Enderal"
+    },
+    "FS_NQ10": {
+      "type": "Enderal"
+    },
+    "FS_NQ11": {
+      "type": "Enderal"
+    },
+    "FS_NQR_SQ_01": {
+      "type": "Enderal"
+    },
     "NQ_Bounty03": {
       "category": "bounty",
-      "type": 2
+      "type": 25
+    },
+    "SympathyControl": {
+      "type": "Enderal"
+    },
+    "_00E_FS_Theriantrophist_StorageSystem": {
+      "type": "Enderal"
     }
   },
   "Skyrim.esm": {
     "CQC01": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC02": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC03": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC04": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC05": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQC06": {
       "category": "companion",
-      "type": 4
+      "type": "Calia"
     },
     "CQJ01": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ02": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ03": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ04": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ05": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQJ06": {
       "category": "companion",
-      "type": 4
+      "type": "Jespar"
     },
     "CQ_D_01": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "FS_CQT01": {
       "category": "companion",
-      "type": 4
+      "type": "Rhalata"
     },
     "FS_MQ18c": {
-      "type": 13
+      "type": "HolyOrder"
+    },
+    "FS_NQ01": {
+      "type": "Enderal"
+    },
+    "FS_NQ02": {
+      "type": "Enderal"
+    },
+    "FS_NQ03": {
+      "type": "Enderal"
+    },
+    "FS_NQ04": {
+      "type": "Enderal"
+    },
+    "FS_NQ06": {
+      "type": "Enderal"
     },
     "FS_NQR01": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "FS_NQR02": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "FS_NQR03": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "FS_NQR04": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "FS_NQR05": {
       "category": "guild",
-      "type": 16
+      "type": "Rhalata"
     },
     "MQ01": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ02": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ03": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ04": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ05": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ05Prologue": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ06": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ07": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ07A": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ07b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ08Prologue": {
-      "type": 13
+      "type": "HolyOrder"
+    },
+    "MQ09": {
+      "type": "Enderal"
     },
     "MQ09a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ10b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ11a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ11b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ11c": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ12a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ12b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ12c": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ13a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ13b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ13c": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ14": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ15": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ16": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ17": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ18a": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQ18b": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQP01": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQP02": {
-      "type": 13
+      "type": "HolyOrder"
     },
     "MQP03": {
-      "type": 13
+      "type": "HolyOrder"
+    },
+    "NQ01": {
+      "type": "Enderal"
     },
     "NQ02": {
-      "category": "misc"
+      "category": "misc",
+      "type": "EnderalMisc"
+    },
+    "NQ03": {
+      "type": "Enderal"
+    },
+    "NQ05_RevengeIsSweet": {
+      "type": "Enderal"
+    },
+    "NQ06_Freda": {
+      "type": "Enderal"
+    },
+    "NQ07": {
+      "type": "Enderal"
+    },
+    "NQ09": {
+      "type": "Enderal"
+    },
+    "NQ10_Elfride": {
+      "type": "Enderal"
+    },
+    "NQ11": {
+      "type": "Enderal"
+    },
+    "NQ12": {
+      "type": "Enderal"
+    },
+    "NQ13": {
+      "type": "Enderal"
+    },
+    "NQ14": {
+      "type": "Enderal"
+    },
+    "NQ15": {
+      "type": "Enderal"
+    },
+    "NQ16": {
+      "type": "Enderal"
+    },
+    "NQ17": {
+      "type": "Enderal"
+    },
+    "NQ18": {
+      "type": "Enderal"
+    },
+    "NQ19": {
+      "type": "Enderal"
+    },
+    "NQ21": {
+      "type": "Enderal"
+    },
+    "NQ22": {
+      "type": "Enderal"
+    },
+    "NQ23": {
+      "type": "Enderal"
+    },
+    "NQ24": {
+      "type": "Enderal"
     },
     "NQ25": {
-      "category": "misc"
+      "category": "misc",
+      "type": "EnderalMisc"
+    },
+    "NQ26": {
+      "type": "Enderal"
     },
     "NQ29": {
-      "category": "misc"
+      "category": "misc",
+      "type": "EnderalMisc"
+    },
+    "NQ30": {
+      "type": "Enderal"
     },
     "NQ31": {
       "category": "side",
-      "type": 8
+      "type": "Enderal"
+    },
+    "NQ32": {
+      "type": "Enderal"
+    },
+    "NQ33": {
+      "type": "Enderal"
+    },
+    "NQ34": {
+      "type": "Enderal"
     },
     "NQ36": {
-      "category": "misc"
+      "category": "misc",
+      "type": "EnderalMisc"
+    },
+    "NQ40": {
+      "type": "Enderal"
+    },
+    "NQ41": {
+      "type": "Enderal"
     },
     "NQ_Bounty01": {
       "category": "bounty",
-      "type": 2
+      "type": 25
     },
     "NQ_Bounty02": {
       "category": "bounty",
-      "type": 2
+      "type": 25
     },
     "NQ_G_00": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_01": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_02": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_03": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_04": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_05": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_06": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_07Dijaam": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     },
     "NQ_G_07Mael": {
       "category": "guild",
-      "type": 16
+      "type": "GoldenSickle"
     }
   }
 }
