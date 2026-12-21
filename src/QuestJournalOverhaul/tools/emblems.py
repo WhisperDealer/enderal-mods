@@ -8,6 +8,8 @@ by label, and 03 points each QUEST's title knotwork at a frame by number, so eac
             shows a vampire's face)
   guild     QJO's own plain Factions shield
   bounty    the eye, for tracking down a mark
+  side      the Enderal logo (SIDE_KNOTWORK, a frame 06 adds; user 2026-12-21). Until then the plain
+            frame 8
 """
 
 # The main questline's knotwork (user, 2026-12-21): the Holy Order's eye and sword, a new frame after
@@ -22,6 +24,14 @@ EMBLEMS = {
     "bounty": (2, "MagesGuild"),
 }
 PLAIN_FRAME = 8  # the plain side-quest knotwork
+
+# Side and misc knotworks (user, 2026-12-21), frames 06 adds after the questline ones, both from the
+# Enderal logo (the torn arc over the cracked, crumbling orb). SIDE_KNOTWORK: the whole emblem, on the
+# Side Quests header and every Side quest (it replaces the plain frame 8 there). MISC_KNOTWORK: the
+# arc over the orb's top half, as if the emblem were cut off, on the four collection quests (category
+# "misc"), which show as quests once finished or with no objective open.
+SIDE_KNOTWORK = (22, "Enderal")
+MISC_KNOTWORK = (23, "EnderalMisc")
 
 # Questline knotworks (user, 2026-12-21): new frames that 06 adds to knotwork_endpieces.swf after the
 # 16 stock ones; 03 points a questline's quests at the frame's LABEL (the menu's gotoAndStop takes it).

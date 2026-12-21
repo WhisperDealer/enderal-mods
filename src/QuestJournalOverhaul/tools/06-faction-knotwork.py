@@ -1,10 +1,13 @@
-"""Faction and main-quest knotworks for the quest title (user, 2026-12-21): one endpiece each for the
-Golden Sickle, the Rhalata, the Holy Order (the main questline), Calia and Jespar, added to QJO's
-knotwork_endpieces.swf as frames labelled GoldenSickle, Rhalata, HolyOrder, Calia and Jespar. 03
-points each questline's quests, and every Main-section quest, at its label (the menu calls gotoAndStop(quest.type)).
+"""Faction, main, side and misc knotworks for the quest title (user, 2026-12-21): one endpiece each for
+the Golden Sickle, the Rhalata, the Holy Order (the main questline), Calia, Jespar, the side quests and
+the collection (misc) quests, added to QJO's knotwork_endpieces.swf as frames labelled GoldenSickle,
+Rhalata, HolyOrder, Calia, Jespar, Enderal and EnderalMisc. 03 points each questline's quests, every
+Main-section and Side-section quest and the misc quests at its label (the menu calls
+gotoAndStop(quest.type)); 02 points the Main and Side headers at theirs.
 
-Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia and -jespar.png, generated with Artlist (Nano Banana
-3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face mark; Jespar's two daggers): black ink on
+Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal and -enderal-misc.png,
+generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
+mark; Jespar's two daggers; the Enderal logo, whole for side quests and cut through the orb for misc): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -35,7 +38,7 @@ import potrace
 from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import FACTION_KNOTWORK, MAIN_KNOTWORK  # noqa: E402
+from emblems import FACTION_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
 from swfpatch import HERE, MOD, REPO, die, ffdec, pin_source, tools  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "resources" / "knotwork_endpieces.swf"
@@ -50,13 +53,18 @@ MAX_W = 3300             # twips: the longest stock piece is 2958 (frame 11); 30
 BRACKET_PX = 160         # the bracket's height in the bitmap that is traced
 GREY = "#999999"
 
-# label -> (art file, the fraction of the ink's width, from the left, that is thin tail)
+# label -> (art file, the fraction of the ink's width, from the left, that is thin tail[, scale]).
+# scale < 1 draws a piece whose bracket is small beside its emblem smaller than the stock bracket,
+# centred on it, instead of crushing its tail: the Enderal side piece at full size is 2659 px against
+# the 1814 that fit, which would squash the braid 3x
 ART = {
     "GoldenSickle": ("knotwork-golden-sickle.png", 0.28),
     "Rhalata": ("knotwork-rhalata.png", 0.38),
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
     "Calia": ("knotwork-calia.png", 0.3),
     "Jespar": ("knotwork-jespar.png", 0.3),
+    "Enderal": ("knotwork-enderal.png", 0.45, 0.8),
+    "EnderalMisc": ("knotwork-enderal-misc.png", 0.4),
 }
 
 
@@ -71,14 +79,14 @@ def ink(path):
     return a, rows[0], rows[-1]
 
 
-def fitted(path, tail):
-    """The mask resampled so its bracket is BRACKET_PX tall, with the tail compressed to fit MAX_W;
-    returns (mask, twips per pixel, bracket top row)."""
+def fitted(path, tail, scale=1.0):
+    """The mask resampled so its bracket is BRACKET_PX * scale tall, with the tail compressed to fit
+    MAX_W; returns (mask, twips per pixel, the row that sits on the stock bracket's top)."""
     a, top, bot = ink(path)
-    s = BRACKET_PX / (bot - top + 1)
+    s = BRACKET_PX * scale / (bot - top + 1)
     a = np.asarray(Image.fromarray(a.astype(np.uint8) * 255).resize(
         (round(a.shape[1] * s), round(a.shape[0] * s)), Image.LANCZOS)) >= 128
-    top = round(top * s)
+    top = round(top * s - (1 - scale) * BRACKET_PX / 2)  # a smaller bracket is centred on the stock one
     k = (BRACKET[1] - BRACKET[0]) / BRACKET_PX  # twips per pixel
     w = a.shape[1]
     want = int(MAX_W / k)
@@ -204,17 +212,17 @@ def main():
     cfg = tools()
     pin_source(SRC, PIN)
     labels = list(ART)
-    knots = sorted(list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK])
+    knots = sorted(list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK, SIDE_KNOTWORK, MISC_KNOTWORK])
     if labels != [label for _, label in knots]:
-        die(f"ART labels {labels} do not match emblems.FACTION_KNOTWORK + MAIN_KNOTWORK")
+        die(f"ART labels {labels} do not match the knotworks in emblems.py")
     with tempfile.TemporaryDirectory(prefix="qjo-knot-") as tmp:
         tmp = pathlib.Path(tmp)
         svgs, targets = [], []
-        for label, (name, tail) in ART.items():
+        for label, (name, tail, *scale) in ART.items():
             art = MOD / "art" / name
             if not art.is_file():
                 die(f"no {art.relative_to(REPO)}")
-            mask, k, top = fitted(art, tail)
+            mask, k, top = fitted(art, tail, *scale)
             text, n = svg(mask)
             p = tmp / f"{label}.svg"
             p.write_text(text, encoding="utf-8")

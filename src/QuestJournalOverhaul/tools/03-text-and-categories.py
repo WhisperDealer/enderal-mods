@@ -49,6 +49,10 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
     Rhalata      = the arena line (FS_NQR01-05) and Tharael's "Brothers" FS_CQT01 (the Rhalata's
                    companion; it stays in COMPANIONS). NOT FS_NQR_SQ_01, which is a side quest.
   So every quest in GUILDS now draws its faction's piece; the Guilds header keeps the shield.
+  The Enderal logo (user, 2026-12-21; frames 06 adds): every SIDE QUESTS quest (NQ31, and every
+  uncategorised quest of a type the menu files there: SideQuest, None, Misc) draws "Enderal", the whole
+  emblem, as the Side header does (02); until then the plain frame 8. The four misc (collection) quests
+  draw "EnderalMisc", the arc over the orb's top half.
   Keyed by the DEFINING plugin, because the DLL looks quests up by GetFile(0).
   Read from reference/base/{Skyrim,EnderalFS}/Quests (gitignored; regenerate it with
   /spriggit-decompile-reference if it is missing). FS's copy of an overridden quest wins.
@@ -62,7 +66,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from emblems import EMBLEMS, FACTION_KNOTWORK, MAIN_KNOTWORK, PLAIN_FRAME  # noqa: E402
+from emblems import EMBLEMS, FACTION_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, PLAIN_FRAME, SIDE_KNOTWORK  # noqa: E402
 from swfpatch import MOD, REPO, die, translation_lines  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
@@ -74,6 +78,8 @@ DROP_PREFIXES = ("$SKYRIM", "$MORROWIND", "$CYRODIIL", "$OBLIVION")
 DROP_SUFFIXES = ("_HOLD", "_TERRITORIES", "_COUNTY", "_PLANE")
 
 NEUTRAL_KNOTWORK_TYPES = {"DarkBrotherhood", "CompanionQuests", "CivilWar"}
+# Types the menu files under Side Quests when a quest has no category (0 and 6 fold into 8, SideQuest)
+SIDE_TYPES = {"None", "SideQuest", "Misc"}
 PLUGINS = {"Skyrim.esm", "Enderal - Forgotten Stories.esm"}
 # Collectibles that stay quests rather than Misc objectives (WD-129): FS_NQ10 by the user's call,
 # NQ31 (already "side" above) is listed too so the rule reads on its own.
@@ -155,7 +161,7 @@ def knotwork():
             quests[edid] = (plugin, ty.group(1) if ty else "None", fl.group(1) if fl else "")
 
     out = {p: {} for p in sorted(PLUGINS)}
-    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "misc": 0, "plain": 0, "main": 0}
+    counts = {"companion": 0, "guild": 0, "bounty": 0, "side": 0, "misc": 0, "plain": 0, "main": 0, "enderal": 0}
     factions = {f: set() for f in FACTION_KNOTWORK}
     misc = set()
     for edid, (plugin, ty, fl) in sorted(quests.items()):
@@ -172,6 +178,11 @@ def knotwork():
             factions[fac].add(edid)
         elif cat in EMBLEMS:  # a section's own emblem, whatever the quest's type
             entry["type"] = EMBLEMS[cat][0]
+        elif cat == "misc":  # the cut-off Enderal logo
+            entry["type"] = MISC_KNOTWORK[1]
+        elif cat == "side" or (cat is None and ty in SIDE_TYPES):  # the Enderal logo
+            entry["type"] = SIDE_KNOTWORK[1]
+            counts["enderal"] += 1
         elif ty in NEUTRAL_KNOTWORK_TYPES:
             entry["type"] = PLAIN_FRAME
             counts["plain"] += 1
@@ -181,7 +192,7 @@ def knotwork():
         if entry:
             out[plugin][edid] = entry
     # exact totals for Enderal SE 2.1.4.4: a change means the game data or the rules moved
-    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "misc": 4, "plain": 1, "main": 32}
+    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "misc": 4, "plain": 0, "main": 32, "enderal": 44}
     if counts != expected:
         die(f"category/knotwork counts {counts}, expected {expected}")
     want = {

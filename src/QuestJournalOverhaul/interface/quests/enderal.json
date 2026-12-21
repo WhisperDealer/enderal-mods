@@ -1,8 +1,38 @@
 {
   "Enderal - Forgotten Stories.esm": {
+    "AffinityControl": {
+      "type": "Enderal"
+    },
+    "FS_NQ05": {
+      "type": "Enderal"
+    },
+    "FS_NQ07": {
+      "type": "Enderal"
+    },
+    "FS_NQ08": {
+      "type": "Enderal"
+    },
+    "FS_NQ09": {
+      "type": "Enderal"
+    },
+    "FS_NQ10": {
+      "type": "Enderal"
+    },
+    "FS_NQ11": {
+      "type": "Enderal"
+    },
+    "FS_NQR_SQ_01": {
+      "type": "Enderal"
+    },
     "NQ_Bounty03": {
       "category": "bounty",
       "type": 2
+    },
+    "SympathyControl": {
+      "type": "Enderal"
+    },
+    "_00E_FS_Theriantrophist_StorageSystem": {
+      "type": "Enderal"
     }
   },
   "Skyrim.esm": {
@@ -65,6 +95,21 @@
     "FS_MQ18c": {
       "type": "HolyOrder"
     },
+    "FS_NQ01": {
+      "type": "Enderal"
+    },
+    "FS_NQ02": {
+      "type": "Enderal"
+    },
+    "FS_NQ03": {
+      "type": "Enderal"
+    },
+    "FS_NQ04": {
+      "type": "Enderal"
+    },
+    "FS_NQ06": {
+      "type": "Enderal"
+    },
     "FS_NQR01": {
       "category": "guild",
       "type": "Rhalata"
@@ -117,6 +162,9 @@
     },
     "MQ08Prologue": {
       "type": "HolyOrder"
+    },
+    "MQ09": {
+      "type": "Enderal"
     },
     "MQ09a": {
       "type": "HolyOrder"
@@ -178,21 +226,106 @@
     "MQP03": {
       "type": "HolyOrder"
     },
+    "NQ01": {
+      "type": "Enderal"
+    },
     "NQ02": {
-      "category": "misc"
+      "category": "misc",
+      "type": "EnderalMisc"
+    },
+    "NQ03": {
+      "type": "Enderal"
+    },
+    "NQ05_RevengeIsSweet": {
+      "type": "Enderal"
+    },
+    "NQ06_Freda": {
+      "type": "Enderal"
+    },
+    "NQ07": {
+      "type": "Enderal"
+    },
+    "NQ09": {
+      "type": "Enderal"
+    },
+    "NQ10_Elfride": {
+      "type": "Enderal"
+    },
+    "NQ11": {
+      "type": "Enderal"
+    },
+    "NQ12": {
+      "type": "Enderal"
+    },
+    "NQ13": {
+      "type": "Enderal"
+    },
+    "NQ14": {
+      "type": "Enderal"
+    },
+    "NQ15": {
+      "type": "Enderal"
+    },
+    "NQ16": {
+      "type": "Enderal"
+    },
+    "NQ17": {
+      "type": "Enderal"
+    },
+    "NQ18": {
+      "type": "Enderal"
+    },
+    "NQ19": {
+      "type": "Enderal"
+    },
+    "NQ21": {
+      "type": "Enderal"
+    },
+    "NQ22": {
+      "type": "Enderal"
+    },
+    "NQ23": {
+      "type": "Enderal"
+    },
+    "NQ24": {
+      "type": "Enderal"
     },
     "NQ25": {
-      "category": "misc"
+      "category": "misc",
+      "type": "EnderalMisc"
+    },
+    "NQ26": {
+      "type": "Enderal"
     },
     "NQ29": {
-      "category": "misc"
+      "category": "misc",
+      "type": "EnderalMisc"
+    },
+    "NQ30": {
+      "type": "Enderal"
     },
     "NQ31": {
       "category": "side",
-      "type": 8
+      "type": "Enderal"
+    },
+    "NQ32": {
+      "type": "Enderal"
+    },
+    "NQ33": {
+      "type": "Enderal"
+    },
+    "NQ34": {
+      "type": "Enderal"
     },
     "NQ36": {
-      "category": "misc"
+      "category": "misc",
+      "type": "EnderalMisc"
+    },
+    "NQ40": {
+      "type": "Enderal"
+    },
+    "NQ41": {
+      "type": "Enderal"
     },
     "NQ_Bounty01": {
       "category": "bounty",

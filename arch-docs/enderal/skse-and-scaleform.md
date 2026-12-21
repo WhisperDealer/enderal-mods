@@ -69,7 +69,15 @@
   vector frames after the 16: `GoldenSickle` (17) and `Rhalata` (18) on those factions' quests
   (headers keep the section emblem), `HolyOrder` (19), which replaced the sun on the Main header
   and every main quest, and `Calia` (20, her face mark) and `Jespar` (21, two iron daggers) on
-  their companion quests (the Companions header keeps the skull).
+  their companion quests (the Companions header keeps the skull), then `Enderal` (22, the Enderal
+  logo), which replaced the plain piece on the Side header and every side quest, and `EnderalMisc`
+  (23, the logo cut off through the orb) on the four collection quests and on the Misc Objectives
+  screen (X), whose `header` and faded `backgroundKnot` drew the stock `Favor` scrollwork. **`backgroundKnot` is not the
+  shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
+  missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
+  (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
+  small beside its emblem is drawn at a `scale` below 1 (the side piece at 0.8), its bracket centred
+  on the stock one, rather than crushing its tail to fit.
 - **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
   selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
   "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting
