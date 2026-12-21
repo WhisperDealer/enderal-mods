@@ -13,8 +13,8 @@ bool journalHotkey;
 bool journalHotkeyFromGamepad;
 uint32_t Scaleform::questTargetID;
 int pendingJournalTab = -1;
-// Enderal: the device the player used LAST (a button press or a mouse move; thumbsticks are ignored so
-// drift cannot flip it). QJO told its menu IsGamepadEnabled(), which only says a controller is plugged
+// Enderal: the device the player used LAST (a button press, a mouse move, or a thumbstick, which counts as
+// the gamepad: picking the controller up and pushing a stick should switch to it). QJO told its menu IsGamepadEnabled(), which only says a controller is plugged
 // in, so a mouse player with a controller attached saw gamepad buttons and no keyboard keys.
 bool lastInputGamepad = false;
 
