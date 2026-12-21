@@ -1,14 +1,14 @@
-"""Faction, main, side, misc and Guilds-header knotworks for the quest title (user, 2026-12-21): one endpiece each for
+"""Faction, main, side, misc, Guilds-header and bounty knotworks for the quest title (user, 2026-12-21): one endpiece each for
 the Golden Sickle, the Rhalata, the Holy Order (the main questline), Calia, Jespar, the side quests and
 the collection (misc) quests, and the Guilds header, added to QJO's knotwork_endpieces.swf as frames labelled GoldenSickle,
-Rhalata, HolyOrder, Calia, Jespar, Enderal, EnderalMisc and Guilds. 03 points each questline's quests, every
-Main-section and Side-section quest and the misc quests at its label (the menu calls
-gotoAndStop(quest.type)); 02 points the Main, Side and Guilds headers at theirs.
+Rhalata, HolyOrder, Calia, Jespar, Enderal, EnderalMisc, Guilds and Bounty. 03 points each questline's quests, every
+Main-section and Side-section quest and the misc quests at its label, the bounty quests at Bounty's frame (the menu calls
+gotoAndStop(quest.type)); 02 points the Main, Side, Guilds and Bounties headers at theirs.
 
-Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc and -guilds.png,
+Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds and -bounty.png,
 generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
 mark; Jespar's two daggers; the Enderal logo, whole for side quests and cut through the orb for misc; for Guilds a hanging swallowtail banner
-with a ring and dot, the orbit glyph of FS's MysticRune.png): ink on
+with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -39,7 +39,7 @@ import potrace
 from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import FACTION_KNOTWORK, GUILD_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
+from emblems import BOUNTY_KNOTWORK, FACTION_KNOTWORK, GUILD_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
 from swfpatch import HERE, MOD, REPO, die, ffdec, pin_source, tools  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "resources" / "knotwork_endpieces.swf"
@@ -67,6 +67,7 @@ ART = {
     "Enderal": ("knotwork-enderal.png", 0.45, 0.8),
     "EnderalMisc": ("knotwork-enderal-misc.png", 0.4),
     "Guilds": ("knotwork-guilds.png", 0.35),
+    "Bounty": ("knotwork-bounty.png", 0.3),
 }
 
 
@@ -76,7 +77,8 @@ def ink(path):
     ys, xs = np.where(a)
     a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     rows = np.where(a[:, int(a.shape[1] * 0.99):].any(axis=1))[0]
-    if not 0.25 < (rows[-1] - rows[0]) / a.shape[0] < 0.6:
+    # 0.75: the Bounty purse sits inside the knot's band, so its bracket spans 0.68 of the piece
+    if not 0.25 < (rows[-1] - rows[0]) / a.shape[0] < 0.75:
         die(f"{path.name}: the rightmost ink is not a bracket (rows {rows[0]}..{rows[-1]} of {a.shape[0]})")
     return a, rows[0], rows[-1]
 
@@ -214,7 +216,7 @@ def main():
     cfg = tools()
     pin_source(SRC, PIN)
     labels = list(ART)
-    knots = sorted(list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK, SIDE_KNOTWORK, MISC_KNOTWORK, GUILD_KNOTWORK])
+    knots = sorted(list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK, SIDE_KNOTWORK, MISC_KNOTWORK, GUILD_KNOTWORK, BOUNTY_KNOTWORK])
     if labels != [label for _, label in knots]:
         die(f"ART labels {labels} do not match the knotworks in emblems.py")
     with tempfile.TemporaryDirectory(prefix="qjo-knot-") as tmp:

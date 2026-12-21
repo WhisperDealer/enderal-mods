@@ -41,8 +41,8 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   header's emblem (user 2026-12-21; frame 13, the Dawnguard sun, until then). Type 3
   (the guild, a key) is left alone. Every quest in COMPANIONS draws frame 4, the skull, whatever its type
   (every companion comes back from death; frame 10, the moon, shows a vampire's face).
-  Every quest in BOUNTIES draws frame 2, the eye, and every quest in GUILDS frame 16, the shield of
-  the Guilds header (the Golden Sickle's ThievesGuild type had drawn a key, the Rhalata arena's
+  Every quest in BOUNTIES draws frame 25 (Bounty, added by 06), the stabbed coin purse of the
+  Bounties header (frame 2, the eye, until 2026-12-21), and every quest in GUILDS its section's emblem (the Golden Sickle's ThievesGuild type had drawn a key, the Rhalata arena's
   the plain side-quest piece).
   Faction knotworks (user, 2026-12-21) override the section's emblem, by frame LABEL (06 adds them):
     GoldenSickle = Filter "Side Quests\Golden Sickle\" and Dijaam's CQ_D_01 (a Golden Sickle story)

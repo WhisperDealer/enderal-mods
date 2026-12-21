@@ -26,7 +26,7 @@
     },
     "NQ_Bounty03": {
       "category": "bounty",
-      "type": 2
+      "type": 25
     },
     "SympathyControl": {
       "type": "Enderal"
@@ -329,11 +329,11 @@
     },
     "NQ_Bounty01": {
       "category": "bounty",
-      "type": 2
+      "type": 25
     },
     "NQ_Bounty02": {
       "category": "bounty",
-      "type": 2
+      "type": 25
     },
     "NQ_G_00": {
       "category": "guild",

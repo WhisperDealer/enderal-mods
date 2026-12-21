@@ -74,7 +74,9 @@
   (23, the logo cut off through the orb) on the four collection quests and on the Misc Objectives
   screen (X), whose `header` and faded `backgroundKnot` drew the stock `Favor` scrollwork, and
   `Guilds` (24, a hanging swallowtail banner bearing a ring and dot), which replaced the shield on
-  the Guilds header; no quest drew the shield, since every guild quest has its questline's piece. **`backgroundKnot` is not the
+  the Guilds header; no quest drew the shield, since every guild quest has its questline's piece;
+  and `Bounty` (25, a coin purse stabbed through by a dagger), which replaced the eye on the
+  Bounties header and the three bounty quests. **`backgroundKnot` is not the
   shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
   missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is

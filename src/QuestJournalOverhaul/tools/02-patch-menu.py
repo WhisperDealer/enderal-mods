@@ -10,7 +10,8 @@ counts here. Verified in game 2026-12-20.
 Main Quests draw the Holy Order knotwork (frame HolyOrder, added by 06; the Dawnguard sun until
 2026-12-21) instead of the vanilla dragon, and Companions the
 skull (frame 4; decided 2026-12-20: each companion returns from death; the moon, frame 10,
-was tried first and shows a vampire's face), and Bounties the eye (frame 2). Guilds draw a hanging
+was tried first and shows a vampire's face), and Bounties a coin purse stabbed through by a dagger (frame Bounty, added by 06;
+QJO's eye, frame 2, until 2026-12-21). Guilds draw a hanging
 guild banner (frame Guilds, added by 06; QJO's plain Factions shield until 2026-12-21). Long quest titles shrink to fit instead of being cut off.
 The Misc Objectives screen lists the OPEN objectives of Enderal's collection quests (WD-129: NQ02,
 NQ25, NQ29, NQ36, by enderal.json "category": "misc"), which then leave Side Quests; the quests
@@ -46,7 +47,7 @@ import journalheader  # noqa: E402
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
 OUT = MOD / "interface" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
-HOLY, SKULL, SHIELD, EYE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
+HOLY, SKULL, SHIELD, PURSE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
 ENDERAL, ENDERAL_MISC = SIDE_KNOTWORK[1], MISC_KNOTWORK[1]
 LIST_DROP = 5  # px the quest list sits lower (see patch())
 STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
@@ -316,11 +317,11 @@ def patch(t):
             ('this.BackgroundKnotwork.gotoAndStop("Main");', "background, no quests")):
         t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % HOLY)
                          .replace('("main")', '("%s")' % HOLY), "Holy Order knotwork: " + what)
-    # Bounties (QJO's own Factions header): the eye, for tracking down a mark. The Companions and
+    # Bounties (QJO's own Factions header): the stabbed coin purse, the reward and the kill. The Companions and
     # Guilds headers are duplicates of it but set their own frame, so this changes only Bounties.
     t = replace_once(t, 'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");',
-                     'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % EYE,
-                     "eye knotwork: Bounties header")
+                     'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % PURSE,
+                     "purse knotwork: Bounties header")
     # Side Quests: the Enderal logo (frame Enderal, added by 06; user 2026-12-21), in place of the plain
     # stock endpiece; each side quest's own knotwork comes from enderal.json (03).
     t = replace_once(t, 'this.SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("Misc");',
@@ -540,7 +541,7 @@ def main():
               csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS,
               must_have={QJ: ["if(_loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % SKULL,
-                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % EYE,
+                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % PURSE,
                               'SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % ENDERAL,
                               'MiscQuestsScreen.header.gotoAndStop("%s")' % ENDERAL_MISC,
                               'MiscQuestsScreen.backgroundKnot.gotoAndStop("%s")' % ENDERAL_MISC,
