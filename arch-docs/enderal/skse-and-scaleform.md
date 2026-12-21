@@ -74,8 +74,13 @@
 - **Enderal has no misc objectives.** The vanilla journal's "Miscellaneous" entry is filled from
   Misc-typed quests (vanilla behaviour, not verified against Enderal's engine), and all 23 of
   Enderal's are dialogue or ambient-scene holders with no objectives, as are those in our mods and
-  in `reference/mods/`. QJO's Misc Objectives screen is therefore hidden while its list is empty;
-  moving the Collectibles quests onto it is WD-129.
+  in `reference/mods/`. QJO's Misc Objectives screen is therefore hidden while its list is empty.
+  WD-129 fills it **without retyping any quest**: `enderal.json` gives NQ02, NQ25, NQ29 and NQ36
+  `"category": "misc"`, and the patched menu's `SetQuests` gathers their open objectives (plus the
+  engine's own Miscellaneous entry, if any) and builds the screen once after its loop, because
+  `SetMiscObjectives` rebuilds from a single quest. Each row carries its quest's `formID` and `active`,
+  which the screen's toggle sends to `ToggleQuestActive`. A collection with no open objective falls
+  back to Side Quests.
 - **A DLL that reads its data at load needs a game restart, not just a redeploy.** QJO reads
   `interface/quests/*.json` once at data load, so a running game keeps the old data. Overwriting
   files in an enabled MO2 mod needs no F5 (only added or removed files do).

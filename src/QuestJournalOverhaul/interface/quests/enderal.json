@@ -178,9 +178,21 @@
     "MQP03": {
       "type": 13
     },
+    "NQ02": {
+      "category": "misc"
+    },
+    "NQ25": {
+      "category": "misc"
+    },
+    "NQ29": {
+      "category": "misc"
+    },
     "NQ31": {
       "category": "side",
       "type": 8
+    },
+    "NQ36": {
+      "category": "misc"
     },
     "NQ_Bounty01": {
       "category": "bounty",
