@@ -7,9 +7,15 @@ gotoAndStop(quest.type)); 02 points the Main, Companions, Side, Guilds, Bounties
 
 Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds, -bounty, -hourglass, -hourglass-broken and -fellowship.png,
 generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
-mark; Jespar's two daggers; the Enderal logo, whole for side quests and cut through the orb for misc; for Guilds a hanging swallowtail banner
-with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger; for Completed an hourglass, for Failed the same one
-shattered; for the Companions header two clasped forearms): ink on
+mark; Jespar's two daggers; the Golden Sickle's sickle and wheat with a stream of gold coins spilling
+from it to the left (reworked 2026-12-21); Calia's mark with dark smoke pouring off it, her second soul (reworked 2026-12-21); Jespar's crossed daggers
+over split firewood, embers and flames trailing off (the wood he went to fetch when he left Lysia; reworked
+2026-12-21); the Rhalata's emblem as SureAI draws it (an almond eye with a
+triangular iris under a fan of spines, a fringe of rays below, hooked dripping wings) with branches
+budding eyeballs to its left, as on the walls of the faction's last-mission temple (reworked 2026-12-21); the Enderal logo, whole for side quests and cut through the orb for misc; for Guilds a hanging swallowtail banner
+with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger; for Completed an hourglass between two streams of sand, for Failed the same one
+shattered, its left stream snapped off short; for the Companions header two clasped forearms, with two trails of
+boot prints drawing together into them): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -56,22 +62,24 @@ BRACKET_PX = 160         # the bracket's height in the bitmap that is traced
 GREY = "#999999"
 
 # label -> (art file, the fraction of the ink's width, from the left, that is thin tail[, scale]).
+# (2026-12-21: every emblem now sits where the Holy Order eye does, ~5 bracket heights from the right edge;
+# the Enderal side piece dropped its 0.8 scale, which would pull the orb off that line.)
 # scale < 1 draws a piece whose bracket is small beside its emblem smaller than the stock bracket,
 # centred on it, instead of crushing its tail: the Enderal side piece at full size is 2659 px against
 # the 1814 that fit, which would squash the braid 3x
 ART = {
-    "GoldenSickle": ("knotwork-golden-sickle.png", 0.28),
+    "GoldenSickle": ("knotwork-golden-sickle.png", 0.48),  # 0.48: the whole coin stream, or its tip coins squash to ovals
     "Rhalata": ("knotwork-rhalata.png", 0.38),
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
-    "Calia": ("knotwork-calia.png", 0.3),
-    "Jespar": ("knotwork-jespar.png", 0.3),
-    "Enderal": ("knotwork-enderal.png", 0.45, 0.8),
+    "Calia": ("knotwork-calia.png", 0.5),  # 0.5: the whole smoke trail, so its wisps are not squashed
+    "Jespar": ("knotwork-jespar.png", 0.45),  # 0.45: the whole ember trail
+    "Enderal": ("knotwork-enderal.png", 0.45),
     "EnderalMisc": ("knotwork-enderal-misc.png", 0.4),
-    "Guilds": ("knotwork-guilds.png", 0.35),
+    "Guilds": ("knotwork-guilds.png", 0.5),  # 0.5: the whole streamer
     "Bounty": ("knotwork-bounty.png", 0.3),
-    "Hourglass": ("knotwork-hourglass.png", 0.3),
+    "Hourglass": ("knotwork-hourglass.png", 0.5),  # 0.5: the whole left sand stream
     "HourglassBroken": ("knotwork-hourglass-broken.png", 0.3),
-    "Fellowship": ("knotwork-fellowship.png", 0.3),
+    "Fellowship": ("knotwork-fellowship.png", 0.5),  # 0.5: the whole footprint trail, so the prints stay round
 }
 
 

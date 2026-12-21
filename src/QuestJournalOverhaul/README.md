@@ -22,13 +22,13 @@ and a key to hide completed and failed quests. The controls are the same as the 
   Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena), Side Quests and Bounties (the
   "Wanted" quests), each with its own knotwork in place of Skyrim's faction emblems. The main
   questline carries a new Holy Order knotwork (the order's eye and sword, with sun-flames), the
-  Golden Sickle's quests a sickle-and-wheat knotwork, the Rhalâta's (the arena and Tharael's
-  "Brothers") a crested eye between clawed wings, Calia's her face mark and Jespar's his two
-  iron daggers. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
+  Golden Sickle's quests a sickle-and-wheat knotwork trailing gold coins, the Rhalâta's (the arena
+  and Tharael's "Brothers") the faction's own eye-and-wings symbol with eye-budding branches, Calia's her face mark trailing dark smoke (her second soul) and Jespar's his two
+  iron daggers over split firewood trailing embers. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
   collection quests a cut-off version of it, the arc over the orb's top half. The Guilds header
-  carries a hanging guild banner, deliberately naming no faction so that any guild fits under it,
+  carries a hanging guild banner with a long streamer unfurling from its pole, deliberately naming no faction so that any guild fits under it,
   and the Bounties header and the bounty quests a coin purse stabbed through by a dagger. The
-  Companions header carries two forearms clasped in a warrior's grip, the Completed header an hourglass, and the Failed header the same hourglass shattered.
+  Companions header carries two forearms clasped in a warrior's grip with two trails of footprints drawing together into it, the Completed header an hourglass between two streams of sand, and the Failed header the same hourglass shattered, its left stream snapped off short.
   All are drawn after
   the emblems with
   Artlist's image generator. Skyrim's quest data and its hold/province locations are removed:

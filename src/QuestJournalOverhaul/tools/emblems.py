@@ -28,7 +28,8 @@ MAIN_KNOTWORK = (19, "HolyOrder")
 # The Guilds header (user, 2026-12-21): a hanging swallowtail guild banner, as Skyrim's Factions frame
 # was, bearing a ring and dot (the orbit glyph of Forgotten Stories' MysticRune.png); the cloth's colours
 # are flipped from the generated art (solid banner, the ring and border in the paper colour). Nothing names a
-# faction, so any (a modder's included) sits under it. A wax seal on a charter was tried first and dropped. A frame 06 adds after the side and misc ones.
+# faction, so any (a modder's included) sits under it. A wax seal on a charter was tried first and dropped. Reworked the same day: the banner drawn ~1.3x and moved in line
+# with the Holy Order eye, a long ribbon streamer unfurling from its pole to the left. A frame 06 adds after the side and misc ones.
 GUILD_KNOTWORK = (24, "Guilds")
 
 # Bounties (user, 2026-12-21): a tied coin purse stabbed through by a dagger, coins spilling below.
@@ -41,11 +42,15 @@ BOUNTY_KNOTWORK = (25, "Bounty")
 # it whole, Failed cracked open with its sand spilling out (generated as an edit of the whole one, so the
 # two pieces share one knot), the emblem drawn 1.3x the generated size (1.5x stood too tall). Only the two headers draw them; each finished quest keeps its own section's
 # knotwork. Until then QJO's stock Completed and Failed frames, 14 and 15. Frames 06 adds after Bounty.
+# Reworked the same day (concept 4, then the clean-snap edit): the knot replaced by streams of sand on both
+# sides and the hourglass moved in line with the Holy Order eye; on Failed the right stream runs as on
+# Completed and the left one is a third as long and snaps off abruptly.
 COMPLETED_KNOTWORK = (26, "Hourglass")
 FAILED_KNOTWORK = (27, "HourglassBroken")
 
 # Companions header (user, 2026-12-21): two forearms clasped in a warrior's grip, leather bracers (concept 3
-# of 4). Ideas weighed: a campfire, raised tankards, staffs and bedroll, interlocked rings. A frame 06 adds
+# of 4); reworked the same day: the grip drawn 1.3x, moved in line with the Holy Order eye, with two trails of
+# boot prints drawing together from the left into it (the road travelled together). Ideas weighed: a campfire, raised tankards, staffs and bedroll, interlocked rings. A frame 06 adds
 # after the hourglasses.
 COMPANION_KNOTWORK = (28, "Fellowship")
 
