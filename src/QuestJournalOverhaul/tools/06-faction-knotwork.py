@@ -7,8 +7,8 @@ gotoAndStop(quest.type)); 02 points the Main, Companions, Side, Guilds, Bounties
 
 Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds, -bounty, -hourglass, -hourglass-broken and -fellowship.png,
 generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
-mark; Jespar's two daggers; the Golden Sickle's sickle and wheat with a stream of gold coins spilling
-from it to the left (reworked 2026-12-21); Calia's mark with dark smoke pouring off it, her second soul (reworked 2026-12-22: the knot's
+mark; Jespar's two daggers; the Golden Sickle's sickle and wheat bound by the knot's cords, a few gold coins
+spilling from it to the left (reworked 2026-12-22, on Calia's centre); Calia's mark with dark smoke pouring off it, her second soul (reworked 2026-12-22: the knot's
 cords lace through a larger mark set closer to the bracket, the smoke half as long, after Skyrim's Daedric piece); Jespar's crossed daggers
 bound by the knot's cords, which cross once more to the left and thin to a curl (reworked 2026-12-22; until then
 they lay over split firewood trailing embers), the blades' crossing in line with the centre of Calia's mark; the Rhalata's emblem as SureAI draws it (an almond eye with a
@@ -71,7 +71,7 @@ GREY = "#999999"
 # centred on it, instead of crushing its tail: the Enderal side piece at full size is 2659 px against
 # the 1814 that fit, which would squash the braid 3x
 ART = {
-    "GoldenSickle": ("knotwork-golden-sickle.png", 0.48),  # 0.48: the whole coin stream, or its tip coins squash to ovals
+    "GoldenSickle": ("knotwork-golden-sickle.png", 0.3),  # compact like Calia: nothing is compressed
     "Rhalata": ("knotwork-rhalata.png", 0.38),
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
     "Calia": ("knotwork-calia.png", 0.3),  # a compact piece, under MAX_W: nothing is compressed
