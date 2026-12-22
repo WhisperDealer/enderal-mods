@@ -15,6 +15,7 @@ void LoadQuestsCategoriesData();
 bool IsPluginLoaded(const std::string& pluginName);
 int GetPlayerLevel();
 float GetPlayerXPProgression();
+float GetPlayerXPFraction();  // 0..1 through the current level, from Enderal's PlayerExp
 RE::FormID StringToFormID(const std::string& formIDStr);
 RE::TESQuest* FindQuestByFormIDString(const std::string& formIDStr);
 void ListActiveQuestFlags(RE::TESQuest* quest);

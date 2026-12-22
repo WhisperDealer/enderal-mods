@@ -187,6 +187,11 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::MenuOpenCloseEve
         auto ui = RE::UI::GetSingleton();
         if (event->menuName == RE::JournalMenu::MENU_NAME) {
             if (auto journal = ui->GetMenu(RE::JournalMenu::MENU_NAME); journal) {
+                // Enderal: the engine fills the General Stats / System level meter from skill XP, which
+                // Enderal never earns, so it stayed empty. Send the PlayerExp progress the quest page shows.
+                RE::GFxValue xpPercent(static_cast<double>(GetPlayerXPFraction() * 100.0f));
+                journal->uiMovie->Invoke("_root.QuestJournalFader.Menu_mc.BottomBar_mc.QJO_SetXP", nullptr,
+                                         &xpPercent, 1);
                 if (Scaleform::showOnMapStatus) {
                     std::array<RE::GFxValue, 1> targetID;
                     targetID[0] = Scaleform::questTargetID;

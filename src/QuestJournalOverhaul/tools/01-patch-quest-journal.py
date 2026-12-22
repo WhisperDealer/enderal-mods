@@ -520,7 +520,8 @@ MUST_HAVE = {
                         + journalheader.MUST_HAVE + LIST_MUST_HAVE,
     "JournalBottomBar.as": ["function QJO_NoEra(aDate)", 'lastIndexOf(", 4E ")',
                             "this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));",
-                            "this.LevelMeterRect.LevelNumberLabel.SetText(arguments[1]);"],
+                            "this.LevelMeterRect.LevelNumberLabel.SetText(arguments[1]);",
+                            "function QJO_SetXP(aPercent)", "this.LevelMeter_mc.SetPercent(this.QJO_XP);"],
 }
 MUST_NOT_HAVE = {
     "QuestsPage.as": ["completedQuestSort);", "toUpperCase()"],
@@ -632,12 +633,24 @@ def patch_quests_page(qp):
 # A method, not inline: SetPlayerInfo takes no parameters and reads `arguments`, and FFDec's import put
 # an inline local in the register `arguments` lives in, which broke the level number (caught by the
 # must_have check, 2026-12-21).
+# The level meter: the engine's arguments[2] is skill-XP progress, which Enderal never earns, so the
+# bar stayed empty on General Stats and System (user, 2026-12-22). The DLL sends Enderal's PlayerExp
+# progress (0-100) to QJO_SetXP when the journal opens; SetPlayerInfo, whichever arrives last, then
+# lays it over the engine's value.
 BB_EDITS = [
+    ("level meter: Enderal's experience",
+     "      this.LevelMeter_mc.SetPercent(arguments[2]);\n",
+     "      this.LevelMeter_mc.SetPercent(arguments[2]);\n"
+     "      if(this.QJO_XP != undefined)\n      {\n         this.LevelMeter_mc.SetPercent(this.QJO_XP);\n      }\n"),
     ("date without the era",
      "      this.DateText.SetText(arguments[0]);\n",
      "      this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));\n"),
     ("QJO_NoEra",
      "   function SetPlayerInfo()\n",
+     "   function QJO_SetXP(aPercent)\n   {\n"
+     "      this.QJO_XP = aPercent;\n"
+     "      this.LevelMeter_mc.SetPercent(aPercent);\n"
+     "   }\n"
      "   function QJO_NoEra(aDate)\n   {\n"
      '      var _loc2_ = aDate.lastIndexOf(", 4E ");\n'
      "      if(_loc2_ < 0)\n      {\n         return aDate;\n      }\n"

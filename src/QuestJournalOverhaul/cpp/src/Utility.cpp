@@ -201,6 +201,10 @@ static float ComputeNeededExpPoints(std::uint32_t CurrentLevel, float Slope, flo
 }
 
 float GetPlayerXPProgression() {
+    return std::round(GetPlayerXPFraction() * 140);  // LevelProgresssBar movieclip is made of 140 frames and not 100 for some reason...
+}
+
+float GetPlayerXPFraction() {
     // Enderal does not use the engine's skill XP: its experience is the PlayerExp global, a running total.
     // Progress within the level is measured the way SureAI's Hero Menu does (HeroMenuPatch.cpp).
     const auto dataHandler = RE::TESDataHandler::GetSingleton();
@@ -218,8 +222,7 @@ float GetPlayerXPProgression() {
     if (ceiling <= floor) {
         return 0.0f;
     }
-    const float progress = std::clamp((playerExp->value - floor) / (ceiling - floor), 0.0f, 1.0f);
-    return std::round(progress * 140);  // LevelProgresssBar movieclip is made of 140 frames and not 100 for some reason...
+    return std::clamp((playerExp->value - floor) / (ceiling - floor), 0.0f, 1.0f);
 }
 
 void ListActiveQuestFlags(RE::TESQuest* quest) {
