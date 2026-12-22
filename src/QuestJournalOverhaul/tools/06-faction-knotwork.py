@@ -10,8 +10,8 @@ generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces an
 mark; Jespar's two daggers; the Golden Sickle's sickle and wheat with a stream of gold coins spilling
 from it to the left (reworked 2026-12-21); Calia's mark with dark smoke pouring off it, her second soul (reworked 2026-12-22: the knot's
 cords lace through a larger mark set closer to the bracket, the smoke half as long, after Skyrim's Daedric piece); Jespar's crossed daggers
-over split firewood, embers and flames trailing off (the wood he went to fetch when he left Lysia; reworked
-2026-12-21); the Rhalata's emblem as SureAI draws it (an almond eye with a
+bound by the knot's cords, which cross once more to the left and thin to a curl (reworked 2026-12-22; until then
+they lay over split firewood trailing embers), the blades' crossing in line with the centre of Calia's mark; the Rhalata's emblem as SureAI draws it (an almond eye with a
 triangular iris under a fan of spines, a fringe of rays below, hooked dripping wings) with branches
 budding eyeballs to its left, as on the walls of the faction's last-mission temple (reworked 2026-12-21); the Enderal logo for side quests; for misc an open
 book, loose knotwork strands running into its page edges from the right and its pages blowing away to the left (2026-12-22; the logo cut
@@ -75,7 +75,7 @@ ART = {
     "Rhalata": ("knotwork-rhalata.png", 0.38),
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
     "Calia": ("knotwork-calia.png", 0.3),  # a compact piece, under MAX_W: nothing is compressed
-    "Jespar": ("knotwork-jespar.png", 0.45),  # 0.45: the whole ember trail
+    "Jespar": ("knotwork-jespar.png", 0.3),  # compact like Calia: nothing is compressed
     "Enderal": ("knotwork-enderal.png", 0.45),
     "EnderalMisc": ("knotwork-enderal-misc.png", 0.48),  # 0.48: the flying pages, not the book; the art has the book drawn at 75%
     "Guilds": ("knotwork-guilds.png", 0.5),  # 0.5: the whole streamer
