@@ -96,6 +96,9 @@
   game 2026-12-22). `Skyrim.esm` quests match on the whole ID; Forgotten Stories' on the low six
   digits, since its load index is not fixed. Its endpiece sprite (492) draws the left AND right end in
   each frame, 2348 twips either side of centre, at the same scale as QJO's left-only pieces.
+  **Vel'dun UI Enderal's** journal (sprite 182) left-aligns the title and has the left end only, in
+  `#D1C7AE`, about 2600 twips of room before it. FFDec's XML round trip rewrites bit WIDTHS (`nbits`,
+  `numFillBits`) in an embedded font: compare values, not `tostring()`.
 - **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
   selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
   "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting
