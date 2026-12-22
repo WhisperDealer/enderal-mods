@@ -12,9 +12,9 @@ by label, and 03 points each QUEST's title knotwork at a frame by number, so eac
   guild     a hanging swallowtail guild banner (GUILD_KNOTWORK, a frame 06
             adds; user 2026-12-21). Only the Guilds header draws it: every guild quest has its
             questline's own knotwork. Until then QJO's plain Factions shield, frame 16
-  bounty    a coin purse with a dagger stabbed through it (BOUNTY_KNOTWORK, a frame 06 adds; user
-            2026-12-21): the reward and the kill. The Bounties header and the three bounty quests draw
-            it. Until then QJO's eye, frame 2 (MagesGuild)
+  bounty    no longer a section (user, 2026-12-22: the bounty quests sit in Side Quests). The three
+            bounty quests still draw a coin purse with a dagger stabbed through it (BOUNTY_KNOTWORK, a
+            frame 06 adds; user 2026-12-21): the reward and the kill. Until then QJO's eye, frame 2
   completed / failed  an hourglass, whole and shattered (COMPLETED_KNOTWORK, FAILED_KNOTWORK, frames 06
             adds; user 2026-12-21), on the two headers only. Until then the stock 14 and 15
   side      the Enderal logo (SIDE_KNOTWORK, a frame 06 adds; user 2026-12-21). Until then the plain
@@ -32,7 +32,7 @@ MAIN_KNOTWORK = (19, "HolyOrder")
 # with the Holy Order eye, a long ribbon streamer unfurling from its pole to the left. A frame 06 adds after the side and misc ones.
 GUILD_KNOTWORK = (24, "Guilds")
 
-# Bounties (user, 2026-12-21): a tied coin purse stabbed through by a dagger, coins spilling below.
+# The bounty quests (user, 2026-12-21; their own section until 2026-12-22): a tied coin purse stabbed through by a dagger, coins spilling below.
 # A noticeboard (where Enderal hands out bounties, `_00E_NQ_Bounty01_Board`) was tried first and stood
 # too tall over the knotwork. The purse, dagger and coins are drawn 1.5x the generated art's size (the
 # knot cut back around them) to stand as large beside the bracket as the other emblems. A frame 06 adds after Guilds.
@@ -59,7 +59,6 @@ EMBLEMS = {
     "main": MAIN_KNOTWORK,
     "companion": COMPANION_KNOTWORK,
     "guild": GUILD_KNOTWORK,
-    "bounty": BOUNTY_KNOTWORK,
 }
 PLAIN_FRAME = 8  # the plain side-quest knotwork
 

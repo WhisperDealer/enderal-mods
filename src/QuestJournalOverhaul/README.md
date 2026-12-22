@@ -19,15 +19,15 @@ and a key to hide completed and failed quests. The controls are the same as the 
   original's (which is built on an older SkyUI and would undo Enderal's System page), the original's
   hooks are ported into Enderal's file.
 - **Enderal's quests.** Quests are sorted into Main Quests, Companions (Jespar, Calia,
-  Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena), Side Quests and Bounties (the
-  "Wanted" quests), each with its own knotwork in place of Skyrim's faction emblems. The main
+  Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena) and Side Quests (the "Wanted"
+  bounty quests among them), each with its own knotwork in place of Skyrim's faction emblems. The main
   questline carries a new Holy Order knotwork (the order's eye and sword, with sun-flames), the
   Golden Sickle's quests a sickle-and-wheat knotwork trailing gold coins, the Rhalâta's (the arena
   and Tharael's "Brothers") the faction's own eye-and-wings symbol with eye-budding branches, Calia's her face mark trailing dark smoke (her second soul) and Jespar's his two
   iron daggers over split firewood trailing embers. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
   collection quests a cut-off version of it, the arc over the orb's top half. The Guilds header
   carries a hanging guild banner with a long streamer unfurling from its pole, deliberately naming no faction so that any guild fits under it,
-  and the Bounties header and the bounty quests a coin purse stabbed through by a dagger. The
+  and the bounty quests a coin purse stabbed through by a dagger. The
   Companions header carries two forearms clasped in a warrior's grip with two trails of footprints drawing together into it, the Completed header an hourglass between two streams of sand, and the Failed header the same hourglass shattered, its left stream snapped off short.
   All are drawn after
   the emblems with

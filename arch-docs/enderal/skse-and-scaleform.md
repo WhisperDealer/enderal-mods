@@ -78,7 +78,8 @@
   `Guilds` (24, a hanging swallowtail banner bearing a ring and dot), which replaced the shield on
   the Guilds header; no quest drew the shield, since every guild quest has its questline's piece;
   and `Bounty` (25, a coin purse stabbed through by a dagger), which replaced the eye on the
-  Bounties header and the three bounty quests, then `Hourglass` (26) and `HourglassBroken` (27, the
+  Bounties header and the three bounty quests (since 2026-12-22 there is no Bounties section: the
+  bounty quests sit in Side Quests and keep the purse), then `Hourglass` (26) and `HourglassBroken` (27, the
   same hourglass shattered, generated as an edit of it) on the Completed and Failed headers, which
   drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two forearms clasped in a
   warrior's grip), which replaced the skull on the Companions header (no companion quest drew it). **`backgroundKnot` is not the

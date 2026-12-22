@@ -1,16 +1,17 @@
 r"""Translation strings, quest-category mapping and per-quest knotwork for the Enderal conversion.
 
 translations/Quest Journal Overhaul_ENGLISH.txt  <- upstream file, with:
-  - "$FACTIONS" retitled BOUNTIES, "$COMPANIONS" and "$GUILDS" added (decided 2026-12-20; the
-    patched menu shows Main -> Companions -> Guilds -> Side -> Bounties -> Completed -> Failed,
-    with QJO's own Factions header serving as Bounties; see 02-patch-menu.py)
+  - "$COMPANIONS" and "$GUILDS" added (decided 2026-12-20; the patched menu shows
+    Main -> Companions -> Guilds -> Side -> Completed -> Failed; QJO's own Factions header is
+    hidden, see 02-patch-menu.py. Until 2026-12-22 it served as BOUNTIES and "$FACTIONS" was
+    retitled so; the bounty quests now sit in Side Quests)
   - the Skyrim / Morrowind / Cyrodiil / Oblivion place keys removed. Enderal quests carry no
     location at all (decided 2026-12-20: Enderal's regions are not holds with a capital and a
     ruler, so a "<region>, <province>" banner misdescribes them); QJO then leaves the banner empty.
 
 quests/categories/mapping.json  <- the TYPE fallback for quests with no "category" (other mods):
   main    = 1 MainQuest
-  faction = 9 CivilWar, which the menu now shows as BOUNTIES (Enderal's "Wanted" quests)
+  faction = 9 CivilWar, which the patched menu files under SIDE QUESTS (no Factions section)
   types 2-5 (guild-like) go to GUILDS by a rule in the patched menu; everything else to SIDE
   QUESTS (0 and 6 are folded into 8 by the menu itself)
 
@@ -23,7 +24,9 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
                 DarkBrotherhood in the Rhalata folder; user's call). NOT FS_NQR_SQ_01 (Rhalata
                 folder, SideQuest).
     bounty    = the "Wanted in ...!" quests (type CivilWar in the Bounty folder). NOT NQ18 "Find
-                Max Niceblood!" (Bounty folder but a SideQuest: user's call).
+                Max Niceblood!" (Bounty folder but a SideQuest: user's call). Written to the JSON
+                as "side" (user, 2026-12-22: no Bounties section); kept apart here only for their
+                knotwork.
     side      = NQ31 "The Art of Combat": typed CompanionQuests, filed as a Collectible.
     misc      = the other "Side Quests\Collectibles\" quests (WD-129, user's call 2026-12-21): NQ02
                 Strange Horizons, NQ25 The Butcher of Ark, NQ29 Myths and Legends, NQ36 Lost Hearts.
@@ -41,8 +44,8 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   header's emblem (user 2026-12-21; frame 13, the Dawnguard sun, until then). Type 3
   (the guild, a key) is left alone. Every quest in COMPANIONS draws frame 4, the skull, whatever its type
   (every companion comes back from death; frame 10, the moon, shows a vampire's face).
-  Every quest in BOUNTIES draws frame 25 (Bounty, added by 06), the stabbed coin purse of the
-  Bounties header (frame 2, the eye, until 2026-12-21), and every quest in GUILDS its section's emblem (the Golden Sickle's ThievesGuild type had drawn a key, the Rhalata arena's
+  Every bounty quest draws frame 25 (Bounty, added by 06), the stabbed coin purse (frame 2, the
+  eye, until 2026-12-21; the Bounties header drew it too until 2026-12-22), and every quest in GUILDS its section's emblem (the Golden Sickle's ThievesGuild type had drawn a key, the Rhalata arena's
   the plain side-quest piece).
   Faction knotworks (user, 2026-12-21) override the section's emblem, by frame LABEL (06 adds them):
     GoldenSickle = Filter "Side Quests\Golden Sickle\" and Dijaam's CQ_D_01 (a Golden Sickle story)
@@ -66,7 +69,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from emblems import EMBLEMS, FACTION_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, PLAIN_FRAME, SIDE_KNOTWORK  # noqa: E402
+from emblems import BOUNTY_KNOTWORK, EMBLEMS, FACTION_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, PLAIN_FRAME, SIDE_KNOTWORK  # noqa: E402
 from swfpatch import MOD, REPO, die, translation_lines  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
@@ -88,18 +91,15 @@ MISC_QUESTS = {"NQ02", "NQ25", "NQ29", "NQ36"}
 
 
 def translations():
-    out, dropped, retitled = [], 0, 0
+    out, dropped = [], 0
     for ln in translation_lines(SRC):
         k = ln.split("\t", 1)[0]
         if k.startswith(DROP_PREFIXES) or k.endswith(DROP_SUFFIXES):
             dropped += 1
             continue
-        if k == "$FACTIONS":
-            ln = "$FACTIONS\tBOUNTIES"
-            retitled += 1
         out.append(ln)
-    if retitled != 1 or dropped < 15:
-        die(f"unexpected upstream file: retitled {retitled}, dropped {dropped}")
+    if dropped < 15:
+        die(f"unexpected upstream file: dropped {dropped}")
     while out and out[-1] == "":
         out.pop()
     out.append("$COMPANIONS\tCOMPANIONS")
@@ -168,7 +168,7 @@ def knotwork():
         entry = {}
         cat = category(edid, ty, fl)
         if cat:
-            entry["category"] = cat
+            entry["category"] = "side" if cat == "bounty" else cat  # no Bounties section (2026-12-22)
             counts[cat] += 1
             if cat == "misc":
                 misc.add(edid)
@@ -176,6 +176,8 @@ def knotwork():
         if fac:  # a faction's own piece, whatever the quest's section or type
             entry["type"] = FACTION_KNOTWORK[fac][1]
             factions[fac].add(edid)
+        elif cat == "bounty":  # the stabbed coin purse, in Side Quests
+            entry["type"] = BOUNTY_KNOTWORK[0]
         elif cat in EMBLEMS:  # a section's own emblem, whatever the quest's type
             entry["type"] = EMBLEMS[cat][0]
         elif cat == "misc":  # the cut-off Enderal logo

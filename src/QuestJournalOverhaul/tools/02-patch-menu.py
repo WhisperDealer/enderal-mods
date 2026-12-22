@@ -11,8 +11,7 @@ engine's journal drops failed quests; in game 2026-12-21). Verified in game 2026
 Main Quests draw the Holy Order knotwork (frame HolyOrder, added by 06; the Dawnguard sun until
 2026-12-21) instead of the vanilla dragon, and Companions two clasped forearms (frame
 Fellowship, added by 06; until 2026-12-21 the skull, frame 4, and before it the moon, frame 10,
-which shows a vampire's face), and Bounties a coin purse stabbed through by a dagger (frame Bounty, added by 06;
-QJO's eye, frame 2, until 2026-12-21). Guilds draw a hanging
+which shows a vampire's face). Guilds draw a hanging
 guild banner (frame Guilds, added by 06; QJO's plain Factions shield until 2026-12-21). Long quest titles shrink to fit instead of being cut off.
 The Misc Objectives screen lists the OPEN objectives of Enderal's collection quests (WD-129: NQ02,
 NQ25, NQ29, NQ36, by enderal.json "category": "misc"), which then leave Side Quests; the quests
@@ -48,7 +47,7 @@ import journalheader  # noqa: E402
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
 OUT = MOD / "interface" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
-HOLY, FELLOWSHIP, SHIELD, PURSE = (EMBLEMS[k][1] for k in ("main", "companion", "guild", "bounty"))
+HOLY, FELLOWSHIP, SHIELD = (EMBLEMS[k][1] for k in ("main", "companion", "guild"))
 ENDERAL, ENDERAL_MISC = SIDE_KNOTWORK[1], MISC_KNOTWORK[1]
 HOURGLASS, HOURGLASS_BROKEN = COMPLETED_KNOTWORK[1], FAILED_KNOTWORK[1]
 LIST_DROP = 5  # px the quest list sits lower (see patch())
@@ -263,14 +262,16 @@ def patch(t):
     # entries tagged qjoFailed (EventProcessor.cpp, AddFailedQuests; user 2026-12-21).
 
     # --- Sections (decided 2026-12-20). Order on screen:
-    #     Main -> Companions -> Guilds -> Side -> Bounties -> Completed -> Failed
-    # QJO's own Factions header becomes BOUNTIES: it stays the last section before Completed, which
-    # QJO's list-height code is written against. COMPANIONS and GUILDS are duplicates of it (the
-    # movie has no linkage ID to attach a new header). Quests are routed by the DLL's per-quest
+    #     Main -> Companions -> Guilds -> Side -> Completed -> Failed
+    # QJO's own Factions header is hidden and never filled: the bounty quests ("Wanted in ...!") sit
+    # in Side Quests (user, 2026-12-22; a Bounties section of their own until then), each keeping its
+    # stabbed coin purse knotwork from enderal.json (03). Completed follows Side. The header itself
+    # stays in the movie because COMPANIONS and GUILDS are duplicates of it (the movie has no linkage
+    # ID to attach a new header). Quests are routed by the DLL's per-quest
     # "qjoCategory" (ApplyCategoryOverrides in cpp/src/Utility.cpp), checked before the type rules,
     # because quest TYPE cannot separate Calia and the Rhalata arena (both DarkBrotherhood).
     # A quest with no override falls back by type: main IDs -> Main, types 2-5 (guild-like) ->
-    # Guilds, mapping.json "faction" IDs (9, the bounties' CivilWar) -> Bounties, else Side.
+    # Guilds, everything else (mapping.json's "faction" IDs, 9 CivilWar, included) -> Side.
     t = replace_once(t, "   var FactionQuestHeader;\n",
                      "   var CompanionQuestHeader;\n   var GuildQuestHeader;\n   var FactionQuestHeader;\n",
                      "declare the new headers")
@@ -310,8 +311,7 @@ def patch(t):
         + branch("main", "main", "aMainQuests")
         + branch("companion", "companion", "aCompanionQuests")
         + branch("guild", "guild", "aGuildQuests")
-        + branch("side", "side", "aSideQuests")
-        + branch("bounty", "faction", "aFactionQuests"),
+        + branch("side", "side", "aSideQuests"),
         "SetQuests: per-quest category override")
     t = replace_once(
         t,
@@ -324,6 +324,15 @@ def patch(t):
         "               }\n"
         "               else if(this.containsElement(this.aFactionIDs,_loc2_.type))\n",
         "SetQuests: guild-like types fall back to Guilds")
+    t = replace_once(
+        t,
+        '                  _loc2_.category = "faction";\n'
+        "                  this.aFactionQuests.push(_loc2_);\n"
+        '                  this.aFactionQuests.sortOn("timeIndex");\n',
+        '                  _loc2_.category = "side";\n'
+        "                  this.aSideQuests.push(_loc2_);\n"
+        '                  this.aSideQuests.sortOn("timeIndex");\n',
+        "SetQuests: faction types go to Side")
     t = replace_once(
         t,
         "      this.PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.MainQuestHeader,this.aMainQuests,false);\n",
@@ -344,11 +353,6 @@ def patch(t):
             ('this.BackgroundKnotwork.gotoAndStop("Main");', "background, no quests")):
         t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % HOLY)
                          .replace('("main")', '("%s")' % HOLY), "Holy Order knotwork: " + what)
-    # Bounties (QJO's own Factions header): the stabbed coin purse, the reward and the kill. The Companions and
-    # Guilds headers are duplicates of it but set their own frame, so this changes only Bounties.
-    t = replace_once(t, 'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("Factions");',
-                     'this.FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % PURSE,
-                     "purse knotwork: Bounties header")
     # Completed and Failed: an hourglass, whole and shattered (the Cycle's time run out); QJO's stock
     # Completed and Failed frames until 2026-12-21. Each finished quest keeps its own section's knotwork.
     t = replace_once(t, 'this.CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("Completed");',
@@ -377,10 +381,10 @@ def patch(t):
     # --- Quest rows under Companions and Guilds ended ~57 px (1920 wide) left of those under Main and
     # Side (user, ScreenShot88-90, 2026-12-21; untracked Arcane Fever sat with tracked The Void). Rows
     # are placed at questHeader._x - 50, and those two headers are duplicateMovieClip copies of the
-    # Bounties header, whose _x reads short in game although they draw in line. Every header sits at
+    # (now hidden) Factions header, whose _x reads short in game although they draw in line. Every header sits at
     # x 788 twips in the timeline, so all rows take Main's.
     # --- Mouse wheel (user, ScreenShot91, 2026-12-22): with completed/failed quests hidden, the wheel
-    # would not scroll down to the one Bounties quest below the fold, though it scrolled up. QJO
+    # would not scroll down to the one quest below the fold (then under Bounties), though it scrolled up. QJO
     # refuses a scroll down when questsListHeight - mask height < 0.1, but the list's top position is
     # mask y + 160 and its bottom one mask y + mask height - questsListHeight, so any overflow under
     # 160 px could never be reached (shown, the completed list overflows by far more). Refuse only
@@ -452,10 +456,21 @@ def patch(t):
     t = replace_once(
         t,
         "      this.PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader,this.aSideQuests,false);\n",
-        "      this.PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader,this.aSideQuests,false);\n"
+        "      this.FactionQuestHeader._visible = false;\n"
         "      this.showMiscButton._visible = this.aMiscQuestClipsContainer.length > 0;\n"
         "      this.showMiscText._visible = this.aMiscQuestClipsContainer.length > 0;\n",
-        "hide the Misc Objectives button while the list is empty")
+        "hide the Misc Objectives button while the list is empty; no Factions section")
+    # Completed follows Side, with the Factions header gone (and so does the list height when it is hidden).
+    t = replace_once(
+        t,
+        "this.PopulateQuestCategory(this.CompletedQuestHeader,this.aCompletedQuests,this.FactionQuestHeader,this.aFactionQuests,true);",
+        "this.PopulateQuestCategory(this.CompletedQuestHeader,this.aCompletedQuests,this.SideQuestHeader,this.aSideQuests,true);",
+        "Completed follows Side", count=2)
+    t = replace_once(
+        t,
+        "this.questsListHeight = this.FactionQuestHeader._y + this.FactionQuestHeader._height + this.aFactionQuests.length * 40",
+        "this.questsListHeight = this.SideQuestHeader._y + this.SideQuestHeader._height + this.aSideQuests.length * 40",
+        "list height ends at Side while Completed is hidden")
     t = replace_once(
         t,
         "         else if((details.code == 81 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_X) && this.MiscQuestsScreen._visible == false)\n",
@@ -592,8 +607,7 @@ def main():
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
               csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS, frame_offsets=FRAME_OFFSETS_ROWS,
               must_have={QJ: ["if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
-                              '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % FELLOWSHIP,
-                              'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % PURSE,
+                              '"COMPANIONS"', '"GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % FELLOWSHIP,
                               'CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS,
                               'FailedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS_BROKEN,
                               'SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % ENDERAL,
@@ -603,11 +617,11 @@ def main():
                               '_loc2_.textField.textAutoSize = "shrink";',
                               "this.showMiscButton._visible = this.aMiscQuestClipsContainer.length > 0;",
                               "this.MiscQuestsScreen._visible == false && this.aMiscQuestClipsContainer.length > 0)", 'qjoCategory == "companion"',
-                              'qjoCategory == "guild"', 'qjoCategory == "bounty"',
+                              'qjoCategory == "guild"', "this.FactionQuestHeader._visible = false;",
                               "PopulateQuestCategory(this.CompanionQuestHeader,this.aCompanionQuests,this.MainQuestHeader",
                               "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",
                               "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
-                              "PopulateQuestCategory(this.FactionQuestHeader,this.aFactionQuests,this.SideQuestHeader",
+                              "PopulateQuestCategory(this.CompletedQuestHeader,this.aCompletedQuests,this.SideQuestHeader",
                               'GameDelegate.call("SwitchJournalTab",',
                               "this.MenuHeader_mc.PageTitle._visible = false;", "function QJO_SelectTab(aiTab)",
                               "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader",
@@ -618,7 +632,8 @@ def main():
                               'this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);']
                              + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + journalheader.MUST_HAVE},
               must_not_have={QJ: [".completed == 0)", "this.SetMiscObjectives(_loc2_);", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
-                                  'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")']})
+                                  'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")', '"BOUNTIES"', 'qjoCategory == "bounty"',
+                                  "this.PopulateQuestCategory(this.FactionQuestHeader", "this.aFactionQuests.push(", "this.FactionQuestHeader._y"]})
 
 
 if __name__ == "__main__":

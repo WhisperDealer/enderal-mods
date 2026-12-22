@@ -25,7 +25,7 @@
       "type": "Enderal"
     },
     "NQ_Bounty03": {
-      "category": "bounty",
+      "category": "side",
       "type": 25
     },
     "SympathyControl": {
@@ -328,11 +328,11 @@
       "type": "Enderal"
     },
     "NQ_Bounty01": {
-      "category": "bounty",
+      "category": "side",
       "type": 25
     },
     "NQ_Bounty02": {
-      "category": "bounty",
+      "category": "side",
       "type": 25
     },
     "NQ_G_00": {
