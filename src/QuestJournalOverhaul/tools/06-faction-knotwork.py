@@ -7,15 +7,19 @@ gotoAndStop(quest.type)); 02 points the Main, Companions, Side, Guilds, Bounties
 
 Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds, -bounty, -hourglass, -hourglass-broken and -fellowship.png,
 generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
-mark; Jespar's two daggers; the Golden Sickle's sickle and wheat with a stream of gold coins spilling
-from it to the left (reworked 2026-12-21); Calia's mark with dark smoke pouring off it, her second soul (reworked 2026-12-21); Jespar's crossed daggers
-over split firewood, embers and flames trailing off (the wood he went to fetch when he left Lysia; reworked
-2026-12-21); the Rhalata's emblem as SureAI draws it (an almond eye with a
+mark; Jespar's two daggers; the Golden Sickle's sickle and wheat bound by the knot's cords, a few gold coins
+spilling from it to the left (reworked 2026-12-22, on Calia's centre); Calia's mark with dark smoke pouring off it, her second soul (reworked 2026-12-22: the knot's
+cords lace through a larger mark set closer to the bracket, the smoke half as long, after Skyrim's Daedric piece); Jespar's crossed daggers
+bound by the knot's cords, which cross once more to the left and thin to a curl (reworked 2026-12-22; until then
+they lay over split firewood trailing embers), the blades' crossing in line with the centre of Calia's mark; the Rhalata's emblem as SureAI draws it (an almond eye with a
 triangular iris under a fan of spines, a fringe of rays below, hooked dripping wings) with branches
-budding eyeballs to its left, as on the walls of the faction's last-mission temple (reworked 2026-12-21); the Enderal logo, whole for side quests and cut through the orb for misc; for Guilds a hanging swallowtail banner
-with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger; for Completed an hourglass between two streams of sand, for Failed the same one
-shattered, its left stream snapped off short; for the Companions header two clasped forearms, with two trails of
-boot prints drawing together into them): ink on
+budding eyeballs to its left, as on the walls of the faction's last-mission temple, and the knot's ribbons turning
+into bare branches on its right, one continuous branch behind the emblem (reworked 2026-12-22, on Calia's centre); the Enderal logo for side quests; for misc an open
+book, loose knotwork strands running into its page edges from the right and its pages blowing away to the left (2026-12-22; the logo cut
+through the orb until then); for Guilds a hanging swallowtail banner
+with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger, the cords tying its neck and crossing over purse and blade (reworked 2026-12-22, on Calia's centre); for Completed an hourglass between two streams of sand, for Failed the same one
+shattered, its left stream snapped off short; for the Companions header two ravens face to face
+around a heart, their wings spread to both sides): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -68,18 +72,18 @@ GREY = "#999999"
 # centred on it, instead of crushing its tail: the Enderal side piece at full size is 2659 px against
 # the 1814 that fit, which would squash the braid 3x
 ART = {
-    "GoldenSickle": ("knotwork-golden-sickle.png", 0.48),  # 0.48: the whole coin stream, or its tip coins squash to ovals
-    "Rhalata": ("knotwork-rhalata.png", 0.38),
+    "GoldenSickle": ("knotwork-golden-sickle.png", 0.3),  # compact like Calia: nothing is compressed
+    "Rhalata": ("knotwork-rhalata.png", 0.3),  # compact like Calia: nothing is compressed
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
-    "Calia": ("knotwork-calia.png", 0.5),  # 0.5: the whole smoke trail, so its wisps are not squashed
-    "Jespar": ("knotwork-jespar.png", 0.45),  # 0.45: the whole ember trail
+    "Calia": ("knotwork-calia.png", 0.3),  # a compact piece, under MAX_W: nothing is compressed
+    "Jespar": ("knotwork-jespar.png", 0.3),  # compact like Calia: nothing is compressed
     "Enderal": ("knotwork-enderal.png", 0.45),
-    "EnderalMisc": ("knotwork-enderal-misc.png", 0.4),
+    "EnderalMisc": ("knotwork-enderal-misc.png", 0.48),  # 0.48: the flying pages, not the book; the art has the book drawn at 75%
     "Guilds": ("knotwork-guilds.png", 0.5),  # 0.5: the whole streamer
-    "Bounty": ("knotwork-bounty.png", 0.3),
+    "Bounty": ("knotwork-bounty.png", 0.3),  # compact like Calia: nothing is compressed
     "Hourglass": ("knotwork-hourglass.png", 0.5),  # 0.5: the whole left sand stream
     "HourglassBroken": ("knotwork-hourglass-broken.png", 0.3),
-    "Fellowship": ("knotwork-fellowship.png", 0.5),  # 0.5: the whole footprint trail, so the prints stay round
+    "Fellowship": ("knotwork-fellowship.png", 0.45),  # 0.45: the tail feathers, not the wing
 }
 
 

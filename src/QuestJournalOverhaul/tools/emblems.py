@@ -4,8 +4,8 @@ QJO's knotwork movie names its frames after Skyrim's questlines; 02 sends a sect
 by label, and 03 points each QUEST's title knotwork at a frame by number, so each emblem carries both.
   main      the Holy Order's eye and sword (MAIN_KNOTWORK, a frame 06 adds; user 2026-12-21). Until
             then the sun, Dawnguard's frame 13, stood in for the vanilla dragon
-  companion two forearms clasped in a warrior's grip (COMPANION_KNOTWORK, a frame 06 adds; user
-            2026-12-21): a sworn bond, naming no companion, so a modded one fits under it too. Only
+  companion two ravens face to face, the gap between them a heart (COMPANION_KNOTWORK, a frame 06 adds;
+            user 2026-12-22): two bound together, naming no companion, so a modded one fits under it too. Only
             the Companions header draws it: every companion quest has its own piece (Calia's mark,
             Jespar's daggers, the Rhalata piece for Brothers). Until then the skull, frame 4 (every
             companion comes back from death; the moon, frame 10, was tried first and shows a vampire's face)
@@ -29,13 +29,14 @@ MAIN_KNOTWORK = (19, "HolyOrder")
 # was, bearing a ring and dot (the orbit glyph of Forgotten Stories' MysticRune.png); the cloth's colours
 # are flipped from the generated art (solid banner, the ring and border in the paper colour). Nothing names a
 # faction, so any (a modder's included) sits under it. A wax seal on a charter was tried first and dropped. Reworked the same day: the banner drawn ~1.3x and moved in line
-# with the Holy Order eye, a long ribbon streamer unfurling from its pole to the left. A frame 06 adds after the side and misc ones.
+# with the Holy Order eye, a long ribbon streamer unfurling from its pole to the left. On 2026-12-22 the knot on
+# its right became ribbon too: the left streamer's first fold mirrored, running into the bracket. A frame 06 adds after the side and misc ones.
 GUILD_KNOTWORK = (24, "Guilds")
 
-# The bounty quests (user, 2026-12-21; their own section until 2026-12-22): a tied coin purse stabbed through by a dagger, coins spilling below.
+# The bounty quests (user, 2026-12-21; their own section until 2026-12-22): a tied coin purse stabbed through by a dagger.
 # A noticeboard (where Enderal hands out bounties, `_00E_NQ_Bounty01_Board`) was tried first and stood
-# too tall over the knotwork. The purse, dagger and coins are drawn 1.5x the generated art's size (the
-# knot cut back around them) to stand as large beside the bracket as the other emblems. A frame 06 adds after Guilds.
+# too tall over the knotwork. Reworked 2026-12-22 (concept 2 of 4) as a compact piece: the cords tie the purse's neck
+# and cross over purse and blade, a short trail to the left, no coins. A frame 06 adds after Guilds.
 BOUNTY_KNOTWORK = (25, "Bounty")
 
 # Completed and Failed headers (user, 2026-12-21): an hourglass, the Cycle's time running out. Completed draws
@@ -48,10 +49,11 @@ BOUNTY_KNOTWORK = (25, "Bounty")
 COMPLETED_KNOTWORK = (26, "Hourglass")
 FAILED_KNOTWORK = (27, "HourglassBroken")
 
-# Companions header (user, 2026-12-21): two forearms clasped in a warrior's grip, leather bracers (concept 3
-# of 4); reworked the same day: the grip drawn 1.3x, moved in line with the Holy Order eye, with two trails of
-# boot prints drawing together from the left into it (the road travelled together). Ideas weighed: a campfire, raised tankards, staffs and bedroll, interlocked rings. A frame 06 adds
-# after the hourglasses.
+# Companions header (user, 2026-12-22): two ravens face to face, the white between them a heart, their wings the
+# ornament on both sides (raven concept 2 of 4, over a split mask and a heart in thorns). The generated bracket was
+# replaced by the hourglass piece's, which puts the beaks on the Holy Order eye's line, and the right wing's tips
+# narrowed to end inside it. Until then two clasped forearms (2026-12-21), with boot prints and then a twisted cord
+# to their left, both dropped. A frame 06 adds after the hourglasses.
 COMPANION_KNOTWORK = (28, "Fellowship")
 
 # section -> (frame number, frame label)
@@ -62,10 +64,11 @@ EMBLEMS = {
 }
 PLAIN_FRAME = 8  # the plain side-quest knotwork
 
-# Side and misc knotworks (user, 2026-12-21), frames 06 adds after the questline ones, both from the
-# Enderal logo (the torn arc over the cracked, crumbling orb). SIDE_KNOTWORK: the whole emblem, on the
+# Side and misc knotworks (user, 2026-12-21), frames 06 adds after the questline ones. SIDE_KNOTWORK: the
+# Enderal logo (the torn arc over the cracked, crumbling orb), on the
 # Side Quests header and every Side quest (it replaces the plain frame 8 there). MISC_KNOTWORK: the
-# arc over the orb's top half, as if the emblem were cut off, on the four collection quests (category
+# open book, knotwork running into it and its pages blowing away (2026-12-22; the logo cut off through
+# the orb until then), on the Misc Objectives screen and the four collection quests (category
 # "misc"), which show as quests once finished or with no objective open.
 SIDE_KNOTWORK = (22, "Enderal")
 MISC_KNOTWORK = (23, "EnderalMisc")
@@ -73,7 +76,8 @@ MISC_KNOTWORK = (23, "EnderalMisc")
 # Questline knotworks (user, 2026-12-21): new frames that 06 adds to knotwork_endpieces.swf after the
 # 16 stock ones; 03 points a questline's quests at the frame's LABEL (the menu's gotoAndStop takes it).
 # The Guilds and Companions headers keep their section emblems. Calia's is her face mark, Jespar's his
-# two iron daggers. questline -> (frame number, frame label); 19 is MAIN_KNOTWORK
+# two iron daggers. All four were reworked on 2026-12-22 as compact pieces, with Bounty: a larger emblem bound by the
+# cords near the bracket, its centre 3.68 bracket heights from the right edge, and a small left side. questline -> (frame number, frame label); 19 is MAIN_KNOTWORK
 FACTION_KNOTWORK = {
     "golden_sickle": (17, "GoldenSickle"),
     "rhalata": (18, "Rhalata"),

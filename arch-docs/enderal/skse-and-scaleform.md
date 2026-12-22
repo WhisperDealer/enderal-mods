@@ -68,12 +68,14 @@
   Guilds = shield (16), Side = plain (8), Bounties = eye (2). On 2026-12-21 `tools/06` added new
   vector frames after the 16: `GoldenSickle` (17) and `Rhalata` (18) on those factions' quests
   (reworked the same day to put their emblems where the Holy Order eye sits, about five bracket
-  heights from the right edge, the measure every piece is now held to)
+  heights from the right edge, the measure the headers and the main and side pieces are held to; on
+  2026-12-22 the five quest-only pieces, 17, 18, 20, 21 and 25, became compact like Skyrim's Companions and
+  Daedric ones: a larger emblem bound by the cords, its centre 3.68 bracket heights from the right edge)
   (headers keep the section emblem), `HolyOrder` (19), which replaced the sun on the Main header
   and every main quest, and `Calia` (20, her face mark) and `Jespar` (21, two iron daggers) on
   their companion quests (the Companions header keeps the skull), then `Enderal` (22, the Enderal
   logo), which replaced the plain piece on the Side header and every side quest, and `EnderalMisc`
-  (23, the logo cut off through the orb) on the four collection quests and on the Misc Objectives
+  (23, an open book with its pages blowing away; the logo cut off through the orb until 2026-12-22) on the four collection quests and on the Misc Objectives
   screen (X), whose `header` and faded `backgroundKnot` drew the stock `Favor` scrollwork, and
   `Guilds` (24, a hanging swallowtail banner bearing a ring and dot), which replaced the shield on
   the Guilds header; no quest drew the shield, since every guild quest has its questline's piece;
@@ -81,8 +83,8 @@
   Bounties header and the three bounty quests (since 2026-12-22 there is no Bounties section: the
   bounty quests sit in Side Quests and keep the purse), then `Hourglass` (26) and `HourglassBroken` (27, the
   same hourglass shattered, generated as an edit of it) on the Completed and Failed headers, which
-  drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two forearms clasped in a
-  warrior's grip), which replaced the skull on the Companions header (no companion quest drew it). **`backgroundKnot` is not the
+  drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two ravens face to face
+  around a heart; clasped forearms until 2026-12-22), which replaced the skull on the Companions header (no companion quest drew it). **`backgroundKnot` is not the
   shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
   missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
