@@ -29,7 +29,8 @@ MAIN_KNOTWORK = (19, "HolyOrder")
 # was, bearing a ring and dot (the orbit glyph of Forgotten Stories' MysticRune.png); the cloth's colours
 # are flipped from the generated art (solid banner, the ring and border in the paper colour). Nothing names a
 # faction, so any (a modder's included) sits under it. A wax seal on a charter was tried first and dropped. Reworked the same day: the banner drawn ~1.3x and moved in line
-# with the Holy Order eye, a long ribbon streamer unfurling from its pole to the left. A frame 06 adds after the side and misc ones.
+# with the Holy Order eye, a long ribbon streamer unfurling from its pole to the left. On 2026-12-22 the knot on
+# its right became ribbon too: the left streamer's first fold mirrored, running into the bracket. A frame 06 adds after the side and misc ones.
 GUILD_KNOTWORK = (24, "Guilds")
 
 # The bounty quests (user, 2026-12-21; their own section until 2026-12-22): a tied coin purse stabbed through by a dagger, coins spilling below.
