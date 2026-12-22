@@ -68,7 +68,9 @@
   Guilds = shield (16), Side = plain (8), Bounties = eye (2). On 2026-12-21 `tools/06` added new
   vector frames after the 16: `GoldenSickle` (17) and `Rhalata` (18) on those factions' quests
   (reworked the same day to put their emblems where the Holy Order eye sits, about five bracket
-  heights from the right edge, the measure every piece is now held to)
+  heights from the right edge, the measure the headers and the main and side pieces are held to; on
+  2026-12-22 the five quest-only pieces, 17, 18, 20, 21 and 25, became compact like Skyrim's Companions and
+  Daedric ones: a larger emblem bound by the cords, its centre 3.68 bracket heights from the right edge)
   (headers keep the section emblem), `HolyOrder` (19), which replaced the sun on the Main header
   and every main quest, and `Calia` (20, her face mark) and `Jespar` (21, two iron daggers) on
   their companion quests (the Companions header keeps the skull), then `Enderal` (22, the Enderal

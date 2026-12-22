@@ -33,10 +33,10 @@ MAIN_KNOTWORK = (19, "HolyOrder")
 # its right became ribbon too: the left streamer's first fold mirrored, running into the bracket. A frame 06 adds after the side and misc ones.
 GUILD_KNOTWORK = (24, "Guilds")
 
-# The bounty quests (user, 2026-12-21; their own section until 2026-12-22): a tied coin purse stabbed through by a dagger, coins spilling below.
+# The bounty quests (user, 2026-12-21; their own section until 2026-12-22): a tied coin purse stabbed through by a dagger.
 # A noticeboard (where Enderal hands out bounties, `_00E_NQ_Bounty01_Board`) was tried first and stood
-# too tall over the knotwork. The purse, dagger and coins are drawn 1.5x the generated art's size (the
-# knot cut back around them) to stand as large beside the bracket as the other emblems. A frame 06 adds after Guilds.
+# too tall over the knotwork. Reworked 2026-12-22 (concept 2 of 4) as a compact piece: the cords tie the purse's neck
+# and cross over purse and blade, a short trail to the left, no coins. A frame 06 adds after Guilds.
 BOUNTY_KNOTWORK = (25, "Bounty")
 
 # Completed and Failed headers (user, 2026-12-21): an hourglass, the Cycle's time running out. Completed draws
@@ -76,7 +76,8 @@ MISC_KNOTWORK = (23, "EnderalMisc")
 # Questline knotworks (user, 2026-12-21): new frames that 06 adds to knotwork_endpieces.swf after the
 # 16 stock ones; 03 points a questline's quests at the frame's LABEL (the menu's gotoAndStop takes it).
 # The Guilds and Companions headers keep their section emblems. Calia's is her face mark, Jespar's his
-# two iron daggers. questline -> (frame number, frame label); 19 is MAIN_KNOTWORK
+# two iron daggers. All four were reworked on 2026-12-22 as compact pieces, with Bounty: a larger emblem bound by the
+# cords near the bracket, its centre 3.68 bracket heights from the right edge, and a small left side. questline -> (frame number, frame label); 19 is MAIN_KNOTWORK
 FACTION_KNOTWORK = {
     "golden_sickle": (17, "GoldenSickle"),
     "rhalata": (18, "Rhalata"),

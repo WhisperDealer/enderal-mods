@@ -25,14 +25,28 @@ the mod's `art/`. If you're not told the siblings, use every frame above 16.
 2. Render large for detail: the same with `--zoom 8 --scale 1`. For a pair:
    `py -I tools/ui-art/ui_art.py diff <swf> <sprite> <A> <B> <scratch>/diff.png`.
 3. Check, frame by frame:
-   - **Height** against the siblings (QJO's accepted range is roughly 560-720 twips of ink; the
-     user rejected a noticeboard as too tall and a 1.5x hourglass as "a little too big").
+   - **Family first.** QJO has two layouts; compare a piece only with its own. *Compact quest pieces*
+     (frames 17, 18, 20, 21, 25): a large emblem near the bracket, 2035-2293 twips wide, 691-880
+     tall. *Wide pieces* (section headers, main and side quests): up to 3300 wide.
+   - **Size** against that family. A header emblem was once rejected as too tall (a noticeboard) or
+     "a little too big" (a 1.5x hourglass); compact emblems are meant to be bigger.
    - **Alignment:** every piece ends at the same right edge and its bracket sits on the stock one.
+     The centre of the emblem's box, over all its parts, sits 3.68 bracket heights (1071 twips) from
+     the right edge on compact pieces and about 5 on wide ones. Check with
+     `frames ... --frames 17,18,20,21,25 --line 1071`; report the offset in twips.
+   - **Focus:** the emblem dominates and the left side is short and quiet. Report a trail that
+     competes with it, and wisps too thin to survive at in-game size.
+   - **Continuity:** cords and branches wrap or pass behind the emblem and come out the other side.
+     One that stops dead at the emblem's edge is a finding (the user rejected exactly that).
    - **Legibility at in-game size** (the `--scale 4` render of a ~140 px piece): can you still tell
      what the emblem is? Name the details that are gone (fine cracks, dots, thin straps).
    - **Trace noise:** specks, ragged edges, holes that should be solid, at the large render.
    - **Fit into the knot:** strands cut off abruptly or left dangling where an enlarged emblem's
-     halo cleared them; the emblem overlapping strands it should pass behind.
+     halo cleared them; the emblem overlapping strands it should pass behind; plait visibly
+     stretched or pinched beside the bracket (from aligning it).
+   - **Emblem fidelity:** when a piece was regenerated around an existing emblem, compare it with the
+     old art (`git show <rev>:<path>`): the generator quietly redraws details such as an iris.
+   - **Unintended changes:** if you can compare with the previous SWF, only the named frames differ.
    - **Pairs** (whole/broken): same frame size and position, only the intended difference.
 
 ## Report

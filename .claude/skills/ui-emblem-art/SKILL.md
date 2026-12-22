@@ -7,7 +7,7 @@ description: Design, generate and fit new emblem art for a Scaleform UI mod, end
 
 Worked example: Quest Journal Overhaul's knotworks, frames 17-28 of `knotwork_endpieces.swf`
 (Golden Sickle, Rhalâta, Holy Order, Calia, Jespar, the Enderal logo, guild banner, coin purse,
-hourglass pair, clasped forearms). Helpers: `tools/ui-art/ui_art.py` (README beside it). The
+hourglass pair, two ravens, open book). Helpers: `tools/ui-art/ui_art.py` (README beside it). The
 `ui-art-reviewer` agent gives a second opinion on size and legibility before the user looks in game.
 
 Run commands from the repo root. Keep downloads and intermediate art in the session scratchpad
@@ -24,8 +24,10 @@ Run commands from the repo root. Keep downloads and intermediate art in the sess
   with few large shapes: the emblem is drawn ~140 px wide in game, and again huge and faint as the
   page background.
 - Don't reuse a motif already taken (QJO: eye, sword, sun, daggers, face mark, purse, banner,
-  hourglass, clasped forearms, Enderal logo). For a header that groups others' content (Companions,
+  hourglass, ravens, heart, open book, wheat, coins, branches, Enderal logo). For a header that groups others' content (Companions,
   Guilds) pick something that names nobody, so a modded entry fits under it too.
+- When an idea "isn't intriguing", replace the emblem's subject rather than restyling it, and
+  generate two or three of the new ideas so the user can compare pictures (clasped hands -> ravens).
 - Paired sections (Completed/Failed) work best as one object in two states.
 
 ## 2. Generate concepts (Artlist MCP)
@@ -45,6 +47,17 @@ generate_image(
 - **Cost:** 640 credits per batch of four (2K). The user has said not to worry about credits this
   month (2026-12); still report the batch cost and roughly what's left after each batch. If a
   result says `confirmation_required`, stop and ask.
+- **Several references, each with a stated job.** `input` takes an array. Number them in the prompt:
+  finished sister pieces first as the LAYOUT ("copy their layout, not their emblems"), the old piece
+  only for its EMBLEM, the stock sheet for ink style. **The first image sets the proportions**: a
+  wide old piece in first place gives results nearly twice too wide. QJO's compact sister pieces, as
+  `{"generationId", "outputIndex"}`: Jespar `01a29fd3-5cb8-7e14-a3e3-e767796f1493` 3 (the plainest,
+  best first), Golden Sickle `01a29fdd-71ba-7528-a90b-53e1ccc9ec20` 2, Bounty
+  `01a29ff5-9d48-7de0-882e-d6a117bbdd6a` 1.
+- **When proportions or an exact emblem must hold,** build a correctly proportioned guide locally
+  from our own art, upload it, and ask for an edit of the missing part only. The model still
+  redraws details (it changed the Rhalâta eye): compare the emblem with the original and paste the
+  original blobs back.
 - **Style reference:** QJO's is asset `ba5544c5-b5a2-4452-8aff-ec8bb3011291` (stock endpieces,
   black ink on white). For another UI, render its own pieces:
   `py -I tools/ui-art/ui_art.py frames <swf> <sprite> ref.png --frames 1,2,3,5,13 --sheet --zoom 8 --scale 1 --no-labels`,
@@ -61,6 +74,14 @@ generate_image(
   > for, and "belonging to no particular faction" if generic>**. Bold, clean, solid silhouette with
   > few large shapes that reads clearly when shrunk small.
 
+  For a **compact quest piece** (see "Two layouts" in section 4) replace the layout sentences with:
+
+  > Compact, about 2.5 times as wide as tall. The bracket at the far right sends out a short band of
+  > interlaced cords that run into a large emblem close to the bracket and wrap around it, passing
+  > over and under with clean white gaps, so the knotwork visibly draws the emblem: **<which cord
+  > does what>**. The emblem is taller than the band. On the left one small knot and a short, plain,
+  > tapering trail. **<what to leave out>**.
+
 - Poll `get_generation_status` until done. **The inline preview often shows only three of the four,
   and the user cannot see the tool's own view in this CLI.** Always fetch all four and give the
   user the sheet's full path in the same message as your notes:
@@ -70,6 +91,8 @@ generate_image(
   ```
 
   Then read `sheet.png` yourself and describe each concept in a line, with a recommendation.
+  Judge concepts at their real proportions, light on dark, beside finished siblings, all scaled to
+  one bracket height: a concept that looks right alone can be a fifth too wide. Give the width too.
   For a close-up of the emblems: `sheet out.png img-1.png ... --crop 2300,0,3100,1024`.
 
 ## 3. Variants and edits
@@ -83,7 +106,40 @@ generate_image(
 - **Pick for the trace, not only the look:** fine dust, sand grains, dotted lines and hairline
   cracks vanish or become noise at in-game size. Prefer solid drips, shards and fills.
 
+**What this user asks for** (from the QJO rounds):
+
+- The emblem is the focus; everything left of it is small and secondary. Scenery (a campfire, a
+  long coin stream, tentacles) was cut or shrunk every time, and a simple brief means simple art.
+- The knotwork should *become* or bind the emblem, never stop dead at its edge. A cord or branch
+  that passes behind must come out the other side as one continuous line.
+- Thin wisps read as "too faint". To keep an old trail but smaller, keep its original strokes and
+  shorten it; don't have it redrawn finer.
+- They pick by number and add tweaks ("4 with the trail shortened"): do such tweaks locally on the
+  chosen PNG, and change only what was named.
+
 ## 4. Fit the emblem's size
+
+**Two layouts, two centre lines** (QJO; distance from the right edge to the centre of the emblem's
+box, in bracket heights; the bracket is 291 twips):
+
+| Pieces | Emblem centre | Whole piece |
+|---|---|---|
+| Section headers, and the wide pieces (Holy Order is the standard) | about 5 | up to 3300 twips wide |
+| Compact quest pieces: Golden Sickle, Rhalâta, Calia, Jespar, Bounty | **3.68** (1071 twips) | 2035-2293 wide, 691-880 tall |
+
+Line a compact piece up with `align` (no generator hits the line by itself):
+
+```
+py -I tools/ui-art/ui_art.py components <art.png> 0 0 4096 1024 <scratch>/lab.npy   # the emblem's x range, and the plait's
+py -I tools/ui-art/ui_art.py align <art.png> <scratch>/fit.png EX0 EX1 SX0 SX1
+```
+
+Measure the emblem over **all** its parts, hilt to blade tip: leaving out one outer arc of Calia's
+mark put the next piece 8 px off. Pick `SX0..SX1` in plain plait, clear of emblem and bracket. To
+shorten a trail, scale it down progressively in both directions; squashing only its width crumples
+the tip.
+
+For the wide pieces the older sizing applies:
 
 Stock bracket height fixes each piece's scale, so a small emblem stays small. QJO's settled sizes
 (ink height of the whole frame, as `frames` prints it): Guilds banner 658, purse 642, hourglass 604, forearms 564 twips,
@@ -105,7 +161,7 @@ problems). Then copy it to the mod's `art/`.
    is, who chose it, what it replaced and what was tried; wire it into `EMBLEMS` if it is a
    section's emblem.
 2. `tools/06-faction-knotwork.py`: import it, add it to `knots`, add `"<Label>": ("knotwork-<x>.png", <tail fraction>[, scale])`
-   to `ART` (tail fraction ~0.3: the thin tail's share of the width, compressed to fit 3300 twips),
+   to `ART` (a piece under 3300 twips, so any compact one, is not compressed: use 0.3; otherwise tail fraction ~0.3: the thin tail's share of the width, compressed to fit 3300 twips),
    and update the docstring's frame list. 06 traces with `potracer` (`py -m pip install potracer`),
    imports each SVG over a copy of the plain endpiece and checks the bracket, grey fill and box.
 3. `tools/02-patch-menu.py` for a header (`replace_once` on its `gotoAndStop("<stock label>")`, plus a
@@ -114,7 +170,8 @@ problems). Then copy it to the mod's `art/`.
    uses before sending it to a new label, or it plays through every frame and flickers.
 4. Run 06, then 03 if quests changed (restore `mapping.json` after: `git checkout -- src/QuestJournalOverhaul/interface/quests/categories/mapping.json`), then 02.
 5. Compare sizes: `py -I tools/ui-art/ui_art.py frames src/QuestJournalOverhaul/interface/resources/knotwork_endpieces.swf 17 <scratch>/cmp.png --frames <siblings>,<new>`
-   and read the picture. For a pair, `diff <swf> 17 <A> <B> <scratch>/diff.png` shows that only the
+   and read the picture; for compact pieces add `--frames 17,18,20,21,25 --line 1071` and check that every
+   emblem straddles the red line. Also confirm that only the intended frame changed. For a pair, `diff <swf> 17 <A> <B> <scratch>/diff.png` shows that only the
    intended part differs. Or hand the frames to the `ui-art-reviewer` agent.
 
 **Another UI mod:** find the sprite and its frame labels (`ffdec -swf2xml`, or `frames` to see

@@ -10,11 +10,16 @@ and fitting it into a Scaleform SWF. Born on Quest Journal Overhaul's knotworks 
   enlarge IMG LAB.npy OUT.png K X0 Y0 (--cols XL XR | --keep 1,2,3) [--pad 200]
                                         scale the emblem (chosen blobs, holes filled) by K about its largest
                                         blob's centre, whiten the old one and cut a paper halo into the knot
-  frames SWF SPRITE OUT.png --frames 19,22,26 [--scale 4] [--zoom N] [--sheet] [--no-labels]
+  align IMG OUT.png EX0 EX1 SX0 SX1 [--brackets 3.68]
+                                        put the emblem's centre (EX0..EX1 = its left and right pixel) that many
+                                        bracket heights from the right edge: everything left of SX0 moves
+                                        unchanged, the plait columns SX0..SX1 take up the difference
+  frames SWF SPRITE OUT.png --frames 19,22,26 [--scale 4] [--zoom N] [--line TWIPS] [--sheet] [--no-labels]
                                         render a sprite's frames with JPEXS (tools.json "ffdec"), print each
                                         frame's ink size in twips (always measured on a zoom-8 render), stack
                                         them right-aligned and numbered at in-game size x --scale (or at render
-                                        zoom N); --sheet writes black ink on white (a style reference)
+                                        zoom N); --line draws a red line that far from the right edge, to check
+                                        that emblems share a centre; --sheet writes black ink on white (a style reference)
   diff SWF SPRITE A B OUT.png [--box x0,y0,x1,y1]
                                         overlay two frames (a whole/broken pair): grey in both, blue only in A,
                                         red only in B, with pixel counts
@@ -184,6 +189,39 @@ def cmd_enlarge(a):
     print(pathlib.Path(a.out).resolve())
 
 
+def cmd_align(a):
+    ink = np.asarray(Image.open(a.image).convert("L")) < 128
+    h, w = ink.shape
+    cols = np.nonzero(ink.any(axis=0))[0]
+    left, right = cols.min(), cols.max()
+    edge = np.nonzero(ink[:, right - max(1, (right - left) // 100):right + 1].any(axis=1))[0]  # as 06 finds the bracket
+    bracket = edge.max() - edge.min() + 1
+    if not left <= a.ex0 < a.ex1 <= a.sx0 < a.sx1 < right:
+        die("want EX0 < EX1 <= SX0 < SX1, all inside the ink: the stretched columns lie between emblem and bracket")
+    now = (right - (a.ex0 + a.ex1) / 2) / bracket
+    shift = round((a.brackets - now) * bracket)  # > 0: the emblem moves left
+    x = np.arange(w, dtype=float)
+    ease = np.clip(np.minimum(x - a.sx0, a.sx1 - x) / ((a.sx1 - a.sx0) / 4), 0, 1)
+    ease = ease * ease * (3 - 2 * ease)
+    step = 1 + ease * shift / ease.sum()
+    print(f"bracket {bracket} px; emblem centre {now:.2f} -> {a.brackets} brackets, {shift} px left; plait drawn at up to "
+          f"{step.max() if shift > 0 else step.min():.2f}x")
+    if not 0.7 < step.min() <= step.max() < 1.35:
+        die("the plait would visibly deform: widen SX0..SX1, or redraw the piece")
+    if left - shift < 0:
+        die(f"the tail would leave the image: add {shift - left} px of white on the left first")
+    new_x = np.cumsum(step) - 1
+    new_x -= new_x[right] - right
+    src = np.interp(x, new_x, x, left=0, right=w - 1)
+    lo = src.astype(int)
+    f = src - lo
+    soft = np.asarray(Image.fromarray((ink * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1)), float) / 255
+    warped = soft[:, lo] * (1 - f) + soft[:, np.minimum(lo + 1, w - 1)] * f > 0.5
+    out = np.where(src < a.sx0, np.roll(ink, -shift, axis=1), np.where(src > a.sx1, ink, warped))
+    Image.fromarray(np.where(out, 0, 255).astype("uint8")).save(a.out)
+    print(pathlib.Path(a.out).resolve())
+
+
 def tools_cfg():
     p = REPO / ".claude" / "config" / "tools.json"
     cfg = json.loads(p.read_text(encoding="utf-8"))
@@ -247,6 +285,9 @@ def cmd_frames(a):
         if not a.no_labels:
             d.text((3, y + 2), str(f), fill="red" if a.sheet else "yellow")
         y += im.height + 20
+    if a.line:
+        x = w - shown[0].width + (ink_box(ims[frames[0]])[2] - a.line * MEASURE_ZOOM / 20) * k
+        d.line((x, 0, x, h), fill="red", width=2)
     out.convert("RGB").save(a.out)
     print(pathlib.Path(a.out).resolve())
 
@@ -308,6 +349,13 @@ def main():
     g.add_argument("--keep")
     p.add_argument("--pad", type=int, default=200)
     p.set_defaults(fn=cmd_enlarge)
+    p = sub.add_parser("align")
+    p.add_argument("image")
+    p.add_argument("out")
+    for k in ("ex0", "ex1", "sx0", "sx1"):
+        p.add_argument(k, type=int)
+    p.add_argument("--brackets", type=float, default=3.68, help="QJO: 3.68 for a compact quest piece")
+    p.set_defaults(fn=cmd_align)
     p = sub.add_parser("frames")
     p.add_argument("swf")
     p.add_argument("sprite")
@@ -315,6 +363,7 @@ def main():
     p.add_argument("--frames", required=True)
     p.add_argument("--scale", type=int, default=4)
     p.add_argument("--zoom", type=int, default=0, help="display at this render zoom instead of in-game size (8 for a style sheet)")
+    p.add_argument("--line", type=float, help="red line this many twips from the right edge (QJO compact pieces: 1071)")
     p.add_argument("--sheet", action="store_true")
     p.add_argument("--no-labels", action="store_true", help="no frame numbers (for a sheet to upload)")
     p.set_defaults(fn=cmd_frames)
