@@ -9,7 +9,7 @@ counts here, or a quest the engine failed, which the DLL adds to the list tagged
 engine's journal drops failed quests; in game 2026-12-21). Verified in game 2026-12-20.
 
 Main Quests draw the Holy Order knotwork (frame HolyOrder, added by 06; the Dawnguard sun until
-2026-12-21) instead of the vanilla dragon, and Companions two clasped forearms (frame
+2026-12-21) instead of the vanilla dragon, and Companions two ravens around a heart (frame
 Fellowship, added by 06; until 2026-12-21 the skull, frame 4, and before it the moon, frame 10,
 which shows a vampire's face). Guilds draw a hanging
 guild banner (frame Guilds, added by 06; QJO's plain Factions shield until 2026-12-21). Long quest titles shrink to fit instead of being cut off.

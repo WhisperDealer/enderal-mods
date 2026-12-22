@@ -4,8 +4,8 @@ QJO's knotwork movie names its frames after Skyrim's questlines; 02 sends a sect
 by label, and 03 points each QUEST's title knotwork at a frame by number, so each emblem carries both.
   main      the Holy Order's eye and sword (MAIN_KNOTWORK, a frame 06 adds; user 2026-12-21). Until
             then the sun, Dawnguard's frame 13, stood in for the vanilla dragon
-  companion two forearms clasped in a warrior's grip (COMPANION_KNOTWORK, a frame 06 adds; user
-            2026-12-21): a sworn bond, naming no companion, so a modded one fits under it too. Only
+  companion two ravens face to face, the gap between them a heart (COMPANION_KNOTWORK, a frame 06 adds;
+            user 2026-12-22): two bound together, naming no companion, so a modded one fits under it too. Only
             the Companions header draws it: every companion quest has its own piece (Calia's mark,
             Jespar's daggers, the Rhalata piece for Brothers). Until then the skull, frame 4 (every
             companion comes back from death; the moon, frame 10, was tried first and shows a vampire's face)
@@ -49,10 +49,11 @@ BOUNTY_KNOTWORK = (25, "Bounty")
 COMPLETED_KNOTWORK = (26, "Hourglass")
 FAILED_KNOTWORK = (27, "HourglassBroken")
 
-# Companions header (user, 2026-12-21): two forearms clasped in a warrior's grip, leather bracers (concept 3
-# of 4); reworked the same day: the grip drawn 1.3x, moved in line with the Holy Order eye, with two trails of
-# boot prints drawing together from the left into it (the road travelled together). Ideas weighed: a campfire, raised tankards, staffs and bedroll, interlocked rings. A frame 06 adds
-# after the hourglasses.
+# Companions header (user, 2026-12-22): two ravens face to face, the white between them a heart, their wings the
+# ornament on both sides (raven concept 2 of 4, over a split mask and a heart in thorns). The generated bracket was
+# replaced by the hourglass piece's, which puts the beaks on the Holy Order eye's line, and the right wing's tips
+# narrowed to end inside it. Until then two clasped forearms (2026-12-21), with boot prints and then a twisted cord
+# to their left, both dropped. A frame 06 adds after the hourglasses.
 COMPANION_KNOTWORK = (28, "Fellowship")
 
 # section -> (frame number, frame label)
