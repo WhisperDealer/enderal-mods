@@ -23,7 +23,7 @@ and a key to hide completed and failed quests. The controls are the same as the 
   bounty quests among them), each with its own knotwork in place of Skyrim's faction emblems. The main
   questline carries a new Holy Order knotwork (the order's eye and sword, with sun-flames), the
   Golden Sickle's quests a sickle and wheat bound by the knotwork, spilling a few gold coins, the Rhalâta's (the arena
-  and Tharael's "Brothers") the faction's own eye-and-wings symbol with eye-budding branches, Calia's her face mark trailing dark smoke (her second soul) and Jespar's his two
+  and Tharael's "Brothers") the faction's own eye-and-wings symbol, the knotwork turning into branches that bud eyes, Calia's her face mark trailing dark smoke (her second soul) and Jespar's his two
   iron daggers, crossed and bound by the knotwork. Side quests carry the Enderal logo (the torn arc over the crumbling orb), and the
   collection quests and the Misc Objectives screen an open book, knotwork running into it from the right and its pages blowing away to the left. The Guilds header
   carries a hanging guild banner with ribbon streaming from both sides, deliberately naming no faction so that any guild fits under it,

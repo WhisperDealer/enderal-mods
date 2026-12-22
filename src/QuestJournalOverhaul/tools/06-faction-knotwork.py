@@ -13,7 +13,8 @@ cords lace through a larger mark set closer to the bracket, the smoke half as lo
 bound by the knot's cords, which cross once more to the left and thin to a curl (reworked 2026-12-22; until then
 they lay over split firewood trailing embers), the blades' crossing in line with the centre of Calia's mark; the Rhalata's emblem as SureAI draws it (an almond eye with a
 triangular iris under a fan of spines, a fringe of rays below, hooked dripping wings) with branches
-budding eyeballs to its left, as on the walls of the faction's last-mission temple (reworked 2026-12-21); the Enderal logo for side quests; for misc an open
+budding eyeballs to its left, as on the walls of the faction's last-mission temple, and the knot's ribbons turning
+into bare branches on its right, one continuous branch behind the emblem (reworked 2026-12-22, on Calia's centre); the Enderal logo for side quests; for misc an open
 book, loose knotwork strands running into its page edges from the right and its pages blowing away to the left (2026-12-22; the logo cut
 through the orb until then); for Guilds a hanging swallowtail banner
 with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger; for Completed an hourglass between two streams of sand, for Failed the same one
@@ -72,7 +73,7 @@ GREY = "#999999"
 # the 1814 that fit, which would squash the braid 3x
 ART = {
     "GoldenSickle": ("knotwork-golden-sickle.png", 0.3),  # compact like Calia: nothing is compressed
-    "Rhalata": ("knotwork-rhalata.png", 0.38),
+    "Rhalata": ("knotwork-rhalata.png", 0.3),  # compact like Calia: nothing is compressed
     "HolyOrder": ("knotwork-holy-order.png", 0.35),
     "Calia": ("knotwork-calia.png", 0.3),  # a compact piece, under MAX_W: nothing is compressed
     "Jespar": ("knotwork-jespar.png", 0.3),  # compact like Calia: nothing is compressed
