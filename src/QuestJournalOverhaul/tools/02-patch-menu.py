@@ -379,6 +379,15 @@ def patch(t):
     # are placed at questHeader._x - 50, and those two headers are duplicateMovieClip copies of the
     # Bounties header, whose _x reads short in game although they draw in line. Every header sits at
     # x 788 twips in the timeline, so all rows take Main's.
+    # --- Mouse wheel (user, ScreenShot91, 2026-12-22): with completed/failed quests hidden, the wheel
+    # would not scroll down to the one Bounties quest below the fold, though it scrolled up. QJO
+    # refuses a scroll down when questsListHeight - mask height < 0.1, but the list's top position is
+    # mask y + 160 and its bottom one mask y + mask height - questsListHeight, so any overflow under
+    # 160 px could never be reached (shown, the completed list overflows by far more). Refuse only
+    # when the list is already at its bottom position.
+    t = replace_once(t, "this.questsListHeight - this.QuestsScrollMask_mc._height < _loc5_ && delta < 0",
+                     "this.QuestsList_mc._y <= _loc3_ + _loc5_ && delta < 0",
+                     "wheel: scroll down until the list's bottom position")
     t = replace_once(t, "{_x:questHeader._x - 50,_y:questHeader._y + 45 + _loc4_}",
                      "{_x:this.MainQuestHeader._x - 50,_y:questHeader._y + 45 + _loc4_}",
                      "quest rows share the Main header's x")
@@ -605,7 +614,7 @@ def main():
                               '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
                               "_loc4_._x = _loc6_.x;", 'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
                               "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);",
-                              "this.QJO_ShowDifficulty(quest);", "{_x:this.MainQuestHeader._x - 50,",
+                              "this.QJO_ShowDifficulty(quest);", "{_x:this.MainQuestHeader._x - 50,", "this.QuestsList_mc._y <= _loc3_ + _loc5_ && delta < 0",
                               'this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);']
                              + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + journalheader.MUST_HAVE},
               must_not_have={QJ: [".completed == 0)", "this.SetMiscObjectives(_loc2_);", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
