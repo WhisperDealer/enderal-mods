@@ -90,6 +90,12 @@
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
   small beside its emblem is drawn at a `scale` below 1 (the side piece at 0.8), its bracket centred
   on the stock one, rather than crushing its tail to fit.
+- **The stock journal can tell quests apart without a DLL.** Every `TitleList` entry the engine hands
+  `quest_journal.swf` carries the quest's `formID` as a number, so a script edit in
+  `QuestsPage.onQuestHighlight()` can choose per quest (`src/EnderalKnotworks/`, worked in
+  game 2026-12-22). `Skyrim.esm` quests match on the whole ID; Forgotten Stories' on the low six
+  digits, since its load index is not fixed. Its endpiece sprite (492) draws the left AND right end in
+  each frame, 2348 twips either side of centre, at the same scale as QJO's left-only pieces.
 - **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
   selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
   "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting
