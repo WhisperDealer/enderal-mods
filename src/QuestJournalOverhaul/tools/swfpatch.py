@@ -176,14 +176,16 @@ def _matrix(place):
 
 
 def _frame_placement(root, sprite_id, frame, depth, char_id):
-    """The one PlaceObject tag in sprite `sprite_id` on `frame` (1-based) at `depth` placing `char_id`."""
+    """The one PlaceObject tag in sprite `sprite_id` on `frame` (1-based) at `depth` placing `char_id`;
+    a char_id of None means a move, which places no character."""
     hits, f = [], 1
+    want = None if char_id is None else str(char_id)
     for x in _sprite(root, sprite_id).find("subTags").findall("item"):
         ty = x.get("type", "")
         if ty == "ShowFrameTag":
             f += 1
         elif f == frame and ty.startswith("PlaceObject") and x.get("depth") == str(depth) \
-                and x.get("characterId") == str(char_id):
+                and x.get("characterId") == want:
             hits.append(x)
     if len(hits) != 1:
         die(f"sprite {sprite_id} frame {frame} depth {depth} char {char_id}: {len(hits)} placements, expected 1")
@@ -191,7 +193,7 @@ def _frame_placement(root, sprite_id, frame, depth, char_id):
 
 
 def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_texts=(), frame_colors=(),
-              csm_settings=(), frame_matrices=(), character_swaps=()):
+              csm_settings=(), frame_matrices=(), character_swaps=(), frame_offsets=()):
     """Edit the SWF's tags (not its scripts), each edit checked before and after FFDec's round trip.
 
     instance_names: [(sprite id, depth, character id, new name)] gives unnamed placed objects instance
@@ -200,7 +202,7 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
     REMOVES the placement instead: a shape cannot be named (AS2 cannot reach it), so a stock shape that
     must go is taken out of its single-frame sprite.
     label_sprites: [(imported font name, linkage)], see _add_label_sprite().
-    field_texts, frame_colors, frame_matrices, csm_settings, character_swaps: described where they are
+    field_texts, frame_colors, frame_matrices, frame_offsets, csm_settings, character_swaps: described where they are
     applied below.
     The SWF goes through FFDec's XML round trip (-swf2xml / -xml2swf); nothing else in it is touched.
     """
@@ -276,6 +278,16 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
         m.set("nTranslateBits", str(max(12, max(abs(int(new[2])), abs(int(new[3]))).bit_length() + 1)))
         m.set("translateX", str(new[2]))
         m.set("translateY", str(new[3]))
+    # frame_offsets: [(sprite id, frame, depth, character id or None for a move, old (tx,ty), new (tx,ty))]
+    # - move that one placement (twips), leaving its scale and rotation alone; `old` must match.
+    for sprite_id, frame, depth, char_id, old, new in frame_offsets:
+        m = _frame_placement(tree.getroot(), sprite_id, frame, depth, char_id).find("matrix")
+        got = (int(m.get("translateX")), int(m.get("translateY")))
+        if got != tuple(old):
+            die(f"sprite {sprite_id} frame {frame} depth {depth}: at {got}, expected {tuple(old)}")
+        m.set("nTranslateBits", str(max(int(m.get("nTranslateBits")), max(abs(int(new[0])), abs(int(new[1]))).bit_length() + 1)))
+        m.set("translateX", str(new[0]))
+        m.set("translateY", str(new[1]))
     # csm_settings: [(text field id, gridFit)] - give a text field a CSMSettings tag (how the renderer
     # anti-aliases and pixel-snaps its glyphs; 1 = snap to pixels, 2 = to sub-pixels), right after its
     # definition, as Flash writes it. The field must not have one already.
@@ -316,6 +328,10 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
         got = _matrix(_frame_placement(croot, sprite_id, frame, depth, char_id))
         if any(abs(a - b) > 0.001 for a, b in zip(got, new)):
             die(f"sprite {sprite_id} frame {frame} depth {depth}: matrix after round trip {got}, expected {tuple(new)}")
+    for sprite_id, frame, depth, char_id, _old, new in frame_offsets:
+        m = _frame_placement(croot, sprite_id, frame, depth, char_id).find("matrix")
+        if (int(m.get("translateX")), int(m.get("translateY"))) != tuple(new):
+            die(f"sprite {sprite_id} frame {frame} depth {depth}: not at {tuple(new)} after round trip")
     for text_id, grid_fit in csm_settings:
         got = [t.get("gridFit") for t in croot.find("tags") if t.get("type") == "CSMSettingsTag"
                and t.get("textID") == str(text_id)]

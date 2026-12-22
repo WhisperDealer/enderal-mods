@@ -112,6 +112,29 @@ FRAME_MATRICES = [("242", 274, 3, 224, QJO_SCALE + (159, 149), LB_FIT + (151, 13
                   ("242", 275, 3, 225, QJO_SCALE + (146, 149), RB_FIT + (137, 134)),
                   ("242", 275, 2, 225, QJO_SCALE + (162, 161), RB_FIT + (152, 143))]
 
+# Quest rows (questSelector, sprite 10) all end at one right edge (user, ScreenShot88-89, 2026-12-21).
+# QJO drew a TRACKED quest's row 430 twips right of an untracked one ("active", frame 7) and slid a
+# hovered row further ("inactiveHover" frame 2 +129, "activeHover" frame 8 +190; frames 3-6 continue a
+# slide no script reaches), and a hover outlives the cursor when the list loses focus
+# (onQuestRollOut returns early), so rows ended at three different right edges. Every frame now puts
+# the bar (depth 1), title (2), end-cap (3, its own rotated line; leaving it behind split it off the
+# bar) and new-quest marker (4) where "inactive" (frame 1) does. Only positions change: the tracked
+# bar and cap keep their own look. Each (frame, depth): stock (x, y) -> new (x, y), in twips.
+ROW_FRAME1 = {1: (7, 6), 2: (-1414, -208), 3: (4329, -307), 4: (-1288, -85)}
+ROW_STOCK = {2: {1: (136, 2), 2: (-1285, -212), 3: (4458, -311), 4: (-1159, -89)},
+             3: {1: (265, -2), 2: (-1156, -216), 3: (4587, -315), 4: (-1030, -93)},
+             4: {1: (393, -5), 2: (-1028, -219), 3: (4715, -318), 4: (-902, -96)},
+             5: {1: (522, -9), 2: (-899, -223), 3: (4844, -322), 4: (-773, -100)},
+             6: {1: (650, -12), 2: (-771, -226), 3: (4972, -325), 4: (-645, -103)},
+             7: {1: (437, 6), 2: (-984, -208), 3: (3144, 328)},
+             8: {1: (627, 6), 2: (-794, -208), 3: (3334, 328)}}
+ROW_PLACES = {(7, 1): 7, (7, 2): 8, (7, 3): 9}  # frame 7 places the tracked pieces; the rest are moves
+# the tracked cap (shape 9) keeps its stock offset from its bar: 3144 - (437 - 7)
+ROW_TRACKED_CAP = (3144 - (437 - 7), 328)
+FRAME_OFFSETS_ROWS = [("10", f, d, ROW_PLACES.get((f, d)), xy,
+                       ROW_TRACKED_CAP if (f >= 7 and d == 3) else ROW_FRAME1[d])
+                      for f, row in ROW_STOCK.items() for d, xy in row.items()]
+
 # WD-129: the Misc screen's helpers (see patch()). Objective fields arrive as strings ("0"/"1",
 # "true"/"false"; onQuestsDataComplete converts every one).
 MISC_METHODS = r'''   function QJO_TakeMisc(quest)
@@ -351,6 +374,14 @@ def patch(t):
     # SICKLE" showed as "...SICKL" and "...SI". Enderal has many titles that long ("Part of
     # Something Momentous, Part III", "Every Day like the Last, Part III"). Scaleform's
     # textAutoSize "shrink" scales the font down to fit, as QJO already does for the description.
+    # --- Quest rows under Companions and Guilds ended ~57 px (1920 wide) left of those under Main and
+    # Side (user, ScreenShot88-90, 2026-12-21; untracked Arcane Fever sat with tracked The Void). Rows
+    # are placed at questHeader._x - 50, and those two headers are duplicateMovieClip copies of the
+    # Bounties header, whose _x reads short in game although they draw in line. Every header sits at
+    # x 788 twips in the timeline, so all rows take Main's.
+    t = replace_once(t, "{_x:questHeader._x - 50,_y:questHeader._y + 45 + _loc4_}",
+                     "{_x:this.MainQuestHeader._x - 50,_y:questHeader._y + 45 + _loc4_}",
+                     "quest rows share the Main header's x")
     t = replace_once(t, "      this.QuestTitle.textField.text = quest.title.toUpperCase();\n",
                      '      this.QuestTitle.textField.textAutoSize = "shrink";\n'
                      "      this.QuestTitle.textField.text = quest.title.toUpperCase();\n",
@@ -550,7 +581,7 @@ def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
               instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
-              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS,
+              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS, frame_offsets=FRAME_OFFSETS_ROWS,
               must_have={QJ: ["if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', '"BOUNTIES"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % FELLOWSHIP,
                               'FactionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % PURSE,
@@ -574,7 +605,7 @@ def main():
                               '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
                               "_loc4_._x = _loc6_.x;", 'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
                               "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);",
-                              "this.QJO_ShowDifficulty(quest);",
+                              "this.QJO_ShowDifficulty(quest);", "{_x:this.MainQuestHeader._x - 50,",
                               'this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);']
                              + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + journalheader.MUST_HAVE},
               must_not_have={QJ: [".completed == 0)", "this.SetMiscObjectives(_loc2_);", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
