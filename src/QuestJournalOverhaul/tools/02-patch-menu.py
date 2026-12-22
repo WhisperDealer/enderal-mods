@@ -367,7 +367,7 @@ def patch(t):
                      'this.SideQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s");' % ENDERAL,
                      "Enderal knotwork: Side header")
     # Misc Objectives screen (X): its header and faded background knot drew the stock "Favor"
-    # scrollwork; now the cut-off Enderal logo, as on the collection quests themselves (user 2026-12-21).
+    # scrollwork; now the open book, as on the collection quests themselves (user 2026-12-21).
     for part in ("header", "backgroundKnot"):
         t = replace_once(t, 'this.MiscQuestsScreen.%s.gotoAndStop("Favor");' % part,
                          'this.MiscQuestsScreen.%s.gotoAndStop("%s");' % (part, ENDERAL_MISC),
@@ -595,7 +595,9 @@ CHARACTER_SWAPS = [("274", 7, "backgroundKnot", 272, 50)]
 # (~1080 px), centred across the card (x 419-1499 of its inside 399-1519 at 1920x1080) and low, the
 # claws' tips at y ~850 just above the bottom border (860). Measured on ScreenShot86: one screen pixel
 # is ~13.4 twips in this sprite; the piece's right end sat at x 1487, its top at y 688.
-FRAME_MATRICES_MISC = [("274", 1, 7, 50, (5.1687, 5.1687, 19657, -1422), (4.392, 4.392, 17514, 1563))]
+# Raised 456 twips (~34 px) for the open book (ScreenShot97, 2026-12-22): it hangs lower than the cut-off
+# logo did, and even shrunk its cover crossed the bottom border.
+FRAME_MATRICES_MISC = [("274", 1, 7, 50, (5.1687, 5.1687, 19657, -1422), (4.392, 4.392, 17514, 1107))]
 
 # QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.
 INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]

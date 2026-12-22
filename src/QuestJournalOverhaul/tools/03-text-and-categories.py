@@ -55,7 +55,7 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   The Enderal logo (user, 2026-12-21; frames 06 adds): every SIDE QUESTS quest (NQ31, and every
   uncategorised quest of a type the menu files there: SideQuest, None, Misc) draws "Enderal", the whole
   emblem, as the Side header does (02); until then the plain frame 8. The four misc (collection) quests
-  draw "EnderalMisc", the arc over the orb's top half.
+  draw "EnderalMisc", the open book (the cut-off logo until 2026-12-22).
   Keyed by the DEFINING plugin, because the DLL looks quests up by GetFile(0).
   Read from reference/base/{Skyrim,EnderalFS}/Quests (gitignored; regenerate it with
   /spriggit-decompile-reference if it is missing). FS's copy of an overridden quest wins.
@@ -180,7 +180,7 @@ def knotwork():
             entry["type"] = BOUNTY_KNOTWORK[0]
         elif cat in EMBLEMS:  # a section's own emblem, whatever the quest's type
             entry["type"] = EMBLEMS[cat][0]
-        elif cat == "misc":  # the cut-off Enderal logo
+        elif cat == "misc":  # the open book
             entry["type"] = MISC_KNOTWORK[1]
         elif cat == "side" or (cat is None and ty in SIDE_TYPES):  # the Enderal logo
             entry["type"] = SIDE_KNOTWORK[1]

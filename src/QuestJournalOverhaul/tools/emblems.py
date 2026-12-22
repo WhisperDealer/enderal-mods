@@ -64,10 +64,11 @@ EMBLEMS = {
 }
 PLAIN_FRAME = 8  # the plain side-quest knotwork
 
-# Side and misc knotworks (user, 2026-12-21), frames 06 adds after the questline ones, both from the
-# Enderal logo (the torn arc over the cracked, crumbling orb). SIDE_KNOTWORK: the whole emblem, on the
+# Side and misc knotworks (user, 2026-12-21), frames 06 adds after the questline ones. SIDE_KNOTWORK: the
+# Enderal logo (the torn arc over the cracked, crumbling orb), on the
 # Side Quests header and every Side quest (it replaces the plain frame 8 there). MISC_KNOTWORK: the
-# arc over the orb's top half, as if the emblem were cut off, on the four collection quests (category
+# open book, knotwork running into it and its pages blowing away (2026-12-22; the logo cut off through
+# the orb until then), on the Misc Objectives screen and the four collection quests (category
 # "misc"), which show as quests once finished or with no objective open.
 SIDE_KNOTWORK = (22, "Enderal")
 MISC_KNOTWORK = (23, "EnderalMisc")

@@ -73,7 +73,7 @@
   and every main quest, and `Calia` (20, her face mark) and `Jespar` (21, two iron daggers) on
   their companion quests (the Companions header keeps the skull), then `Enderal` (22, the Enderal
   logo), which replaced the plain piece on the Side header and every side quest, and `EnderalMisc`
-  (23, the logo cut off through the orb) on the four collection quests and on the Misc Objectives
+  (23, an open book with its pages blowing away; the logo cut off through the orb until 2026-12-22) on the four collection quests and on the Misc Objectives
   screen (X), whose `header` and faded `backgroundKnot` drew the stock `Favor` scrollwork, and
   `Guilds` (24, a hanging swallowtail banner bearing a ring and dot), which replaced the shield on
   the Guilds header; no quest drew the shield, since every guild quest has its questline's piece;
