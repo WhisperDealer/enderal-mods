@@ -17,7 +17,7 @@ budding eyeballs to its left, as on the walls of the faction's last-mission temp
 into bare branches on its right, one continuous branch behind the emblem (reworked 2026-12-22, on Calia's centre); the Enderal logo for side quests; for misc an open
 book, loose knotwork strands running into its page edges from the right and its pages blowing away to the left (2026-12-22; the logo cut
 through the orb until then); for Guilds a hanging swallowtail banner
-with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger; for Completed an hourglass between two streams of sand, for Failed the same one
+with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger, the cords tying its neck and crossing over purse and blade (reworked 2026-12-22, on Calia's centre); for Completed an hourglass between two streams of sand, for Failed the same one
 shattered, its left stream snapped off short; for the Companions header two ravens face to face
 around a heart, their wings spread to both sides): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
@@ -80,7 +80,7 @@ ART = {
     "Enderal": ("knotwork-enderal.png", 0.45),
     "EnderalMisc": ("knotwork-enderal-misc.png", 0.48),  # 0.48: the flying pages, not the book; the art has the book drawn at 75%
     "Guilds": ("knotwork-guilds.png", 0.5),  # 0.5: the whole streamer
-    "Bounty": ("knotwork-bounty.png", 0.3),
+    "Bounty": ("knotwork-bounty.png", 0.3),  # compact like Calia: nothing is compressed
     "Hourglass": ("knotwork-hourglass.png", 0.5),  # 0.5: the whole left sand stream
     "HourglassBroken": ("knotwork-hourglass-broken.png", 0.3),
     "Fellowship": ("knotwork-fellowship.png", 0.45),  # 0.45: the tail feathers, not the wing
