@@ -111,7 +111,8 @@
   57-61 taken by its QJO patch). Traps: INIs apply in byte order, last wins, and `_` sorts after capitals, so a
   name must start in lower case to beat `_Knotwork.ini`; a comment after a value makes it read as 0; QJO's DLL
   gives types above 11 no section. Enderal's stock journal does not import the movie, and Knotwork's own journal
-  is SkyUI's, not Enderal's. `src/EnderalKnotworks/tools/02` builds the Vel'dun patch this way.
+  is SkyUI's, not Enderal's. `src/EnderalKnotworks/tools/02` builds the Vel'dun patch this way,
+  and `03` a `knotwork.swf` with none of Jelidity's art (their page asks before generative AI is used on their files).
 - **Vel'dun UI loads its art at runtime.** Its journal's frame, tabs and XP bar are `loadMovie` calls on
   `deardiary_dm/quest_journal/*.swf`, so another menu can wear the same look without containing any of it
   (`src/QuestJournalOverhaul/tools/07-build-veldun.py`; worked in game 2026-12-23). The page divider is part of

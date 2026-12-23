@@ -99,6 +99,18 @@
         { "from": "src/EnderalKnotworks/interface", "to": "interface" },
         { "from": "src/EnderalKnotworks/README.md", "to": "" }
       ]
+    },
+    {
+      "$comment": "Optional file of Enderal Knotworks, for UI mods whose journal supports Jelidity's Knotwork (Nexus SSE 128235, required). NO plugin: a jelidity/knotwork.swf made from Enderal's stock pieces and ours by src/EnderalKnotworks/tools/03, with none of Jelidity's art in it, and an INI assigning the quests. Never installed together with the main file.",
+      "name": "Enderal Knotworks - Knotwork Version",
+      "archiveName": "Enderal Knotworks - Knotwork Version",
+      "fomod": false,
+      "plugins": [],
+      "assets": [
+        { "from": "src/EnderalKnotworks/knotwork/interface", "to": "interface" },
+        { "from": "src/EnderalKnotworks/knotwork/SKSE", "to": "SKSE" },
+        { "from": "src/EnderalKnotworks/knotwork/README.md", "to": "" }
+      ]
     }
   ]
 }

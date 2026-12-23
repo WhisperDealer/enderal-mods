@@ -31,8 +31,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from knotworks import (FS, HERE, LABELS, MOD, REPO, _values, art, die, ffdec, frames_of, knot, pin_source,  # noqa: E402
-                       quest_table, tools)
+from knotworks import (HERE, IDS, LABELS, MOD, REPO, _values, art, die, ffdec, frames_of, knot, pin_source,  # noqa: E402
+                       quest_table, tools, write_ini)
 
 COLOUR = "#d1c7ae"
 RIGHT = -2980          # twips from the sprite's origin (page x 11183): 197 before the title
@@ -42,11 +42,6 @@ SCALE = WIDTH / LONGEST  # 1.05
 
 SPRITE = "182"         # exported as "Knotwork"
 PLACEHOLDER = "553"    # the shape on every unused frame
-FIRST_ID = 37
-IDS = {label: FIRST_ID + n for n, label in enumerate(LABELS)}
-NAMES = {"HolyOrderQuest": "Main quest (Holy Order)", "EnderalQuest": "Side quests (Enderal logo)",
-         "GoldenSickle": "Golden Sickle", "Rhalata": "Rhalata", "Calia": "Calia", "Jespar": "Jespar",
-         "Bounty": "Bounties", "EnderalMiscQuest": "Collection quests (book)", "DustPit": "Blood and Dust"}
 PIN = HERE / "knotwork.veldun.sha256"
 SWF = MOD / "veldun" / "interface" / "jelidity" / "knotwork.swf"
 INI = MOD / "veldun" / "SKSE" / "Plugins" / "Knotwork" / "enderal-knotworks.ini"
@@ -63,33 +58,6 @@ def left(label):
     if w * k > WIDTH + 10:
         die(f"{label} is {w * k:.0f} twips long: raise LONGEST")
     return mask, tuple(round(v) for v in (RIGHT - w * k, y, RIGHT, y + h * k))
-
-
-def ini_text(table):
-    # comments on lines of their own: SimpleIni does not strip one after a value, which then reads as 0
-    out = ["; Enderal Knotworks for Vel'dun UI Enderal. quest FormID = knotwork ID in jelidity\\knotwork.swf",
-           "; To change a quest's knotwork, change its number, or list it in an INI that sorts after this one.", ";"]
-    out += [f";   {IDS[label]} = {NAMES[label]}" for label in LABELS]
-    for k, plugin in enumerate(("Skyrim.esm", FS)):
-        out += ["", f"[{plugin}]"]
-        for label in LABELS:
-            if table[label][k]:
-                out += [f"; {NAMES[label]}"] + [f"0x{i:06X} = {IDS[label]}" for i in sorted(table[label][k])]
-    return "\r\n".join(out) + "\r\n"
-
-
-def read_ini(text):
-    """{(plugin, id): knotwork} the way Knotwork.dll reads it."""
-    got, section = {}, None
-    for ln in text.splitlines():
-        if ln.startswith("["):
-            section = ln[1:-1]
-        elif ln and not ln.startswith(";"):
-            key, value = ln.split(" = ")
-            if (section, int(key, 16)) in got:
-                die(f"{INI.name}: {key} twice")
-            got[(section, int(key, 16))] = int(value)
-    return got
 
 
 def parts(root):
@@ -165,9 +133,6 @@ def main():
     pin_source(src, PIN)
     knot.GREY = COLOUR
     table = quest_table()
-    text = ini_text(table)
-    if read_ini(text) != {(p, i): IDS[label] for label in LABELS for k, p in enumerate(("Skyrim.esm", FS)) for i in table[label][k]}:
-        die("the INI does not read back as the quest table")
     with tempfile.TemporaryDirectory(prefix="ekn-") as tmp:
         tmp = pathlib.Path(tmp)
         boxes, svgs = [], []
@@ -187,10 +152,9 @@ def main():
         if (tmp / "c.swf").read_bytes()[:3] != src.read_bytes()[:3]:
             die("the compression changed")
         SWF.parent.mkdir(parents=True, exist_ok=True)
-        INI.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(tmp / "c.swf", SWF)
-        INI.write_text(text, encoding="ascii", newline="")
-    print(f"OK  {SWF.relative_to(REPO)} ({SWF.stat().st_size} bytes), {INI.name}: {len(read_ini(text))} quests")
+        count = write_ini(INI, table)
+    print(f"OK  {SWF.relative_to(REPO)} ({SWF.stat().st_size} bytes), {INI.name}: {count} quests")
 
 
 if __name__ == "__main__":

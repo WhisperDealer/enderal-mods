@@ -1,4 +1,4 @@
-"""Shared by 01 and 02: which quest draws which knotwork, and putting the pieces on a quest_journal.swf.
+"""Shared by 01, 02 and 03: which quest draws which knotwork, and putting the pieces on a quest_journal.swf.
 
 Each script describes its journal as a Journal and calls build(), which adds a labelled frame per piece
 after the journal's own 11, patches QuestsPage to choose by formID, and checks nothing else changed.
@@ -38,6 +38,13 @@ LABELS = ["HolyOrderQuest", "EnderalQuest", "GoldenSickle", "Rhalata", "Calia", 
 OWN_ART = {"EnderalMiscQuest": (MOD / "art" / "knotwork-enderal-misc-quest.png", 0.3)}
 QUESTS = 111            # Enderal SE 2.1.4.4: a change means the game data or QJO's rules moved
 FS = "Enderal - Forgotten Stories.esm"
+
+# 02 and 03: the pieces' IDs in Knotwork's jelidity/knotwork.swf. 1-36 are its own, 57-61 its QJO patch's
+FIRST_ID = 37
+IDS = {label: FIRST_ID + n for n, label in enumerate(LABELS)}
+NAMES = {"HolyOrderQuest": "Main quest (Holy Order)", "EnderalQuest": "Side quests (Enderal logo)",
+         "GoldenSickle": "Golden Sickle", "Rhalata": "Rhalata", "Calia": "Calia", "Jespar": "Jespar",
+         "Bounty": "Bounties", "EnderalMiscQuest": "Collection quests (book)", "DustPit": "Blood and Dust"}
 
 
 @dataclasses.dataclass
@@ -87,6 +94,44 @@ def quest_table():
     if len(every) != QUESTS or len(set(every)) != QUESTS or not all(a or b for a, b in table.values()):
         die(f"{len(every)} quests ({len(set(every))} distinct), expected {QUESTS}, every knotwork used")
     return table
+
+
+def ini_text(table):
+    # comments on lines of their own: SimpleIni does not strip one after a value, which then reads as 0
+    out = ["; Enderal Knotworks. quest FormID = knotwork ID in jelidity\\knotwork.swf",
+           "; To change a quest's knotwork, change its number, or list it in an INI that sorts after this one.", ";"]
+    out += [f";   {IDS[label]} = {NAMES[label]}" for label in LABELS]
+    for k, plugin in enumerate(("Skyrim.esm", FS)):
+        out += ["", f"[{plugin}]"]
+        for label in LABELS:
+            if table[label][k]:
+                out += [f"; {NAMES[label]}"] + [f"0x{i:06X} = {IDS[label]}" for i in sorted(table[label][k])]
+    return "\r\n".join(out) + "\r\n"
+
+
+def read_ini(text):
+    """{(plugin, id): knotwork} the way Knotwork.dll reads it."""
+    got, section = {}, None
+    for ln in text.splitlines():
+        if ln.startswith("["):
+            section = ln[1:-1]
+        elif ln and not ln.startswith(";"):
+            key, value = ln.split(" = ")
+            if (section, int(key, 16)) in got:
+                die(f"the INI lists {key} twice")
+            got[(section, int(key, 16))] = int(value)
+    return got
+
+
+def write_ini(path, table):
+    """Write the table as Knotwork's INI, checked by reading it back; returns the number of quests."""
+    text = ini_text(table)
+    want = {(p, i): IDS[label] for label in LABELS for k, p in enumerate(("Skyrim.esm", FS)) for i in table[label][k]}
+    if read_ini(text) != want:
+        die("the INI does not read back as the quest table")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="ascii", newline="")
+    return len(want)
 
 
 def patch_script(text, table):
