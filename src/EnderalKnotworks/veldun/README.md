@@ -1,28 +1,35 @@
 # Enderal Knotworks - Vel'dun UI Patch
 
 The knotworks of **Enderal Knotworks** for the journal of **Vel'dun UI Enderal 1.7**, in Vel'dun's
-colours: each quest's own piece beside its title, where Vel'dun draws one plain ornament for them all.
-Quests added by other mods keep that ornament.
+colours: each quest's own piece beside its title. It works through Jelidity's **Knotwork**, so which
+quest draws which piece is a list in an INI file that you can edit.
 
 ## Install
 
-1. Install Vel'dun UI Enderal **1.7** and its requirements.
-2. Install this patch, and let it win over Vel'dun UI Enderal, Enderal Knotworks and anything else that
-   has `interface/quest_journal.swf`.
+1. Install **Knotwork** (https://www.nexusmods.com/skyrimspecialedition/mods/128235), 2.1.2 or later.
+2. Install Vel'dun UI Enderal **1.7** with its **"Quest Journal Knotwork"** option, and let it win over
+   Knotwork.
+3. Install this patch, and let it win over both.
 
-- Enderal Knotworks itself is not needed with this patch. Having both installed is fine as long as this
-  one wins.
-- It replaces Vel'dun's optional "Quest Journal Knotwork" patch: only one of the two will show.
+- Enderal Knotworks itself is not needed with this patch, and must not win over Vel'dun's
+  `interface/quest_journal.swf`.
+- **Knotwork for Enderal** is not needed. If you have it, this patch's choices win.
 - Do not use it with Quest Journal Overhaul.
-- It is built from the journal of Vel'dun UI Enderal 1.7. After a Vel'dun update that changes the
-  journal, wait for a new version of this patch.
+- Quests added by other mods keep the piece Knotwork gives them.
+
+## Changing a quest's knotwork
+
+Open `SKSE/Plugins/Knotwork/enderal-knotworks.ini` and change the number after the quest's FormID. This
+patch's pieces are 37 to 45, listed at the top of the file; 1 to 36 are Knotwork's own. Keep comments on
+lines of their own.
 
 ## Credits
 
 - **Nithog**, author of **Vel'dun UI Enderal** (https://www.nexusmods.com/enderalspecialedition/mods/1098), whose
-  journal this is, and those credited on that page.
-- **SureAI** for Enderal and the emblems the art is drawn after, and the **SkyUI** team.
+  recoloured `knotwork.swf` this adds to, and those credited on that page.
+- **Jelidity** for **Knotwork** and its art, and **SeaSparrow** for its DLL.
+- **SureAI** for Enderal and the emblems the art is drawn after.
 - The knotworks were made with Artlist's image generator and traced to vector.
 
-The script that builds the file is at https://github.com/whisperdealer/enderal-mods (folder
+The script that builds the files is at https://github.com/whisperdealer/enderal-mods (folder
 `src/EnderalKnotworks`).
