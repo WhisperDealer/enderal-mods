@@ -59,7 +59,8 @@ COMPANION_KNOTWORK = (28, "Fellowship")
 # The main and side QUESTS' own pieces (user, 2026-12-23): the headers' emblems redrawn compact like the
 # questline ones (centre 3.68 bracket heights from the right edge), because the wide header pieces stood out
 # as quest titles. Main: the cords wrap the eye and sword and turn into the header's flames on the left
-# (flame edit 4 of concept 1). Side: a cord wraps the crumbling orb (concept 2 of 4). The headers, and only
+# (flame edit 4 of concept 1); its right side is the header's irregular knot, shortened (option 1 of 8, the same day:
+# an even plait looked "too normal and symmetrical"). Side: a cord wraps the crumbling orb (concept 2 of 4). The headers, and only
 # they, keep MAIN_KNOTWORK and SIDE_KNOTWORK. Frames 06 adds last.
 MAIN_QUEST_KNOTWORK = (30, "HolyOrderQuest")
 SIDE_QUEST_KNOTWORK = (31, "EnderalQuest")
