@@ -42,6 +42,8 @@ and a key to hide completed and failed quests. The controls are the same as the 
   read from Enderal's own (*) to (****) objective marks: the hardest open objective, or once none is
   open, the hardest the quest had. The shields were made with Artlist's image generator. Quests
   Enderal never marked (the companions, the late main quest) show a blank shield.
+  **For mod authors:** end a quest objective's text in `(*****)` and the banner shows a fifth tier, a king
+  with VERY HARD beneath it. No quest of Enderal's own uses it.
 - **Collections on the Miscellaneous Objectives screen.** Enderal has no miscellaneous objectives of
   its own, so the screen would always be empty. The open objectives of Enderal's collection quests
   (Strange Horizons, Myths and Legends, Lost Hearts, The Butcher of Ark) are listed there instead of

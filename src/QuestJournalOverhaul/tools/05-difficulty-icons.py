@@ -1,5 +1,5 @@
-"""Difficulty emblems for the quest banner: four chess shields (user, 2026-12-23), one per SureAI
-difficulty mark (*) to (****), shown by 02's QJO_ShowDifficulty in the big location icon that
+"""Difficulty emblems for the quest banner: five chess shields (user, 2026-12-23), one per
+difficulty mark: SureAI's (*) to (****), and (*****) for other mods' quests; shown by 02's QJO_ShowDifficulty in the big location icon that
 Enderal quests left empty (they carry no location).
 
 Art: art/difficulty-chess-sheet.png, generated with Artlist (Nano Banana 3) on 2026-12-23 in the
@@ -7,12 +7,13 @@ style of QJO's hold icons: flat pale-grey shield, black emblem, dark outline. Le
 rook, a knight and a queen, the pieces SureAI's wiki marks main-quest progress with, under the
 torn arc of the Enderal logo. The stone and the arc are less broken the harder the quest. Finished by
 hand: the pawn's arc is the queen's cut into six fragments, the rook's base was cracked, and the cracks
-were widened to survive at in-game size. The king (whole, flawless) is reserved for a later mod.
+were widened to survive at in-game size. art/difficulty-chess-king.png is the fifth, for (*****), which no
+Enderal quest uses: a king, whole and flawless, under the same arc mended.
 They replaced four fire shields (2026-12-21: candle, torch, blaze, inferno; in git history).
 
-This script crops the four shields off the sheet, keys out the flat charcoal background, and adds
+This script crops the shields off the two files, keys out the flat charcoal background, and adds
 them to QJO's location_icons.swf as bitmap shapes on new frames of its LocationHolder sprite
-(the one the menu imports as LocationIconLarge_mc), labelled difficulty1 to difficulty4, plus
+(the one the menu imports as LocationIconLarge_mc), labelled difficulty1 to difficulty5, plus
 difficulty0: the pawn shield with the pawn painted out, for a quest SureAI never marked. They are
 sized like Bethesda's hold shields (42 px tall at scale 100, bottom on the same line, centred), so the
 menu's own 250% scale applies to them unchanged.
@@ -34,12 +35,14 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops 
 from swfpatch import HERE, MOD, REPO, die, ffdec, pin_source, tools  # noqa: E402
 
 SHEET = MOD / "art" / "difficulty-chess-sheet.png"
+KING = MOD / "art" / "difficulty-chess-king.png"
+ART = ((SHEET, 4), (KING, 1))    # each file and the shields on it, left to right, easiest first
 SRC = MOD / "upstream" / "interface" / "resources" / "location_icons.swf"
 OUT = MOD / "interface" / "resources" / "location_icons.swf"
 PIN = HERE / "location_icons.upstream.sha256"
 HOLDER = "43"            # LocationHolder: one labelled frame per hold, three states each
 TEMPLATE_SHAPE = "13"    # whiterunHold's shield, copied as the placeholder each bitmap replaces
-TIERS = 4                # shields on the sheet; the frames are difficulty0 (blank) to difficulty4
+TIERS = 5                # the frames are difficulty0 (blank) to difficulty5
 FRAMES = TIERS + 1
 SHIELD_H = 840           # twips: a hold shield runs y -418..422 (shapes 16-39)
 SHIELD_BOTTOM = 422
@@ -47,15 +50,15 @@ BITMAP_H = 320           # px of the plain shields' height in the bitmap: ~3x wh
 BG_TOL = 20              # how far (0-255, per channel) a pixel may sit from the background and still be it
 
 
-def shields():
-    """The four shields as RGBA images at one common scale, and each one's height in sheet pixels."""
-    rgb = np.asarray(Image.open(SHEET).convert("RGB")).astype(np.int16)
+def crop_shields(path, count):
+    """The shields on one file as RGBA images, left to right."""
+    rgb = np.asarray(Image.open(path).convert("RGB")).astype(np.int16)
     bg = np.median(rgb[:20].reshape(-1, 3), axis=0)
     dist = np.abs(rgb - bg).max(axis=2)
     cols = np.where((dist > BG_TOL).any(axis=0))[0]
     runs = np.split(cols, np.where(np.diff(cols) > 5)[0] + 1)
-    if len(runs) != TIERS:
-        die(f"{SHEET.name}: found {len(runs)} shields, expected {TIERS}")
+    if len(runs) != count:
+        die(f"{path.name}: found {len(runs)} shields, expected {count}")
     out = []
     for r in runs:
         x0, x1 = r[0] - 4, r[-1] + 5
@@ -85,6 +88,14 @@ def shields():
         px[bgm] = 0
         rgba = np.dstack([px, alpha * 255]).round().astype(np.uint8)
         out.append(Image.fromarray(rgba, "RGBA"))
+    return out
+
+
+def shields():
+    """The blank shield and the five tiers' at one common scale, and a shield's height in sheet pixels."""
+    out = [im for path, count in ART for im in crop_shields(path, count)]
+    if len(out) != TIERS:
+        die(f"{len(out)} shields for {TIERS} tiers")
     plain = out[0].height
     if any(abs(im.height - plain) > 6 for im in out):
         die("the shields differ in height: the sheet's layout changed")
@@ -111,7 +122,7 @@ def _flood(seed, allowed):
 
 def blank(im):
     """The pawn shield with its pawn painted out in the shield's own face grey: the shield a quest
-    with no difficulty mark shows (user, 2026-12-21), so it matches the four exactly."""
+    with no difficulty mark shows (user, 2026-12-21), so it matches the others exactly."""
     a = np.asarray(im).astype(np.int16)
     h, w = a.shape[:2]
     grey = (a[..., :3].mean(axis=2) > 150) & (a[..., 3] > 0)
@@ -239,8 +250,9 @@ def place(xml_in, xml_out, ids, images):
 
 def main():
     cfg = tools()
-    if not SHEET.is_file():
-        die(f"no {SHEET.relative_to(REPO)}")
+    for path, _ in ART:
+        if not path.is_file():
+            die(f"no {path.relative_to(REPO)}")
     pin_source(SRC, PIN)
     images = scaled(*shields())
     with tempfile.TemporaryDirectory(prefix="qjo-icons-") as tmp:
@@ -258,7 +270,7 @@ def main():
         place(tmp / "c.xml", tmp / "d.xml", ids, images)
         ffdec(cfg, "-xml2swf", str(tmp / "d.xml"), str(tmp / "d.swf"))
 
-        # verify: the four labels, each placing a bitmap-filled shape scaled to the shield size,
+        # verify: the labels, each placing a bitmap-filled shape scaled to the shield size,
         # every stock frame untouched, and the compression kept
         ffdec(cfg, "-swf2xml", str(tmp / "d.swf"), str(tmp / "check.xml"))
         ffdec(cfg, "-swf2xml", str(SRC), str(tmp / "stock.xml"))
