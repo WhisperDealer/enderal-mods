@@ -361,7 +361,10 @@ void SaveQuestMenuState() {
     for (std::uint32_t i = 0; i < viewedQuestsList.GetArraySize(); ++i) {
         RE::GFxValue viewedEntry;
         viewedQuestsList.GetElement(i, &viewedEntry);
-        Serialization::ViewedQuests.insert(viewedEntry.GetString());
+        // Enderal: with nothing viewed yet the menu splits "" into one empty title; never store it.
+        if (const char* title = viewedEntry.GetString(); title && *title) {
+            Serialization::ViewedQuests.insert(title);
+        }
     }
     logger::info("Saving Hide Completed state.");
     RE::GFxValue hideCompletedQuests;

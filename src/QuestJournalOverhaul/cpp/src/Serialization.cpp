@@ -65,6 +65,12 @@ namespace Serialization {
                         return;
                     }
 
+                    // Enderal: reading 0 bytes returns 0, which QJO took for a failure and dropped the whole
+                    // list, so every quest came back unread. Saves made before this fix hold an empty title.
+                    if (strLength == 0) {
+                        continue;
+                    }
+
                     std::string title(strLength, '\0');
 
                     if (!intfc->ReadRecordData(title.data(), strLength)) {
@@ -75,7 +81,7 @@ namespace Serialization {
                     ViewedQuests.insert(title);
                 }
 
-                logger::info("Successfully loaded {} viewed quests.", size);
+                logger::info("Successfully loaded {} viewed quests.", ViewedQuests.size());
             } else {
                 logger::warn("Unknown record type: 0x{:X}", type);
             }
