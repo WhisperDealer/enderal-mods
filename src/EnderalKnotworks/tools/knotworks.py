@@ -31,8 +31,11 @@ SCRIPT = "scripts/__Packages/QuestsPage.as"
 STOCK_LABELS = ["Main", "MagesGuild", "ThievesGuild", "DarkBrotherhood", "Companion", "Favor", "Daedric",
                 "Misc", "CivilWar", "DLC01", "DLC02"]
 # The quests' pieces. QJO's others (Guilds, Fellowship, the hourglasses) sit on its section headers only.
-LABELS = ["HolyOrder", "Enderal", "GoldenSickle", "Rhalata", "Calia", "Jespar", "Bounty", "EnderalMisc",
+LABELS = ["HolyOrderQuest", "EnderalQuest", "GoldenSickle", "Rhalata", "Calia", "Jespar", "Bounty", "EnderalMiscQuest",
           "DustPit"]
+# All compact, one width (user, 2026-12-23). The collection quests' book is compact here only: QJO keeps the wide
+# one, which its Misc screen draws too.
+OWN_ART = {"EnderalMiscQuest": (MOD / "art" / "knotwork-enderal-misc-quest.png", 0.3)}
 QUESTS = 111            # Enderal SE 2.1.4.4: a change means the game data or QJO's rules moved
 FS = "Enderal - Forgotten Stories.esm"
 
@@ -47,6 +50,14 @@ class Journal:
     template_shape: str   # its plain Misc piece, copied as the placeholder each SVG replaces
     colour: str           # the fill, "#rrggbb"
     piece: object         # label -> (mask, target box in twips)
+
+
+def art(label):
+    """(image, tail fraction[, scale]) of a piece: this mod's own, or QJO's."""
+    if label in OWN_ART:
+        return OWN_ART[label]
+    name, *rest = knot.ART[label]
+    return (QJO / "art" / name, *rest)
 
 
 def quest_table():
@@ -66,6 +77,7 @@ def quest_table():
             die(f"enderal.json: unexpected plugin {plugin}")
         for edid, entry in quests.items():
             label = BOUNTY_KNOTWORK[1] if entry["type"] == BOUNTY_KNOTWORK[0] else entry["type"]
+            label = "EnderalMiscQuest" if label == "EnderalMisc" else label
             if label not in table:
                 die(f"{edid}: knotwork {label!r} is not one this mod ships")
             if (plugin, edid) not in ids:

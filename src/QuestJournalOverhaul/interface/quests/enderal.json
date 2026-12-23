@@ -1,38 +1,38 @@
 {
   "Enderal - Forgotten Stories.esm": {
     "AffinityControl": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ05": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ07": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ08": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ09": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ10": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ11": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQR_SQ_01": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ_Bounty03": {
       "category": "side",
       "type": 25
     },
     "SympathyControl": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "_00E_FS_Theriantrophist_StorageSystem": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     }
   },
   "Skyrim.esm": {
@@ -93,22 +93,22 @@
       "type": "Rhalata"
     },
     "FS_MQ18c": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "FS_NQ01": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ02": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ03": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ04": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQ06": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "FS_NQR01": {
       "category": "guild",
@@ -131,201 +131,201 @@
       "type": "Rhalata"
     },
     "MQ01": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ02": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ03": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ04": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ05": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ05Prologue": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ06": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ07": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ07A": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ07b": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ08Prologue": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ09": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "MQ09a": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ10b": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ11a": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ11b": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ11c": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ12a": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ12b": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ12c": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ13a": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ13b": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ13c": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ14": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ15": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ16": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ17": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ18a": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQ18b": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQP01": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQP02": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "MQP03": {
-      "type": "HolyOrder"
+      "type": "HolyOrderQuest"
     },
     "NQ01": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ02": {
       "category": "misc",
       "type": "EnderalMisc"
     },
     "NQ03": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ05_RevengeIsSweet": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ06_Freda": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ07": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ09": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ10_Elfride": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ11": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ12": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ13": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ14": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ15": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ16": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ17": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ18": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ19": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ21": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ22": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ23": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ24": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ25": {
       "category": "misc",
       "type": "EnderalMisc"
     },
     "NQ26": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ29": {
       "category": "misc",
       "type": "EnderalMisc"
     },
     "NQ30": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ31": {
       "category": "side",
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ32": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ33": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ34": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ36": {
       "category": "misc",
       "type": "EnderalMisc"
     },
     "NQ40": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ41": {
-      "type": "Enderal"
+      "type": "EnderalQuest"
     },
     "NQ_Bounty01": {
       "category": "side",

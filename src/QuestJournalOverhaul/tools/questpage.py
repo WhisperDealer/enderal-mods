@@ -6,7 +6,7 @@ page must carry the journal's tabs, level bar and date in the very same places, 
 import re
 import xml.etree.ElementTree as ET
 
-from swfpatch import _frame_placement, _sprite, die, replace_once
+from swfpatch import _frame_placement, _sprite, die, move, replace_once
 
 # "Level N" and its bar in the bottom bar, on all three pages of the Enderal look (stock: 600). They sit
 # clear of the date, and the bar is METER_NUDGE nearer the number than stock, so it reads as the level's and
@@ -71,6 +71,44 @@ def dress_script(t, functions):
             die(f"no {name}")
         t = replace_function(t, name, body[0][:-len("   }\n")] + layout + "   }\n")
     return t
+
+
+def widen_text(root, px):
+    """Start the quest's description, its two rules and its objectives `px` page pixels further left, their right
+    edges staying put: QJO left a wide gap beside the divider, and its description shrinks when it does not fit
+    (user, 2026-12-23). The objectives are single lines, so they gain the same length at their end."""
+    twips = round(px * 20)
+
+    def stretch(place, xmin, xmax):  # widen a placed shape to the left
+        m = place.find("matrix")
+        x, s = int(m.get("translateX")), float(m.get("scaleX"))
+        new = s + twips / (xmax - xmin)
+        left = x + s * xmin - twips
+        m.set("scaleX", repr(round(new, 6)))
+        m.set("nScaleBits", "19")
+        m.set("translateX", str(round(left - new * xmin)))
+        m.set("nTranslateBits", "16")
+
+    def bounds(kind, key, char, tag):
+        hits = [t for t in root.iter("item") if t.get("type", "").startswith(kind) and t.get(key) == char]
+        if len(hits) != 1:
+            die(f"{kind} {char}: {len(hits)} found")
+        return hits[0].find(tag)
+
+    rule = bounds("DefineShape", "shapeId", "4", "shapeBounds")
+    for depth in (8, 19):
+        stretch(_frame_placement(root, PAGE, 1, depth, 4), int(rule.get("Xmin")), int(rule.get("Xmax")))
+    mask = bounds("DefineShape", "shapeId", "51", "shapeBounds")
+    stretch(_frame_placement(root, PAGE, 1, 49, 52), int(mask.get("Xmin")), int(mask.get("Xmax")))
+    move(_frame_placement(root, PAGE, 1, 51, 65), dx=-px)
+    if sum(x.get("characterId") == "42" for x in root.iter("item")) != 1:
+        die("the description's field (42) is not placed exactly once")
+    move(_frame_placement(root, "43", 1, 1, 42), dx=-px)
+    field = bounds("DefineEditText", "characterID", "42", "bounds")
+    if field.get("Xmax") != "8720":
+        die(f"the description's field changed: {field.attrib}")
+    field.set("Xmax", str(8720 + twips))
+    field.set("nbits", "15")
 
 
 def name_toggle_text(root):

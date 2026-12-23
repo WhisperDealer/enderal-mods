@@ -26,13 +26,13 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from knotworks import HERE, MOD, QJO, Journal, build, knot, tools  # noqa: E402
+from knotworks import HERE, MOD, Journal, art, build, knot, tools  # noqa: E402
 
 
 def pair(label):
     """(mask, target box in twips) of a piece and its mirror image."""
-    name, tail, *scale = knot.ART[label]
-    mask, k, top = knot.fitted(QJO / "art" / name, tail, *scale)
+    path, tail, *scale = art(label)
+    mask, k, top = knot.fitted(path, tail, *scale)
     h, w = mask.shape
     gap = round(-2 * knot.RIGHT / k)
     both = np.hstack([mask, np.zeros((h, gap), dtype=bool), mask[:, ::-1]])

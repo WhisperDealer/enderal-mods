@@ -42,7 +42,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import COMPLETED_KNOTWORK, EMBLEMS, FAILED_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
+from emblems import COMPLETED_KNOTWORK, EMBLEMS, FAILED_KNOTWORK, MAIN_QUEST_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
 from questpage import COMMON_METHODS  # noqa: E402
 from swfpatch import HERE, MOD, as2_functions, die, patch_swf, replace_once, tools, translation_table  # noqa: E402
 
@@ -51,6 +51,7 @@ OUT = MOD / "base" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
 HOLY, FELLOWSHIP, SHIELD = (EMBLEMS[k][1] for k in ("main", "companion", "guild"))
 ENDERAL, ENDERAL_MISC = SIDE_KNOTWORK[1], MISC_KNOTWORK[1]
+HOLY_QUEST = MAIN_QUEST_KNOTWORK[1]  # the empty journal's title and background, sized like every quest's
 HOURGLASS, HOURGLASS_BROKEN = COMPLETED_KNOTWORK[1], FAILED_KNOTWORK[1]
 LIST_DROP = 5  # px the quest list sits lower (see patch())
 STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
@@ -385,17 +386,18 @@ def patch(t):
         "SetQuests: Companions and Guilds between Main and Side")
 
     # --- Main Quests emblem: the vanilla dragon is Skyrim's. The Holy Order's eye and sword (frame
-    # HolyOrder, added by 06; user 2026-12-21; the Dawnguard sun until then). The header and the
-    # empty-journal default point at it here; each main quest's own title knotwork comes from
-    # enderal.json ("type": "HolyOrder", 03-text-and-categories.py).
+    # HolyOrder, added by 06; user 2026-12-21; the Dawnguard sun until then). The header points at it
+    # and the empty-journal default at the quests' compact one (2026-12-23) here; each main quest's own title knotwork comes from
+    # enderal.json ("type": "HolyOrderQuest", 03-text-and-categories.py).
     for old_line, what in (
             ('this.MainQuestHeader.QuestHeaderKnotwork.gotoAndStop("Main");', "Main header"),
             ('this.TitleKnotwork.gotoAndStop("main");', "title default"),
             ('this.BackgroundKnotwork.gotoAndStop("main");', "background default"),
             ('this.TitleKnotwork.gotoAndStop("Main");', "title, no quests"),
             ('this.BackgroundKnotwork.gotoAndStop("Main");', "background, no quests")):
-        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % HOLY)
-                         .replace('("main")', '("%s")' % HOLY), "Holy Order knotwork: " + what)
+        piece = HOLY if what == "Main header" else HOLY_QUEST
+        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % piece)
+                         .replace('("main")', '("%s")' % piece), "Holy Order knotwork: " + what)
     # Completed and Failed: an hourglass, whole and shattered (the Cycle's time run out); QJO's stock
     # Completed and Failed frames until 2026-12-21. Each finished quest keeps its own section's knotwork.
     t = replace_once(t, 'this.CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("Completed");',

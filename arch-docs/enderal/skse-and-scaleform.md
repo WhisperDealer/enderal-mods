@@ -86,7 +86,9 @@
   drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two ravens face to face
   around a heart; clasped forearms until 2026-12-22), which replaced the skull on the Companions header (no companion quest drew it), and `DustPit` (29,
   2026-12-23, the barred gate of the Dust Pit) on Blood and Dust (`FS_NQR01`) alone, which only names the
-  Rhalâta at its end. **`backgroundKnot` is not the
+  Rhalâta at its end. `HolyOrderQuest` (30) and `EnderalQuest` (31), 2026-12-23, are compact versions of the
+  main and side emblems for the quests themselves; the wide 19 and 22 are on the headers only.
+  **`backgroundKnot` is not the
   shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
   missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
@@ -111,6 +113,9 @@
   `gfxfontlib.swf` holding the font `fontconfig.txt` maps to. It does not do `textAutoSize` "shrink" or
   `$key` translation, and **cloning an IMPORTED sprite with `duplicateMovieClip` blanked the whole
   page**: place a second copy in the file instead. It says nothing about SKSE or the engine's calls.
+- **QJO's quest gets its `enderal.json` "type" late.** The DLL writes it during the menu's
+  `RequestQuestLocation` call, inside `DisplayQuestData`: read `quest.type` before that call and each quest
+  shows Skyrim's own knotwork the first time it is looked at (in game, 2026-12-23; 08 checks the order).
 - **Two menus that hand over to each other must place shared parts to the pixel** (tabs, level bar, date; user,
   2026-12-23). QJO's page copies the stock frame, band, arrow and tab-label field by tag out of Enderal's
   `quest_journal.swf` (`src/QuestJournalOverhaul/tools/08-dress-menu.py`). A look-alike label and a date placed
