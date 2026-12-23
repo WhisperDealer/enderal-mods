@@ -19,7 +19,7 @@ themselves are not retyped. Its button and key stay hidden while the screen woul
 
 Enderal quests carry no location (decided 2026-12-20; Enderal's regions are not holds), so QJO's
 own "none" path leaves the location banner empty. It shows the quest's DIFFICULTY instead (user,
-2026-12-21): a fire shield and the tier's name beneath it; the province line stays empty (the
+2026-12-21): a chess shield and the tier's name beneath it; the province line stays empty (the
 stars it showed at first were dropped by the user, 2026-12-21). SureAI ends objectives with a (*)
 to (****) mark, in every language, and the menu reads it off the objective text. No DLL or
 enderal.json data is involved.
@@ -236,8 +236,8 @@ MISC_METHODS = r'''   function QJO_TakeMisc(quest)
 # carried. A quest with no mark (62 have none: the companions, MQ12 onwards) shows a blank shield
 # (difficulty0; user, 2026-12-21) and no text.
 # The tier names come from the community's reading of the marks; the game never explains them,
-# so no level range is shown. The big icon shows a fire shield per tier (candle, torch, blaze,
-# inferno; user, 2026-12-21), frames difficulty0-4 that 05 adds to location_icons.swf.
+# so no level range is shown. The big icon shows a chess shield per tier (pawn, rook, knight,
+# queen; user, 2026-12-23), frames difficulty0-4 that 05 adds to location_icons.swf.
 DIFFICULTY_TIERS = ("VERY EASY", "EASY", "NORMAL", "HARD")
 DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
    {
