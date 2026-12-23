@@ -8,7 +8,12 @@ import xml.etree.ElementTree as ET
 
 from swfpatch import _frame_placement, _sprite, die, replace_once
 
-METER_X = 745  # the level bar in the bottom bar, on all three pages of the Enderal look (stock: 600)
+# "Level N" and its bar in the bottom bar, on all three pages of the Enderal look (stock: 600). They sit
+# clear of the date, and the bar is METER_NUDGE nearer the number than stock, so it reads as the level's and
+# not the date's (user, 2026-12-23). No nearer: the number is left-aligned and grows towards the bar.
+METER_X = 725
+METER_NUDGE = 3
+METER_BAR = ((844, 338), (844 - METER_NUDGE * 20, 338))  # the bar inside that clip, stock and ours, in twips
 
 PAGE = "278"
 RIGHT_SIDE = [(6, 49), (8, 4), (9, 43), (11, 41), (19, 4), (20, 50), (49, 52), (51, 65), (53, 67), (55, 68), (56, 70),

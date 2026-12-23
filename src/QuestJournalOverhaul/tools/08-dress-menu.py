@@ -23,7 +23,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from questpage import (GONE, METER_X, PAGE, RIGHT_SIDE, add_hints, dress_script, name_toggle_text, next_id,  # noqa: E402
+from questpage import (GONE, METER_NUDGE, METER_X, PAGE, RIGHT_SIDE, add_hints, dress_script, name_toggle_text, next_id,  # noqa: E402
                        scale_page)
 from swfpatch import (HERE, MOD, _frame_placement, _sprite, as2_functions, die, ffdec, move, patch_swf, pin_source,  # noqa: E402
                       tools)
@@ -300,6 +300,7 @@ def menu_tags(root, stock):
         m.set("translateX", str(x))
         m.set("translateY", str(y))
         m.set("nTranslateBits", "16")
+    move(_frame_placement(root, "88", 1, 1, 85), dx=-METER_NUDGE)
     scale_page(root, SCALE, ORIGIN)
 
 
