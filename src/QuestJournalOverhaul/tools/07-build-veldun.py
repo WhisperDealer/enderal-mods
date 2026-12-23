@@ -181,6 +181,7 @@ DIVIDER, DIVIDER_ART, STRIP = 556, 453, 7
 PARCHMENT, TITLE = 0xD1C7AE, 0xAAA07A  # Vel'dun's ornament and quest-title colours
 TINT = (1.0, 199 / 209, 174 / 209)     # parchment's hue, at full brightness
 ORNAMENT = tuple(c / 153 for c in (209, 199, 174))  # QJO's grey 153 -> parchment
+SHIELD_FACE = 198                       # the pale grey of 05's difficulty shields
 PANEL = (29, 26, 23)               # Vel'dun's frame fill
 
 # (left, right, how far the picture is moved) - see the docstring
@@ -511,7 +512,10 @@ def menu_tags(root, journal):
     for frame, depth, char in ((1, 1, 1), (2, 1, None), (7, 1, 7), (8, 1, None), (1, 3, 4), (7, 3, 9)):
         set_color(_frame_placement(root, "10", frame, depth, char), TINT)
     set_color(_frame_placement(root, PAGE, 1, 53, 67), tuple(c / 153 for c in (125, 119, 103)))  # the ribbon
-    set_color(_frame_placement(root, PAGE, 1, 55, 68), TINT)
+    # the difficulty shield, inverted: black ink -> parchment, its face grey (SHIELD_FACE) -> the frame's fill,
+    # because everything else here is parchment on dark and nothing is black (user, 2026-12-23)
+    parchment = (209, 199, 174)
+    set_color(_frame_placement(root, PAGE, 1, 55, 68), tuple((p - c) / SHIELD_FACE for c, p in zip(parchment, PANEL)), parchment)
 
     # the whole page, scaled into the frame
     scale_page(root, SCALE, (LEFT + SCALE * 13549 / 20, TOP + SCALE * 6814 / 20))
