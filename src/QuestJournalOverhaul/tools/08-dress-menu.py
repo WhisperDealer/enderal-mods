@@ -301,6 +301,11 @@ def menu_tags(root, stock):
         m.set("translateY", str(y))
         m.set("nTranslateBits", "16")
     move(_frame_placement(root, "88", 1, 1, 85), dx=-METER_NUDGE)
+    # no bar behind a quest that is neither tracked nor the current one (user, 2026-12-23): transparent, not
+    # removed, so the row keeps its bounds; the hover frame states its own colour (02's FRAME_COLORS_ROWS)
+    _frame_placement(root, "10", 1, 1, 1).find("colorTransform").set("alphaMultTerm", "0")
+    if _frame_placement(root, "10", 2, 1, None).find("colorTransform").get("alphaMultTerm") != "256":
+        die("the current row's frame no longer brings its bar back")
     scale_page(root, SCALE, ORIGIN)
 
 
