@@ -33,22 +33,25 @@ English text, taken from the table 03 writes (run 03 first): in the script, and 
 text fields that show one before any script runs. $QUESTS, $LEVEL and $MISCELLANEOUS stay keys;
 Enderal translates those.
 
-Source: upstream/interface/questjournal.swf (QJO 1.3 as shipped). Output: interface/questjournal.swf.
+Source: upstream/interface/questjournal.swf (QJO 1.3 as shipped). Output: base/questjournal.swf (gitignored), a
+half-made page: its tabs, frame and bottom bar come from 08 (Enderal's look, the released file) or 07 (Vel'dun
+UI's), which replace onLoad. Re-run both after this one.
 Run:  py -I src/QuestJournalOverhaul/tools/02-patch-menu.py   (after 03)
 """
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import COMPLETED_KNOTWORK, EMBLEMS, FAILED_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
+from emblems import COMPLETED_KNOTWORK, EMBLEMS, FAILED_KNOTWORK, MAIN_QUEST_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
+from questpage import COMMON_METHODS  # noqa: E402
 from swfpatch import HERE, MOD, as2_functions, die, patch_swf, replace_once, tools, translation_table  # noqa: E402
-import journalheader  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "questjournal.swf"
-OUT = MOD / "interface" / "questjournal.swf"
+OUT = MOD / "base" / "questjournal.swf"
 QJ = "scripts/__Packages/QuestJournal.as"
 HOLY, FELLOWSHIP, SHIELD = (EMBLEMS[k][1] for k in ("main", "companion", "guild"))
 ENDERAL, ENDERAL_MISC = SIDE_KNOTWORK[1], MISC_KNOTWORK[1]
+HOLY_QUEST = MAIN_QUEST_KNOTWORK[1]  # the empty journal's title and background, sized like every quest's
 HOURGLASS, HOURGLASS_BROKEN = COMPLETED_KNOTWORK[1], FAILED_KNOTWORK[1]
 LIST_DROP = 5  # px the quest list sits lower (see patch())
 STRINGS = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"  # written by 03
@@ -143,8 +146,14 @@ FRAME_OFFSETS_ROWS = [("10", f, d, ROW_PLACES.get((f, d)), xy,
 # QJO dropped the hover frame when the cursor left the list; QJO_MarkRow gives it to the row of
 # iCurrentQuestIndex instead (-1 is the journal's fresh state, which shows row 0).
 PLAIN = (256, 256, 256, 256)
-FRAME_COLORS_ROWS = [("10", 1, 1, 1, PLAIN, PLAIN), ("10", 2, 1, None, PLAIN, (410, 410, 410, 256)),
+# A quest neither tracked nor current has no bar at all (user, 2026-12-23): transparent, not removed, so the
+# row keeps its bounds.
+FRAME_COLORS_ROWS = [("10", 1, 1, 1, PLAIN, (256, 256, 256, 0)), ("10", 2, 1, None, PLAIN, (410, 410, 410, 256)),
                      ("10", 7, 1, 7, PLAIN, PLAIN), ("10", 8, 1, None, PLAIN, (256, 256, 256, 333))]
+# Only a tracked row shows its right border, the end-cap at depth 3 (user, 2026-12-23: active quests were
+# hard to spot). The untracked cap is made transparent, not removed, so every row keeps its bounds and
+# place; frames 2-6 inherit that, so frame 7 has to state x1 for the tracked cap.
+FRAME_COLORS_ROWS += [("10", 1, 3, 4, PLAIN, (256, 256, 256, 0)), ("10", 7, 3, 9, PLAIN, PLAIN)]
 MARK_METHODS = r"""   function QJO_MarkRow()
    {
       var cur = this.iCurrentQuestIndex < 0 ? 0 : this.iCurrentQuestIndex;
@@ -377,17 +386,18 @@ def patch(t):
         "SetQuests: Companions and Guilds between Main and Side")
 
     # --- Main Quests emblem: the vanilla dragon is Skyrim's. The Holy Order's eye and sword (frame
-    # HolyOrder, added by 06; user 2026-12-21; the Dawnguard sun until then). The header and the
-    # empty-journal default point at it here; each main quest's own title knotwork comes from
-    # enderal.json ("type": "HolyOrder", 03-text-and-categories.py).
+    # HolyOrder, added by 06; user 2026-12-21; the Dawnguard sun until then). The header points at it
+    # and the empty-journal default at the quests' compact one (2026-12-23) here; each main quest's own title knotwork comes from
+    # enderal.json ("type": "HolyOrderQuest", 03-text-and-categories.py).
     for old_line, what in (
             ('this.MainQuestHeader.QuestHeaderKnotwork.gotoAndStop("Main");', "Main header"),
             ('this.TitleKnotwork.gotoAndStop("main");', "title default"),
             ('this.BackgroundKnotwork.gotoAndStop("main");', "background default"),
             ('this.TitleKnotwork.gotoAndStop("Main");', "title, no quests"),
             ('this.BackgroundKnotwork.gotoAndStop("Main");', "background, no quests")):
-        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % HOLY)
-                         .replace('("main")', '("%s")' % HOLY), "Holy Order knotwork: " + what)
+        piece = HOLY if what == "Main header" else HOLY_QUEST
+        t = replace_once(t, old_line, old_line.replace('("Main")', '("%s")' % piece)
+                         .replace('("main")', '("%s")' % piece), "Holy Order knotwork: " + what)
     # Completed and Failed: an hourglass, whole and shattered (the Cycle's time run out); QJO's stock
     # Completed and Failed frames until 2026-12-21. Each finished quest keeps its own section's knotwork.
     t = replace_once(t, 'this.CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("Completed");',
@@ -528,11 +538,9 @@ def patch(t):
         "         else if(details.navEquivalent == gfx.ui.NavigationCode.UP)\n",
         "LB/RB hand over to the journal's other tabs")
 
-    # --- The header (decided 2026-12-21): the tab row replaces QJO's "QUESTS" title, so this menu and
-    # the journal's General Stats and System pages share one header (journalheader.py). The title and
-    # the quest icon beside it are unnamed in the SWF; INSTANCE_NAMES names them PageTitle / PageIcon.
-    # The icon (a quest marker) is hidden too: the user did not want it (2026-12-21), and General Stats
-    # and System have nothing in that corner.
+    # --- The header: QJO's own "QUESTS" title and quest-marker icon, unnamed in the SWF, are named PageTitle and
+    # PageIcon by INSTANCE_NAMES so 07 and 08 can hide them. Those two replace this onLoad with one that
+    # builds the look's tabs and frame; what both share is here.
     t = replace_once(t, "class QuestJournal extends MovieClip\n{\n",
                      "class QuestJournal extends MovieClip\n{\n"
                      "   var QJO_Tabs;\n   var QJO_iActiveTab;\n   var bTabsDisabled;\n",
@@ -540,38 +548,19 @@ def patch(t):
     t = replace_once(
         t,
         "   function onLoad()\n   {\n   }\n",
-        journalheader.AS2_METHODS
+        COMMON_METHODS
         + "   function QJO_SelectTab(aiTab)\n   {\n"
         "      if(aiTab != 0 && this.MiscQuestsScreen._visible == false)\n      {\n"
         '         gfx.io.GameDelegate.call("SwitchJournalTab",[aiTab]);\n'
         "      }\n   }\n"
         "   function onLoad()\n   {\n"
-        "      this.MenuHeader_mc.PageTitle._visible = false;\n"
-        "      this.MenuHeader_mc.PageIcon._visible = false;\n"
-        "      var _loc3_ = this.QJO_BuildTabs(this,0);\n"
-        "      this.QJO_PlaceHeader(this.MenuHeader_mc.LevelMeterRect,this.MenuHeader_mc.DateText,_loc3_);\n"
-        # the LB/RB hint (journalheader.py): copies of QJO's own key-icon sprite on frames 274/275
-        '      var _loc4_ = this.toggleActiveButton.duplicateMovieClip("QJO_HintLB",this.getNextHighestDepth());\n'
-        '      var _loc5_ = this.toggleActiveButton.duplicateMovieClip("QJO_HintRB",this.getNextHighestDepth());\n'
-        "      _loc4_.gotoAndStop(274);\n"
-        "      _loc5_.gotoAndStop(275);\n"
-        # QJO's key icon is 26 x 26 from its top-left corner at scale 100, so the hints are placed from
-        # that, not measured: getBounds on a duplicate sent to another frame returns a stale box on its
-        # first frame (seen in game 2026-12-21: it reported the original's box, and the icons landed off
-        # screen). LB ends 12 short of the tabs (x 110), RB starts 12 past their end; centred on y 37.
-        "      var _loc6_ = this.QJO_ToLocal(this,72,24);\n"
-        "      _loc4_._x = _loc6_.x;\n"
-        "      _loc4_._y = _loc6_.y;\n"
-        "      _loc6_ = this.QJO_ToLocal(this,_loc3_ + 12,24);\n"
-        "      _loc5_._x = _loc6_.x;\n"
-        "      _loc5_._y = _loc6_.y;\n"
-        "      this.QJO_ShowHints();\n"
+        "      this.QuestsList_mc._y += %d;\n" % LIST_DROP +
         "   }\n"
         "   function QJO_ShowHints()\n   {\n"
         "      this.QJO_HintLB._visible = this.bGamepad == true;\n"
         "      this.QJO_HintRB._visible = this.bGamepad == true;\n"
         "   }\n",
-        "build the shared header in onLoad")
+        "onLoad and the shared header methods")
 
     # --- Hide Completed (in game 2026-12-21): the toggle removes every clip in QuestsList_mc before
     # rebuilding, and the Companions and Guilds headers are runtime duplicates living there (QJO's own
@@ -597,7 +586,7 @@ def patch(t):
     # --- The quest list sits LIST_DROP px lower (user, 2026-12-21): its top edge lay on the scroll mask's
     # edge, so the MAIN QUESTS box lost its top border (it drew at 15 against Companions' 120). QJO
     # hard-codes where the list rests (-50 = the mask's top + 155) and where scrolling pins the current
-    # row at the top (-210, -236); move all of them, and the placed list itself in onLoad. The bottom
+    # row at the top (-210, -236); move all of them, and the placed list itself in onLoad (above). The bottom
     # pins (260, 264) keep the last row inside the mask and stay.
     for old, new, count in ((" = -50;", " = %d;" % (-50 + LIST_DROP), 1),
                             ("this.QuestsScrollMask_mc._y + 155", "this.QuestsScrollMask_mc._y + %d" % (155 + LIST_DROP), 3),
@@ -606,9 +595,6 @@ def patch(t):
                             ("this.QuestsList_mc._y < -236)", "this.QuestsList_mc._y < %d)" % (-236 + LIST_DROP), 3),
                             ("this.QuestsList_mc._y = -236 - ", "this.QuestsList_mc._y = %d - " % (-236 + LIST_DROP), 3)):
         t = replace_once(t, old, new, "quest list drop", count=count)
-    t = replace_once(t, "      this.QJO_ShowHints();\n   }\n   function QJO_ShowHints()",
-                     "      this.QJO_ShowHints();\n      this.QuestsList_mc._y += %d;\n   }\n   function QJO_ShowHints()" % LIST_DROP,
-                     "onLoad: the quest list starts lower")
     # --- The current row's lighter bar (see MARK_METHODS): set whenever a quest is shown, when the
     # cursor leaves a row, and after the rows are rebuilt (Hide Completed).
     t = replace_once(t, "   function DisplayQuestData(quest)\n   {\n",
@@ -646,6 +632,13 @@ CHARACTER_SWAPS = [("274", 7, "backgroundKnot", 272, 50)]
 # logo did, and even shrunk its cover crossed the bottom border.
 FRAME_MATRICES_MISC = [("274", 1, 7, 50, (5.1687, 5.1687, 19657, -1422), (4.392, 4.392, 17514, 1107))]
 
+# The section headers' knotwork (sprite 59) fits inside the list's scroll mask (user, ScreenShot111,
+# 2026-12-23): our pieces run to x -5647, 365 twips past the mask's left edge, so every tail was cut square.
+# Drawn at HEADER_KNOT about the bracket (its right end x -2348, its middle y 343), which stays where it was.
+HEADER_KNOT = 0.88
+FRAME_MATRICES_HEADER = [("59", 1, 3, 50, (1.0, 1.0, 258, -302),
+                          (HEADER_KNOT, HEADER_KNOT, round(258 - 2348 * (1 - HEADER_KNOT)), round(-302 + 343 * (1 - HEADER_KNOT))))]
+
 # QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.
 INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 
@@ -653,8 +646,8 @@ INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
-              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS + FRAME_COLORS_ROWS,
-              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS, frame_offsets=FRAME_OFFSETS_ROWS,
+              instance_names=INSTANCE_NAMES, field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS + FRAME_COLORS_ROWS,
+              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC + FRAME_MATRICES_HEADER, character_swaps=CHARACTER_SWAPS, frame_offsets=FRAME_OFFSETS_ROWS,
               must_have={QJ: ["if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % FELLOWSHIP,
                               'CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS,
@@ -672,14 +665,14 @@ def main():
                               "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
                               "PopulateQuestCategory(this.CompletedQuestHeader,this.aCompletedQuests,this.SideQuestHeader",
                               'GameDelegate.call("SwitchJournalTab",',
-                              "this.MenuHeader_mc.PageTitle._visible = false;", "function QJO_SelectTab(aiTab)",
+                              "function QJO_SelectTab(aiTab)",
                               "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader",
-                              '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
-                              "_loc4_._x = _loc6_.x;", 'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
+                              "function QJO_ShowHints()", "this.QJO_ShowHints();",
+                              'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
                               "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);",
                               "this.QJO_ShowDifficulty(quest);", "this.QJO_MarkRow();", "this._parent._parent.QJO_MarkRow();", "{_x:this.MainQuestHeader._x - 50,", "this.QuestsList_mc._y <= _loc3_ + _loc5_ && delta < 0",
                               'this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);']
-                             + as2_functions(MARK_METHODS) + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + journalheader.MUST_HAVE},
+                             + as2_functions(MARK_METHODS) + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + as2_functions(COMMON_METHODS)},
               must_not_have={QJ: [".completed == 0)", "this.SetMiscObjectives(_loc2_);", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")', '"BOUNTIES"', 'qjoCategory == "bounty"',
                                   "this.PopulateQuestCategory(this.FactionQuestHeader", "this.aFactionQuests.push(", "this.FactionQuestHeader._y"]})

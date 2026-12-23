@@ -15,18 +15,21 @@ and its right side moved RIGHT_SHIFT left, into the gap its double gutter filled
 part of the frame picture, at x 453, too far left for QJO's list: QJO_BuildFrame shows the picture in
 vertical strips, hiding the divider there and showing it at DIVIDER instead.
 
-Sources: <modsDir>/Vel'dun UI Enderal/Interface/quest_journal.swf, as installed; interface/questjournal.swf.
+Sources: <modsDir>/Vel'dun UI Enderal/Interface/quest_journal.swf, as installed; base/questjournal.swf (02).
 Output:  veldun/interface/ (gitignored: the journal is Vel'dun's; never commit or release it here)
-Run:     py -I src/QuestJournalOverhaul/tools/07-build-veldun.py   (after 02)
+Run:     py -I src/QuestJournalOverhaul/tools/07-build-veldun.py   (after 02, and after 06)
 """
 import importlib.util
 import pathlib
-import re
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from swfpatch import HERE, MOD, REPO, _frame_placement, _sprite, apply_edits, as2_functions, die, patch_swf, replace_once, tools  # noqa: E402
+from questpage import (GONE, PAGE, RIGHT_SIDE, add_hints, dress_script, name_toggle_text, next_id, place_title_method,  # noqa: E402
+                       replace_function, scale_page, title_script, widen_text)
+from swfpatch import (HERE, MOD, REPO, _frame_placement, _sprite, apply_edits, as2_functions, die, ffdec, move, patch_swf, pin_source,  # noqa: E402
+                      replace_once, tools)
 
 _spec = importlib.util.spec_from_file_location("journal01", HERE / "01-patch-quest-journal.py")
 j01 = importlib.util.module_from_spec(_spec)
@@ -36,14 +39,6 @@ OUT = MOD / "veldun" / "interface"
 PKG = "scripts/__Packages"
 # the same source file as the Enderal Knotworks patch, so the same pin
 PIN = REPO / "src" / "EnderalKnotworks" / "tools" / "quest_journal.veldun.sha256"
-
-
-def replace_function(text, name, new):
-    """Replace the whole AS2 method `name` (as FFDec indents it) with `new`."""
-    hits = list(re.finditer(r"^   function %s\(.*?^   \}\n" % re.escape(name), text, re.M | re.S))
-    if len(hits) != 1:
-        die(f"function {name}: {len(hits)} matches, expected 1")
-    return text[:hits[0].start()] + new + text[hits[0].end():]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -148,10 +143,16 @@ def bottom_bar(t):
     return apply_edits(t, j01.BB_EDITS, "Vel'dun JournalBottomBar")
 
 
-def build_journal(cfg):
+def journal_source(cfg):
     src = pathlib.Path(cfg["modsDir"]) / "Vel'dun UI Enderal" / "Interface" / "quest_journal.swf"
     if not src.is_file():
         die(f"no {src}")
+    pin_source(src, PIN)
+    return src
+
+
+def build_journal(cfg):
+    src = journal_source(cfg)
     have = {k + ".as": v for k, v in {
         "QuestsPage": j01.MUST_HAVE["QuestsPage.as"],
         "StatsPage": j01.MUST_HAVE["StatsPage.as"],
@@ -163,7 +164,8 @@ def build_journal(cfg):
               {f"{PKG}/QuestsPage.as": quests_page, f"{PKG}/Quest_Journal.as": quest_journal,
                f"{PKG}/StatsPage.as": stats_page, f"{PKG}/JournalBottomBar.as": bottom_bar},
               must_have={f"{PKG}/{k}": v for k, v in have.items()},
-              must_not_have={f"{PKG}/{k}": v for k, v in j01.MUST_NOT_HAVE.items()})
+              must_not_have={f"{PKG}/{k}": v for k, v in j01.MUST_NOT_HAVE.items()},
+              tag_fn=j01.add_category_row)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -172,6 +174,9 @@ def build_journal(cfg):
 SCALE = 0.88
 LEFT, TOP = 125.4, 22.6            # where QJO's own (0, 0) lands
 RIGHT_SHIFT = 66                   # QJO px, before SCALE
+TEXT_LEFT = 18                     # QJO px: the quest text starts this much nearer the divider, so the gap between them is
+                                   # the one between an active quest's border and the divider (user, 2026-12-23)
+FIELD_END = 430                    # page px: where QJO's own field for the quest title ends; the frame leaves it room
 DIVIDER, DIVIDER_ART, STRIP = 556, 453, 7
 PARCHMENT, TITLE = 0xD1C7AE, 0xAAA07A  # Vel'dun's ornament and quest-title colours
 TINT = (1.0, 199 / 209, 174 / 209)     # parchment's hue, at full brightness
@@ -298,23 +303,25 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
    }
 '''.replace("%STRIPS%", ",".join("[%d,%d,%d]" % s for s in STRIPS)).replace("DIVIDER_X", str(DIVIDER + STRIP))
 
+# Vel'dun's own tabs (JournalTab, sprite 281): each at its own x, its label the journal's own text field, or the
+# labels shift when the page hands over (user, 2026-12-23: a look-alike label centred by script moved them).
+# Its journal draws the tabs at stage y 52.5.
 BUILD_TABS = r'''   function QJO_BuildTabs(aContainer, aiActive)
    {
       var keys = ["$QUESTS","$GENERAL STATS","$SYSTEM"];
-      var centers = [456.6,642.6,826.6];
+      var lefts = [380,566.05,750];
       var row = this.QJO_StageClip("QJO_Tabs_mc");
       var i = 0;
       var tab;
       while(i < 3)
       {
          tab = row.createEmptyMovieClip("tab" + i,i + 1);
-         tab._x = centers[i];
-         this.QJO_RectClip(tab,"hit",1,-85,50,85,90,0);
-         this.QJO_Art(tab,"current",2,"menu_push",-126.6,42.5,65.61);
-         this.QJO_Art(tab,"over",3,"menu_cov",-126.6,42.5,65.61);
-         this.QJO_Label(tab,"tag",4,0,58,67);
-         tab.tag.label.text = keys[i];
-         tab.tag._x = (- tab.tag._width) / 2;
+         tab._x = lefts[i];
+         tab._y = 52.5;
+         this.QJO_RectClip(tab,"hit",1,-8,-3,162,38,0);
+         this.QJO_Art(tab,"current",2,"menu_push",-50,-10,65.61);
+         this.QJO_Art(tab,"over",3,"menu_cov",-50,-10,65.61);
+         tab.attachMovie("QJO_StockLabel","tag",4).label.text = keys[i];
          tab.tabIndex = i;
          tab.owner = this;
          tab.onRollOver = function()
@@ -361,6 +368,7 @@ PAINT_TABS = r'''   function QJO_PaintTabs(aiActive)
 '''
 ON_LOAD = r'''   function onLoad()
    {
+      this.QJO_PlaceTitle();
       this.MenuHeader_mc._visible = false;
       this.MiscQuestsOverlayBackground_mc._xscale = 150;
       this.QJO_BuildFrame();
@@ -402,23 +410,8 @@ SET_HEADER = r'''   function SetHeaderInfo(playerLevel, xpProgress, datetime)
 '''
 
 
-def menu_script(t):
-    # QJO starts its list 5 px lower (02's LIST_DROP), which this onLoad has to repeat
-    if t.count("this.QuestsList_mc._y += 5;") != 1:
-        die("02's onLoad no longer drops the quest list by 5")
-    for name, new in (("onLoad", METHODS + ON_LOAD), ("QJO_BuildTabs", BUILD_TABS), ("QJO_PaintTabs", PAINT_TABS),
-                      ("SetHeaderInfo", SET_HEADER)):
-        t = replace_function(t, name, new)
-    layout = "      this.QJO_LayoutButtons();\n"
-    for text in ("Return to Quests", "Misc Objectives"):
-        line = f'            this.showMiscText.text = "{text}";\n'
-        t = replace_once(t, line, line + "      " + layout, f"lay the buttons out again: {text}")
-    for name in ("SetQuests", "SetGamepad", "SetHideCompletedText"):
-        body = re.search(r"^   function %s\(.*?^   \}\n" % name, t, re.M | re.S)
-        if not body:
-            die(f"no {name}")
-        t = replace_function(t, name, body[0][:-len("   }\n")] + layout + "   }\n")
-    return t
+def menu_script(t, place_title):
+    return title_script(dress_script(t, [("onLoad", METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD), ("SetHeaderInfo", SET_HEADER)]))
 
 
 def set_color(place, mult, add=(0, 0, 0)):
@@ -440,41 +433,57 @@ def set_color(place, mult, add=(0, 0, 0)):
     ET.SubElement(place, "colorTransform", at)
 
 
-def move(place, dx=0, dy=0):
-    m = place.find("matrix")
-    x, y = int(m.get("translateX")) + round(dx * 20), int(m.get("translateY")) + round(dy * 20)
-    m.set("translateX", str(x))
-    m.set("translateY", str(y))
-    m.set("nTranslateBits", str(max(abs(x), abs(y)).bit_length() + 1))
-
-
-PAGE = "278"
-RIGHT_SIDE = [(6, 49), (8, 4), (9, 43), (11, 41), (19, 4), (20, 50), (49, 52), (51, 65), (53, 67), (55, 68), (56, 70),
-              (58, 70), (60, 50)]
-# the black backdrop, both double gutters, the fade over the list's top, the bottom band
-GONE = [(2, 46), (4, 47), (5, 47), (45, 62), (70, 71)]
 KEYS = [(71, "hideCompleteButton"), (93, "showMapButton"), (102, "showMiscButton"), (111, "toggleActiveButton")]
 
 
-def menu_tags(root):
+def stock_label(root, journal):
+    """Export QJO_StockLabel: the journal's own tab text field, where its tab places it."""
+    def field(char):
+        return [t for t in journal.iter("item") if t.get("type") == "DefineEditTextTag" and t.get("characterID") == char][0]
+
+    tab = _sprite(journal, "281")
+    spots = [(p.get("characterId"), p.find("matrix").get("translateX"), p.find("matrix").get("translateY"))
+             for p in tab.find("subTags") if p.get("name") == "textField" and p.get("characterId")]
+    if spots != [("276", "-740", "105")] * 2 + [("277", "-740", "105"), ("280", "-740", "105")]:
+        die(f"Vel'dun's tab labels moved: {spots}")
+    if field("276").get("initialText") != field("280").get("initialText"):
+        die("Vel'dun's tab label is not the same in every state")
+    top = root.find("tags")
+    font = [t.find("tags").find("item").text for t in top if t.get("type", "").startswith("ImportAssets")
+            and [n.text for n in t.find("names")] == ["$EverywhereMediumFont"]]
+    if len(font) != 1 or "$EverywhereMediumFont" not in field("276").get("initialText"):
+        die("Vel'dun's tab label is not in the medium font")
+    char = next_id(root)
+    label = ET.fromstring(ET.tostring(field("276")))
+    label.set("characterID", str(char))
+    label.set("fontId", font[0])
+    sprite = ET.fromstring(
+        f'<item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="1" hasEndTag="true" spriteId="{char + 1}"><subTags>'
+        f'<item type="PlaceObject2Tag" characterId="{char}" depth="1" forceWriteAsLong="false" placeFlagHasCharacter="true" '
+        'placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" '
+        'placeFlagHasName="true" name="label" placeFlagHasRatio="false" placeFlagMove="false"><matrix type="MATRIX" hasRotate="false" '
+        'hasScale="false" nRotateBits="0" nScaleBits="0" nTranslateBits="11" translateX="-740" translateY="105" /></item>'
+        '<item type="ShowFrameTag" forceWriteAsLong="false" /></subTags></item>')
+    export = ET.fromstring(f'<item type="ExportAssetsTag" forceWriteAsLong="true"><tags><item>{char + 1}</item></tags>'
+                           '<names><item>QJO_StockLabel</item></names></item>')
+    at = list(top).index(_sprite(root, PAGE))
+    for n, tag in enumerate((label, sprite, export)):
+        top.insert(at + n, tag)
+
+
+def menu_tags(root, journal):
     top = root.find("tags")
     page = _sprite(root, PAGE)
     for depth, char in GONE:
         page.find("subTags").remove(_frame_placement(root, PAGE, 1, depth, char))
     for depth, char in RIGHT_SIDE:
         move(_frame_placement(root, PAGE, 1, depth, char), dx=-RIGHT_SHIFT)
+    widen_text(root, TEXT_LEFT)
     move(_frame_placement(root, PAGE, 1, 82, 274), dx=-54.7)  # the misc card: centred in the frame
-    label = _frame_placement(root, PAGE, 1, 119, 277)
-    if label.get("placeFlagHasName") == "true":
-        die("the Toggle Active text is already named")
-    label.set("placeFlagHasName", "true")
-    label.set("name", "toggleActiveText")
+    name_toggle_text(root)
 
     # Vel'dun's key icons (the same frames as QJO's: frame = key code)
-    used = [int(v) for t in root.iter("item") for k, v in t.attrib.items()
-            if k.lower() in ("shapeid", "spriteid", "characterid", "fontid", "buttonid") and v.isdigit()]
-    used += [int(x.text) for t in top if t.get("type", "").startswith("ImportAssets") for x in t.find("tags")]
-    keys = max(used) + 1
+    keys = next_id(root)
     imports = [t for t in top if t.get("type", "").startswith("ImportAssets")]
     tag = ET.fromstring(ET.tostring(imports[0]))
     tag.set("url", "skyui\\\\buttonArtDD.swf" if "\\\\" in imports[1].get("url") else "skyui\\buttonArtDD.swf")
@@ -486,16 +495,9 @@ def menu_tags(root):
         if p.get("name") != name:
             die(f"depth {depth} is {p.get('name')}, expected {name}")
         p.set("characterId", str(keys))
-    # the LB/RB hints are placed here: 02 clones a key icon for them at runtime, which an imported one may not
-    # survive (it blanked the page in Ruffle)
-    subs = page.find("subTags")
-    for depth, name in ((112, "QJO_HintLB"), (113, "QJO_HintRB")):
-        if any(x.get("depth") == str(depth) for x in subs):
-            die(f"sprite {PAGE} depth {depth} is taken")
-        hint = ET.fromstring(ET.tostring(p))
-        hint.set("depth", str(depth))
-        hint.set("name", name)
-        subs.insert(list(subs).index(p) + 1, hint)
+    add_hints(root, p)
+
+    stock_label(root, journal)
 
     # colours: knotwork, headers and rules in parchment, the quest rows' bars and caps in its hue
     knots = [(PAGE, 20), (PAGE, 60), ("59", 3), ("274", 3), ("274", 7)]
@@ -512,21 +514,19 @@ def menu_tags(root):
     set_color(_frame_placement(root, PAGE, 1, 55, 68), TINT)
 
     # the whole page, scaled into the frame
-    m = [t for t in top if t.get("type", "").startswith("PlaceObject") and t.get("name") == "QuestJournal_mc"][0].find("matrix")
-    if (m.get("translateX"), m.get("translateY"), m.get("hasScale")) != ("13549", "6814", "false"):
-        die("QuestJournal_mc is not where it was")
-    x, y = round((LEFT + SCALE * 13549 / 20) * 20), round((TOP + SCALE * 6814 / 20) * 20)
-    for k, v in (("hasScale", "true"), ("scaleX", str(SCALE)), ("scaleY", str(SCALE)), ("nScaleBits", "18"),
-                 ("translateX", str(x)), ("translateY", str(y)), ("nTranslateBits", "16")):
-        m.set(k, v)
+    scale_page(root, SCALE, (LEFT + SCALE * 13549 / 20, TOP + SCALE * 6814 / 20))
 
 
 def build_menu(cfg):
-    patch_swf(cfg, MOD / "interface" / "questjournal.swf", OUT / "questjournal.swf", None,
-              {f"{PKG}/QuestJournal.as": menu_script}, tag_fn=menu_tags,
-              must_have={f"{PKG}/QuestJournal.as": as2_functions(METHODS + BUILD_TABS + PAINT_TABS + ON_LOAD)
-                         + ['"deardiary_dm/quest_journal/quest_journal_"', "this.QJO_aHeader = [playerLevel,xpProgress,datetime];"]},
-              must_not_have={f"{PKG}/QuestJournal.as": ["this.QJO_PlaceHeader("]})
+    place_title = place_title_method(cfg, TEXT_LEFT, FIELD_END)
+    with tempfile.TemporaryDirectory(prefix="qjo-vel-") as tmp:
+        ffdec(cfg, "-swf2xml", str(journal_source(cfg)), str(pathlib.Path(tmp) / "j.xml"))
+        journal = ET.parse(pathlib.Path(tmp) / "j.xml").getroot()
+    patch_swf(cfg, MOD / "base" / "questjournal.swf", OUT / "questjournal.swf", None,
+              {f"{PKG}/QuestJournal.as": lambda t: menu_script(t, place_title)}, tag_fn=lambda root: menu_tags(root, journal),
+              label_sprites=[("$EverywhereBoldFont", "QJO_TabLabel")],
+              must_have={f"{PKG}/QuestJournal.as": as2_functions(METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)
+                         + ['"deardiary_dm/quest_journal/quest_journal_"', "this.QJO_aHeader = [playerLevel,xpProgress,datetime];"]})
 
 
 if __name__ == "__main__":

@@ -96,3 +96,4 @@ __pycache__/
 # Vel'dun UI's own journal with our knotworks: its author's to ship, not ours to publish
 /src/EnderalKnotworks/veldun/interface/
 /src/QuestJournalOverhaul/veldun/interface/
+/src/QuestJournalOverhaul/base/

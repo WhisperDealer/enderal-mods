@@ -1,11 +1,11 @@
 """Faction, main, side, misc, Guilds-header and bounty knotworks for the quest title (user, 2026-12-21): one endpiece each for
 the Golden Sickle, the Rhalata, the Holy Order (the main questline), Calia, Jespar, the side quests and
 the collection (misc) quests, and the Guilds header, added to QJO's knotwork_endpieces.swf as frames labelled GoldenSickle,
-Rhalata, HolyOrder, Calia, Jespar, Enderal, EnderalMisc, Guilds, Bounty, Hourglass, HourglassBroken, Fellowship and DustPit. 03 points each questline's quests, every
+Rhalata, HolyOrder, Calia, Jespar, Enderal, EnderalMisc, Guilds, Bounty, Hourglass, HourglassBroken, Fellowship, DustPit, HolyOrderQuest and EnderalQuest (the main and side quests' own compact pieces, 2026-12-23; the wide HolyOrder and Enderal stay on the headers). 03 points each questline's quests, every
 Main-section and Side-section quest and the misc quests at its label, the bounty quests at Bounty's frame (the menu calls
 gotoAndStop(quest.type)); 02 points the Main, Companions, Side, Guilds, Bounties, Completed and Failed headers at theirs.
 
-Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds, -bounty, -hourglass, -hourglass-broken, -fellowship and -dust-pit.png,
+Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds, -bounty, -hourglass, -hourglass-broken, -fellowship, -dust-pit, -holy-order-quest and -enderal-quest.png,
 generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
 mark; Jespar's two daggers; the Golden Sickle's sickle and wheat bound by the knot's cords, a few gold coins
 spilling from it to the left (reworked 2026-12-22, on Calia's centre); Calia's mark with dark smoke pouring off it, her second soul (reworked 2026-12-22: the knot's
@@ -51,7 +51,7 @@ import potrace
 from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import BOUNTY_KNOTWORK, COMPANION_KNOTWORK, COMPLETED_KNOTWORK, FACTION_KNOTWORK, FAILED_KNOTWORK, GUILD_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK  # noqa: E402
+from emblems import BOUNTY_KNOTWORK, COMPANION_KNOTWORK, COMPLETED_KNOTWORK, FACTION_KNOTWORK, FAILED_KNOTWORK, GUILD_KNOTWORK, MAIN_KNOTWORK, MAIN_QUEST_KNOTWORK, MISC_KNOTWORK, SIDE_KNOTWORK, SIDE_QUEST_KNOTWORK  # noqa: E402
 from swfpatch import HERE, MOD, REPO, die, ffdec, pin_source, tools  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "resources" / "knotwork_endpieces.swf"
@@ -86,6 +86,8 @@ ART = {
     "HourglassBroken": ("knotwork-hourglass-broken.png", 0.3),
     "Fellowship": ("knotwork-fellowship.png", 0.45),  # 0.45: the tail feathers, not the wing
     "DustPit": ("knotwork-dust-pit.png", 0.3),  # compact like Calia: nothing is compressed
+    "HolyOrderQuest": ("knotwork-holy-order-quest.png", 0.3),  # compact like Calia: nothing is compressed
+    "EnderalQuest": ("knotwork-enderal-quest.png", 0.3),  # compact like Calia: nothing is compressed
 }
 
 
@@ -235,7 +237,7 @@ def main():
     pin_source(SRC, PIN)
     labels = list(ART)
     knots = sorted(list(FACTION_KNOTWORK.values()) + [MAIN_KNOTWORK, SIDE_KNOTWORK, MISC_KNOTWORK, GUILD_KNOTWORK, BOUNTY_KNOTWORK,
-                                                     COMPLETED_KNOTWORK, FAILED_KNOTWORK, COMPANION_KNOTWORK])
+                                                     COMPLETED_KNOTWORK, FAILED_KNOTWORK, COMPANION_KNOTWORK, MAIN_QUEST_KNOTWORK, SIDE_QUEST_KNOTWORK])
     if labels != [label for _, label in knots]:
         die(f"ART labels {labels} do not match the knotworks in emblems.py")
     with tempfile.TemporaryDirectory(prefix="qjo-knot-") as tmp:

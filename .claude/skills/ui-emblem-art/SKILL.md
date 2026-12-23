@@ -5,7 +5,7 @@ description: Design, generate and fit new emblem art for a Scaleform UI mod, end
 
 # UI emblem art
 
-Worked example: Quest Journal Overhaul's knotworks, frames 17-29 of `knotwork_endpieces.swf`
+Worked example: Quest Journal Overhaul's knotworks, frames 17-31 of `knotwork_endpieces.swf`
 (Golden Sickle, Rhalâta, Holy Order, Calia, Jespar, the Enderal logo, guild banner, coin purse,
 hourglass pair, two ravens, open book, barred arena gate). Helpers: `tools/ui-art/ui_art.py` (README beside it). The
 `ui-art-reviewer` agent gives a second opinion on size and legibility before the user looks in game.
@@ -168,7 +168,7 @@ problems). Then copy it to the mod's `art/`.
    `must_have` entry); `tools/03-text-and-categories.py` for per-quest pieces (`"type"` = label).
    **`backgroundKnot` is QJO's private sprite 272**, not the shared one: check which sprite a clip
    uses before sending it to a new label, or it plays through every frame and flickers.
-4. Run 06, then 03 if quests changed (restore `mapping.json` after: `git checkout -- src/QuestJournalOverhaul/interface/quests/categories/mapping.json`), then 02.
+4. Run 06, then 03 if quests changed (08 reads where each frame's art starts, so it always follows 06) (restore `mapping.json` after: `git checkout -- src/QuestJournalOverhaul/interface/quests/categories/mapping.json`), then 02, then 08 and 07 (they dress 02's page).
 5. Compare sizes: `py -I tools/ui-art/ui_art.py frames src/QuestJournalOverhaul/interface/resources/knotwork_endpieces.swf 17 <scratch>/cmp.png --frames <siblings>,<new>`
    and read the picture; for compact pieces add `--frames 17,18,20,21,25 --line 1071` and check that every
    emblem straddles the red line. Also confirm that only the intended frame changed. For a pair, `diff <swf> 17 <A> <B> <scratch>/diff.png` shows that only the

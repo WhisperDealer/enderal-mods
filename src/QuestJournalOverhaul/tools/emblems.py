@@ -22,7 +22,7 @@ by label, and 03 points each QUEST's title knotwork at a frame by number, so eac
 """
 
 # The main questline's knotwork (user, 2026-12-21): the Holy Order's eye and sword, a new frame after
-# the faction ones. The Main header, the empty journal and every MainQuest-typed quest draw it.
+# the faction ones. The Main header draws it; the quests and the empty journal draw MAIN_QUEST_KNOTWORK.
 MAIN_KNOTWORK = (19, "HolyOrder")
 
 # The Guilds header (user, 2026-12-21): a hanging swallowtail guild banner, as Skyrim's Factions frame
@@ -56,6 +56,15 @@ FAILED_KNOTWORK = (27, "HourglassBroken")
 # to their left, both dropped. A frame 06 adds after the hourglasses.
 COMPANION_KNOTWORK = (28, "Fellowship")
 
+# The main and side QUESTS' own pieces (user, 2026-12-23): the headers' emblems redrawn compact like the
+# questline ones (centre 3.68 bracket heights from the right edge), because the wide header pieces stood out
+# as quest titles. Main: the cords wrap the eye and sword and turn into the header's flames on the left
+# (flame edit 4 of concept 1); its right side is the header's irregular knot, shortened (option 1 of 8, the same day:
+# an even plait looked "too normal and symmetrical"). Side: a cord wraps the crumbling orb (concept 2 of 4). The headers, and only
+# they, keep MAIN_KNOTWORK and SIDE_KNOTWORK. Frames 06 adds last.
+MAIN_QUEST_KNOTWORK = (30, "HolyOrderQuest")
+SIDE_QUEST_KNOTWORK = (31, "EnderalQuest")
+
 # section -> (frame number, frame label)
 EMBLEMS = {
     "main": MAIN_KNOTWORK,
@@ -66,7 +75,7 @@ PLAIN_FRAME = 8  # the plain side-quest knotwork
 
 # Side and misc knotworks (user, 2026-12-21), frames 06 adds after the questline ones. SIDE_KNOTWORK: the
 # Enderal logo (the torn arc over the cracked, crumbling orb), on the
-# Side Quests header and every Side quest (it replaces the plain frame 8 there). MISC_KNOTWORK: the
+# Side Quests header (it replaces the plain frame 8 there; the quests draw SIDE_QUEST_KNOTWORK). MISC_KNOTWORK: the
 # open book, knotwork running into it and its pages blowing away (2026-12-22; the logo cut off through
 # the orb until then), on the Misc Objectives screen and the four collection quests (category
 # "misc"), which show as quests once finished or with no objective open.

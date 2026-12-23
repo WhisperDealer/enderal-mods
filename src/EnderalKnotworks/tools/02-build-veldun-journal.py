@@ -19,22 +19,25 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from knotworks import HERE, MOD, QJO, Journal, build, knot, tools  # noqa: E402
+from knotworks import HERE, MOD, Journal, art, build, die, knot, tools  # noqa: E402
 
 COLOUR = "#d1c7ae"
 RIGHT = -2980          # twips from the sprite's origin (page x 11183): 197 before the title
-WIDTH = 2420           # so the longest piece starts at page x 5783
-SCALE = WIDTH / knot.MAX_W  # 0.73; compressing the long tails further instead would crush them
+WIDTH = 2420           # so the longest piece starts at page x 5783, in line with the description
+LONGEST = 2303         # twips: the Dust Pit's and the book's (3300 until 2026-12-23, when the wide pieces went)
+SCALE = WIDTH / LONGEST  # 1.05
 
 
 def left(label):
     """(mask, target box in twips) of a piece, left of the title."""
-    name, tail, *scale = knot.ART[label]
-    mask, k, top = knot.fitted(QJO / "art" / name, tail, *scale)
+    path, tail, *scale = art(label)
+    mask, k, top = knot.fitted(path, tail, *scale)
     h, w = mask.shape
     middle = sum(knot.BRACKET) / 2
     y = middle + (knot.BRACKET[0] - top * k - middle) * SCALE
     k *= SCALE
+    if w * k > WIDTH + 10:
+        die(f"{label} is {w * k:.0f} twips long: raise LONGEST")
     return mask, tuple(round(v) for v in (RIGHT - w * k, y, RIGHT, y + h * k))
 
 

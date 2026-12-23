@@ -56,6 +56,8 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   uncategorised quest of a type the menu files there: SideQuest, None, Misc) draws "Enderal", the whole
   emblem, as the Side header does (02); until then the plain frame 8. The four misc (collection) quests
   draw "EnderalMisc", the open book (the cut-off logo until 2026-12-22).
+  Since 2026-12-23 (user) main and side quests draw compact pieces of their own, HolyOrderQuest and
+  EnderalQuest; the wide HolyOrder and Enderal are on the section headers only.
   Keyed by the DEFINING plugin, because the DLL looks quests up by GetFile(0).
   Read from reference/base/{Skyrim,EnderalFS}/Quests (gitignored; regenerate it with
   /spriggit-decompile-reference if it is missing). FS's copy of an overridden quest wins.
@@ -69,7 +71,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from emblems import BOUNTY_KNOTWORK, EMBLEMS, FACTION_KNOTWORK, MAIN_KNOTWORK, MISC_KNOTWORK, PLAIN_FRAME, SIDE_KNOTWORK  # noqa: E402
+from emblems import BOUNTY_KNOTWORK, EMBLEMS, FACTION_KNOTWORK, MAIN_QUEST_KNOTWORK, MISC_KNOTWORK, PLAIN_FRAME, SIDE_QUEST_KNOTWORK  # noqa: E402
 from swfpatch import MOD, REPO, die, translation_lines  # noqa: E402
 
 SRC = MOD / "upstream" / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
@@ -185,13 +187,13 @@ def knotwork():
         elif cat == "misc":  # the open book
             entry["type"] = MISC_KNOTWORK[1]
         elif cat == "side" or (cat is None and ty in SIDE_TYPES):  # the Enderal logo
-            entry["type"] = SIDE_KNOTWORK[1]
+            entry["type"] = SIDE_QUEST_KNOTWORK[1]
             counts["enderal"] += 1
         elif ty in NEUTRAL_KNOTWORK_TYPES:
             entry["type"] = PLAIN_FRAME
             counts["plain"] += 1
-        elif ty == "MainQuest":  # the Holy Order's piece, as on the Main header
-            entry["type"] = MAIN_KNOTWORK[1]
+        elif ty == "MainQuest":  # the Holy Order's compact piece
+            entry["type"] = MAIN_QUEST_KNOTWORK[1]
             counts["main"] += 1
         if entry:
             out[plugin][edid] = entry

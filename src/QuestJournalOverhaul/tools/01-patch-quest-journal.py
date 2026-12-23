@@ -18,6 +18,9 @@ all of that, so this script transplants QJO's edits into Enderal's movie instead
                  System through _root.QJO_PendingTab (the DLL's SwitchJournalTab)
                - LB/RB switch tabs too, as they do in QJO's menu
 
+The pages keep Enderal's own look (user, 2026-12-23; until then General Stats and System wore QJO's black
+page). Only the level bar moves, and the stats list has a row more, for Tavern Games.
+
 Every edit is anchored on Enderal's decompiled text and must match exactly once. After the import
 the result is re-exported and every other script is checked to be byte-identical to stock.
 
@@ -26,10 +29,11 @@ Needs tools.json keys: ffdec (ffdec-cli.jar), gameDataDir.
 """
 import pathlib
 import sys
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from swfpatch import HERE, MOD, apply_edits, as2_functions, die, patch_swf, tools, translation_table  # noqa: E402
-import journalheader  # noqa: E402
+from questpage import FRAME_COLOR, FRAME_STOCK, METER_BAR, METER_X  # noqa: E402
+from swfpatch import HERE, MOD, _frame_placement, _sprite, apply_edits, as2_functions, die, move, patch_swf, tools, translation_table  # noqa: E402
 import tavern  # noqa: E402
 
 OUT_SWF = MOD / "interface" / "quest_journal.swf"
@@ -125,191 +129,6 @@ QP_DATA_NEW = (
 # ---------------------------------------------------------------------------------------------
 # Quest_Journal
 # ---------------------------------------------------------------------------------------------
-# The General Stats and System layouts, in STAGE coordinates taken from QJO's quest page: the list's
-# rows end at x 453 (QJO's selector bar), 40 apart, the block centred between the rules (y 351.5; the
-# user's call, 2026-12-21: it started at y 120), with QJO's two gutter rules at x 510 and
-# 570 (drawn in QJO_BuildChrome). The right-hand content (the stat rows, every System panel) moves
-# 140 right, so it starts past the gutter where QJO's quest text does (x ~627), and General Stats gets
-# QJO's section title and rule above its rows. The stock double divider goes, and with it the stats
-# page's glow behind the carousel (both unnamed in the SWF; see INSTANCE_NAMES).
-SYSTEM_PANELS = ("ConfirmPanel", "SettingsPanel", "OptionsListsPanel", "InputMappingPanel", "PCQuitPanel",
-                 "SaveLoadPanel", "ErrorText", "HelpListPanel", "HelpTextPanel", "CreationListPanel",
-                 "CreationTextPanel", "PanelRect")
-
-LIST_METHODS = r'''   function QJO_LayoutPages()
-   {
-      var stats = this.PageArray[1];
-      var sys = this.PageArray[2];
-      stats.QJO_Glow_mc._visible = false;
-      stats.StatsList_mc._x += 140;
-      sys.SystemDivider._visible = false;
-      var panels = [''' + ",".join(f'"{p}"' for p in SYSTEM_PANELS) + r'''];
-      var i = 0;
-      while(i < panels.length)
-      {
-         sys[panels[i]]._x += 140;
-         i += 1;
-      }
-      this.QJO_AttachPills(stats,true);
-      this.QJO_AttachPills(sys,false);
-   }
-   function QJO_AttachPills(aPage, abTitle)
-   {
-      var list = aPage.CategoryList;
-      aPage.CategoryList_mc._x = -4000;
-      list.QJO_Owner = this;
-      list.QJO_Page = aPage;
-      list.QJO_UpdateList = list.UpdateList;
-      list.UpdateList = function()
-      {
-         this.bPointerHighlight = true;
-         this.QJO_UpdateList();
-         this.QJO_Owner.QJO_PaintPills(this);
-      };
-      if(abTitle)
-      {
-         var title = aPage.attachMovie("QJO_TabLabel","QJO_Title_mc",15991);
-         var at = this.QJO_ToLocal(aPage,625,96);
-         title._x = at.x;
-         title._y = at.y;
-         title.label.autoSize = "left";
-         title.label.textColor = 16777215;
-         this.QJO_Rect(aPage.createEmptyMovieClip("QJO_Rule_mc",15992),625,140,1189,142,10066329,99);
-      }
-      list.UpdateList();
-   }
-   function QJO_BuildPills(aList)
-   {
-      var page = aList.QJO_Page;
-      page.QJO_Pills_mc.removeMovieClip();
-      var box = page.createEmptyMovieClip("QJO_Pills_mc",15990);
-      box.count = aList.entryList.length;
-      var at = this.QJO_ToLocal(page,453,Math.max(80,351.5 - ((box.count - 1) * 40 + 27) / 2));
-      box._x = at.x;
-      box._y = at.y;
-      box._visible = this.PageArray[this.iCurrentTab] == page;
-      var i = 0;
-      var row;
-      var hit;
-      var bar;
-      while(i < box.count)
-      {
-         row = box.createEmptyMovieClip("row" + i,i + 1);
-         row._y = i * 40;
-         hit = row.createEmptyMovieClip("hit",1);
-         hit.beginFill(0,0);
-         this.QJO_Box(hit,-330,0,0,27);
-         bar = row.createEmptyMovieClip("bar",2);
-         bar.beginGradientFill("linear",[16777215,16777215],[0,55],[0,255],{matrixType:"box",x:-330,y:0,w:327,h:27,r:0});
-         this.QJO_Box(bar,-330,0,-3,27);
-         bar.beginFill(16777215,100);
-         this.QJO_Box(bar,-3,0,0,27);
-         row.tag = row.attachMovie("QJO_TabLabel","tag",3);
-         row.tag._xscale = 67;
-         row.tag._yscale = 67;
-         row.tag._x = -221;
-         row.tag._y = 1;
-         row.tag.label.autoSize = "right";
-         row.owner = this;
-         row.list = aList;
-         row.index = i;
-         row.onRollOver = function()
-         {
-            this.hover = true;
-            if(!this.list.bDisableInput && !this.list.entryList[this.index].disabled && this.index != this.list.iScrollPosition)
-            {
-               gfx.io.GameDelegate.call("PlaySound",["UIMenuFocus"]);
-            }
-            this.owner.QJO_PaintPills(this.list);
-         };
-         row.onRollOut = function()
-         {
-            this.hover = false;
-            this.owner.QJO_PaintPills(this.list);
-         };
-         row.onReleaseOutside = row.onRollOut;
-         row.onRelease = function()
-         {
-            this.owner.QJO_PillPress(this.list,this.index);
-         };
-         i += 1;
-      }
-      return box;
-   }
-   function QJO_PaintPills(aList)
-   {
-      var page = aList.QJO_Page;
-      var n = aList.entryList.length;
-      var box = page.QJO_Pills_mc;
-      if(box == undefined || box.count != n)
-      {
-         box = this.QJO_BuildPills(aList);
-      }
-      var sel = aList.iScrollPosition;
-      var idle = aList.bDisableInput == true;
-      var i = 0;
-      var row;
-      var entry;
-      var color;
-      while(i < n)
-      {
-         row = box["row" + i];
-         entry = aList.entryList[i];
-         if(row.key != entry.text)
-         {
-            row.key = entry.text;
-            row.tag.label.text = entry.text;
-            row.tag.label.text = row.tag.label.text.toUpperCase();
-         }
-         row.bar._visible = i == sel;
-         row.bar._alpha = !idle ? 100 : 45;
-         color = 10066329;
-         if(entry.disabled)
-         {
-            color = 5592405;
-         }
-         else if(i == sel || row.hover && !idle)
-         {
-            color = 16777215;
-         }
-         row.tag.label.textColor = color;
-         i += 1;
-      }
-      if(page.QJO_Title_mc != undefined && aList.entryList[sel] != undefined)
-      {
-         page.QJO_Title_mc.label.text = aList.entryList[sel].text;
-         page.QJO_Title_mc.label.text = page.QJO_Title_mc.label.text.toUpperCase();
-      }
-   }
-   function QJO_PillPress(aList, aiIndex)
-   {
-      if(this.PageArray[this.iCurrentTab] != aList.QJO_Page || aList.bDisableInput || aList.bDisableSelection)
-      {
-         return undefined;
-      }
-      if(aList.entryList[aiIndex].disabled)
-      {
-         gfx.io.GameDelegate.call("PlaySound",["UIMenuCancel"]);
-         return undefined;
-      }
-      gfx.managers.FocusHandler.instance.setFocus(aList,0);
-      if(aList.iScrollPosition != aiIndex)
-      {
-         aList.iScrollPosition = aiIndex;
-         aList.UpdateList();
-         aList.dispatchEvent({type:"listMovedDown",index:aList.iSelectedIndex,scrollChanged:false});
-      }
-      aList.dispatchEvent({type:"itemPress",index:aList.iSelectedIndex,entry:aList.entryList[aList.iSelectedIndex],keyboardOrMouse:0});
-   }
-   function QJO_ShowPills()
-   {
-      this.PageArray[1].QJO_Pills_mc._visible = this.iCurrentTab == 1;
-      this.PageArray[2].QJO_Pills_mc._visible = this.iCurrentTab == 2;
-   }
-'''
-
-LIST_MUST_HAVE = as2_functions(LIST_METHODS) + ["this.QJO_LayoutPages();", "this.QJO_ShowPills();", "beginGradientFill("]
-
 QJ_EDITS = [
     ("ShiftTab: landing on the Quests tab opens QJO's menu",
      "      if(this.iCurrentTab >= this.TabButtonGroup.length)\n      {\n"
@@ -372,126 +191,13 @@ QJ_EDITS = [
      "            case gfx.ui.NavigationCode.GAMEPAD_R1:\n"
      "               this.ShiftTab(details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L1 ? 1 : -1);\n"),
 
-    # The header (decided 2026-12-21): General Stats and System wear QJO's look. The bevelled frame
-    # (unnamed in the SWF; INSTANCE_NAMES calls it JournalFrame_mc), the stock tab buttons and their
-    # LT/RT hint are hidden - the ButtonGroup behind the buttons still drives the pages - and
-    # QJO_BuildChrome draws QJO's backdrop (black 85%) and top band (black 60%, grey rule at y 71),
-    # builds the shared tabs (journalheader.py), moves the level meter and date up into the band, and
-    # raises the bottom bar so its rule sits where QJO's does (y 631, from 663).
-    ("declare the header's members",
-     "class Quest_Journal extends MovieClip\n{\n",
-     "class Quest_Journal extends MovieClip\n{\n   var QJO_Tabs;\n   var QJO_iActiveTab;\n   var JournalFrame_mc;\n"),
-    ("QJO_BuildChrome and the shared header methods",
+    ("QJO_OpenQuestMenu",
      "   function SwitchPageToFront(aiTab, abForceFade)\n",
-     journalheader.AS2_METHODS
-     + "   function QJO_SelectTab(aiTab)\n   {\n"
-     "      if(aiTab == 0)\n      {\n"
-     "         this.PageArray[this.iCurrentTab].endPage();\n"
-     "         this.iCurrentTab = 0;\n"
-     "         this.QJO_OpenQuestMenu();\n"
-     "         return undefined;\n      }\n"
-     "      this.QJO_OpenTab(aiTab);\n"
-     "   }\n"
      "   function QJO_OpenQuestMenu()\n   {\n"
      '      skse.CloseMenu("Journal Menu");\n'
      '      skse.OpenMenu("QuestMenu");\n'
      "   }\n"
-     # one filled box, in aClip's own coordinates; the caller begins the fill
-     "   function QJO_Box(aClip, aX1, aY1, aX2, aY2)\n   {\n"
-     "      aClip.moveTo(aX1,aY1);\n"
-     "      aClip.lineTo(aX2,aY1);\n"
-     "      aClip.lineTo(aX2,aY2);\n"
-     "      aClip.lineTo(aX1,aY2);\n"
-     "      aClip.lineTo(aX1,aY1);\n"
-     "      aClip.endFill();\n"
-     "   }\n"
-     # a box given in STAGE coordinates, mapped into aClip
-     "   function QJO_Rect(aClip, aX1, aY1, aX2, aY2, aColor, aAlpha)\n   {\n"
-     "      var _loc2_ = this.QJO_ToLocal(aClip,aX1,aY1);\n"
-     "      var _loc3_ = this.QJO_ToLocal(aClip,aX2,aY2);\n"
-     "      aClip.beginFill(aColor,aAlpha);\n"
-     "      this.QJO_Box(aClip,_loc2_.x,_loc2_.y,_loc3_.x,_loc3_.y);\n"
-     "   }\n"
-     # a gutter rule as QJO's quest page draws it (its shape 47): grey 153, full at the top rule and
-     # fading to nothing by y 560 (measured off the user's screenshots, 2026-12-21)
-     "   function QJO_Gutter(aClip, aX1, aX2)\n   {\n"
-     "      var _loc2_ = this.QJO_ToLocal(aClip,aX1,73);\n"
-     "      var _loc3_ = this.QJO_ToLocal(aClip,aX2,560);\n"
-     '      aClip.beginGradientFill("linear",[10066329,10066329],[100,0],[0,255],{matrixType:"box",x:_loc2_.x,y:_loc2_.y,w:_loc3_.x - _loc2_.x,h:_loc3_.y - _loc2_.y,r:1.5707963267948966});\n'
-     "      this.QJO_Box(aClip,_loc2_.x,_loc2_.y,_loc3_.x,_loc3_.y);\n"
-     "   }\n"
-     "   function QJO_BuildChrome()\n   {\n"
-     "      this.JournalFrame_mc._visible = false;\n"
-     "      this.TabButtonHelp._visible = false;\n"
-     "      this.QuestsTab._visible = false;\n"
-     "      this.StatsTab._visible = false;\n"
-     "      this.SystemTab._visible = false;\n"
-     '      var _loc2_ = this.createEmptyMovieClip("QJO_Chrome_mc",this.getNextHighestDepth());\n'
-     "      _loc2_.swapDepths(-16384);\n"
-     "      this.QJO_Rect(_loc2_,-1000,-1000,2280,1720,0,85);\n"
-     "      this.QJO_Rect(_loc2_,-1000,-1000,2280,71,0,60);\n"
-     "      this.QJO_Rect(_loc2_,-1000,71,2280,73,10066329,99);\n"
-     # gutters and bottom rule as on QJO's quest page (user, 2026-12-21): fading gutters at its x
-     # (509-511, 570-572), and its bottom rule at 630-632, the top rule's twin, over a 60% black band;
-     # the journal's own bottom-bar art (shape 606: a dimmer, thicker rule 3 px lower) is removed by
-     # INSTANCE_NAMES
-     "      this.QJO_Gutter(_loc2_,509,511);\n"
-     "      this.QJO_Gutter(_loc2_,570,572);\n"
-     "      this.QJO_Rect(_loc2_,-1000,630,2280,632,10066329,99);\n"
-     "      this.QJO_Rect(_loc2_,-1000,632,2280,1720,0,60);\n"
-     "      this.QJO_LayoutPages();\n"
-     "      this.BottomBar_mc._y -= 32;\n"
-     "      this.QJO_TabsRight = this.QJO_BuildTabs(this,this.iCurrentTab);\n"
-     "      this.QJO_PlaceHeader(this.BottomBar_mc.LevelMeterRect,this.BottomBar_mc.DateText,this.QJO_TabsRight);\n"
-     "      this.QJO_SetHints();\n"
-     "   }\n"
-     # the LB/RB hint (journalheader.py): this movie's own 360_/PS3_/PS5_ shoulder-button art, shown
-     # only on a gamepad platform (0 is keyboard and mouse); SetPlatform may come before or after
-     # QJO_BuildChrome, so both call it
-     "   function QJO_SetHints(aiPlatform)\n   {\n"
-     "      if(aiPlatform != undefined)\n      {\n         this.QJO_iPlatform = aiPlatform;\n      }\n"
-     "      if(this.QJO_TabsRight == undefined)\n      {\n         return undefined;\n      }\n"
-     '      var prefix = "360_";\n'
-     "      if(this.QJO_iPlatform == 3)\n      {\n"
-     '         prefix = "PS3_";\n'
-     "      }\n"
-     "      else if(this.QJO_iPlatform == 5)\n      {\n"
-     '         prefix = "PS5_";\n'
-     "      }\n"
-     '      var lb = this.attachMovie(prefix + "LB","QJO_HintLB",16001);\n'
-     '      var rb = this.attachMovie(prefix + "RB","QJO_HintRB",16002);\n'
-     "      this.QJO_PlaceHints(lb,rb,this.QJO_TabsRight);\n"
-     "      lb._visible = this.QJO_iPlatform != undefined && this.QJO_iPlatform != 0;\n"
-     "      rb._visible = lb._visible;\n"
-     "   }\n"
      "   function SwitchPageToFront(aiTab, abForceFade)\n"),
-    # The left lists (decided 2026-12-21): the stat categories and the System entries wear QJO's quest
-    # rows - right-aligned capitals, the current one white on QJO's selector bar (a gradient with a
-    # white end-cap), the rest grey, disabled ones dark. The stock carousel is NOT replaced: it is
-    # moved off screen and keeps driving keyboard, gamepad, Enderal's PopulateStatsList and every
-    # SystemPage state; its UpdateList is wrapped per instance so each change repaints the rows, and
-    # it is held in "pointer highlight" mode so the selected entry is always the centred one (the
-    # mouse can no longer reach it). A click on a row centres that entry and raises the list's own
-    # listMovedDown and itemPress events, which is what the stock pages already answer.
-    # Each row label is SCALED to 67%, and right-aligned by autoSize "right" (its 300-wide field keeps its
-    # right edge, 20 short of the bar's end-cap); placing it from textWidth ran long labels into the
-    # end-cap. No TextFormat: on the test list a size set on a field given a $key was ignored while
-    # ScaleformTranslationPP was enabled and applied without it (2026-12-21), so a size plus the scale
-    # drew the rows tiny on plain Enderal. Only textColor is set, which works either way.
-    ("the left-list methods",
-     "   function SwitchPageToFront(aiTab, abForceFade)\n",
-     LIST_METHODS + "   function SwitchPageToFront(aiTab, abForceFade)\n"),
-    ("SetPlatform: the LB/RB hint follows the input device",
-     "      this.TabButtonHelp.gotoAndStop(aiPlatform + 1);\n",
-     "      this.TabButtonHelp.gotoAndStop(aiPlatform + 1);\n      this.QJO_SetHints(aiPlatform);\n"),
-    ("InitExtensions: build the header",
-     "      this.InitSkyUIExtensions();\n",
-     "      this.InitSkyUIExtensions();\n      this.QJO_BuildChrome();\n"),
-    ("SwitchPageToFront: repaint the tabs",
-     "      this.BottomBar_mc.SetMode(this.iCurrentTab);\n      this.UpdateFocusVisuals();\n",
-     "      this.BottomBar_mc.SetMode(this.iCurrentTab);\n      this.UpdateFocusVisuals();\n"
-     "      this.QJO_PaintTabs(this.iCurrentTab);\n"
-     "      this.QJO_ShowPills();\n"),
 
     ("CloseMenu: silent when handing over to QJO's menu",
      "      if(abForceClose != true)\n      {\n"
@@ -512,12 +218,7 @@ MUST_HAVE = {
                       'skse.OpenMenu("QuestMenu")', 'GameDelegate.call("RequestObjectivesData",[])'],
     "Quest_Journal.as": ['skse.OpenMenu("QuestMenu")', "this.iCurrentTab != 0", "function QJO_OpenTab(aiTab)",
                          "this.iCurrentTab = _root.QJO_PendingTab;", "case gfx.ui.NavigationCode.GAMEPAD_R1:",
-                         "this.QJO_BuildChrome();", "this.QJO_PaintTabs(this.iCurrentTab);",
-                         "this.JournalFrame_mc._visible = false;", "function QJO_SelectTab(aiTab)",
-                         "function QJO_SetHints(aiPlatform)", "function QJO_OpenQuestMenu()",
-                         "this.QJO_OpenQuestMenu();", "function QJO_Box(aClip, aX1, aY1, aX2, aY2)", "this.QJO_SetHints(aiPlatform);",
-                         'this.attachMovie(prefix + "LB","QJO_HintLB",16001);']
-                        + journalheader.MUST_HAVE + LIST_MUST_HAVE,
+                         "function QJO_OpenQuestMenu()", "this.QJO_OpenQuestMenu();"],
     "JournalBottomBar.as": ["function QJO_NoEra(aDate)", 'lastIndexOf(", 4E ")',
                             "this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));",
                             "this.LevelMeterRect.LevelNumberLabel.SetText(arguments[1]);",
@@ -526,13 +227,6 @@ MUST_HAVE = {
 MUST_NOT_HAVE = {
     "QuestsPage.as": ["completedQuestSort);", "toUpperCase()"],
 }
-
-# The journal base sprite (635) places its bevelled frame (630) unnamed.
-# The stats page (508) places its double divider (shape 474, which no script can reach, so it is
-# removed) and the glow behind the carousel (sprite 506, named so it can be hidden) unnamed.
-INSTANCE_NAMES = [("635", 1, 630, "JournalFrame_mc"),
-                  ("508", 3, 474, None), ("508", 4, 506, "QJO_Glow_mc"),
-                  ("622", 1, 606, None)]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -660,6 +354,43 @@ BB_EDITS = [
 ]
 
 
+# ---------------------------------------------------------------------------------------------
+# Tags: the look is Enderal's own, but for these
+# ---------------------------------------------------------------------------------------------
+def add_category_row(root):
+    """The stats page's category list has room for five rows below the current one, enough for the six stock
+    categories; Tavern Games is a seventh, and did not show from General. Add a row (08 uses this too)."""
+    ids = [i.text for t in root.iter("item") if t.get("type") == "ExportAssetsTag"
+           for i, n in zip(t.find("tags"), t.find("names")) if n.text == "StatsCategoryList"]
+    if len(ids) != 1:
+        die(f"{len(ids)} StatsCategoryList exports, expected 1")
+    subs = _sprite(root, ids[0]).find("subTags")
+    named = {x.get("name"): x for x in subs if x.get("type", "").startswith("PlaceObject")}
+    if "Entry10" not in named or "Entry11" in named or any(x.get("depth") == "47" for x in subs):
+        die("the category list no longer ends with Entry10")
+    row = ET.fromstring(ET.tostring(named["Entry10"]))
+    row.set("depth", "47")
+    row.set("name", "Entry11")
+    move(row, dy=25)
+    subs.insert(list(subs).index(named["Entry10"]) + 1, row)
+    # the list draws rows down to its border's height; one row more
+    m = named["border"].find("matrix")
+    if m.get("scaleY") != "3.0500336":
+        die(f"the category list's border changed: {m.get('scaleY')}")
+    m.set("scaleY", "3.4")
+
+
+def journal_tags(root):
+    # the tab hint shows LB/RB, which switch tabs on QJO's page too (there LT/RT scroll the objectives);
+    # LT/RT still work here
+    exports = {n.text: i.text for t in root.iter("item") if t.get("type") == "ExportAssetsTag"
+               for i, n in zip(t.find("tags"), t.find("names"))}
+    for frame, pad in ((2, "360_"), (4, "PS3_")):
+        for depth, old, new in ((1, "LT", "LB"), (8, "RT", "RB")):
+            _frame_placement(root, "631", frame, depth, exports[pad + old]).set("characterId", exports[pad + new])
+    add_category_row(root)
+
+
 def main():
     cfg = tools("gameDataDir")
     stock = pathlib.Path(cfg["gameDataDir"]) / "interface" / "quest_journal.swf"
@@ -672,7 +403,10 @@ def main():
                f"{PKG}/JournalBottomBar.as": lambda t: apply_edits(t, BB_EDITS, "JournalBottomBar")},
               must_have={f"{PKG}/{k}": v for k, v in MUST_HAVE.items()},
               must_not_have={f"{PKG}/{k}": v for k, v in MUST_NOT_HAVE.items()},
-              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE])
+              # the level bar moves right of its stock place (x 600): QJO's page needs the room for its four buttons
+              frame_offsets=[("622", 1, 25, 621, (12000, -1110), (METER_X * 20, -1110)),
+                             ("621", 1, 1, 618, *METER_BAR)],
+              frame_colors=[("635", 1, 1, 630, FRAME_STOCK, FRAME_COLOR)], tag_fn=journal_tags)
 
 
 if __name__ == "__main__":
