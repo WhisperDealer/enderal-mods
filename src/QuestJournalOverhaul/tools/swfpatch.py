@@ -193,7 +193,7 @@ def _frame_placement(root, sprite_id, frame, depth, char_id):
 
 
 def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_texts=(), frame_colors=(),
-              csm_settings=(), frame_matrices=(), character_swaps=(), frame_offsets=()):
+              csm_settings=(), frame_matrices=(), character_swaps=(), frame_offsets=(), tag_fn=None):
     """Edit the SWF's tags (not its scripts), each edit checked before and after FFDec's round trip.
 
     instance_names: [(sprite id, depth, character id, new name)] gives unnamed placed objects instance
@@ -204,6 +204,7 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
     label_sprites: [(imported font name, linkage)], see _add_label_sprite().
     field_texts, frame_colors, frame_matrices, frame_offsets, csm_settings, character_swaps: described where they are
     applied below.
+    tag_fn: called with the XML root after them, for edits only one generator needs; it checks its own.
     The SWF goes through FFDec's XML round trip (-swf2xml / -xml2swf); nothing else in it is touched.
     """
     import xml.etree.ElementTree as ET
@@ -303,6 +304,8 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
             f'<item type="CSMSettingsTag" forceWriteAsLong="true" gridFit="{grid_fit}" reserved="0" reserved2="0" '
             f'sharpness="0.0" textID="{text_id}" thickness="0.0" useFlashType="1"/>'))
     added = {linkage: _add_label_sprite(tree.getroot(), font_name, linkage) for font_name, linkage in label_sprites}
+    if tag_fn:
+        tag_fn(tree.getroot())
     xml_out = tmp / (src.stem + ".named.xml")
     tree.write(xml_out, encoding="utf-8", xml_declaration=True)
     ffdec(cfg, "-xml2swf", str(xml_out), str(dst))
@@ -345,8 +348,10 @@ def edit_tags(cfg, src, dst, tmp, instance_names=(), label_sprites=(), field_tex
 
 def patch_swf(cfg, src, out, pin_file, edits, must_have=None, must_not_have=None, **tag_edits):
     """edits: {script path relative to the export root (e.g. 'scripts/__Packages/X.as'): fn(text) -> text}
-    tag_edits: edit_tags()'s keyword arguments, applied to the source before the scripts are imported."""
-    pin_source(src, pin_file)
+    tag_edits: edit_tags()'s keyword arguments, applied to the source before the scripts are imported.
+    pin_file: None for a source this repo generates, whose anchors are its only pin."""
+    if pin_file:
+        pin_source(src, pin_file)
     with tempfile.TemporaryDirectory(prefix="qjo-swf-") as tmp:
         tmp = pathlib.Path(tmp)
         stock = tmp / "stock"
