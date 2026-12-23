@@ -145,7 +145,9 @@ FRAME_OFFSETS_ROWS = [("10", f, d, ROW_PLACES.get((f, d)), xy,
 # QJO dropped the hover frame when the cursor left the list; QJO_MarkRow gives it to the row of
 # iCurrentQuestIndex instead (-1 is the journal's fresh state, which shows row 0).
 PLAIN = (256, 256, 256, 256)
-FRAME_COLORS_ROWS = [("10", 1, 1, 1, PLAIN, PLAIN), ("10", 2, 1, None, PLAIN, (410, 410, 410, 256)),
+# A quest neither tracked nor current has no bar at all (user, 2026-12-23): transparent, not removed, so the
+# row keeps its bounds.
+FRAME_COLORS_ROWS = [("10", 1, 1, 1, PLAIN, (256, 256, 256, 0)), ("10", 2, 1, None, PLAIN, (410, 410, 410, 256)),
                      ("10", 7, 1, 7, PLAIN, PLAIN), ("10", 8, 1, None, PLAIN, (256, 256, 256, 333))]
 # Only a tracked row shows its right border, the end-cap at depth 3 (user, 2026-12-23: active quests were
 # hard to spot). The untracked cap is made transparent, not removed, so every row keeps its bounds and
