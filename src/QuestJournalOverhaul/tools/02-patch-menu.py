@@ -630,6 +630,13 @@ CHARACTER_SWAPS = [("274", 7, "backgroundKnot", 272, 50)]
 # logo did, and even shrunk its cover crossed the bottom border.
 FRAME_MATRICES_MISC = [("274", 1, 7, 50, (5.1687, 5.1687, 19657, -1422), (4.392, 4.392, 17514, 1107))]
 
+# The section headers' knotwork (sprite 59) fits inside the list's scroll mask (user, ScreenShot111,
+# 2026-12-23): our pieces run to x -5647, 365 twips past the mask's left edge, so every tail was cut square.
+# Drawn at HEADER_KNOT about the bracket (its right end x -2348, its middle y 343), which stays where it was.
+HEADER_KNOT = 0.88
+FRAME_MATRICES_HEADER = [("59", 1, 3, 50, (1.0, 1.0, 258, -302),
+                          (HEADER_KNOT, HEADER_KNOT, round(258 - 2348 * (1 - HEADER_KNOT)), round(-302 + 343 * (1 - HEADER_KNOT))))]
+
 # QJO's header sprite (89) places its "$QUESTS" title and the quest icon unnamed.
 INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 
@@ -638,7 +645,7 @@ def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
               instance_names=INSTANCE_NAMES, field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS + FRAME_COLORS_ROWS,
-              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS, frame_offsets=FRAME_OFFSETS_ROWS,
+              csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC + FRAME_MATRICES_HEADER, character_swaps=CHARACTER_SWAPS, frame_offsets=FRAME_OFFSETS_ROWS,
               must_have={QJ: ["if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % FELLOWSHIP,
                               'CompletedQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % HOURGLASS,

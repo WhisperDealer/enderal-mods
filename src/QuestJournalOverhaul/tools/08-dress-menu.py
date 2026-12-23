@@ -69,6 +69,9 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
       var mask = this.QJO_StageClip("QJO_KnotMask_mc",this.getNextHighestDepth());
       this.QJO_Poly(mask,[DIV4,104,1041,104,1113,176,1113,575,1097,590,DIV4,590],0,100);
       this.BackgroundKnotwork.setMask(mask);
+      var list = this.QJO_StageClip("QJO_ListMask_mc",this.getNextHighestDepth());
+      this.QJO_Poly(list,[LIST_MASK],0,100);
+      this.QuestsList_mc.setMask(list);
    }
    function QJO_LayoutButtons()
    {
@@ -101,6 +104,10 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
       }
    }
 '''
+# The scrolling list's mask: QJO's own rectangle (QuestsScrollMask_mc, as it lands on the stage) less the
+# frame's cut top-left corner, which a scrolled section header drew over (user, 2026-12-23). QJO's clip stays:
+# its scrolling is reckoned from it.
+METHODS = METHODS.replace("LIST_MASK", "219,124,576.2,124,576.2,577.7,200.7,577.7,200.7,142.3")
 for _k, _v in (("DIV4", DIVIDER + 6), ("DIV3", DIVIDER + 4), ("DIV2", DIVIDER + 2), ("DIV", DIVIDER)):
     METHODS = METHODS.replace(_k, str(_v))
 
