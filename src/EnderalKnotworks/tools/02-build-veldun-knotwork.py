@@ -1,0 +1,197 @@
+r"""The same knotworks for Vel'dun UI Enderal, through Jelidity's Knotwork (Nexus SSE 128235).
+
+Vel'dun's optional "Quest Journal Knotwork" patch draws the title ornament from a shared movie,
+interface/jelidity/knotwork.swf: 61 frames, one per knotwork ID. Knotwork.dll reads the INIs in
+SKSE/Plugins/Knotwork and writes each listed quest's ID over its quest TYPE as the game loads, and the
+journal shows that frame. So this needs no journal edit:
+
+  knotwork.swf           Vel'dun's own, with our nine pieces on IDs 37-45. Frames 37-61 all draw one
+                         placeholder there; Knotwork's QJO patch uses 57-61, so those are left alone.
+  enderal-knotworks.ini  every quest of QJO's enderal.json -> its ID. INIs apply in byte order, the last
+                         one winning, and "_" sorts AFTER capitals: the name must start in lower case to
+                         beat _Knotwork.ini (Knotwork's own and Knotwork for Enderal's).
+
+The pieces: the LEFT end only, in Vel'dun's parchment, ending just before the title. The space runs from
+the description's left edge (page x 5776) to the title (8400), less a small gap. Every piece is drawn at
+the SCALE that fits the longest one there, about the stock bracket's middle (the title's own centre
+line), so they share one stroke weight and one bracket size.
+
+Source: <modsDir>/Vel'dun UI Enderal - Quest Journal Knotwork/Interface/jelidity/knotwork.swf (the patch
+        folder "Vel'dun Vanilla Quest System Journal Knotwork patch" of Vel'dun UI Enderal 1.7)
+Output: src/EnderalKnotworks/veldun/interface/jelidity/knotwork.swf (gitignored: Nithog's file with our
+        pieces on it; never commit or release it here without their OK)
+        src/EnderalKnotworks/veldun/SKSE/Plugins/Knotwork/enderal-knotworks.ini (ours, committed)
+Run:    py -I src/EnderalKnotworks/tools/02-build-veldun-knotwork.py
+Needs tools.json keys ffdec and modsDir, and reference/base/.
+"""
+import pathlib
+import shutil
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
+from knotworks import (FS, HERE, LABELS, MOD, REPO, _values, art, die, ffdec, frames_of, knot, pin_source,  # noqa: E402
+                       quest_table, tools)
+
+COLOUR = "#d1c7ae"
+RIGHT = -2980          # twips from the sprite's origin (page x 11183): 197 before the title
+WIDTH = 2420           # so the longest piece starts at page x 5783, in line with the description
+LONGEST = 2303         # twips: the Dust Pit's and the book's
+SCALE = WIDTH / LONGEST  # 1.05
+
+SPRITE = "182"         # exported as "Knotwork"
+PLACEHOLDER = "553"    # the shape on every unused frame
+FIRST_ID = 37
+IDS = {label: FIRST_ID + n for n, label in enumerate(LABELS)}
+NAMES = {"HolyOrderQuest": "Main quest (Holy Order)", "EnderalQuest": "Side quests (Enderal logo)",
+         "GoldenSickle": "Golden Sickle", "Rhalata": "Rhalata", "Calia": "Calia", "Jespar": "Jespar",
+         "Bounty": "Bounties", "EnderalMiscQuest": "Collection quests (book)", "DustPit": "Blood and Dust"}
+PIN = HERE / "knotwork.veldun.sha256"
+SWF = MOD / "veldun" / "interface" / "jelidity" / "knotwork.swf"
+INI = MOD / "veldun" / "SKSE" / "Plugins" / "Knotwork" / "enderal-knotworks.ini"
+
+
+def left(label):
+    """(mask, target box in twips) of a piece, left of the title."""
+    path, tail, *scale = art(label)
+    mask, k, top = knot.fitted(path, tail, *scale)
+    h, w = mask.shape
+    middle = sum(knot.BRACKET) / 2
+    y = middle + (knot.BRACKET[0] - top * k - middle) * SCALE
+    k *= SCALE
+    if w * k > WIDTH + 10:
+        die(f"{label} is {w * k:.0f} twips long: raise LONGEST")
+    return mask, tuple(round(v) for v in (RIGHT - w * k, y, RIGHT, y + h * k))
+
+
+def ini_text(table):
+    # comments on lines of their own: SimpleIni does not strip one after a value, which then reads as 0
+    out = ["; Enderal Knotworks for Vel'dun UI Enderal. quest FormID = knotwork ID in jelidity\\knotwork.swf",
+           "; To change a quest's knotwork, change its number, or list it in an INI that sorts after this one.", ";"]
+    out += [f";   {IDS[label]} = {NAMES[label]}" for label in LABELS]
+    for k, plugin in enumerate(("Skyrim.esm", FS)):
+        out += ["", f"[{plugin}]"]
+        for label in LABELS:
+            if table[label][k]:
+                out += [f"; {NAMES[label]}"] + [f"0x{i:06X} = {IDS[label]}" for i in sorted(table[label][k])]
+    return "\r\n".join(out) + "\r\n"
+
+
+def read_ini(text):
+    """{(plugin, id): knotwork} the way Knotwork.dll reads it."""
+    got, section = {}, None
+    for ln in text.splitlines():
+        if ln.startswith("["):
+            section = ln[1:-1]
+        elif ln and not ln.startswith(";"):
+            key, value = ln.split(" = ")
+            if (section, int(key, 16)) in got:
+                die(f"{INI.name}: {key} twice")
+            got[(section, int(key, 16))] = int(value)
+    return got
+
+
+def parts(root):
+    tags = list(root.find("tags"))
+    sprite = [t for t in tags if t.get("type") == "DefineSpriteTag" and t.get("spriteId") == SPRITE]
+    if len(sprite) != 1:
+        die("knotwork.swf: the Knotwork sprite not found")
+    return tags, sprite[0]
+
+
+def add_pieces(xml_in, xml_out, boxes):
+    """A placeholder shape per label with its final bounds (FFDec fits an imported SVG into them), and
+    each label's frame pointed at it."""
+    tree = ET.parse(xml_in)
+    top = tree.getroot().find("tags")
+    tags, sprite = parts(tree.getroot())
+    used = [int(v) for t in tree.getroot().iter("item") for a, v in t.attrib.items()
+            if a.lower() in ("shapeid", "spriteid", "characterid", "fontid", "buttonid", "imageid") and v.isdigit()]
+    ids = list(range(max(used) + 1, max(used) + 1 + len(LABELS)))
+    tpl = [t for t in tags if t.get("shapeId") == PLACEHOLDER]
+    if len(tpl) != 1:
+        die("knotwork.swf: placeholder shape not found")
+    at = tags.index(sprite)
+    subs = list(sprite.find("subTags"))
+    for n, (label, sid, box) in enumerate(zip(LABELS, ids, boxes)):
+        shape = ET.fromstring(ET.tostring(tpl[0]))
+        shape.set("shapeId", str(sid))
+        b = shape.find("shapeBounds")
+        for key, v in zip(("Xmin", "Ymin", "Xmax", "Ymax"), box):
+            b.set(key, str(v))
+        b.set("nbits", str(knot._sbits(*box)))
+        top.insert(at + n, shape)
+        i = [i for i, x in enumerate(subs) if x.get("type") == "FrameLabelTag" and x.get("name") == str(IDS[label])]
+        if len(i) != 1 or subs[i[0] + 1].get("characterId") != PLACEHOLDER or subs[i[0] + 1].find("matrix") is not None:
+            die(f"knotwork.swf: frame {IDS[label]} is no longer an unused placeholder")
+        subs[i[0] + 1].set("characterId", str(sid))
+    tree.write(xml_out, encoding="utf-8", xml_declaration=True)
+    return ids
+
+
+def verify(old_xml, new_xml, ids, boxes):
+    """Only the nine frames' characters and the nine new shapes differ from Vel'dun's movie."""
+    old, sp_old = parts(ET.parse(old_xml).getroot())
+    new, sp_new = parts(ET.parse(new_xml).getroot())
+    ours = {str(i) for i in ids}
+    shapes = {t.get("shapeId"): t for t in new if t.get("shapeId") in ours}
+    if set(shapes) != ours:
+        die(f"new shapes {sorted(shapes)}, expected {sorted(ours)}")
+    rest = [t for t in new if t.get("shapeId") not in ours]
+    if len(rest) != len(old) or [a.get("spriteId") for a, b in zip(old, rest) if _values(a) != _values(b)] != [SPRITE]:
+        die("something besides the Knotwork sprite changed")
+    want = {str(IDS[label]): str(i) for label, i in zip(LABELS, ids)}
+    if frames_of(sp_new) != [(name, want.get(name, c)) for name, c in frames_of(sp_old)]:
+        die(f"frames after the build: {frames_of(sp_new)}")
+    names = [name for name, _ in frames_of(sp_new)]
+    if any(names[n - 1] != str(n) for n in IDS.values()):
+        die("a label does not sit on the frame of its own number")
+    rgb = tuple(str(int(COLOUR[i:i + 2], 16)) for i in (1, 3, 5))
+    for sid, box in zip(ids, boxes):
+        s = shapes[str(sid)]
+        if {(c.get("red"), c.get("green"), c.get("blue")) for c in s.iter("color")} != {rgb}:
+            die(f"shape {sid}: not {COLOUR} only")
+        got = knot.edge_box(s)
+        if max(abs(a - b) for a, b in zip(got, box)) > 25:  # a curve's anchors can sit inside its box
+            die(f"shape {sid}: edges span {got}, target box {box}")
+
+
+def main():
+    cfg = tools("modsDir")
+    src = pathlib.Path(cfg["modsDir"]) / "Vel'dun UI Enderal - Quest Journal Knotwork" / "Interface" / "jelidity" / "knotwork.swf"
+    if not src.is_file():
+        die(f"no {src}")
+    pin_source(src, PIN)
+    knot.GREY = COLOUR
+    table = quest_table()
+    text = ini_text(table)
+    if read_ini(text) != {(p, i): IDS[label] for label in LABELS for k, p in enumerate(("Skyrim.esm", FS)) for i in table[label][k]}:
+        die("the INI does not read back as the quest table")
+    with tempfile.TemporaryDirectory(prefix="ekn-") as tmp:
+        tmp = pathlib.Path(tmp)
+        boxes, svgs = [], []
+        for label in LABELS:
+            mask, box = left(label)
+            (tmp / f"{label}.svg").write_text(knot.svg(mask)[0], encoding="utf-8")
+            svgs.append(tmp / f"{label}.svg")
+            boxes.append(box)
+            print(f"    {IDS[label]} {label}: {sum(map(len, table[label]))} quests, box {box}")
+        ffdec(cfg, "-swf2xml", str(src), str(tmp / "a.xml"))
+        ids = add_pieces(tmp / "a.xml", tmp / "b.xml", boxes)
+        ffdec(cfg, "-xml2swf", str(tmp / "b.xml"), str(tmp / "b.swf"))
+        ffdec(cfg, "-replace", str(tmp / "b.swf"), str(tmp / "c.swf"),
+              *[a for sid, p in zip(ids, svgs) for a in (str(sid), str(p))])
+        ffdec(cfg, "-swf2xml", str(tmp / "c.swf"), str(tmp / "check.xml"))
+        verify(tmp / "a.xml", tmp / "check.xml", ids, boxes)
+        if (tmp / "c.swf").read_bytes()[:3] != src.read_bytes()[:3]:
+            die("the compression changed")
+        SWF.parent.mkdir(parents=True, exist_ok=True)
+        INI.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(tmp / "c.swf", SWF)
+        INI.write_text(text, encoding="ascii", newline="")
+    print(f"OK  {SWF.relative_to(REPO)} ({SWF.stat().st_size} bytes), {INI.name}: {len(read_ini(text))} quests")
+
+
+if __name__ == "__main__":
+    main()
