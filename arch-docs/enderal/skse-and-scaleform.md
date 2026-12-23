@@ -101,6 +101,16 @@
   **Vel'dun UI Enderal's** journal (sprite 182) left-aligns the title and has the left end only, in
   `#D1C7AE`, about 2600 twips of room before it. FFDec's XML round trip rewrites bit WIDTHS (`nbits`,
   `numFillBits`) in an embedded font: compare values, not `tostring()`.
+- **Vel'dun UI loads its art at runtime.** Its journal's frame, tabs and XP bar are `loadMovie` calls on
+  `deardiary_dm/quest_journal/*.swf`, so another menu can wear the same look without containing any of it
+  (`src/QuestJournalOverhaul/tools/07-build-veldun.py`; worked in game 2026-12-23). The page divider is part of
+  the frame picture at stage x 453; 07 moves it by showing the picture in masked strips. Its key icons,
+  `skyui/buttonArtDD.swf`, use the same frames as QJO's (frame = key code).
+- **Ruffle previews a menu SWF without the game** (`@ruffle-rs/ruffle` in headless Chrome, serving the
+  mods' `Interface` folders; fake data injected into a copy's `onLoad`). Fonts need a stand-in
+  `gfxfontlib.swf` holding the font `fontconfig.txt` maps to. It does not do `textAutoSize` "shrink" or
+  `$key` translation, and **cloning an IMPORTED sprite with `duplicateMovieClip` blanked the whole
+  page**: place a second copy in the file instead. It says nothing about SKSE or the engine's calls.
 - **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
   selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
   "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting
