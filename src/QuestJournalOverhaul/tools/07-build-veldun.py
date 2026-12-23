@@ -140,7 +140,13 @@ def bottom_bar(t):
     # three values Vel'dun's build left on the stack; they do nothing
     t = replace_once(t, "      arguments[0]; //unpopped\n      1; //unpopped\n      this.DateText; //unpopped\n", "",
                      "Vel'dun JournalBottomBar stray pushes")
-    return apply_edits(t, j01.BB_EDITS, "Vel'dun JournalBottomBar")
+    t = apply_edits(t, j01.BB_EDITS, "Vel'dun JournalBottomBar")
+    # the DLL sends the quest page whole 140ths and this page the exact percentage: round it the same way,
+    # or the two bars can differ by one of the meter's steps
+    return apply_edits(t, [("QJO_SetXP: whole 140ths",
+                            "      this.QJO_XP = aPercent;\n      this.LevelMeter_mc.SetPercent(aPercent);\n",
+                            "      this.QJO_XP = Math.round(aPercent * 1.4) / 1.4;\n"
+                            "      this.LevelMeter_mc.SetPercent(this.QJO_XP);\n")], "Vel'dun JournalBottomBar")
 
 
 def journal_source(cfg):
@@ -225,15 +231,12 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
       clip.endFill();
       return clip;
    }
-   function QJO_Label(aParent, asName, aiDepth, aX, aY, aScale)
+   function QJO_SetText(aField, aText)
    {
-      var tag = aParent.attachMovie("QJO_TabLabel",asName,aiDepth);
-      tag._x = aX;
-      tag._y = aY;
-      tag._xscale = aScale;
-      tag._yscale = aScale;
-      tag.label.autoSize = "left";
-      return tag;
+      var format = aField.getTextFormat();
+      aField.textAutoSize = "shrink";
+      aField.text = aText;
+      aField.setTextFormat(format);
    }
    function QJO_BuildFrame()
    {
@@ -249,10 +252,11 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
       }
       this.QJO_Art(frame,"bar",20,"expbar",0,-15,100);
       this.QJO_Art(frame,"fill",21,"expbar_fill",223.4,685.4,54.93).setMask(this.QJO_RectClip(frame,"fillMask",22,0,0,199.4,20,100));
-      frame.fillMask._x = 223.4;
       frame.fillMask._y = 682;
-      this.QJO_Label(frame,"level",23,202,681,56);
-      this.QJO_Label(frame,"date",24,195,656,51);
+      var level = frame.attachMovie("QJO_StockLevel","level",23);
+      level._x = 650;
+      level._y = 638.5;
+      frame.attachMovie("QJO_StockDate","date",24)._y = 713.5;
       this.QJO_Frame = frame;
       this.BackgroundKnotwork.setMask(this.QJO_RectClip(this.QJO_StageClip("QJO_KnotMask_mc"),"box",1,DIVIDER_X,92,1132,604,100));
    }
@@ -262,14 +266,10 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
       {
          return undefined;
       }
-      this.QJO_Frame.level.label.text = this.QJO_aHeader[0];
-      this.QJO_Frame.level._x = 202 - this.QJO_Frame.level._width / 2;
-      this.QJO_Frame.date.label.text = this.QJO_aHeader[2];
-      this.QJO_Frame.date._xscale = 51;
-      this.QJO_Frame.date._xscale = Math.min(51,51 * 228 / this.QJO_Frame.date._width);
-      this.QJO_Frame.date._yscale = this.QJO_Frame.date._xscale;
-      this.QJO_Frame.date._y = 666 - this.QJO_Frame.date._height / 2;
-      this.QJO_Frame.fillMask._xscale = Math.max(0,Math.min(100,this.QJO_aHeader[1] / 1.4));
+      this.QJO_SetText(this.QJO_Frame.level.label,String(this.QJO_aHeader[0]));
+      this.QJO_SetText(this.QJO_Frame.date.label,String(this.QJO_aHeader[2]));
+      var step = Math.floor(Shared.GlobalFunc.Lerp(140,1,0,100,Math.min(100,Math.max(0,this.QJO_aHeader[1] / 1.4))));
+      this.QJO_Frame.fillMask._x = 223.4 - (step - 1) * 1.42822;
    }
    function QJO_LayoutButtons()
    {
@@ -437,6 +437,49 @@ def set_color(place, mult, add=(0, 0, 0)):
 KEYS = [(71, "hideCompleteButton"), (93, "showMapButton"), (102, "showMiscButton"), (111, "toggleActiveButton")]
 
 
+def export_sprite(root, label, place, linkage):
+    """Export a sprite holding the text field `label`, placed as `place` and named "label"."""
+    top = root.find("tags")
+    char = next_id(root)
+    label, place = (ET.fromstring(ET.tostring(x)) for x in (label, place))
+    label.set("characterID", str(char))
+    for k, v in (("characterId", str(char)), ("depth", "1"), ("name", "label")):
+        place.set(k, v)
+    sprite = ET.fromstring(
+        f'<item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="1" hasEndTag="true" spriteId="{char + 1}"><subTags>'
+        '<item type="ShowFrameTag" forceWriteAsLong="false" /></subTags></item>')
+    sprite.find("subTags").insert(0, place)
+    export = ET.fromstring(f'<item type="ExportAssetsTag" forceWriteAsLong="true"><tags><item>{char + 1}</item></tags>'
+                           f'<names><item>{linkage}</item></names></item>')
+    at = list(top).index(_sprite(root, PAGE))
+    for n, tag in enumerate((label, sprite, export)):
+        top.insert(at + n, tag)
+
+
+# Vel'dun's date and level number: (linkage, journal sprite, depth, its text field, its place there in twips). The
+# journal's bottom bar draws at stage (0, 713.5) and its level clip at (650, 638.5); QJO_BuildFrame puts these there.
+BAR_FIELDS = [("QJO_StockDate", "297", 4, "283", ("3160", "-1175")), ("QJO_StockLevel", "296", 14, "295", ("-9163", "813"))]
+
+
+def stock_bar_text(root, journal, font):
+    """Export the bar's two text fields exactly as the journal places them, scale and shadow included. Look-alikes were
+    brighter, a different size and 3 px off, which showed on a tab switch (user, 2026-12-23)."""
+    for linkage, sprite, depth, field, at in BAR_FIELDS:
+        place = _frame_placement(journal, sprite, 1, depth, int(field))
+        m = place.find("matrix")
+        if (m.get("translateX"), m.get("translateY")) != at:
+            die(f"Vel'dun's bar text {field} moved: {m.attrib}")
+        label = [t for t in journal.iter("item") if t.get("type") == "DefineEditTextTag" and t.get("characterID") == field][0]
+        if "$EverywhereMediumFont" not in label.get("initialText"):
+            die(f"Vel'dun's bar text {field} is not in the medium font")
+        label.set("fontId", font)
+        export_sprite(root, label, place, linkage)
+    m = _frame_placement(journal, "297", 1, 5, 296).find("matrix")
+    bar = _frame_placement(journal, "303", 1, 6, 297).find("matrix")
+    if [x.get(k) for x in (m, bar) for k in ("translateX", "translateY")] != ["13000", "-1500", "0", "14570"]:
+        die("Vel'dun's bottom bar moved")
+
+
 def stock_label(root, journal):
     """Export QJO_StockLabel: the journal's own tab text field, where its tab places it."""
     def field(char):
@@ -454,22 +497,15 @@ def stock_label(root, journal):
             and [n.text for n in t.find("names")] == ["$EverywhereMediumFont"]]
     if len(font) != 1 or "$EverywhereMediumFont" not in field("276").get("initialText"):
         die("Vel'dun's tab label is not in the medium font")
-    char = next_id(root)
-    label = ET.fromstring(ET.tostring(field("276")))
-    label.set("characterID", str(char))
-    label.set("fontId", font[0])
-    sprite = ET.fromstring(
-        f'<item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="1" hasEndTag="true" spriteId="{char + 1}"><subTags>'
-        f'<item type="PlaceObject2Tag" characterId="{char}" depth="1" forceWriteAsLong="false" placeFlagHasCharacter="true" '
+    place = ET.fromstring(
+        '<item type="PlaceObject2Tag" characterId="0" depth="1" forceWriteAsLong="false" placeFlagHasCharacter="true" '
         'placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" '
         'placeFlagHasName="true" name="label" placeFlagHasRatio="false" placeFlagMove="false"><matrix type="MATRIX" hasRotate="false" '
-        'hasScale="false" nRotateBits="0" nScaleBits="0" nTranslateBits="11" translateX="-740" translateY="105" /></item>'
-        '<item type="ShowFrameTag" forceWriteAsLong="false" /></subTags></item>')
-    export = ET.fromstring(f'<item type="ExportAssetsTag" forceWriteAsLong="true"><tags><item>{char + 1}</item></tags>'
-                           '<names><item>QJO_StockLabel</item></names></item>')
-    at = list(top).index(_sprite(root, PAGE))
-    for n, tag in enumerate((label, sprite, export)):
-        top.insert(at + n, tag)
+        'hasScale="false" nRotateBits="0" nScaleBits="0" nTranslateBits="11" translateX="-740" translateY="105" /></item>')
+    label = field("276")
+    label.set("fontId", font[0])
+    export_sprite(root, label, place, "QJO_StockLabel")
+    stock_bar_text(root, journal, font[0])
 
 
 def menu_tags(root, journal):
@@ -528,7 +564,6 @@ def build_menu(cfg):
         journal = ET.parse(pathlib.Path(tmp) / "j.xml").getroot()
     patch_swf(cfg, MOD / "base" / "questjournal.swf", OUT / "questjournal.swf", None,
               {f"{PKG}/QuestJournal.as": lambda t: menu_script(t, place_title)}, tag_fn=lambda root: menu_tags(root, journal),
-              label_sprites=[("$EverywhereBoldFont", "QJO_TabLabel")],
               must_have={f"{PKG}/QuestJournal.as": as2_functions(METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)
                          + ['"deardiary_dm/quest_journal/quest_journal_"', "this.QJO_aHeader = [playerLevel,xpProgress,datetime];"]})
 

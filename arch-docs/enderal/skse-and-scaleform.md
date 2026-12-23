@@ -108,6 +108,8 @@
   (`src/QuestJournalOverhaul/tools/07-build-veldun.py`; worked in game 2026-12-23). The page divider is part of
   the frame picture at stage x 453; 07 moves it by showing the picture in masked strips. Its key icons,
   `skyui/buttonArtDD.swf`, use the same frames as QJO's (frame = key code).
+  Text that two menus share (tabs, date, level) must be a copy of the journal's own field AND placement (scale,
+  shadow, letter spacing), set through `getTextFormat`/`setTextFormat`: a look-alike shifts on a tab switch.
 - **Ruffle previews a menu SWF without the game** (`@ruffle-rs/ruffle` in headless Chrome, serving the
   mods' `Interface` folders; fake data injected into a copy's `onLoad`). Fonts need a stand-in
   `gfxfontlib.swf` holding the font `fontconfig.txt` maps to. It does not do `textAutoSize` "shrink" or
