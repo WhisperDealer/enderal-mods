@@ -17,7 +17,11 @@ and a key to hide completed and failed quests. The controls are the same as the 
   with *"must be recompiled for new address library"*. This one is built for 1.7.104.
 - **Enderal's own journal is kept.** Instead of replacing Enderal's `quest_journal.swf` with the
   original's (which is built on an older SkyUI and would undo Enderal's System page), the original's
-  hooks are ported into Enderal's file.
+  hooks are ported into Enderal's file. The original's full-screen black page is not used either: the quest
+  page sits inside Enderal's own journal frame, with its tabs, so all three pages look like Enderal's.
+- **General Stats and System.** The level bar shows Enderal's experience (it moves a little to the right, to
+  make room for the quest page's buttons), the date no longer reads "4E", Enderal's two tavern games have a
+  stats category of their own, and LB/RB switch tabs on every page.
 - **Enderal's quests.** Quests are sorted into Main Quests, Companions (Jespar, Calia,
   Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena) and Side Quests (the "Wanted"
   bounty quests among them), each with its own knotwork in place of Skyrim's faction emblems. The main

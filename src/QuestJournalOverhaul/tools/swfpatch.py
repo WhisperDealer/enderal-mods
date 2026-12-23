@@ -175,6 +175,15 @@ def _matrix(place):
     return (round(sx, 4), round(sy, 4), int(m.get("translateX")), int(m.get("translateY")))
 
 
+def move(place, dx=0, dy=0):
+    """Shift a placement by whole or part pixels."""
+    m = place.find("matrix")
+    x, y = int(m.get("translateX")) + round(dx * 20), int(m.get("translateY")) + round(dy * 20)
+    m.set("translateX", str(x))
+    m.set("translateY", str(y))
+    m.set("nTranslateBits", str(max(abs(x), abs(y)).bit_length() + 1))
+
+
 def _frame_placement(root, sprite_id, frame, depth, char_id):
     """The one PlaceObject tag in sprite `sprite_id` on `frame` (1-based) at `depth` placing `char_id`;
     a char_id of None means a move, which places no character."""

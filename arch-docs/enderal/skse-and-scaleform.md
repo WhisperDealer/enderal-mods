@@ -111,6 +111,15 @@
   `gfxfontlib.swf` holding the font `fontconfig.txt` maps to. It does not do `textAutoSize` "shrink" or
   `$key` translation, and **cloning an IMPORTED sprite with `duplicateMovieClip` blanked the whole
   page**: place a second copy in the file instead. It says nothing about SKSE or the engine's calls.
+- **Two menus that hand over to each other must place shared parts to the pixel** (tabs, level bar, date; user,
+  2026-12-23). QJO's page copies the stock frame, band, arrow and tab-label field by tag out of Enderal's
+  `quest_journal.swf` (`src/QuestJournalOverhaul/tools/08-dress-menu.py`). A look-alike label and a date placed
+  from script sat 2-4 px off, because setting a text field's `_x`/`_y` aligns its box, whose corner is 2 px up
+  and left of the origin a SWF placement uses. The stock bottom bar rests at y 732.
+- **A name on a bare shape resolves to the clip around it** in AS2: `tab.arrowL._visible = false` hid the whole
+  tab. Wrap the shape in a sprite.
+- **The stock stats page has room for six categories** (rows Entry0-10, five below the current one). A seventh
+  needs an `Entry11` and a taller `border`, or it does not show from the first (`add_category_row`, 01).
 - **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
   selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
   "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting
