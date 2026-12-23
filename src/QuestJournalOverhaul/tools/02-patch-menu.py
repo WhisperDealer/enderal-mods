@@ -134,6 +134,41 @@ FRAME_OFFSETS_ROWS = [("10", f, d, ROW_PLACES.get((f, d)), xy,
                        ROW_TRACKED_CAP if (f >= 7 and d == 3) else ROW_FRAME1[d])
                       for f, row in ROW_STOCK.items() for d, xy in row.items()]
 
+# The row the quest page is showing has a lighter bar (user, 2026-12-23), so the list shows where you
+# are. An untracked bar (shape 1) peaks at grey 107 and a tracked one (7) at 240, both at alpha 114:
+# the current untracked row takes the grey halfway between (x1.6 = 171), and the current tracked row,
+# already near white, a denser bar (alpha x1.3 = 148). Only the bar changes, in the hover frames, so
+# titles keep their colours (a gold tint over the whole row was turned down the same day). The plain
+# frames state x1 outright, so going back to one is sure to clear the hover's colour.
+# QJO dropped the hover frame when the cursor left the list; QJO_MarkRow gives it to the row of
+# iCurrentQuestIndex instead (-1 is the journal's fresh state, which shows row 0).
+PLAIN = (256, 256, 256, 256)
+FRAME_COLORS_ROWS = [("10", 1, 1, 1, PLAIN, PLAIN), ("10", 2, 1, None, PLAIN, (410, 410, 410, 256)),
+                     ("10", 7, 1, 7, PLAIN, PLAIN), ("10", 8, 1, None, PLAIN, (256, 256, 256, 333))]
+MARK_METHODS = r"""   function QJO_MarkRow()
+   {
+      var cur = this.iCurrentQuestIndex < 0 ? 0 : this.iCurrentQuestIndex;
+      var i = 0;
+      var row;
+      var frame;
+      while(i < this.aQuestClipsContainer.length)
+      {
+         row = this.aQuestClipsContainer[i];
+         frame = row.quest.active == "true" && row.quest.category != "completed" ? 7 : 1;
+         if(i == cur)
+         {
+            frame += 1;
+         }
+         if(row._currentframe != frame)
+         {
+            row.gotoAndStop(frame);
+            row.newQuestIndicator._visible = row.viewed == 0;
+         }
+         i += 1;
+      }
+   }
+"""
+
 # WD-129: the Misc screen's helpers (see patch()). Objective fields arrive as strings ("0"/"1",
 # "true"/"false"; onQuestsDataComplete converts every one).
 MISC_METHODS = r'''   function QJO_TakeMisc(quest)
@@ -574,6 +609,18 @@ def patch(t):
     t = replace_once(t, "      this.QJO_ShowHints();\n   }\n   function QJO_ShowHints()",
                      "      this.QJO_ShowHints();\n      this.QuestsList_mc._y += %d;\n   }\n   function QJO_ShowHints()" % LIST_DROP,
                      "onLoad: the quest list starts lower")
+    # --- The current row's lighter bar (see MARK_METHODS): set whenever a quest is shown, when the
+    # cursor leaves a row, and after the rows are rebuilt (Hide Completed).
+    t = replace_once(t, "   function DisplayQuestData(quest)\n   {\n",
+                     MARK_METHODS + "   function DisplayQuestData(quest)\n   {\n      this.QJO_MarkRow();\n",
+                     "DisplayQuestData: mark the current row")
+    t = replace_once(t, "      this.bInitQuestsLoad = false;\n",
+                     "      this.bInitQuestsLoad = false;\n      this.QJO_MarkRow();\n",
+                     "SetQuests: mark the current row again")
+    t = replace_once(t, "            this._parent._parent.onQuestRollOut(this,this.quest);\n",
+                     "            this._parent._parent.onQuestRollOut(this,this.quest);\n"
+                     "            this._parent._parent.QJO_MarkRow();\n",
+                     "row rollout: the shown quest stays marked")
     # --- Difficulty in the empty location banner (see DIFFICULTY_METHODS).
     t = replace_once(t, "      this.SetLocationText(quest.location);\n",
                      "      this.SetLocationText(quest.location);\n      this.QJO_ShowDifficulty(quest);\n",
@@ -606,7 +653,7 @@ INSTANCE_NAMES = [("89", 4, 72, "PageTitle"), ("89", 5, 74, "PageIcon")]
 def main():
     cfg = tools()
     patch_swf(cfg, SRC, OUT, HERE / "questjournal.upstream.sha256", {QJ: patch},
-              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS,
+              instance_names=INSTANCE_NAMES, label_sprites=[journalheader.LABEL_SPRITE], field_texts=FIELD_TEXTS, frame_colors=FRAME_COLORS + FRAME_COLORS_ROWS,
               csm_settings=CSM_SETTINGS, frame_matrices=FRAME_MATRICES + FRAME_MATRICES_MISC, character_swaps=CHARACTER_SWAPS, frame_offsets=FRAME_OFFSETS_ROWS,
               must_have={QJ: ["if(this.QuestsList[_loc3_].qjoFailed == true || _loc2_.objectives[_loc2_.objectives.length - 1].failed == 1)",
                               '"COMPANIONS"', '"GUILDS"', 'CompanionQuestHeader.QuestHeaderKnotwork.gotoAndStop("%s")' % FELLOWSHIP,
@@ -630,9 +677,9 @@ def main():
                               '"QJO_HintLB"', "_loc4_.gotoAndStop(274);", "function QJO_ShowHints()", "this.QJO_ShowHints();",
                               "_loc4_._x = _loc6_.x;", 'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
                               "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);",
-                              "this.QJO_ShowDifficulty(quest);", "{_x:this.MainQuestHeader._x - 50,", "this.QuestsList_mc._y <= _loc3_ + _loc5_ && delta < 0",
+                              "this.QJO_ShowDifficulty(quest);", "this.QJO_MarkRow();", "this._parent._parent.QJO_MarkRow();", "{_x:this.MainQuestHeader._x - 50,", "this.QuestsList_mc._y <= _loc3_ + _loc5_ && delta < 0",
                               'this.LocationIconLarge_mc.gotoAndStop("difficulty" + all);']
-                             + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + journalheader.MUST_HAVE},
+                             + as2_functions(MARK_METHODS) + as2_functions(MISC_METHODS) + as2_functions(DIFFICULTY_METHODS) + journalheader.MUST_HAVE},
               must_not_have={QJ: [".completed == 0)", "this.SetMiscObjectives(_loc2_);", '"$ENDERAL"', '_REGION"', *('"%s"' % k for k in USES),
                                   'Knotwork.gotoAndStop("Main")', 'Knotwork.gotoAndStop("main")', '"BOUNTIES"', 'qjoCategory == "bounty"',
                                   "this.PopulateQuestCategory(this.FactionQuestHeader", "this.aFactionQuests.push(", "this.FactionQuestHeader._y"]})
