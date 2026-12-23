@@ -1,17 +1,21 @@
-"""Difficulty emblems for the quest banner: four fire shields (user, 2026-12-21), one per SureAI
+"""Difficulty emblems for the quest banner: four chess shields (user, 2026-12-23), one per SureAI
 difficulty mark (*) to (****), shown by 02's QJO_ShowDifficulty in the big location icon that
 Enderal quests left empty (they carry no location).
 
-Art: art/difficulty-fire-sheet.png, generated with Artlist (Nano Banana Pro) on 2026-12-21 to
-match QJO's hold icons: flat pale-grey shield, black emblem, dark outline. Left to right a candle, a
-torch, a blaze and an inferno that breaks over the shield's top edge.
+Art: art/difficulty-chess-sheet.png, generated with Artlist (Nano Banana 3) on 2026-12-23 in the
+style of QJO's hold icons: flat pale-grey shield, black emblem, dark outline. Left to right a pawn, a
+rook, a knight and a queen, the pieces SureAI's wiki marks main-quest progress with, under the
+torn arc of the Enderal logo. The stone and the arc are less broken the harder the quest. Finished by
+hand: the pawn's arc is the queen's cut into six fragments, the rook's base was cracked, and the cracks
+were widened to survive at in-game size. The king (whole, flawless) is reserved for a later mod.
+They replaced four fire shields (2026-12-21: candle, torch, blaze, inferno; in git history).
 
 This script crops the four shields off the sheet, keys out the flat charcoal background, and adds
 them to QJO's location_icons.swf as bitmap shapes on new frames of its LocationHolder sprite
 (the one the menu imports as LocationIconLarge_mc), labelled difficulty1 to difficulty4, plus
-difficulty0: the candle shield with the candle painted out, for a quest SureAI never marked. They are
+difficulty0: the pawn shield with the pawn painted out, for a quest SureAI never marked. They are
 sized like Bethesda's hold shields (42 px tall at scale 100, bottom on the same line, centred), so the
-menu's own 250% scale applies to them unchanged. The fourth is cropped taller only by its flame.
+menu's own 250% scale applies to them unchanged.
 
 Source: upstream/interface/resources/location_icons.swf (QJO 1.3 as shipped).
 Output: interface/resources/location_icons.swf (build/manifest.json ships it instead of upstream's).
@@ -29,7 +33,7 @@ from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from swfpatch import HERE, MOD, REPO, die, ffdec, pin_source, tools  # noqa: E402
 
-SHEET = MOD / "art" / "difficulty-fire-sheet.png"
+SHEET = MOD / "art" / "difficulty-chess-sheet.png"
 SRC = MOD / "upstream" / "interface" / "resources" / "location_icons.swf"
 OUT = MOD / "interface" / "resources" / "location_icons.swf"
 PIN = HERE / "location_icons.upstream.sha256"
@@ -82,10 +86,8 @@ def shields():
         rgba = np.dstack([px, alpha * 255]).round().astype(np.uint8)
         out.append(Image.fromarray(rgba, "RGBA"))
     plain = out[0].height
-    if any(abs(im.height - plain) > 6 for im in out[:3]):
-        die("the first three shields differ in height: the sheet's layout changed")
-    if out[3].height <= plain:
-        die("the inferno does not rise above its shield: the sheet changed")
+    if any(abs(im.height - plain) > 6 for im in out):
+        die("the shields differ in height: the sheet's layout changed")
     return [blank(out[0])] + out, plain
 
 
@@ -108,21 +110,21 @@ def _flood(seed, allowed):
 
 
 def blank(im):
-    """The candle shield with its candle painted out in the shield's own face grey: the shield a quest
+    """The pawn shield with its pawn painted out in the shield's own face grey: the shield a quest
     with no difficulty mark shows (user, 2026-12-21), so it matches the four exactly."""
     a = np.asarray(im).astype(np.int16)
     h, w = a.shape[:2]
     grey = (a[..., :3].mean(axis=2) > 150) & (a[..., 3] > 0)
     seed = np.zeros_like(grey)
-    seed[h // 4, w // 2] = True  # the face, above the candle
-    if not grey[h // 4, w // 2]:
-        die("blank shield: no face grey above the candle")
+    seed[h * 4 // 5, w // 2] = True  # the face, below the pawn
+    if not grey[h * 4 // 5, w // 2]:
+        die("blank shield: no face grey below the pawn")
     face = _flood(seed, grey)
     border = np.zeros_like(grey)
     border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
     emblem = ~face & ~_flood(border, ~face)  # whatever the face encloses
     if not 5000 < emblem.sum() < 60000:
-        die(f"blank shield: the candle is {emblem.sum()} px, not a candle")
+        die(f"blank shield: the pawn is {emblem.sum()} px, not a pawn")
     for _ in range(6):  # take its antialiased edge too
         emblem = _grow(emblem)
     colour = np.median(a[face][:, :3], axis=0)

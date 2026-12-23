@@ -38,7 +38,7 @@ and a key to hide completed and failed quests. The controls are the same as the 
   Artlist's image generator. Skyrim's quest data and its hold/province locations are removed:
   Enderal's regions are not holds.
 - **Difficulty in the banner.** Where QJO showed the hold, the quest's difficulty is shown instead:
-  a fire shield (candle, torch, blaze, inferno) with VERY EASY, EASY, NORMAL or HARD beneath it,
+  a chess shield (pawn, rook, knight, queen) with VERY EASY, EASY, NORMAL or HARD beneath it,
   read from Enderal's own (*) to (****) objective marks: the hardest open objective, or once none is
   open, the hardest the quest had. The shields were made with Artlist's image generator. Quests
   Enderal never marked (the companions, the late main quest) show a blank shield.
