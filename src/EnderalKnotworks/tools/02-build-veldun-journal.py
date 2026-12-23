@@ -6,7 +6,7 @@ patch's look: the LEFT piece only, in Vel'dun's parchment colour, ending just be
 Jelidity's art is used. A quest another mod adds keeps Vel'dun's plain ornament.
 
 The space runs from the description's left edge (page x 5776) to the title (8400), less a small gap.
-Every piece is drawn at the SCALE that fitted the longest one there (the wide pieces, compact since 2026-12-23), about the stock bracket's middle (the
+Every piece is drawn at the SCALE that fits the longest one there, about the stock bracket's middle (the
 title's own centre line), so they share one stroke weight and one bracket size.
 
 Source: <modsDir>/Vel'dun UI Enderal/Interface/quest_journal.swf, as installed.
@@ -19,12 +19,13 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from knotworks import HERE, MOD, Journal, art, build, knot, tools  # noqa: E402
+from knotworks import HERE, MOD, Journal, art, build, die, knot, tools  # noqa: E402
 
 COLOUR = "#d1c7ae"
 RIGHT = -2980          # twips from the sprite's origin (page x 11183): 197 before the title
-WIDTH = 2420           # so a piece MAX_W long starts at page x 5783
-SCALE = WIDTH / knot.MAX_W  # 0.73; compressing the long tails further instead would crush them
+WIDTH = 2420           # so the longest piece starts at page x 5783, in line with the description
+LONGEST = 2303         # twips: the Dust Pit's and the book's (3300 until 2026-12-23, when the wide pieces went)
+SCALE = WIDTH / LONGEST  # 1.05
 
 
 def left(label):
@@ -35,6 +36,8 @@ def left(label):
     middle = sum(knot.BRACKET) / 2
     y = middle + (knot.BRACKET[0] - top * k - middle) * SCALE
     k *= SCALE
+    if w * k > WIDTH + 10:
+        die(f"{label} is {w * k:.0f} twips long: raise LONGEST")
     return mask, tuple(round(v) for v in (RIGHT - w * k, y, RIGHT, y + h * k))
 
 

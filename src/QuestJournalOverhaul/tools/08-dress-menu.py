@@ -24,15 +24,12 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from emblems import MAIN_QUEST_KNOTWORK, SIDE_QUEST_KNOTWORK  # noqa: E402
 from questpage import (FRAME_COLOR, GONE, METER_NUDGE, METER_X, PAGE, RIGHT_SIDE, add_hints, dress_script, name_toggle_text, next_id,  # noqa: E402
-                       scale_page, widen_text)
-from swfpatch import (HERE, MOD, _frame_placement, _sprite, as2_functions, die, ffdec, move, patch_swf, pin_source, replace_once,  # noqa: E402
+                       place_title_method, scale_page, title_script, widen_text)
+from swfpatch import (HERE, MOD, _frame_placement, _sprite, as2_functions, die, ffdec, move, patch_swf, pin_source,  # noqa: E402
                       tools)
 
 QJ = "scripts/__Packages/QuestJournal.as"
-KNOT_SCALE = 1.4078979             # QJO's own scale for the title knotwork
-KNOT_X, TITLE_X = 4523, 1420       # where 02 leaves it and the title, once shifted (RIGHT_SHIFT)
 
 SCALE = 0.84
 LEFT, TOP = 160, 48                # where QJO's own (0, 0) lands
@@ -40,8 +37,6 @@ RIGHT_SHIFT = 66                   # QJO px, before SCALE
 TEXT_LEFT = 34                     # QJO px: the quest text starts this much nearer the divider, so the gap between them is
                                    # the one between an active quest's border and the divider, 59 px at 1080p
                                    # (user, 2026-12-23; 60 was too close to the line)
-TEXT_X = -2224 - TEXT_LEFT * 20    # the description's left edge in the page, in twips
-KNOTS = MOD / "interface" / "resources" / "knotwork_endpieces.swf"  # 06's output: run 06 before this
 ORIGIN = (LEFT + SCALE * 13549 / 20, TOP + SCALE * 6814 / 20)  # the page sprite's own (0, 0)
 DIVIDER = 562
 TITLE_RIGHT = 1062                 # where the quest title's field ends: clear of the frame's cut corner
@@ -211,56 +206,8 @@ ON_LOAD = r'''   function onLoad()
 '''
 
 
-# The title knotwork starts in line with the text below, whatever its width, and the title follows its bracket
-# (user, 2026-12-23): the pieces are 2035-3300 twips wide, and the widest, the collection quests' book, would
-# otherwise cross the divider. The title's field keeps ending at TITLE_RIGHT, so a long title shrinks to fit.
-PLACE_TITLE = r'''   function QJO_PlaceTitle()
-   {
-      var xs = [KNOT_XS];
-      var x = xs[this.TitleKnotwork._currentframe - 1];
-      if(x == undefined)
-      {
-         return undefined;
-      }
-      this.TitleKnotwork._x = x;
-      this.QuestTitle._x = x - TITLE_GAP;
-      this.QuestTitle.textField._width = FIELD_END - this.QuestTitle._x;
-   }
-'''
-
-
-def knot_xs(cfg, tmp):
-    """The page x, in px, that starts each frame of the endpiece sprite at TEXT_X, from the art's own left edge."""
-    ffdec(cfg, "-swf2xml", str(KNOTS), str(tmp / "knots.xml"))
-    root = ET.parse(tmp / "knots.xml").getroot()
-    shapes = {t.get("shapeId"): t.find("shapeBounds") for t in root.find("tags") if t.get("type", "").startswith("DefineShape")}
-    out = []
-    left = None
-    for x in _sprite(root, "17").find("subTags"):
-        if x.get("type", "").startswith("PlaceObject") and x.get("characterId") in shapes:
-            m = x.find("matrix")
-            if m is not None and m.get("hasScale") == "true":
-                die("an endpiece is placed scaled")
-            left = int(shapes[x.get("characterId")].get("Xmin")) + (int(m.get("translateX")) if m is not None else 0)
-        elif x.get("type") == "ShowFrameTag":
-            out.append(round((TEXT_X - KNOT_SCALE * left) / 20, 2))
-    if len(out) != SIDE_QUEST_KNOTWORK[0]:
-        die(f"{len(out)} endpiece frames, expected {SIDE_QUEST_KNOTWORK[0]}")
-    return out
-
-
 def menu_script(t, place_title):
-    t = dress_script(t, [("onLoad", METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)])
-    # Only once the DLL has answered RequestQuestLocation: that call is what writes enderal.json's "type" onto the quest,
-    # so choosing the piece any earlier draws Skyrim's own on the first look at each quest (in game, 2026-12-23).
-    # The title is written again, to shrink to its field's new width.
-    show = "      this.TitleKnotwork.gotoAndStop(quest.type);\n"
-    t = replace_once(t, show, show + "      this.QJO_PlaceTitle();\n      this.QuestTitle.textField.text = quest.title.toUpperCase();\n",
-                     "place the title")
-    if not 0 < t.find('call("RequestQuestLocation"') < t.find(show):
-        die("the title knotwork is chosen before the DLL has given the quest its type")
-    empty = '            this.TitleKnotwork.gotoAndStop("%s");\n' % MAIN_QUEST_KNOTWORK[1]
-    return replace_once(t, empty, empty + "            this.QJO_PlaceTitle();\n", "place the empty journal's knotwork")
+    return title_script(dress_script(t, [("onLoad", METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)]))
 
 
 def stage_matrix(x, y):
@@ -296,9 +243,6 @@ def menu_tags(root, stock):
     for depth, char in RIGHT_SIDE:
         move(_frame_placement(root, PAGE, 1, depth, char), dx=-RIGHT_SHIFT)
     widen_text(root, TEXT_LEFT)
-    for depth, char, want in ((20, 50, KNOT_X), (6, 49, TITLE_X)):
-        if _frame_placement(root, PAGE, 1, depth, char).find("matrix").get("translateX") != str(want):
-            die(f"the title or its knotwork is not at {want}")
     # The quest title shrinks to fit its field, but the field ended at stage x 1090, behind the frame's cut corner
     # (x ~1073 at the title's top), so a long title ran onto the border (user, ScreenShot112, 2026-12-23).
     if sum(x.get("characterId") == "48" for x in root.iter("item")) != 1:
@@ -390,10 +334,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="qjo-stock-") as tmp:
         ffdec(cfg, "-swf2xml", str(stock_swf), str(pathlib.Path(tmp) / "stock.xml"))
         stock = ET.parse(pathlib.Path(tmp) / "stock.xml").getroot()
-        place_title = PLACE_TITLE.replace("KNOT_XS", ",".join(map(str, knot_xs(cfg, pathlib.Path(tmp)))))
-    # the field's box starts 3 px left of the title clip
-    end = (TITLE_RIGHT - ORIGIN[0]) / SCALE + 3
-    place_title = place_title.replace("TITLE_GAP", str((KNOT_X - TITLE_X) / 20)).replace("FIELD_END", str(round(end, 2)))
+    place_title = place_title_method(cfg, TEXT_LEFT, (TITLE_RIGHT - ORIGIN[0]) / SCALE)
     patch_swf(cfg, MOD / "base" / "questjournal.swf", MOD / "interface" / "questjournal.swf", None,
               {QJ: lambda t: menu_script(t, place_title)}, tag_fn=lambda root: menu_tags(root, stock),
               must_have={QJ: as2_functions(METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)

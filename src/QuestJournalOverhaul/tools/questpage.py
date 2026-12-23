@@ -3,10 +3,13 @@
 QJO's quest page and the journal (General Stats, System) are two menus that hand over to each other, so the
 page must carry the journal's tabs, level bar and date in the very same places, or they jump on a tab switch.
 """
+import pathlib
 import re
+import tempfile
 import xml.etree.ElementTree as ET
 
-from swfpatch import _frame_placement, _sprite, die, move, replace_once
+from emblems import MAIN_QUEST_KNOTWORK, SIDE_QUEST_KNOTWORK
+from swfpatch import MOD, _frame_placement, _sprite, die, ffdec, move, replace_once
 
 # "Level N" and its bar in the bottom bar, on all three pages of the Enderal look (stock: 600). They sit
 # clear of the date, and the bar is METER_NUDGE nearer the number than stock, so it reads as the level's and
@@ -78,6 +81,9 @@ def widen_text(root, px):
     edges staying put: QJO left a wide gap beside the divider, and its description shrinks when it does not fit
     (user, 2026-12-23). The objectives are single lines, so they gain the same length at their end."""
     twips = round(px * 20)
+    for depth, char, want in ((20, 50, KNOT_X), (6, 49, TITLE_X)):
+        if _frame_placement(root, PAGE, 1, depth, char).find("matrix").get("translateX") != str(want):
+            die(f"the title or its knotwork is not at {want}")
 
     def stretch(place, xmin, xmax):  # widen a placed shape to the left
         m = place.find("matrix")
@@ -109,6 +115,72 @@ def widen_text(root, px):
         die(f"the description's field changed: {field.attrib}")
     field.set("Xmax", str(8720 + twips))
     field.set("nbits", "15")
+
+
+KNOTS = MOD / "interface" / "resources" / "knotwork_endpieces.swf"  # 06's output: run 06 before 07 and 08
+KNOT_SCALE = 1.4078979             # QJO's own scale for the title knotwork
+KNOT_X, TITLE_X = 4523, 1420       # where 02 leaves it and the title, once shifted (RIGHT_SHIFT, the same in both looks)
+TEXT_START = -2224                 # the description's left edge in the page before widen_text, in twips
+
+# The title knotwork starts in line with the text below, whatever its width, and the title follows its bracket
+# (user, 2026-12-23): the pieces are 2035-3300 twips wide, and the widest, the collection quests' book, would
+# otherwise cross the divider. The title's field keeps ending at TITLE_RIGHT, so a long title shrinks to fit.
+PLACE_TITLE = r'''   function QJO_PlaceTitle()
+   {
+      var xs = [KNOT_XS];
+      var x = xs[this.TitleKnotwork._currentframe - 1];
+      if(x == undefined)
+      {
+         return undefined;
+      }
+      this.TitleKnotwork._x = x;
+      this.QuestTitle._x = x - TITLE_GAP;
+      this.QuestTitle.textField._width = FIELD_END - this.QuestTitle._x;
+   }
+'''
+
+
+def knot_xs(cfg, tmp, text_x):
+    """The page x, in px, that starts each frame of the endpiece sprite at `text_x` (twips), from the art's own left edge."""
+    ffdec(cfg, "-swf2xml", str(KNOTS), str(tmp / "knots.xml"))
+    root = ET.parse(tmp / "knots.xml").getroot()
+    shapes = {t.get("shapeId"): t.find("shapeBounds") for t in root.find("tags") if t.get("type", "").startswith("DefineShape")}
+    out = []
+    left = None
+    for x in _sprite(root, "17").find("subTags"):
+        if x.get("type", "").startswith("PlaceObject") and x.get("characterId") in shapes:
+            m = x.find("matrix")
+            if m is not None and m.get("hasScale") == "true":
+                die("an endpiece is placed scaled")
+            left = int(shapes[x.get("characterId")].get("Xmin")) + (int(m.get("translateX")) if m is not None else 0)
+        elif x.get("type") == "ShowFrameTag":
+            out.append(round((text_x - KNOT_SCALE * left) / 20, 2))
+    if len(out) != SIDE_QUEST_KNOTWORK[0]:
+        die(f"{len(out)} endpiece frames, expected {SIDE_QUEST_KNOTWORK[0]}")
+    return out
+
+
+def place_title_method(cfg, text_left, field_end):
+    """QJO_PlaceTitle for a page whose text widen_text moved `text_left` px, its title's field ending at page x `field_end`."""
+    with tempfile.TemporaryDirectory(prefix="qjo-knots-") as tmp:
+        xs = knot_xs(cfg, pathlib.Path(tmp), TEXT_START - text_left * 20)
+    # the field's box starts 3 px left of the title clip
+    return (PLACE_TITLE.replace("KNOT_XS", ",".join(map(str, xs))).replace("TITLE_GAP", str((KNOT_X - TITLE_X) / 20))
+            .replace("FIELD_END", str(round(field_end + 3, 2))))
+
+
+def title_script(t):
+    """Call QJO_PlaceTitle whenever the title's knotwork changes."""
+    # Only once the DLL has answered RequestQuestLocation: that call is what writes enderal.json's "type" onto the quest,
+    # so choosing the piece any earlier draws Skyrim's own on the first look at each quest (in game, 2026-12-23).
+    # The title is written again, to shrink to its field's new width.
+    show = "      this.TitleKnotwork.gotoAndStop(quest.type);\n"
+    t = replace_once(t, show, show + "      this.QJO_PlaceTitle();\n      this.QuestTitle.textField.text = quest.title.toUpperCase();\n",
+                     "place the title")
+    if not 0 < t.find('call("RequestQuestLocation"') < t.find(show):
+        die("the title knotwork is chosen before the DLL has given the quest its type")
+    empty = '            this.TitleKnotwork.gotoAndStop("%s");\n' % MAIN_QUEST_KNOTWORK[1]
+    return replace_once(t, empty, empty + "            this.QJO_PlaceTitle();\n", "place the empty journal's knotwork")
 
 
 def name_toggle_text(root):
