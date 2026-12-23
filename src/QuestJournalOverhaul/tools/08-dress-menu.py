@@ -35,6 +35,7 @@ LEFT, TOP = 160, 48                # where QJO's own (0, 0) lands
 RIGHT_SHIFT = 66                   # QJO px, before SCALE
 ORIGIN = (LEFT + SCALE * 13549 / 20, TOP + SCALE * 6814 / 20)  # the page sprite's own (0, 0)
 DIVIDER = 562
+TITLE_RIGHT = 1062                 # where the quest title's field ends: clear of the frame's cut corner
 BAR_Y = 732                        # the stock bottom bar's y once the menu has locked it to the edge
 
 
@@ -236,6 +237,15 @@ def menu_tags(root, stock):
         subs.remove(_frame_placement(root, PAGE, 1, depth, char))
     for depth, char in RIGHT_SIDE:
         move(_frame_placement(root, PAGE, 1, depth, char), dx=-RIGHT_SHIFT)
+    # The quest title shrinks to fit its field, but the field ended at stage x 1090, behind the frame's cut corner
+    # (x ~1073 at the title's top), so a long title ran onto the border (user, ScreenShot112, 2026-12-23).
+    if sum(x.get("characterId") == "48" for x in root.iter("item")) != 1:
+        die("the quest title's field (48) is not placed exactly once")
+    left = sum(int(_frame_placement(root, s, 1, d, c).find("matrix").get("translateX")) for s, d, c in ((PAGE, 6, 49), ("49", 1, 48)))
+    bounds = [t for t in root.iter("item") if t.get("type") == "DefineEditTextTag" and t.get("characterID") == "48"][0].find("bounds")
+    if bounds.get("Xmax") != "7200":
+        die(f"the quest title's field changed: {bounds.attrib}")
+    bounds.set("Xmax", str(round((TITLE_RIGHT - ORIGIN[0]) / SCALE * 20) - left))
     move(_frame_placement(root, PAGE, 1, 82, 274), dx=(640 - ORIGIN[0]) / SCALE + 37.6)  # the misc card: centred
     name_toggle_text(root)
     add_hints(root, _frame_placement(root, PAGE, 1, 111, 242))
