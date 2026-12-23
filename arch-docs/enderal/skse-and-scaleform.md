@@ -84,12 +84,23 @@
   bounty quests sit in Side Quests and keep the purse), then `Hourglass` (26) and `HourglassBroken` (27, the
   same hourglass shattered, generated as an edit of it) on the Completed and Failed headers, which
   drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two ravens face to face
-  around a heart; clasped forearms until 2026-12-22), which replaced the skull on the Companions header (no companion quest drew it). **`backgroundKnot` is not the
+  around a heart; clasped forearms until 2026-12-22), which replaced the skull on the Companions header (no companion quest drew it), and `DustPit` (29,
+  2026-12-23, the barred gate of the Dust Pit) on Blood and Dust (`FS_NQR01`) alone, which only names the
+  Rhalâta at its end. **`backgroundKnot` is not the
   shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
   missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
   small beside its emblem is drawn at a `scale` below 1 (the side piece at 0.8), its bracket centred
   on the stock one, rather than crushing its tail to fit.
+- **The stock journal can tell quests apart without a DLL.** Every `TitleList` entry the engine hands
+  `quest_journal.swf` carries the quest's `formID` as a number, so a script edit in
+  `QuestsPage.onQuestHighlight()` can choose per quest (`src/EnderalKnotworks/`, worked in
+  game 2026-12-22). `Skyrim.esm` quests match on the whole ID; Forgotten Stories' on the low six
+  digits, since its load index is not fixed. Its endpiece sprite (492) draws the left AND right end in
+  each frame, 2348 twips either side of centre, at the same scale as QJO's left-only pieces.
+  **Vel'dun UI Enderal's** journal (sprite 182) left-aligns the title and has the left end only, in
+  `#D1C7AE`, about 2600 twips of room before it. FFDec's XML round trip rewrites bit WIDTHS (`nbits`,
+  `numFillBits`) in an embedded font: compare values, not `tostring()`.
 - **Fixed-width Scaleform text fields clip long Enderal titles.** QJO's list title (~625 px) and
   selected-quest title (~360 px) are single-line, so "Ask for Work at the Golden Sickle" showed as
   "…SICKL", and "Part of Something Momentous, Part III" (37 characters) is longer still. Setting

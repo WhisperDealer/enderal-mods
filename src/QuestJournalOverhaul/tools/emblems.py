@@ -83,4 +83,8 @@ FACTION_KNOTWORK = {
     "rhalata": (18, "Rhalata"),
     "calia": (20, "Calia"),
     "jespar": (21, "Jespar"),
+    # Blood and Dust (FS_NQR01) alone (user, 2026-12-23): the barred gate of the Dust Pit, dust rolling out
+    # under it (gate concept 3 of 4, its trail shortened). The quest is illegal pit fights until its last
+    # entries name the Rhalata, so their eye would give them away; it starts with the second quest.
+    "dust_pit": (29, "DustPit"),
 }

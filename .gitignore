@@ -92,3 +92,6 @@ Thumbs.db
 /build/staging/*/*
 !/build/staging/*/fomod/
 __pycache__/
+
+# Vel'dun UI's own journal with our knotworks: its author's to ship, not ours to publish
+/src/EnderalKnotworks/veldun/interface/

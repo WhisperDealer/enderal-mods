@@ -1,11 +1,11 @@
 """Faction, main, side, misc, Guilds-header and bounty knotworks for the quest title (user, 2026-12-21): one endpiece each for
 the Golden Sickle, the Rhalata, the Holy Order (the main questline), Calia, Jespar, the side quests and
 the collection (misc) quests, and the Guilds header, added to QJO's knotwork_endpieces.swf as frames labelled GoldenSickle,
-Rhalata, HolyOrder, Calia, Jespar, Enderal, EnderalMisc, Guilds, Bounty, Hourglass, HourglassBroken and Fellowship. 03 points each questline's quests, every
+Rhalata, HolyOrder, Calia, Jespar, Enderal, EnderalMisc, Guilds, Bounty, Hourglass, HourglassBroken, Fellowship and DustPit. 03 points each questline's quests, every
 Main-section and Side-section quest and the misc quests at its label, the bounty quests at Bounty's frame (the menu calls
 gotoAndStop(quest.type)); 02 points the Main, Companions, Side, Guilds, Bounties, Completed and Failed headers at theirs.
 
-Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds, -bounty, -hourglass, -hourglass-broken and -fellowship.png,
+Art: art/knotwork-golden-sickle.png, -rhalata, -holy-order, -calia, -jespar, -enderal, -enderal-misc, -guilds, -bounty, -hourglass, -hourglass-broken, -fellowship and -dust-pit.png,
 generated with Artlist (Nano Banana 3) on 2026-12-21 from QJO's own endpieces and the emblems (Calia's face
 mark; Jespar's two daggers; the Golden Sickle's sickle and wheat bound by the knot's cords, a few gold coins
 spilling from it to the left (reworked 2026-12-22, on Calia's centre); Calia's mark with dark smoke pouring off it, her second soul (reworked 2026-12-22: the knot's
@@ -19,7 +19,8 @@ book, loose knotwork strands running into its page edges from the right and its 
 through the orb until then); for Guilds a hanging swallowtail banner
 with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger, the cords tying its neck and crossing over purse and blade (reworked 2026-12-22, on Calia's centre); for Completed an hourglass between two streams of sand, for Failed the same one
 shattered, its left stream snapped off short; for the Companions header two ravens face to face
-around a heart, their wings spread to both sides): ink on
+around a heart, their wings spread to both sides; for Blood and Dust, 2026-12-23, the barred gate of the Dust Pit,
+cords laced through its bars and dust rolling out under it): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
 
@@ -84,6 +85,7 @@ ART = {
     "Hourglass": ("knotwork-hourglass.png", 0.5),  # 0.5: the whole left sand stream
     "HourglassBroken": ("knotwork-hourglass-broken.png", 0.3),
     "Fellowship": ("knotwork-fellowship.png", 0.45),  # 0.45: the tail feathers, not the wing
+    "DustPit": ("knotwork-dust-pit.png", 0.3),  # compact like Calia: nothing is compressed
 }
 
 

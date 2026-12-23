@@ -131,6 +131,8 @@ def faction(edid, ty, fl):
     """The faction knotwork a quest draws, or None."""
     if fl.startswith("Side Quests\\Golden Sickle\\") or edid == "CQ_D_01":
         return "golden_sickle"
+    if edid == "FS_NQR01":  # Blood and Dust: the Rhalata are only named at its end
+        return "dust_pit"
     if (fl.startswith("Side Quests\\Rhalata\\") and ty == "DarkBrotherhood") or edid == "FS_CQT01":
         return "rhalata"
     if fl.startswith("Characters\\Calia\\"):
@@ -200,7 +202,8 @@ def knotwork():
     want = {
         "golden_sickle": {"NQ_G_00", "NQ_G_01", "NQ_G_02", "NQ_G_03", "NQ_G_04", "NQ_G_05", "NQ_G_06",
                           "NQ_G_07Dijaam", "NQ_G_07Mael", "CQ_D_01"},
-        "rhalata": {"FS_NQR01", "FS_NQR02", "FS_NQR03", "FS_NQR04", "FS_NQR05", "FS_CQT01"},
+        "dust_pit": {"FS_NQR01"},
+        "rhalata": {"FS_NQR02", "FS_NQR03", "FS_NQR04", "FS_NQR05", "FS_CQT01"},
         "calia": {f"CQC0{n}" for n in range(1, 7)},
         "jespar": {f"CQJ0{n}" for n in range(1, 7)},
     }
