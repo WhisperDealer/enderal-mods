@@ -237,8 +237,10 @@ MISC_METHODS = r'''   function QJO_TakeMisc(quest)
 # (difficulty0; user, 2026-12-21) and no text.
 # The tier names come from the community's reading of the marks; the game never explains them,
 # so no level range is shown. The big icon shows a chess shield per tier (pawn, rook, knight,
-# queen; user, 2026-12-23), frames difficulty0-4 that 05 adds to location_icons.swf.
-DIFFICULTY_TIERS = ("VERY EASY", "EASY", "NORMAL", "HARD")
+# queen, king; user, 2026-12-23), frames difficulty0-5 that 05 adds to location_icons.swf.
+# (*****) is ours, not SureAI's: no Enderal quest carries it. Another mod's quest that ends an objective in it
+# gets the king and VERY HARD (user, 2026-12-23).
+DIFFICULTY_TIERS = ("VERY EASY", "EASY", "NORMAL", "HARD", "VERY HARD")
 DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
    {
       var s = String(text);
@@ -253,7 +255,7 @@ DIFFICULTY_METHODS = r"""   function QJO_Stars(text)
       }
       var b = s.lastIndexOf("(",e - 1);
       var n = e - b - 2;
-      if(b < 0 || n < 1 || n > 4 || s.substring(b + 1,e - 1) != "****".substr(0,n))
+      if(b < 0 || n < 1 || n > 5 || s.substring(b + 1,e - 1) != "*****".substr(0,n))
       {
          return 0;
       }
