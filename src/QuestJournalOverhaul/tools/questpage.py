@@ -15,6 +15,12 @@ METER_X = 725
 METER_NUDGE = 3
 METER_BAR = ((844, 338), (844 - METER_NUDGE * 20, 338))  # the bar inside that clip, stock and ours, in twips
 
+# The frame's colour multipliers (r, g, b, a; 256 = x1), the same on all three pages of the Enderal look.
+# Stock draws it at alpha 159 (62%), which was too see-through behind QJO's page (user, 2026-12-23); this is
+# the 85% of QJO's own backdrop. The grey lines are darkened to match, so only the black gets denser.
+FRAME_STOCK = (256, 256, 256, 159)
+FRAME_COLOR = (187, 187, 187, 218)
+
 PAGE = "278"
 RIGHT_SIDE = [(6, 49), (8, 4), (9, 43), (11, 41), (19, 4), (20, 50), (49, 52), (51, 65), (53, 67), (55, 68), (56, 70),
               (58, 70), (60, 50)]

@@ -147,6 +147,10 @@ FRAME_OFFSETS_ROWS = [("10", f, d, ROW_PLACES.get((f, d)), xy,
 PLAIN = (256, 256, 256, 256)
 FRAME_COLORS_ROWS = [("10", 1, 1, 1, PLAIN, PLAIN), ("10", 2, 1, None, PLAIN, (410, 410, 410, 256)),
                      ("10", 7, 1, 7, PLAIN, PLAIN), ("10", 8, 1, None, PLAIN, (256, 256, 256, 333))]
+# Only a tracked row shows its right border, the end-cap at depth 3 (user, 2026-12-23: active quests were
+# hard to spot). The untracked cap is made transparent, not removed, so every row keeps its bounds and
+# place; frames 2-6 inherit that, so frame 7 has to state x1 for the tracked cap.
+FRAME_COLORS_ROWS += [("10", 1, 3, 4, PLAIN, (256, 256, 256, 0)), ("10", 7, 3, 9, PLAIN, PLAIN)]
 MARK_METHODS = r"""   function QJO_MarkRow()
    {
       var cur = this.iCurrentQuestIndex < 0 ? 0 : this.iCurrentQuestIndex;

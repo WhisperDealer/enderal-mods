@@ -32,7 +32,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from questpage import METER_BAR, METER_X  # noqa: E402
+from questpage import FRAME_COLOR, FRAME_STOCK, METER_BAR, METER_X  # noqa: E402
 from swfpatch import HERE, MOD, _frame_placement, _sprite, apply_edits, as2_functions, die, move, patch_swf, tools, translation_table  # noqa: E402
 import tavern  # noqa: E402
 
@@ -405,7 +405,8 @@ def main():
               must_not_have={f"{PKG}/{k}": v for k, v in MUST_NOT_HAVE.items()},
               # the level bar moves right of its stock place (x 600): QJO's page needs the room for its four buttons
               frame_offsets=[("622", 1, 25, 621, (12000, -1110), (METER_X * 20, -1110)),
-                             ("621", 1, 1, 618, *METER_BAR)], tag_fn=journal_tags)
+                             ("621", 1, 1, 618, *METER_BAR)],
+              frame_colors=[("635", 1, 1, 630, FRAME_STOCK, FRAME_COLOR)], tag_fn=journal_tags)
 
 
 if __name__ == "__main__":

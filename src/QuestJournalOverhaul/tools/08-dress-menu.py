@@ -23,7 +23,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from questpage import (GONE, METER_NUDGE, METER_X, PAGE, RIGHT_SIDE, add_hints, dress_script, name_toggle_text, next_id,  # noqa: E402
+from questpage import (FRAME_COLOR, GONE, METER_NUDGE, METER_X, PAGE, RIGHT_SIDE, add_hints, dress_script, name_toggle_text, next_id,  # noqa: E402
                        scale_page)
 from swfpatch import (HERE, MOD, _frame_placement, _sprite, as2_functions, die, ffdec, move, patch_swf, pin_source,  # noqa: E402
                       tools)
@@ -209,10 +209,10 @@ def plain_matrix(x, y, flip=False):
             f'nTranslateBits="14" scaleX="-1.0" scaleY="1.0" translateX="{x}" translateY="{y}" />')
 
 
-def place(char, depth, matrix, alpha=None, name=None):
-    colour = "" if alpha is None else (
-        '<colorTransform type="CXFORMWITHALPHA" hasMultTerms="true" hasAddTerms="false" nbits="10" redMultTerm="256" '
-        f'greenMultTerm="256" blueMultTerm="256" alphaMultTerm="{alpha}" />')
+def place(char, depth, matrix, mults=None, name=None):
+    colour = "" if mults is None else (
+        '<colorTransform type="CXFORMWITHALPHA" hasMultTerms="true" hasAddTerms="false" nbits="10" '
+        + 'redMultTerm="%d" greenMultTerm="%d" blueMultTerm="%d" alphaMultTerm="%d" />' % tuple(mults))
     return ET.fromstring(
         f'<item type="PlaceObject2Tag" characterId="{char}" depth="{depth}" forceWriteAsLong="false" '
         'placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" '
@@ -277,7 +277,7 @@ def menu_tags(root, stock):
         top.insert(at, tag)
         at += 1
     first = [i for i, x in enumerate(subs) if x.get("type", "").startswith("PlaceObject") and x.get("depth") == "1"][0]
-    subs.insert(first + 1, place(new["629"], 2, stage_matrix(157.1, 46.3), 159))
+    subs.insert(first + 1, place(new["629"], 2, stage_matrix(157.1, 46.3), FRAME_COLOR))
     band = place(new["606"], 3, stage_matrix(-640, BAR_Y))
     m = band.find("matrix")
     m.set("scaleX", str(2 / SCALE))
