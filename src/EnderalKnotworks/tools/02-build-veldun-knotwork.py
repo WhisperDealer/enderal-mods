@@ -19,7 +19,7 @@ line), so they share one stroke weight and one bracket size.
 Source: <modsDir>/Vel'dun UI Enderal - Quest Journal Knotwork/Interface/jelidity/knotwork.swf (the patch
         folder "Vel'dun Vanilla Quest System Journal Knotwork patch" of Vel'dun UI Enderal 1.7)
 Output: src/EnderalKnotworks/veldun/interface/jelidity/knotwork.swf (gitignored: Nithog's file with our
-        pieces on it; never commit or release it here without their OK)
+        pieces on it. On our Nexus page with Nithog's permission; never commit it or release it from here)
         src/EnderalKnotworks/veldun/SKSE/Plugins/Knotwork/enderal-knotworks.ini (ours, committed)
 Run:    py -I src/EnderalKnotworks/tools/02-build-veldun-knotwork.py
 Needs tools.json keys ffdec and modsDir, and reference/base/.

@@ -93,7 +93,7 @@ Thumbs.db
 !/build/staging/*/fomod/
 __pycache__/
 
-# Vel'dun UI's own files with our knotworks: its author's to ship, not ours to publish
+# Vel'dun UI's own files with our knotworks: never commit them (Enderal Knotworks' patch is on Nexus, with its author's OK)
 /src/EnderalKnotworks/veldun/interface/
 /src/QuestJournalOverhaul/veldun/interface/
 /src/QuestJournalOverhaul/base/
