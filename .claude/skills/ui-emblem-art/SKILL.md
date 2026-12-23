@@ -5,9 +5,9 @@ description: Design, generate and fit new emblem art for a Scaleform UI mod, end
 
 # UI emblem art
 
-Worked example: Quest Journal Overhaul's knotworks, frames 17-28 of `knotwork_endpieces.swf`
+Worked example: Quest Journal Overhaul's knotworks, frames 17-29 of `knotwork_endpieces.swf`
 (Golden Sickle, Rhalâta, Holy Order, Calia, Jespar, the Enderal logo, guild banner, coin purse,
-hourglass pair, two ravens, open book). Helpers: `tools/ui-art/ui_art.py` (README beside it). The
+hourglass pair, two ravens, open book, barred arena gate). Helpers: `tools/ui-art/ui_art.py` (README beside it). The
 `ui-art-reviewer` agent gives a second opinion on size and legibility before the user looks in game.
 
 Run commands from the repo root. Keep downloads and intermediate art in the session scratchpad

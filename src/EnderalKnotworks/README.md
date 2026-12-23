@@ -10,6 +10,7 @@ Enderal's own.
 | Main quest | the Holy Order's eye and sword |
 | Side quests | the Enderal logo |
 | Golden Sickle, and Dijaam's "From Dust to Gold" | a sickle and wheat, spilling coins |
+| Blood and Dust | the barred gate of the Dust Pit, dust rolling out under it |
 | The Rhalâta, and Tharael's "Brothers" | the faction's eye, the knotwork turning to branches |
 | Calia | her face mark, trailing dark smoke |
 | Jespar | his two daggers, crossed |

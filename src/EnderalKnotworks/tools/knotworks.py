@@ -31,7 +31,8 @@ SCRIPT = "scripts/__Packages/QuestsPage.as"
 STOCK_LABELS = ["Main", "MagesGuild", "ThievesGuild", "DarkBrotherhood", "Companion", "Favor", "Daedric",
                 "Misc", "CivilWar", "DLC01", "DLC02"]
 # The quests' pieces. QJO's others (Guilds, Fellowship, the hourglasses) sit on its section headers only.
-LABELS = ["HolyOrder", "Enderal", "GoldenSickle", "Rhalata", "Calia", "Jespar", "Bounty", "EnderalMisc"]
+LABELS = ["HolyOrder", "Enderal", "GoldenSickle", "Rhalata", "Calia", "Jespar", "Bounty", "EnderalMisc",
+          "DustPit"]
 QUESTS = 111            # Enderal SE 2.1.4.4: a change means the game data or QJO's rules moved
 FS = "Enderal - Forgotten Stories.esm"
 

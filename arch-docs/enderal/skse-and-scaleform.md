@@ -84,7 +84,9 @@
   bounty quests sit in Side Quests and keep the purse), then `Hourglass` (26) and `HourglassBroken` (27, the
   same hourglass shattered, generated as an edit of it) on the Completed and Failed headers, which
   drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two ravens face to face
-  around a heart; clasped forearms until 2026-12-22), which replaced the skull on the Companions header (no companion quest drew it). **`backgroundKnot` is not the
+  around a heart; clasped forearms until 2026-12-22), which replaced the skull on the Companions header (no companion quest drew it), and `DustPit` (29,
+  2026-12-23, the barred gate of the Dust Pit) on Blood and Dust (`FS_NQR01`) alone, which only names the
+  Rhalâta at its end. **`backgroundKnot` is not the
   shared endpiece sprite**: it places QJO's private copy (sprite 272, stock frames only), so a new label
   missed and the clip played through every frame, flickering. 02 re-points it at the imported sprite 50
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
