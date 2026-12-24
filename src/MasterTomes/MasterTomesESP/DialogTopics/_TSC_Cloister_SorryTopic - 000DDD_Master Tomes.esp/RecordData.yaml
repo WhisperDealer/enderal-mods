@@ -1,0 +1,10 @@
+FormKey: 000DDD:Master Tomes.esp
+EditorID: _TSC_Cloister_SorryTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I'm sorry. Was it all for nothing?"
+Branch: 000DDA:Master Tomes.esp
+Quest: 000DB0:Master Tomes.esp
+SubtypeName: CUST

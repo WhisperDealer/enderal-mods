@@ -36,6 +36,19 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
+      String: "Take this. It opens the main gate. I never gave it back when I stopped teaching there."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 3
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
       String: "Walk blessed. And dress warmly."
   ScriptNotes: ''
   Edits: ''

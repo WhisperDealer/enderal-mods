@@ -1,0 +1,72 @@
+FormKey: 04B25D:Skyrim.esm
+EditorID: MQ11AdilasCave
+Version2: 5
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: Chinese
+    String: 古老乌钢矿井
+  - Language: Czech
+    String: Zaniklý důl na stinnou ocel
+  - Language: English
+    String: Old Shadow Steel Mine
+  - Language: French
+    String: Ancienne mine d'ombracier
+  - Language: German
+    String: Alte Schattenstahlmine
+  - Language: Italian
+    String: Vecchia miniera di acciaio oscuro
+  - Language: Japanese
+    String: 影鋼の旧鉱
+  - Language: Korean
+    String: 그림자 강철 광산 폐허
+  - Language: Polish
+    String: Dawna Kopalnia Cienistej Stali
+  - Language: Russian
+    String: Старая шахта темной стали
+  - Language: Spanish
+    String: Antigua Mina de Sombracero
+Flags:
+- IsInteriorCell
+- HasWater
+- ShowSky
+Lighting:
+  AmbientColor: '#0016171D'
+  DirectionalColor: '#001E2B2D'
+  FogNearColor: '#001A2424'
+  FogFar: 13000
+  FogClipDistance: 13000
+  FogPower: 0.65
+  AmbientColors:
+    DirectionalXPlus: '#0018171E'
+    DirectionalXMinus: '#0013171B'
+    DirectionalYPlus: '#0016181D'
+    DirectionalYMinus: '#0016151D'
+    DirectionalZPlus: '#000A0A0D'
+    DirectionalZMinus: '#0021232C'
+    Specular: '#00000000'
+  FogFarColor: '#0014180D'
+  FogMax: 0.7
+  LightFadeBegin: 8000
+  LightFadeEnd: 12000
+LightingTemplate: 06A0A1:Skyrim.esm
+WaterHeight: 0
+Location: 0ECF4C:Skyrim.esm
+WaterEnvironmentMap: data\textures\cubemaps\duncaveruingreen_e.dds
+SkyAndWeatherFromRegion: 139C4D:Skyrim.esm
+AcousticSpace: 02B961:Skyrim.esm
+Music: 0EAC97:Skyrim.esm
+ImageSpace: 0F1CB8:Skyrim.esm
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 042F47:EAM SE - Enderal Apothecarii Monastery.esp
+  MajorRecordFlagsRaw: 536872960
+  SkyrimMajorRecordFlags:
+  - 0x20000000
+  - InitiallyDisabled
+  Base: 042F45:EAM SE - Enderal Apothecarii Monastery.esp
+  Placement:
+    Position: 5845.187, -8429.006, -1956.2008
+    Rotation: -1.572223, -0.26565868, 4.7122173
+  MajorFlags:
+  - InitiallyDisabled

@@ -41,8 +41,8 @@
 
   HER STANDING DIALOGUE (quest `_TSC_TaliaDialogue`, StartGameEnabled + SEQ):
     Hello    before induction her two old lines; after it two new ones (quest stage below 10, or
-             40); after the quest one more. The quest's own Hellos (09) cover stages 10-39 and 48.
-    Idle     two mutters, after induction; the one about letters stops at stage 40
+             40); after the quest one more. The quest's own Hellos (09) cover stages 10-39, 42, 44 and 48.
+    Idle     two mutters, after induction; the one about letters stops at stage 28 (Maren found)
     barks    trespass, corpse, assault, 3 attack, 3 hit, 2 death
     topics   "Who are you?" -> "An Apothecarius who teaches Elementalism?", "What do you have
              for sale?" (barter), "Tell me about your monastery." (until MQ11b is complete)
@@ -63,7 +63,7 @@ $helloNew = @(
   "Walk blessed, Prophet. Mind the retorts, they're hot."
   "If it's potions you want, Torius keeps the ledger. If it's fire, ask me."
 )
-$helloAfter = "Walk blessed. The shelf is full, if you have the coin."
+$helloAfter = "Walk blessed, my friend. I put Maren's name in the front of every copy."
 $idles = @(
   "Hm. Too much glimmerdust again."
   "Three moons, and not one letter."
@@ -288,7 +288,7 @@ $helloDir = Write-BarkTopic $ID.HelloTopic '_TSC_Talia_Hello' $dlg 'Misc' 'Hello
 Write-Info $helloDir $ID.HelloOld1 (Remade-Info '0727A6' '14BC77' $ID.HelloOld1 'Null' $notInducted "An Outlander... What are you doing in this part of the city? Shouldn't you be... I don't know somewhere else?")
 Write-Info $helloDir $ID.HelloOld2 (Remade-Info '0727A6' '14BC78' $ID.HelloOld2 (Fk $ID.HelloOld1) $notInducted 'Keep walking.')
 # After induction: ordinary at quest stages below 10 and at 40 (back with both pieces); the
-# quest's own Hellos take 10-39 and 48, and she cannot be spoken to at 45-47.
+# quest's own Hellos take 10-39, 42, 44 and 48, and she cannot be spoken to at 45-47.
 $tsc = Fk $ID.Quest
 $ordinary = $isTalia + $inducted + (Cond-Stage $tsc 'LessThan' 10 $true) + (Cond-Stage $tsc '' 40)
 Write-Info $helloDir $ID.HelloNew1 (Info-Text $ID.HelloNew1 @($helloNew[0]) $ordinary (Fk $ID.HelloOld2) 'Random')
@@ -299,7 +299,7 @@ Write-Info $helloDir $ID.HelloAfter (Info-Text $ID.HelloAfter @($helloAfter) ($i
 $idleDir = Write-BarkTopic $ID.IdleTopic '_TSC_Talia_Idle' $dlg 'Misc' 'Idle' 'IDLE'
 $idleFlags = "Flags:`n  Flags:`n  - Random`n  ResetHours: 12`n"
 $i1 = Info-Text $ID.Idle1 @($idles[0]) ($isTalia + $inducted + $notWorking) 'Null' 'Random'
-$i2 = Info-Text $ID.Idle2 @($idles[1]) ($isTalia + $inducted + (Cond-Stage $tsc 'LessThan' 40)) (Fk $ID.Idle1) 'Random'
+$i2 = Info-Text $ID.Idle2 @($idles[1]) ($isTalia + $inducted + (Cond-Stage $tsc 'LessThan' 28)) (Fk $ID.Idle1) 'Random'
 Write-Info $idleDir $ID.Idle1 (Sub $i1 '^Flags:\n  Flags:\n  - Random\n' $idleFlags)
 Write-Info $idleDir $ID.Idle2 (Sub $i2 '^Flags:\n  Flags:\n  - Random\n' $idleFlags)
 

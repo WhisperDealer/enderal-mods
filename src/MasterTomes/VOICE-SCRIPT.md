@@ -190,7 +190,7 @@ one who has, and the last for one who has finished her quest:
 | `D83_1` |  | Keep walking. | `_TSC_Talia__TSC_Talia_Hell_00000D83_1.fuz` |
 | `D84_1` |  | Walk blessed, Prophet. Mind the retorts, they're hot. | `_TSC_Talia__TSC_Talia_Hell_00000D84_1.fuz` |
 | `D85_1` |  | If it's potions you want, Torius keeps the ledger. If it's fire, ask me. | `_TSC_Talia__TSC_Talia_Hell_00000D85_1.fuz` |
-| `D86_1` |  | Walk blessed. The shelf is full, if you have the coin. | `_TSC_Talia__TSC_Talia_Hell_00000D86_1.fuz` |
+| `D86_1` |  | Walk blessed, my friend. I put Maren's name in the front of every copy. | `_TSC_Talia__TSC_Talia_Hell_00000D86_1.fuz` |
 
 Direction: `D82_1` is cool and puzzled, looking the Outlander up and down. `D83_1` is a curt dismissal.
 `D84_1` and `D85_1` are busy but civil, to the Prophet. `D86_1` is warm: the player is a friend now.
@@ -256,12 +256,13 @@ with *You asked for my help.*, which gets the same three lines as *What is it?*.
 | `DD3_2` *(reused)* |  | The road was snowed in, so I told myself that was the reason. Now the traders say it is open again, and still nothing comes down it. | `_TSC_Silen__TSC_Cloister_R_00000DD3_2.fuz` |
 | `DD3_3` *(reused)* |  | Will you go there and find her for me? | `_TSC_Silen__TSC_Cloister_R_00000DD3_3.fuz` |
 | `DB7_1` | *I'll find her.* | Thank you. She has my face and worse manners. You will know her. | `_TSC_Silen__TSC_Cloister_A_00000DB7_1.fuz` |
-| `DB7_2` |  | Walk blessed. And dress warmly. | `_TSC_Silen__TSC_Cloister_A_00000DB7_2.fuz` |
+| `DB7_2` |  | Take this. It opens the main gate. I never gave it back when I stopped teaching there. | `_TSC_Silen__TSC_Cloister_A_00000DB7_2.fuz` |
+| `DB7_3` |  | Walk blessed. And dress warmly. | `_TSC_Silen__TSC_Cloister_A_00000DB7_3.fuz` |
 | `DD0_1` | *I can't promise that now.* | Then I will ask again. | `_TSC_Silen__TSC_Cloister_D_00000DD0_1.fuz` |
 
 Direction: `DB3_1` costs her something: she is not used to asking. In `DB5` the worry is kept under
 control in `_1`, she admits she has been fooling herself in `_2`, and `_3` is a plain request.
-`DB7_1` is relief, with dry affection for her sister; `_2` is brisk again. `DD0_1` is level, without reproach.
+`DB7_1` is relief, with dry affection for her sister; `_2` is offhand, a small confession; `_3` is brisk again. `DD0_1` is level, without reproach.
 **Record `DB5` once**; the same audio is used for `DD3`, saved under both sets of file names.
 
 ## 5. While the player is away
@@ -269,50 +270,65 @@ control in `_1`, she admits she has been fooling herself in `_2`, and `_3` is a 
 | Line ID | Player says | Talia | Voice file |
 |---|---|---|---|
 | `DB9_1` |  | Back already? It is a long road north. I can wait. | `_TSC_Silen__TSC_Cloister_H_00000DB9_1.fuz` |
-| `DBA_1` |  | I have read it. All of it. | `_TSC_Silen__TSC_Cloister_H_00000DBA_1.fuz` |
+| `DBA_1` |  | It works. Maren, you stubborn girl, it works. | `_TSC_Silen__TSC_Cloister_H_00000DBA_1.fuz` |
+| `DD7_1` |  | Not yet. Some of these signs fight me. Come back when the day is out. | `_TSC_Silen__TSC_Cloister_H_00000DD7_1.fuz` |
+| `DD8_1` |  | There you are. I have read it. All of it. | `_TSC_Silen__TSC_Cloister_H_00000DD8_1.fuz` |
+| `DD9_1` |  | You have news. I can see it. Finish what you must, and then tell me all of it. | `_TSC_Silen__TSC_Cloister_H_00000DD9_1.fuz` |
 
-Direction: `DB9_1` is patient, a little wry. `DBA_1` is spoken straight after she has read the copy and cast from it (section 7): spent, and holding something back.
+Direction: `DB9_1` is patient, a little wry. `DD9_1` is for a player who has found Maren
+and comes back too early: she reads it in their face and does not press. `DD7_1` is while she translates: distracted, tired.
+`DD8_1` is a day later: spent, and holding something back. `DBA_1` is spoken straight after
+she casts from the copy (section 7): breathless, close to tears and laughing at once.
 
 ## 6. The hand-in
 
-The player has found Maren dead and brings her letter, then the rubbing and the tablet. Maren
+The player has found Maren dead and brings her note, then the rubbing. Maren
 believed the old inscription records a cure for the Red Madness.
 
 | Line ID | Player says | Talia | Voice file |
 |---|---|---|---|
 | `DBD_1` | *I've been to the monastery.* | You are back. And you are not smiling. Tell me plainly. | `_TSC_Silen__TSC_Cloister_H_00000DBD_1.fuz` |
 | `DC1_1` | *Maren is dead. The Red Madness broke out during the storm. She wrote you this.* | Give it here. | `_TSC_Silen__TSC_Cloister_L_00000DC1_1.fuz` |
-| `DC1_2` |  | She was always the one who ran towards things. I told her the north would cure her of it. | `_TSC_Silen__TSC_Cloister_L_00000DC1_2.fuz` |
+| `DC1_2` |  | 'Do not be angry that I stayed.' Of course I am angry. I told her she would hate the cold, and she was happy there. | `_TSC_Silen__TSC_Cloister_L_00000DC1_2.fuz` |
 | `DC1_3` |  | Thank you for bringing it. I would rather know. | `_TSC_Silen__TSC_Cloister_L_00000DC1_3.fuz` |
-| `DC5_1` | *She believed a cure for the Red Madness is written here. This is her copy.* | A cure. So that is why she stayed when she could have run. | `_TSC_Silen__TSC_Cloister_P_00000DC5_1.fuz` |
-| `DC5_2` |  | Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed. | `_TSC_Silen__TSC_Cloister_P_00000DC5_2.fuz` |
-| `DC5_3` |  | Give me a moment at the table. Maren would not forgive me if I left it unread. | `_TSC_Silen__TSC_Cloister_P_00000DC5_3.fuz` |
+| `DC5_1` | *She thought the wall she was copying holds a cure for the Red Madness. I finished the copy.* | A cure. So that is why she stayed when she could have run. | `_TSC_Silen__TSC_Cloister_P_00000DC5_1.fuz` |
+| `DC5_2` |  | Let me see. These are the signs from her margins. I asked about them in every letter, and she only ever told me to guess. So I did. I can read more of this than she knew. | `_TSC_Silen__TSC_Cloister_P_00000DC5_2.fuz` |
+| `DC5_3` |  | But not at a glance. Give me a day. Maren would not forgive me if I did this badly. | `_TSC_Silen__TSC_Cloister_P_00000DC5_3.fuz` |
 
 Direction: `DBD_1` reads the player's face and braces for it.
-`DC1_1` is abrupt; `_2` is said from far away, the grief held down; `_3` is steady and sincere.
+`DC1_1` is abrupt; `_2` reads the first sentence off the note, then anger that is really grief; `_3` is steady and sincere.
 In `DC5`, `_1` is the moment she understands why her sister stayed: quiet, struck. `_2` turns to the
-work as something to hold on to, with pride in her sister under it. `_3` ends quietly on Maren's name.
+work as something to hold on to, with fondness under it. `_3` is firm, and ends quietly on Maren's name.
 
 ## 7. The result
 
-She then goes to her table, reads the copy and casts from it. Afterwards she speaks first
-(`DBA_1`, section 5). The cure was no cure: the old people only burned their sick.
+She asks for a day. When the player returns she greets them with `DD8_1` (section 5) and tells them
+what the wall says. The cure was no cure: the old people only burned their sick.
 
 | Line ID | Player says | Talia | Voice file |
 |---|---|---|---|
-| `DC8_1` | *Is it the cure?* | It is what they did about the Madness. They burned the afflicted. When that was not enough, they burned the houses. | `_TSC_Silen__TSC_Cloister_R_00000DC8_1.fuz` |
-| `DC8_2` |  | The Order does as much already. My sister died for something any Keeper could have told her. | `_TSC_Silen__TSC_Cloister_R_00000DC8_2.fuz` |
-| `DC8_3` |  | But the rest of the wall is not about the sick. It is how those people made their fire, and their frost, and their lightning, with a beast beside every line, its jaws open. They watched something breathe, and wrote down what the air did. | `_TSC_Silen__TSC_Cloister_R_00000DC8_3.fuz` |
-| `DC8_4` |  | That much I tried just now, and you saw how little it cost me. I can teach you one of them today. The others I will write out for sale. Which will it be? | `_TSC_Silen__TSC_Cloister_R_00000DC8_4.fuz` |
+| `DDC_1` | *Is it the cure?* | No. Maren took this sign for mending. It means cleansing. They burned the afflicted, and when that was not enough, they burned the houses. | `_TSC_Silen__TSC_Cloister_C_00000DDC_1.fuz` |
+| `DDC_2` |  | The Order does as much already. My sister died for something any Keeper could have told her. | `_TSC_Silen__TSC_Cloister_C_00000DDC_2.fuz` |
+| `DDE_1` | *I'm sorry. Was it all for nothing?* | No. The rest of the wall is not about the sick. It is how those people made fire, and frost, and lightning. They watched some beast breathe, and wrote down what the air did. | `_TSC_Silen__TSC_Cloister_S_00000DDE_1.fuz` |
+| `DDE_2` |  | I wanted a witness before I tried it. Stand back from the table. | `_TSC_Silen__TSC_Cloister_S_00000DDE_2.fuz` |
+
+Direction: `DDC_1` is flat, each sentence set down like a stone. `_2` is the bitterest line she has: no tears, no
+raised voice. `DDE_1` lifts in spite of her, the scholar seeing what the wall is really for. `_2` is brisk, a little nervous.
+
+She goes to her table and casts from the copy, then speaks first (`DBA_1`, section 5):
+
+| Line ID | Player says | Talia | Voice file |
+|---|---|---|---|
+| `DC8_1` | *What will you do with it?* | Write it down, every line of it. She gave that wall everything she had, and I will not let it go back into the dark. | `_TSC_Silen__TSC_Cloister_R_00000DC8_1.fuz` |
+| `DC8_2` |  | The first tome is yours. The others go on my shelf. Fire, frost or lightning? | `_TSC_Silen__TSC_Cloister_R_00000DC8_2.fuz` |
 | `DCA_1` | *Fire.* | Then take it. And mind where you point it. | `_TSC_Silen__TSC_Cloister_R_00000DCA_1.fuz` |
 | `DCC_1` *(reused)* | *Frost.* | Then take it. And mind where you point it. | `_TSC_Silen__TSC_Cloister_R_00000DCC_1.fuz` |
 | `DCE_1` *(reused)* | *Lightning.* | Then take it. And mind where you point it. | `_TSC_Silen__TSC_Cloister_R_00000DCE_1.fuz` |
 
-Direction: `DC8_1` is flat, each sentence set down like a stone. `_2` is the bitterest line she has: no tears, no
-raised voice. `_3` lifts in spite of her, the scholar seeing what the wall is really for. `_4` is tired and generous.
+Direction: `DC8_1` is resolve, for Maren. `_2` is tired and generous.
 **Record `DCA_1` once**; the same audio is used for the other two choices (`DCC_1`, `DCE_1`),
 saved under all three file names.
 
-**51 responses** for Talia in total, **46 recordings**: the 5 rows marked *(reused)* share another row's audio.
+**57 responses** for Talia in total, **52 recordings**: the 5 rows marked *(reused)* share another row's audio.
 
 <!-- TALIA:END -->

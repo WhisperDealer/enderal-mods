@@ -1,5 +1,5 @@
 ;BEGIN FRAGMENT CODE - Do not edit anything between this and the end comment
-;NEXT FRAGMENT INDEX 7
+;NEXT FRAGMENT INDEX 9
 Scriptname _TSC_QF_SilentCloister Extends Quest Hidden
 
 ;BEGIN FRAGMENT Fragment_0
@@ -20,7 +20,7 @@ EndFunction
 Function Fragment_4()
 ;BEGIN CODE
 ; stage 45
-SetObjectiveCompleted(40)
+SetObjectiveCompleted(44)
 ;END CODE
 EndFunction
 ;END FRAGMENT
@@ -40,6 +40,26 @@ Function Fragment_6()
 ; stage 50
 SetObjectiveCompleted(48)
 _00E_EPHandler.GiveEP(300)
+;END CODE
+EndFunction
+;END FRAGMENT
+
+;BEGIN FRAGMENT Fragment_7
+Function Fragment_7()
+;BEGIN CODE
+; stage 42
+SetObjectiveCompleted(40)
+SetObjectiveDisplayed(42)
+;END CODE
+EndFunction
+;END FRAGMENT
+
+;BEGIN FRAGMENT Fragment_8
+Function Fragment_8()
+;BEGIN CODE
+; stage 44
+SetObjectiveCompleted(42)
+SetObjectiveDisplayed(44)
 ;END CODE
 EndFunction
 ;END FRAGMENT

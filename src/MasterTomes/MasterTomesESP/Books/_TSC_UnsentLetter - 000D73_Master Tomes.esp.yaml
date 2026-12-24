@@ -12,13 +12,13 @@ ObjectBounds:
   Second: 8, 5, 0
 Name:
   TargetLanguage: English
-  Value: Unsent Letter
+  Value: Note for Talia
 Model:
   File: Clutter\Books\NotePlain06.nif
   Data: 0x020000000000000000000000
 BookText:
   TargetLanguage: English
-  Value: "Talia,\r\n\r\nYou were right about the cold and wrong about everything else. I like it here. Or I did.\r\n\r\nThe sick ones the Order sent us broke loose in the storm. Magister Dal'Ran and I came down to the docks by the old way and barred the door. He stopped answering me this morning.\r\n\r\nI never told you what I was working on. Another novice, Adila Dal'Varek, showed me ruins under the cloister, and for a year the two of us copied a wall of writing there. Then she left without a word. I went on alone, because the people who made it had the Red Madness too, and I believe the part I could not read is their cure.\r\n\r\nI never finished. The key to the old way is on me; it opens the cabinet in the cellar of the dormitory. Whoever finds this: finish the copy and take it to my sister in the Sun Temple. She will know how to read it.\r\n\r\nI am cold, and I am writing badly. Do not come north.\r\n\r\nMaren"
+  Value: "<p align=\"left\"><font face=\"$HandwrittenFont\">\r\nTalia,\r\n\r\nIf anyone comes looking, I hope it is not you. But I know you, so I am keeping this on me.\r\n\r\nYou were right about the cold and wrong about everything else. I was happy here.\r\n\r\nMagister Dal'Ran brought a few of us down by the old way. Not all of us reached the docks. He stopped answering me this morning, and it is very quiet now.\r\n\r\nYou always asked about the signs in my letters. They come from a wall under the cloister. I think the people who carved it had the Red Madness too, and found a cure. I never finished the copy, and you could always read what I could not. The key I carry opens the cabinet in the cellar of the dormitory. The way down is behind it.\r\n\r\nDo not be angry that I stayed. I wanted to be the one who brought it to you.\r\n\r\nMy fingers are too cold to go on. Walk blessed, big sister.\r\n\r\nMaren"
 PickUpSound: 0C7A54:Skyrim.esm
 PutDownSound: 0C7A56:Skyrim.esm
 Keywords:

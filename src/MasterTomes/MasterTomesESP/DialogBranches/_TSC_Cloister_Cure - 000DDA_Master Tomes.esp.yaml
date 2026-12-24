@@ -1,0 +1,7 @@
+FormKey: 000DDA:Master Tomes.esp
+EditorID: _TSC_Cloister_Cure
+Quest: 000DB0:Master Tomes.esp
+Category: Player
+Flags:
+- TopLevel
+StartingTopic: 000DDB:Master Tomes.esp

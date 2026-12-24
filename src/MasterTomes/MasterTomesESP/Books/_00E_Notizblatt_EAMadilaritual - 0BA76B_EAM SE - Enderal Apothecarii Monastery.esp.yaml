@@ -1,0 +1,24 @@
+FormKey: 0BA76B:EAM SE - Enderal Apothecarii Monastery.esp
+EditorID: _00E_Notizblatt_EAMadilaritual
+ObjectBounds:
+  First: -8, -5, 0
+  Second: 8, 5, 0
+Name:
+  TargetLanguage: English
+  Value: Scribbled Note
+Model:
+  File: Clutter\Books\NotePlain06.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<p align=\"left\"><font face=\"$HandwrittenFont\">\r\nMaren,\r\n\r\nI am leaving tonight.\r\n\r\nThe black stone led me here, and it has shown me what these people could do. They were older than the Pyreans, and stronger.\r\n\r\nBe careful of the red water. They called it the blood of the goddess. It wakes the magic in whoever drinks it, but it takes something in return, and I do not know that it ever stops taking. It is dangerous, and I will not risk my life on it. The stone is all I need.\r\n\r\nBut you have no stone, and you could make use of the power here. Then come and find me. There are people who murder and sleep soundly, and nobody lifts a hand against them. Help me punish the wicked, Maren. They have earned it.\r\n\r\nI have put the old runes into our tongue for you:\r\n\r\n'Drink the blood of the goddess to receive her blessing.'\r\n\r\n'Pain and Exhaustion for an eternity'\r\n\r\n'Creation from two dimensions'\r\n\r\nAdila"
+PickUpSound: 0C7A54:Skyrim.esm
+PutDownSound: 0C7A56:Skyrim.esm
+Keywords:
+- 0937A2:Skyrim.esm
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+InventoryArt: 02A972:Enderal - Forgotten Stories.esm
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -43,4 +43,4 @@ Conditions:
   Data:
     MutagenObjectType: GetStageConditionData
     Quest: 000DB0:Master Tomes.esp
-  ComparisonValue: 40
+  ComparisonValue: 28
