@@ -135,5 +135,5 @@ the NPC said only generic lines and the menu never opened. Fix, confirmed in gam
    `grep -rn 'String:' src/<Mod>/<Mod>ESP/DialogTopics` and present it as a tree (player lines
    bold, NPC lines quoted, conditions and effects in brackets).
 
-Lines are unvoiced: they show as subtitles only, with silent lip movement and a short pause per
+Until they are voiced (the `enderal-voice-lines` skill), lines show as subtitles only, with silent lip movement and a short pause per
 line. Keep each response to one or two sentences.

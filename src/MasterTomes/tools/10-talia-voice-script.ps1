@@ -15,7 +15,7 @@
   Read off Enderal's own archive: `L - Voices.bsa` holds GenericDialogueHello's info 14BC77 as
   sound\voice\skyrim.esm\vt_female_noblewoman01\genericdia_genericdialogue_0014bc77_1.fuz.
   For a light (ESL) plugin the FormID is written with its load index zeroed, 00000D82. That
-  last point is community knowledge and has NOT been tested with this plugin.
+  last point was seen working in game with Adrian's lines on 2026-12-24.
 #>
 [CmdletBinding()]
 param()
@@ -101,8 +101,8 @@ $folder\
 under the name in the *Voice file* column. The name is built from the first 10 characters of the
 quest's EditorID, the first 15 of the topic's, the line's FormID as eight hex digits and the
 response number; the pattern was read off Enderal's own voice archive. A light plugin's FormID is
-written with its load index zeroed (``00000D82``): that detail is untested for this plugin, so
-check one line in game before recording against the names.
+written with its load index zeroed (``00000D82``): that was seen working
+in game with Adrian's lines on 2026-12-24.
 
 ## 1. Greetings, and her lines from the base game
 

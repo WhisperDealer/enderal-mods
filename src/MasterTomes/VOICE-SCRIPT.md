@@ -11,10 +11,17 @@ sound middle-aged and educated, with an air of authority.
 **Delivery:** All lines are neutral unless a direction says otherwise. Record each line as a separate
 file named by its **Line ID** (e.g. `A4C_1.wav`), 44.1 kHz mono WAV, with ~0.2 s of silence at each end.
 
-**Pronunciation to agree first:** *Dal'Marak*, *Nehrimese*, *Thalgard*, *Pyrean*, *Sunborn*,
+**Pronunciation:** *Pyrean* is said "Pie Re An"; the agreed names are listed in the
+`enderal-voice-lines` skill. To agree first: *Dal'Marak*, *Nehrimese*, *Thalgard*, *Sunborn*,
 *Sunwheel*. *6136* is a year: read it as "sixty-one thirty-six".
 
 **38 recordings** in total. The two lines marked *(reused)* are read once.
+
+**Recorded 2026-12-24** with Artlist's Eleven v4, voice *Bradford* (British). The takes are in
+`Voice/source/VT_Male_Magister/`, named by Line ID; `tools/11-voice-files.ps1` turns them into the
+game's `.fuz` files. To redo a line, replace its take and re-run it. The voice has no emotion setting:
+direction goes in square brackets before the words (`[irritated] I'm not an idiot.`), which the model
+performs and does not read out. *6136* was sent as "sixty-one thirty-six".
 
 ---
 
@@ -161,8 +168,8 @@ Sound\Voice\Master Tomes.esp\_TSC_VT_Talia\
 under the name in the *Voice file* column. The name is built from the first 10 characters of the
 quest's EditorID, the first 15 of the topic's, the line's FormID as eight hex digits and the
 response number; the pattern was read off Enderal's own voice archive. A light plugin's FormID is
-written with its load index zeroed (`00000D82`): that detail is untested for this plugin, so
-check one line in game before recording against the names.
+written with its load index zeroed (`00000D82`): that was seen working
+in game with Adrian's lines on 2026-12-24.
 
 ## 1. Greetings, and her lines from the base game
 
@@ -277,7 +284,7 @@ believed the old inscription records a cure for the Red Madness.
 | `DC1_1` | *Maren is dead. The Red Madness broke out during the storm. She wrote you this.* | Give it here. | `_TSC_Silen__TSC_Cloister_L_00000DC1_1.fuz` |
 | `DC1_2` |  | She was always the one who ran towards things. I told her the north would cure her of it. | `_TSC_Silen__TSC_Cloister_L_00000DC1_2.fuz` |
 | `DC1_3` |  | Thank you for bringing it. I would rather know. | `_TSC_Silen__TSC_Cloister_L_00000DC1_3.fuz` |
-| `DC5_1` | *She believed a cure for the Red Madness is written here. This is her copy, and the piece that was missing.* | A cure. So that is why she stayed when she could have run. | `_TSC_Silen__TSC_Cloister_P_00000DC5_1.fuz` |
+| `DC5_1` | *She believed a cure for the Red Madness is written here. This is her copy.* | A cure. So that is why she stayed when she could have run. | `_TSC_Silen__TSC_Cloister_P_00000DC5_1.fuz` |
 | `DC5_2` |  | Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed. | `_TSC_Silen__TSC_Cloister_P_00000DC5_2.fuz` |
 | `DC5_3` |  | Give me a moment at the table. Maren would not forgive me if I left it unread. | `_TSC_Silen__TSC_Cloister_P_00000DC5_3.fuz` |
 

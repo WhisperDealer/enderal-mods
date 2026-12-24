@@ -73,7 +73,8 @@
         "to": "Scripts"
       },
       "assets": [
-        { "from": "src/MasterTomes/SEQ", "to": "SEQ" }
+        { "from": "src/MasterTomes/SEQ", "to": "SEQ" },
+        { "from": "src/MasterTomes/Sound", "to": "Sound" }
       ]
     },
     {
