@@ -302,6 +302,13 @@ cannot translate. No Elder Scrolls term is used: no "Thu'um", "shout", "dragon p
   conversation, reminders per stage, the hand-in, the experiment and the reward.
 - Leaving voice type `1485C4` also takes her out of the two ambient noblewoman conversations.
 
+### Her day
+
+She does not leave her shop (user, 2026-12-24). SureAI's schedule sent her to Ark's bath house from
+13 to 15 o'clock (`SuntempleTaliaBadehaus13x2 0F775A`); that package is dropped from her record. She
+works at her table from 7 to 20, spends the evening upstairs, and sleeps in her own bed upstairs
+(`0BD901`) from midnight to 7. Her shop trades from 8 to 20.
+
 ### Her shop
 
 Her own vendor faction, merchant chest and stock hook, with the eleven Master tomes in a

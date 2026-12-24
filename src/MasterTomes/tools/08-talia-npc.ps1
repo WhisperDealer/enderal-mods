@@ -16,7 +16,8 @@
     * out of `IsVoiceActorGenericFemaleNoblewoman01 1485C9`. All 13 lines she says today are
       conditioned on that faction, so she then says only what this plugin gives her
     * into `_TSC_TaliaVendorFaction`, listed FIRST (see THE SHOP)
-    * three packages ahead of her own five: two for the quest's stages 45 to 49, and the force
+    * without SureAI's bath house package 0F775A, so that she stays in the shop
+    * three packages ahead of her remaining four: two for the quest's stages 45 to 49, and the force
       greet with which she asks for the player's help (see THE FORCE GREET in the code)
     * the script `_TSC_TaliaBusy` ("This person is busy." while her activation is blocked)
   Her own packages, inventory, outfit and face are untouched.
@@ -113,6 +114,15 @@ if ($npc -match '(?m)^VirtualMachineAdapter:') { throw 'Talia now carries a scri
 $packagesBefore = [regex]::Match($npc, '(?m)^Packages:\n((?:- [^\n]+\n)+)').Groups[1].Value
 $itemsBefore = [regex]::Match($npc, '(?ms)^Items:\n.*?(?=^[A-Z])').Value
 if (([regex]::Matches($packagesBefore, '(?m)^- ')).Count -ne 5) { throw 'Talia no longer has five packages' }
+# SHE STAYS IN HER SHOP (user, 2026-12-24). Of SureAI's five, only the bath house visit (0F775A, 13 to
+# 15 o'clock) takes her out of SuntempleAlchemy, across Ark and back; it is dropped. Left are her
+# work at the table (7 to 20), the evening upstairs (20 to 24, around 0BD889) and her bed 0BD901
+# upstairs (0 to 7, when work begins), all in the shop cell, and the MQ17 purge.
+$packagesBefore = Sub $packagesBefore '^- 0F775A:Skyrim\.esm\n' ''
+$npc = Sub $npc '^- 0F775A:Skyrim\.esm\n' ''
+if ($packagesBefore -ne "- 14BD8B:Skyrim.esm`n- 0F7762:Skyrim.esm`n- 047E7F:Skyrim.esm`n- 047E80:Skyrim.esm`n") { throw 'her daily packages are not the ones known to keep her in the shop' }
+$shopText = Read-Text (Join-Path $ref 'Skyrim\Cells\5\0\SuntempleAlchemy - 0BCB8D_Skyrim.esm\RecordData.yaml')
+foreach ($spot in '0F83FE', '0BD901', '0BD889') { if ($shopText -notmatch "(?m)^  FormKey: ${spot}:Skyrim\.esm$") { throw "$spot is not in her shop" } }
 $npc = Sub $npc '^(EditorID: _00E_Suntemple_TaliaFlammentrunk\n)' "`$1VirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_TaliaBusy`n"
 $npc = Sub $npc '^- Faction: 1485C9:Skyrim\.esm\n  Fluff: 0x000000\n' ''
 $npc = Sub $npc '^Factions:\n' "Factions:`n- Faction: $(Fk $ID.VendorFaction)`n  Fluff: 0x000000`n"
@@ -138,7 +148,7 @@ if ($cst -match '(?m)^Conditions:') { throw 'MQ11a_SC25_DalGalarUseSpell now has
 $cst = $cst.TrimEnd("`n") + "`nConditions:`n" + (Cond-Stage (Fk $ID.Quest) '' 46)
 Write-Text (Join-Path $tree ('Packages\_TSC_TaliaCastAtTable - {0:X6}_{1}.yaml' -f $ID.CastPackage, $ESP)) $cst
 # Stages 45 to 49: walk to the stand marker and stay. With its OwnerQuest, or valid for one stage
-# only, Adrian's never ran (2026-12-03); below 45 and from 50 her own five packages apply.
+# only, Adrian's never ran (2026-12-03); below 45 and from 50 her own four packages apply.
 $trv = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Packages' '13C401')
 $trv = Sub $trv '^FormKey: 13C401:Skyrim\.esm$' "FormKey: $(Fk $ID.WalkPackage)"
 $trv = Sub $trv '^EditorID: _00E_DijaamWalkToDesk_Pkg$' 'EditorID: _TSC_TaliaWalkToTable'
