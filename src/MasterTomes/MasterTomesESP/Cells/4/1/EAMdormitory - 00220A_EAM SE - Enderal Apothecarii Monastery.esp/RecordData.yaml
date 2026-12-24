@@ -50,16 +50,18 @@ Persistent:
   - Persistent
 - MutagenObjectType: PlacedObject
   FormKey: 000D7D:Master Tomes.esp
-  MajorRecordFlagsRaw: 1024
+  MajorRecordFlagsRaw: 3072
   EditorID: _TSC_AbbotRoomKeyREF
   SkyrimMajorRecordFlags:
   - 0x400
+  - InitiallyDisabled
   Base: 02B32A:EAM SE - Enderal Apothecarii Monastery.esp
   Placement:
     Position: 1642.2036, 304.9606, 313.1901
     Rotation: -1.5880547, 1.4423453, 4.693372
   MajorFlags:
   - Persistent
+  - InitiallyDisabled
 - MutagenObjectType: PlacedObject
   FormKey: 000DD4:Master Tomes.esp
   MajorRecordFlagsRaw: 1024

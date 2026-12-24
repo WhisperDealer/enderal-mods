@@ -177,8 +177,19 @@ the path is one line: dormitory, Library, Abbot's Room, chapel, Dock Tower (the 
 near the bottom, by the Ancient Lost One), docks and Maren, and then back up to the dormitory
 and down the old way to the wall, leaving by the docks.
 
-A player without the quest finds the same keys in the same places; nothing depends on the quest
-running. With the quest, whoever has found Maren's letter is also given her key (taken from her
+**No short cuts (user, 2026-12-24).** What leads onward is not there before its turn:
+
+| Short cut | Closed by |
+|---|---|
+| Adila's room before Maren's journal: the Abbot's Room Key lay there from the start | our key ref `D7D` is initially disabled; the quest script enables it at stage 22 |
+| Abbot's Room: door `01130A` could be picked (Expert) from the courtyard, `00B516` had no lock | both need the Abbot's Room Key |
+| Chapel: the upper doors `00F97B` and `00F97D` had no lock | both need the Chapel Key |
+| The docks by water, straight to Maren's body | the body `0A228B` hangs on our marker `DDF` (enable parent), enabled at stage 26 (Dock Tower Key held) |
+
+EAM's boat needs nothing: the one near Ark (`09EFB0`) is initially disabled, and the trigger `09EFB1`
+around the boat at the docks (`09EFAF`) enables it when the player first stands there.
+
+Without the quest the main gate stays shut, and neither the key nor the body is there. With the quest, whoever has found Maren's letter is also given her key (taken from her
 body if it is still there), so that stage 30 never asks for a wall the player cannot reach.
 
 **No marker points where the player cannot go, or leaves the door to the engine.** A quest

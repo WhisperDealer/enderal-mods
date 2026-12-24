@@ -103,6 +103,7 @@ $ID = [ordered]@{
   HelloFound     = 0xDD9                                         # stages 28-39: Maren is found, the copy is not made
   CureBranch     = 0xDDA; CureTopic = 0xDDB; CureInfo = 0xDDC    # "Is it the cure?"
   SorryTopic     = 0xDDD; SorryInfo = 0xDDE                      # "I'm sorry. Was it all for nothing?"
+  MarenGate      = 0xDDF   # REFR XMarker, initially disabled: enable parent of Maren's body 0A228B (09, NO SHORT CUTS)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
 $BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6)

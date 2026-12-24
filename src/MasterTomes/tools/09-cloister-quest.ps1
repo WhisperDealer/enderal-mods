@@ -963,7 +963,7 @@ if ($locks -ne 1 -or $dormSrc -notmatch "(?m)^  FormKey: 0148CA:$esc\n(?:  [^\n]
 $scriptText = Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')
 foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x043BE5', '0x02B32A', '0x0A228B', '0x02B320', '0x02B31F', '0x00220A') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
 if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID.WallRef, $ESP))) { throw '_TSC_CloisterQuest.psc no longer looks up the wall activator by its FormID' }
-foreach ($mine in 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
+foreach ($mine in 'MarenGate', 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
 foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE', 'EAMdockshop'))) {
   $dm = [regex]::Match($eamVyn, "(?m)^    FormKey: $($pair[0]):$esc\n(?:    [^\n]*\n)*?    TeleportDestination:\n      Door: $($pair[1]):$esc\n")
   if (-not $dm.Success -or $dm.Index -lt $eamVyn.IndexOf("`n  Persistent:`n") -or (Read-Text (Eam-Cell $pair[2]).File) -notmatch "(?m)^  FormKey: $($pair[1]):$esc$") { throw "EAM's outer door $($pair[0]) no longer leads into $($pair[2])" }
@@ -971,7 +971,15 @@ foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE',
 if ($dormSrc -notmatch "(?m)^  FormKey: 09223E:$esc\n(?:  [^\n]*\n)*?  TeleportDestination:\n    Door: 08C940:$esc\n" -or $ritualText -notmatch "(?m)^  FormKey: 08C940:$esc$") { throw 'the door 09223E behind the cabinet no longer leads into the Ancient Chamber' }
 
 # Her letter is on her body (round 7), with her key: no ref of ours lies beside her any more.
-Write-Text $dock.Out ((Cell-Header $dock.File) + @"
+# The body itself is not there before stage 26 (NO SHORT CUTS): the docks can be reached by water.
+# Its enable parent is a marker of ours that the quest script enables; the shape is SureAI's
+# _00E_NQ_G_07_MendelusBodyREF 13F9DE.
+$bodyM = [regex]::Match($dockText, "(?m)^- MutagenObjectType: PlacedNpc\n  FormKey: 0A228B:$esc\n(?:  [^\n]*\n)+")
+if (-not $bodyM.Success -or $bodyM.Value -match '(?m)^  EnableParent:') { throw 'the body 0A228B changed shape' }
+$bodyOff = Sub $bodyM.Value '^  MajorRecordFlagsRaw: 512\n  SkyrimMajorRecordFlags:\n  - 0x200\n' "  MajorRecordFlagsRaw: 2560`n  SkyrimMajorRecordFlags:`n  - 0x200`n  - InitiallyDisabled`n"
+$bodyOff = Sub $bodyOff '^  Placement:\n' "  EnableParent:`n    Reference: $(Fk $ID.MarenGate)`n    Unknown: 0x000000`n  Placement:`n"
+$bodyOff = Sub $bodyOff '^  - StartsDead\n' "  - StartsDead`n  - InitiallyDisabled`n"
+Write-Text $dock.Out (((Cell-Header $dock.File) + @"
 Persistent:
 - MutagenObjectType: PlacedObject
   FormKey: $(Fk $ID.MarenMarker)
@@ -984,8 +992,42 @@ Persistent:
     Position: $($corpse.Pos)
   MajorFlags:
   - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: $(Fk $ID.MarenGate)
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_MarenGate
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: $($corpse.Pos)
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+Temporary:
 
-"@ -replace "`r`n", "`n")
+"@ -replace "`r`n", "`n").TrimEnd("`n") + "`n" + $bodyOff)
+# ---------------------------------------------------------------- NO SHORT CUTS (user, 2026-12-24)
+# Every door of the Abbot's Room needs his key and every door of the chapel needs a chapel key.
+# EAM leaves 01130A pickable (Expert; its outside is reachable from the courtyard) and 00B516,
+# 00F97B and 00F97D without a lock. Each is EAM's ref with only its lock changed. The lock sits on
+# the inside half of the pair, as on EAM's own 00F968 and 005A0A. Nobody can be shut in: whoever
+# is inside came in with the key.
+$lockOf = { param([string]$hex) "  Lock:`n    Level: 255`n    Unused: 0x000000`n    Key: ${hex}:$EAM`n    Unused2: 0x0000000000000000000000`n" }
+function Door-Ref([string]$cellText, [string]$hex) {
+  $m = [regex]::Match($cellText, "(?m)^- MutagenObjectType: PlacedObject\n  FormKey: ${hex}:$esc\n(?:  [^\n]*\n)+")
+  if (-not $m.Success -or $m.Index -gt $cellText.IndexOf("`nTemporary:`n") -or $m.Value -notmatch '(?m)^  TeleportDestination:$') { throw "EAM's door $hex is not a persistent load door any more" }
+  $m.Value
+}
+function Add-Persistent([string]$cellOut, [string]$refs) { Write-Text $cellOut (Sub (Read-Text $cellOut) '^Persistent:\n' "Persistent:`n$refs") }
+$pick = Door-Ref $abbotRoom '01130A'
+$pick = Sub $pick '^    Level: Expert\n' "    Level: 255`n"
+$bare = Door-Ref $abbotRoom '00B516'; if ($bare -match '(?m)^  Lock:') { throw '00B516 has a lock now' }
+Add-Persistent (Join-Path $tree "Cells\7\5\EAMabbotroom - 0022FD_$EAM\RecordData.yaml") ($pick + (Sub $bare '^  Placement:\n' ((& $lockOf '02B32A') + "  Placement:`n")))
+$upper = ''
+foreach ($h in '00F97B', '00F97D') { $dr = Door-Ref $chapelText $h; if ($dr -match '(?m)^  Lock:') { throw "$h has a lock now" }; $upper += Sub $dr '^  Placement:\n' ((& $lockOf '02B330') + "  Placement:`n") }
+Add-Persistent (Join-Path $tree "Cells\5\1\EAMchapel - 00145F_$EAM\RecordData.yaml") $upper
 # THE MARKER ON MAREN (objective 27, alias 6). Her body 0A228B is a temporary ref, so from the Dock
 # Tower the alias holds our XMarker on the same spot (persistent, so it leads there through the
 # Dock Storage's one door); once the player is in the Dock Storage the script moves it onto her.
@@ -1064,16 +1106,18 @@ Persistent:
   - Persistent
 - MutagenObjectType: PlacedObject
   FormKey: $(Fk $ID.RoomKeyRef)
-  MajorRecordFlagsRaw: 1024
+  MajorRecordFlagsRaw: 3072
   EditorID: _TSC_AbbotRoomKeyREF
   SkyrimMajorRecordFlags:
   - 0x400
+  - InitiallyDisabled
   Base: 02B32A:$EAM
   Placement:
     Position: $(F $kx), $(F $ky), $(F $kz)
     Rotation: $($libKeyAt.Rot)
   MajorFlags:
   - Persistent
+  - InitiallyDisabled
 - MutagenObjectType: PlacedObject
   FormKey: $(Fk $ID.Year3Marker)
   MajorRecordFlagsRaw: 1024

@@ -39,6 +39,48 @@ AcousticSpace: 0C5B6D:Skyrim.esm
 Music: 0B366F:Skyrim.esm
 Persistent:
 - MutagenObjectType: PlacedObject
+  FormKey: 00F97B:EAM SE - Enderal Apothecarii Monastery.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0ECF90:Skyrim.esm
+  TeleportDestination:
+    Door: 00A812:EAM SE - Enderal Apothecarii Monastery.esp
+    Position: -91181.805, 151581.06, 36090.043
+    Rotation: 0, -0, 0.7853982
+  NavigationDoorLink:
+    NavMesh: 038BC9:EAM SE - Enderal Apothecarii Monastery.esp
+    TeleportMarkerTriangle: 398
+  Lock:
+    Level: 255
+    Unused: 0x000000
+    Key: 02B330:EAM SE - Enderal Apothecarii Monastery.esp
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 1120, 1536, 196.61246
+    Rotation: 0, -0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00F97D:EAM SE - Enderal Apothecarii Monastery.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0ECF90:Skyrim.esm
+  TeleportDestination:
+    Door: 00DF16:EAM SE - Enderal Apothecarii Monastery.esp
+    Position: -89720, 150035.47, 36415
+    Rotation: 0, -0, 0.7853982
+  NavigationDoorLink:
+    NavMesh: 038BC9:EAM SE - Enderal Apothecarii Monastery.esp
+    TeleportMarkerTriangle: 122
+  Lock:
+    Level: 255
+    Unused: 0x000000
+    Key: 02B330:EAM SE - Enderal Apothecarii Monastery.esp
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 1216, 0, 608
+    Rotation: 0, -0, 1.5707964
+- MutagenObjectType: PlacedObject
   FormKey: 000D7C:Master Tomes.esp
   MajorRecordFlagsRaw: 1024
   EditorID: _TSC_AbbotMarker
