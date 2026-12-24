@@ -37,6 +37,9 @@ _spec.loader.exec_module(j01)
 
 OUT = MOD / "veldun" / "interface"
 PKG = "scripts/__Packages"
+PARCHMENT, TITLE = 0xD1C7AE, 0xAAA07A  # Vel'dun's ornament and quest-title colours
+PARCHMENT_DIM = 0x9D9583               # parchment at 3/4 brightness: finished objectives
+TAB_ALPHA = 50                          # an unselected tab: parchment as bright as Vel'dun's white at 40
 # the same source file as the Enderal Knotworks patch, so the same pin
 PIN = REPO / "src" / "EnderalKnotworks" / "tools" / "quest_journal.veldun.sha256"
 
@@ -149,6 +152,30 @@ def bottom_bar(t):
                             "      this.LevelMeter_mc.SetPercent(this.QJO_XP);\n")], "Vel'dun JournalBottomBar")
 
 
+def recolour_text(root, char, old):
+    """Turn the text field `char`, now `old` ("rrggbb"), parchment: its colour and the one in its initial text."""
+    field = [t for t in root.iter("item") if t.get("type") == "DefineEditTextTag" and t.get("characterID") == char][0]
+    colour, new = field.find("textColor"), f"{PARCHMENT:06x}"
+    if "".join(f"{int(colour.get(k)):02x}" for k in ("red", "green", "blue")) != old:
+        die(f"Vel'dun's text field {char} is not #{old}")
+    for n, k in enumerate(("red", "green", "blue")):
+        colour.set(k, str(int(new[2 * n:2 * n + 2], 16)))
+    field.set("initialText", replace_once(field.get("initialText"), f'color="#{old}"', f'color="#{new}"', f"text field {char}"))
+
+
+def journal_tags(root):
+    """The unselected tabs and the date in parchment, as on the quest page, or they would change colour when the
+    menus hand over (user, 2026-12-24). The selected tab is a field of its own (280) and stays white."""
+    j01.add_category_row(root)
+    recolour_text(root, "276", "ffffff")   # up, over
+    recolour_text(root, "277", "ffffff")   # disabled
+    recolour_text(root, "283", "cccccc")   # the date
+    place = _frame_placement(root, "281", 1, 5, 276).find("colorTransform")
+    if place.get("alphaMultTerm") != "102":
+        die("Vel'dun's unselected tab is not at 40%")
+    place.set("alphaMultTerm", str(round(256 * TAB_ALPHA / 100)))
+
+
 def journal_source(cfg):
     src = pathlib.Path(cfg["modsDir"]) / "Vel'dun UI Enderal" / "Interface" / "quest_journal.swf"
     if not src.is_file():
@@ -171,7 +198,7 @@ def build_journal(cfg):
                f"{PKG}/StatsPage.as": stats_page, f"{PKG}/JournalBottomBar.as": bottom_bar},
               must_have={f"{PKG}/{k}": v for k, v in have.items()},
               must_not_have={f"{PKG}/{k}": v for k, v in j01.MUST_NOT_HAVE.items()},
-              tag_fn=j01.add_category_row)
+              tag_fn=journal_tags)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -184,7 +211,6 @@ TEXT_LEFT = 18                     # QJO px: the quest text starts this much nea
                                    # the one between an active quest's border and the divider (user, 2026-12-23)
 FIELD_END = 430                    # page px: where QJO's own field for the quest title ends; the frame leaves it room
 DIVIDER, DIVIDER_ART, STRIP = 556, 453, 7
-PARCHMENT, TITLE = 0xD1C7AE, 0xAAA07A  # Vel'dun's ornament and quest-title colours
 TINT = (1.0, 199 / 209, 174 / 209)     # parchment's hue, at full brightness
 ORNAMENT = tuple(c / 153 for c in (209, 199, 174))  # QJO's grey 153 -> parchment
 SHIELD_FACE = 198                       # the pale grey of 05's difficulty shields
@@ -362,11 +388,12 @@ PAINT_TABS = r'''   function QJO_PaintTabs(aiActive)
          tab = this.QJO_Tabs["tab" + i];
          tab.current._visible = i == aiActive;
          tab.over._visible = false;
-         tab.tag._alpha = i != aiActive ? 40 : 100;
+         tab.tag._alpha = i != aiActive ? TAB_ALPHA : 100;
+         tab.tag.label.textColor = i != aiActive ? PARCHMENT : 16777215;
          i += 1;
       }
    }
-'''
+'''.replace("TAB_ALPHA", str(TAB_ALPHA)).replace("PARCHMENT", str(PARCHMENT))
 ON_LOAD = r'''   function onLoad()
    {
       this.QJO_PlaceTitle();
@@ -411,7 +438,24 @@ SET_HEADER = r'''   function SetHeaderInfo(playerLevel, xpProgress, datetime)
 '''
 
 
+def objective_colours(t):
+    """Objectives in parchment, not QJO's grey, on the frame's dark fill (user, 2026-12-24).
+    Misc screen: QJO sets the grey twice, building a row and when the pointer leaves it; hover stays white.
+    Quest page: an active quest's open objectives stay white, an inactive one's are parchment, and completed
+    and failed ones dim parchment (QJO gave those the inactive grey)."""
+    grey, ours = "textColor = 10066329;\n", f"textColor = {PARCHMENT};\n"
+    row, count = "_loc2_.ObjectiveText.textField.", "         this.miscObjectivesListHeight += 1;\n"
+    out = "   function onMiscObjectiveRollOut(objectiveClip, objective)\n   {\n      objectiveClip.ObjectiveText.textField."
+    done = '         if(_loc3_[_loc9_].completed == "1")\n'
+    shown = '               _loc2_.ObjectiveStatus.gotoAndStop("displayed");\n'
+    return apply_edits(t, [("misc row", row + grey + count, row + ours + count),
+                           ("misc row after hover", out + grey, out + ours),
+                           ("finished objective", row + grey + done, row + f"textColor = {PARCHMENT_DIM};\n" + done),
+                           ("inactive objective", shown, shown + "               " + row + ours)], "objective colours:")
+
+
 def menu_script(t, place_title):
+    t = objective_colours(t)
     return title_script(dress_script(t, [("onLoad", METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD), ("SetHeaderInfo", SET_HEADER)]))
 
 
@@ -562,6 +606,7 @@ def build_menu(cfg):
     with tempfile.TemporaryDirectory(prefix="qjo-vel-") as tmp:
         ffdec(cfg, "-swf2xml", str(journal_source(cfg)), str(pathlib.Path(tmp) / "j.xml"))
         journal = ET.parse(pathlib.Path(tmp) / "j.xml").getroot()
+    recolour_text(journal, "283", "cccccc")  # the date, as in the journal itself
     patch_swf(cfg, MOD / "base" / "questjournal.swf", OUT / "questjournal.swf", None,
               {f"{PKG}/QuestJournal.as": lambda t: menu_script(t, place_title)}, tag_fn=lambda root: menu_tags(root, journal),
               must_have={f"{PKG}/QuestJournal.as": as2_functions(METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)
