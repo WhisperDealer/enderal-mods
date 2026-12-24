@@ -37,6 +37,16 @@ blocks of `old` / `====` / `new` separated by `@@@@` lines. Each `old` must occu
 .claude/skills/mod-test-loop/scripts/compile.ps1 -Mod MasterTomes
 ```
 
+## 2b. Voice files (whenever a voiced NPC's dialogue changed)
+
+```powershell
+src/MasterTomes/tools/12-verify-voice.ps1    # under a second, read-only
+```
+
+The build ships whatever audio is there, so a text edit alone goes out with the old recording. The
+check fails if a line's text differs from what was recorded, a line has no recording, or a new take
+was never converted. Fix it with the `enderal-voice-lines` skill.
+
 ## 3. Build
 
 ```powershell
@@ -51,6 +61,9 @@ not, so step 2 is not optional.
 ```powershell
 .claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "Master Tomes"   # -Modlist Basenderal by default
 ```
+
+To put a build in another list, pass `-Modlist <name>`, and only when the user asks. A new mod folder must also
+be ticked in that MO2, plugin included, and an ESL's `FE` prefix differs from list to list.
 
 If it fails with *"being used by another process"* / *"Device or resource busy"*, **the game is
 running and the user will test the OLD plugin.** Tell them to close it, and re-run. This happened

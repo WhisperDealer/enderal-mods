@@ -84,11 +84,17 @@ spoken or a line cut short. Run several `-Match` groups at once. `-Match` takes 
 
 1. Copy approved takes to `src/<Mod>/Voice/source/<VoiceType>/<Line ID>.mp3` or `.wav`, one file per line. The Line ID is the
    info's last three hex digits and the response number.
-2. Run `src/MasterTomes/tools/11-voice-files.ps1` (about 20 s for 43 lines). It trims, levels, makes the
-   lip-sync from the plugin's text and packs the `.fuz`. Reused lines, near-whispers, continuous reads and
-   respelled words are the tables at its top. For another mod, copy it and change the names.
+2. Run `src/MasterTomes/tools/11-voice-files.ps1` (about 20 s for 43 lines; only new or replaced
+   takes are converted, `-Force` redoes all). It trims, levels, makes the lip-sync from the plugin's text and packs the `.fuz`. Reused lines, near-whispers, continuous reads and
+   respelled words are the tables at its top. `$reuse` is in
+   `voice-common.ps1`. For another mod, copy `11`, `12` and `voice-common.ps1` and change the names there.
 3. The release needs `{ "from": "src/<Mod>/Sound", "to": "Sound" }` in `build/manifest.json`.
-4. Build and deploy with the `mod-test-loop` skill. Voice files need no new save.
+4. Run `12-verify-voice.ps1`, then build and deploy with the `mod-test-loop` skill. Voice files need no new save.
+5. Give the user the quickest way to each line. For Adrian: `coc _SFL_SunwrightWorkshop`;
+   `set _SFL_DebugOrderMember to 1` stands in for joining the Order (his post-induction lines), on a
+   save they won't keep; `player.moveto FE004A50` is the Sunfire crystal on Basenderal.
+6. **Before a release**, ask the user to confirm that their Artlist licence covers sharing the generated
+   audio in a released mod and in this public repo. Not checked as of 2026-12-24.
 
 Facts behind the converter, measured on SureAI's files or seen in game:
 
@@ -100,5 +106,6 @@ Facts behind the converter, measured on SureAI's files or seen in game:
 - `xwmaencode`, `LipGenerator` and `LIPFuzer` are in Skyrim SE's `Tools/`. LIPFuzer's `-i` filter
   matched nothing on a full file name, so each line gets its own folder.
 
-When dialogue text changes, its take is stale and nothing detects it: regenerate the line and re-run
-the converter.
+`Voice/<VoiceType>.takes.tsv` records the text each take was made from; commit it with the takes. When
+the plugin's text changes, the converter and `12-verify-voice.ps1` both fail until the line is recorded
+again. `-AcceptText <Line ID>` is only for a change nobody can hear, such as a comma.

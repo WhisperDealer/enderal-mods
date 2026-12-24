@@ -3,12 +3,18 @@ name: enderal-new-npc
 description: Add a new NPC to Enderal SE in a plugin that ships no assets — face and voice through a Traits template, a vendor with its own faction, merchant chest and CustomMerchandise-style stock hook, leveled stock gated by level or by a Global, placement as a persistent ref at his furniture, and removal at a main-quest point through an enable parent. Use when the user wants a new character, merchant, trainer or quest-giver, or wants to change what an NPC sells.
 ---
 
-# A new NPC (no FaceGen, no voice files)
+# A new NPC (no FaceGen; borrowed voice)
 
 Generator: `src/MasterTomes/tools/02-sunwright-npc.ps1` (Magister Adrian Sunwright). Its header
 lists every record and why it has that shape. Copy it.
 
 ## Face and voice: a Traits template
+
+**To give them recorded lines of their own, use the `enderal-voice-lines` skill** once the dialogue text
+is settled. Voice files are looked up by plugin, voice type and line, so sharing SureAI's voice type is
+fine (Adrian keeps `VT_Male_Magister`). Give them a new VoiceType, and take them out of the
+`IsVoiceActor*` faction, when they must not say SureAI's lines in the old voice (Talia,
+`_TSC_VT_Talia`): every line they keep then needs a recording.
 
 A new `NPC_` needs FaceGen named after its own FormID, and a plugin without assets gets the
 dark-face bug. Copy an existing NPC **verbatim** and change:
