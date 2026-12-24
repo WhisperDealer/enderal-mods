@@ -185,6 +185,7 @@ TEXT_LEFT = 18                     # QJO px: the quest text starts this much nea
 FIELD_END = 430                    # page px: where QJO's own field for the quest title ends; the frame leaves it room
 DIVIDER, DIVIDER_ART, STRIP = 556, 453, 7
 PARCHMENT, TITLE = 0xD1C7AE, 0xAAA07A  # Vel'dun's ornament and quest-title colours
+PARCHMENT_DIM = 0x9D9583               # parchment at 3/4 brightness: finished objectives
 TINT = (1.0, 199 / 209, 174 / 209)     # parchment's hue, at full brightness
 ORNAMENT = tuple(c / 153 for c in (209, 199, 174))  # QJO's grey 153 -> parchment
 SHIELD_FACE = 198                       # the pale grey of 05's difficulty shields
@@ -411,7 +412,24 @@ SET_HEADER = r'''   function SetHeaderInfo(playerLevel, xpProgress, datetime)
 '''
 
 
+def objective_colours(t):
+    """Objectives in parchment, not QJO's grey, on the frame's dark fill (user, 2026-12-24).
+    Misc screen: QJO sets the grey twice, building a row and when the pointer leaves it; hover stays white.
+    Quest page: an active quest's open objectives stay white, an inactive one's are parchment, and completed
+    and failed ones dim parchment (QJO gave those the inactive grey)."""
+    grey, ours = "textColor = 10066329;\n", f"textColor = {PARCHMENT};\n"
+    row, count = "_loc2_.ObjectiveText.textField.", "         this.miscObjectivesListHeight += 1;\n"
+    out = "   function onMiscObjectiveRollOut(objectiveClip, objective)\n   {\n      objectiveClip.ObjectiveText.textField."
+    done = '         if(_loc3_[_loc9_].completed == "1")\n'
+    shown = '               _loc2_.ObjectiveStatus.gotoAndStop("displayed");\n'
+    return apply_edits(t, [("misc row", row + grey + count, row + ours + count),
+                           ("misc row after hover", out + grey, out + ours),
+                           ("finished objective", row + grey + done, row + f"textColor = {PARCHMENT_DIM};\n" + done),
+                           ("inactive objective", shown, shown + "               " + row + ours)], "objective colours:")
+
+
 def menu_script(t, place_title):
+    t = objective_colours(t)
     return title_script(dress_script(t, [("onLoad", METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD), ("SetHeaderInfo", SET_HEADER)]))
 
 
