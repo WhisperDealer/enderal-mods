@@ -48,6 +48,14 @@ VirtualMachineAdapter:
     Unknown2: 1
     ScriptName: _TSC_QF_SilentCloister
     FragmentName: Fragment_0
+  - Stage: 42
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_7
+  - Stage: 44
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_8
   - Stage: 45
     Unknown2: 1
     ScriptName: _TSC_QF_SilentCloister
@@ -78,7 +86,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
+        String: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her, and gave me a key to its main gate."
 - Index: 20
   LogEntries:
   - Flags: []
@@ -94,7 +102,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
+        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran and a few others. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
 - Index: 23
   LogEntries:
   - Flags: []
@@ -142,7 +150,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I found Maren dead in the dock storage. On her body were a letter to her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia."
+        String: "I found Maren dead in the dock storage. On her body were a note for her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, but she never finished copying it. I should finish the copy and take it to Talia."
 - Index: 30
   LogEntries:
   - Flags: []
@@ -166,7 +174,23 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have Maren's letter and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
+        String: "I have Maren's note and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
+- Index: 42
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I gave Talia the note and the rubbing. She can read the signs, but she needs a day to do it properly."
+- Index: 44
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "A day has passed. Talia should have finished reading the inscription."
 - Index: 45
   LogEntries:
   - Flags: []
@@ -287,7 +311,23 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Bring Maren's letter and her work to Talia Flamedrink"
+      String: "Bring Maren's note and her work to Talia Flamedrink"
+  Targets:
+  - AliasID: 1
+- Index: 42
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Give Talia a day to read the inscription"
+- Index: 44
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Return to Talia Flamedrink"
   Targets:
   - AliasID: 1
 - Index: 48

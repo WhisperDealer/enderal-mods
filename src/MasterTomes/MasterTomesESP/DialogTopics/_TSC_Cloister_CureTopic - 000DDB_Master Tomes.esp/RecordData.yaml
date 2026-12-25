@@ -1,0 +1,10 @@
+FormKey: 000DDB:Master Tomes.esp
+EditorID: _TSC_Cloister_CureTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Is it the cure?"
+Branch: 000DDA:Master Tomes.esp
+Quest: 000DB0:Master Tomes.esp
+SubtypeName: CUST

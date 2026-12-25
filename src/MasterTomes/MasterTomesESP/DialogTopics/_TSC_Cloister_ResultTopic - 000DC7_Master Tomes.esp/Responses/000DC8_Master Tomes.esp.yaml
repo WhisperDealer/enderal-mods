@@ -17,7 +17,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "It is what they did about the Madness. They burned the afflicted. When that was not enough, they burned the houses."
+      String: "Write it down, every line of it. She gave that wall everything she had, and I will not let it go back into the dark."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -30,33 +30,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "The Order does as much already. My sister died for something any Keeper could have told her."
-  ScriptNotes: ''
-  Edits: ''
-- EmotionValue: 50
-  ResponseNumber: 3
-  Unknown2: 0x000000
-  Flags:
-  - UseEmotionAnimation
-  Unknown3: 0x000000
-  Text:
-    TargetLanguage: English
-    Values:
-    - Language: English
-      String: "But the rest of the wall is not about the sick. It is how those people made their fire, and their frost, and their lightning, with a beast beside every line, its jaws open. They watched something breathe, and wrote down what the air did."
-  ScriptNotes: ''
-  Edits: ''
-- EmotionValue: 50
-  ResponseNumber: 4
-  Unknown2: 0x000000
-  Flags:
-  - UseEmotionAnimation
-  Unknown3: 0x000000
-  Text:
-    TargetLanguage: English
-    Values:
-    - Language: English
-      String: "That much I tried just now, and you saw how little it cost me. I can teach you one of them today. The others I will write out for sale. Which will it be?"
+      String: "The first tome is yours. The others go on my shelf. Fire, frost or lightning?"
   ScriptNotes: ''
   Edits: ''
 Conditions:

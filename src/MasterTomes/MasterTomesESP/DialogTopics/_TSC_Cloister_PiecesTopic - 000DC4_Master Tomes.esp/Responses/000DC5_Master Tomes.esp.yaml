@@ -40,7 +40,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed."
+      String: "Let me see. These are the signs from her margins. I asked about them in every letter, and she only ever told me to guess. So I did. I can read more of this than she knew."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -53,7 +53,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Give me a moment at the table. Maren would not forgive me if I left it unread."
+      String: "But not at a glance. Give me a day. Maren would not forgive me if I did this badly."
   ScriptNotes: ''
   Edits: ''
 Conditions:

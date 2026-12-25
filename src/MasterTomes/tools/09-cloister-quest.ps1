@@ -39,7 +39,10 @@
         30 "Copy the inscription in the Ancient Chamber" (alias 6: the door behind the
         dormitory's cabinet, then the wall once the player is in the chamber).
     40  Letter found, rubbing held, tablet held, in any order. Back to Talia (alias 1).
-    45  Handed in. She walks to her table; 46 she casts; 48 she speaks first.
+    42  Handed in. She needs a day (24 game hours, TranslationDays in the quest script, which
+        checks the clock every 5 seconds); her shop stays open. Objective 42, no marker.
+    44  The day has passed. "Return to Talia Flamedrink": she tells what the wall says.
+    45  "Stand back from the table." She walks to it; 46 she casts; 48 she speaks first.
     50  One Master tome of three; the eleven go on her shelf. 300 experience, quest complete.
 
   THE ABBOT is read, not hooked: EAM's ref is not overridden and carries nothing of ours. The
@@ -116,17 +119,21 @@ foreach ($s in '_TSC_DalRanNote', '_TSC_TIF_CloisterSister', '_TSC_Tablet') {
 
 # ---------------------------------------------------------------- text (verbatim from the user, 2026-12-19)
 $questName = 'The Silent Cloister'
-$journal10 = "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
+$journal10 = "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her, and gave me a key to its main gate."
 # 20 to 50, Maren's journal, her letter and Talia's lines from the hand-in on are drafts of
 # 2026-12-20 for the user to tweak (round 5: the key order, and the cure as Maren's motive).
 $journal20 = "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
-$journal22 = "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
+$journal22 = "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran and a few others. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
 $journal23 = "In Adila's room I found a key to the Abbot's rooms. The key to the chapel should be in there."
 $journal26 = "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her."
 $journal27 = "I am in the Dock Tower. Maren came down this way to the docks, or near enough; she should be somewhere below."
-$journal28 = "I found Maren dead in the dock storage. On her body were a letter to her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia."
+$journal28 = "I found Maren dead in the dock storage. On her body were a note for her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, but she never finished copying it. I should finish the copy and take it to Talia."
 $journal30 = "Behind the cabinet in the dormitory I found the last of Adila's diaries. The way down to the Ancient Chamber is open, and the wall Maren was copying lies at the bottom of it."
-$journal40 = "I have Maren's letter and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
+$journal40 = "I have Maren's note and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
+$journal42 = "I gave Talia the note and the rubbing. She can read the signs, but she needs a day to do it properly."
+$journal44 = "A day has passed. Talia should have finished reading the inscription."
+$objective42 = "Give Talia a day to read the inscription"
+$objective44 = "Return to Talia Flamedrink"
 $journal50 = "Talia read the inscription. The cure Maren hoped for was only fire: the old people burned their afflicted, as the Order does. But the wall also records how they shaped fire, frost and lightning, and from that Talia gave me a Master tome and now sells the others."
 $objective10 = "Travel to the monastery of the Apothecarii in the Frostcliff Mountains"
 $objective20 = "Search the dormitory for Talia's sister"
@@ -142,7 +149,7 @@ $objective28 = "Find the secret cabinet in the dormitory"
 $objective30 = "Find the ancient chamber"
 $objective32 = "Scribe a copy of the ancient text"
 $journal32 = "I have found the ancient chamber. The wall Maren was copying is here, and I should scribe a copy of its text for Talia."
-$objective40 = "Bring Maren's letter and her work to Talia Flamedrink"
+$objective40 = "Bring Maren's note and her work to Talia Flamedrink"
 $objective48 = "Speak to Talia Flamedrink"
 
 $greetLines = @("Prophet. A moment, please. I need your help, and I do not ask that lightly.")
@@ -156,6 +163,7 @@ $wantLines = @(
 $acceptPrompt = "I'll find her."
 $acceptLines = @(
   "Thank you. She has my face and worse manners. You will know her."
+  "Take this. It opens the main gate. I never gave it back when I stopped teaching there."
   "Walk blessed. And dress warmly."
 )
 $declinePrompt = "I can't promise that now."
@@ -166,22 +174,35 @@ $handInLines = @("You are back. And you are not smiling. Tell me plainly.")
 $sisterYesPrompt = "Maren is dead. The Red Madness broke out during the storm. She wrote you this."
 $sisterYesLines = @(
   "Give it here."
-  "She was always the one who ran towards things. I told her the north would cure her of it."
+  "'Do not be angry that I stayed.' Of course I am angry. I told her she would hate the cold, and she was happy there."
   "Thank you for bringing it. I would rather know."
 )
-$piecesPrompt = "She believed a cure for the Red Madness is written here. This is her copy."
+$piecesPrompt = "She thought the wall she was copying holds a cure for the Red Madness. I finished the copy."
 $piecesLines = @(
   "A cure. So that is why she stayed when she could have run."
-  "Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed."
-  "Give me a moment at the table. Maren would not forgive me if I left it unread."
+  "Let me see. These are the signs from her margins. I asked about them in every letter, and she only ever told me to guess. So I did. I can read more of this than she knew."
+  "But not at a glance. Give me a day. Maren would not forgive me if I did this badly."
 )
-$helloDone = "I have read it. All of it."
-$resultPrompt = "Is it the cure?"
-$resultLines = @(
-  "It is what they did about the Madness. They burned the afflicted. When that was not enough, they burned the houses."
+$helloFound = "You have news. I can see it. Finish what you must, and then tell me all of it."
+$helloReading = "Not yet. Some of these signs fight me. Come back when the day is out."
+# Stage 44, a day later: what the wall says, before she tries any of it.
+$helloReady = "There you are. I have read it. All of it."
+$curePrompt = "Is it the cure?"
+$cureLines = @(
+  "No. Maren took this sign for mending. It means cleansing. They burned the afflicted, and when that was not enough, they burned the houses."
   "The Order does as much already. My sister died for something any Keeper could have told her."
-  "But the rest of the wall is not about the sick. It is how those people made their fire, and their frost, and their lightning, with a beast beside every line, its jaws open. They watched something breathe, and wrote down what the air did."
-  "That much I tried just now, and you saw how little it cost me. I can teach you one of them today. The others I will write out for sale. Which will it be?"
+)
+$sorryPrompt = "I'm sorry. Was it all for nothing?"
+$sorryLines = @(
+  "No. The rest of the wall is not about the sick. It is how those people made fire, and frost, and lightning. They watched some beast breathe, and wrote down what the air did."
+  "I wanted a witness before I tried it. Stand back from the table."
+)
+# Stage 48, straight after the cast.
+$helloDone = "It works. Maren, you stubborn girl, it works."
+$resultPrompt = "What will you do with it?"
+$resultLines = @(
+  "Write it down, every line of it. She gave that wall everything she had, and I will not let it go back into the dark."
+  "The first tome is yours. The others go on my shelf. Fire, frost or lightning?"
 )
 $rewardLines = @("Then take it. And mind where you point it.")
 $rewards = @(
@@ -191,17 +212,21 @@ $rewards = @(
 )
 # Round 5 (2026-12-20): she carries the key to the old way, and the cure is why the copy matters.
 # Adila stays (user).
-$letterName = 'Unsent Letter'
+$letterName = 'Note for Talia'
 $letterParagraphs = @(
   "Talia,"
-  "You were right about the cold and wrong about everything else. I like it here. Or I did."
-  "The sick ones the Order sent us broke loose in the storm. Magister Dal'Ran and I came down to the docks by the old way and barred the door. He stopped answering me this morning."
-  "I never told you what I was working on. Another novice, Adila Dal'Varek, showed me ruins under the cloister, and for a year the two of us copied a wall of writing there. Then she left without a word. I went on alone, because the people who made it had the Red Madness too, and I believe the part I could not read is their cure."
-  "I never finished. The key to the old way is on me; it opens the cabinet in the cellar of the dormitory. Whoever finds this: finish the copy and take it to my sister in the Sun Temple. She will know how to read it."
-  "I am cold, and I am writing badly. Do not come north."
+  "If anyone comes looking, I hope it is not you. But I know you, so I am keeping this on me."
+  "You were right about the cold and wrong about everything else. I was happy here."
+  "Magister Dal'Ran brought a few of us down by the old way. Not all of us reached the docks. He stopped answering me this morning, and it is very quiet now."
+  "You always asked about the signs in my letters. They come from a wall under the cloister. I think the people who carved it had the Red Madness too, and found a cure. I never finished the copy, and you could always read what I could not. The key I carry opens the cabinet in the cellar of the dormitory. The way down is behind it."
+  "Do not be angry that I stayed. I wanted to be the one who brought it to you."
+  "My fingers are too cold to go on. Walk blessed, big sister."
   "Maren"
 )
 $noteName = "Maren's Journal"
+# The order of events is EAM's: the Order's request is in Adila's Year 2 diary and the living sick
+# in the Abbot's Notes on her, so both come BEFORE she leaves; and Dal'Ran's Note has him flee with
+# some novices and lose people on the way.
 # Grounded in EAM's own books: Adila's three diaries (she joined as a novice, found the hidden
 # room, kept her father's black stone, was watched by the Abbot and left), the Research Orders
 # and the Abbot's Notes (the Order asked for a cure for the Red Madness and the sick were brought
@@ -214,20 +239,37 @@ $noteName = "Maren's Journal"
 $noteParagraphs = @(
   "My first spring here."
   "Talia said I would hate the cold. I do. I like everything else. The rooms are small, the Magisters are sharp, and the Abbot has an ear for every one of us. One of the older novices is Adila Dal'Varek. Everybody knows what happened to her family, and nobody says it to her face. She shares my table in the library and hardly speaks."
+  "Autumn."
+  "The Order has asked us for a cure for the Red Madness, and the Abbot is having the sick brought here alive. We hear them at night."
   "My second winter."
   "Adila showed me something tonight and made me swear to keep it. There is an old way down, behind the dormitory, into halls far older than the cloister. At the bottom is a chamber with a wall of writing, and a beast with open jaws beside every line. We have begun to copy it."
-  "Autumn."
-  "A year of rubbings, and I can read one sign in five. The lower halls under the Dock Tower are older still, and something walks down there that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her."
+  "Autumn again."
+  "Most of a year of rubbings, and I can read one sign in five. The lower halls under the Dock Tower are older still, and something walks down there that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her."
   "First snow."
-  "Adila is gone. No word, no note. She left the key to the old way on my bed. I carry it now."
-  "Winter."
-  "The Order asked us for a cure for the Red Madness, and the Abbot had the sick brought here alive. I have seen them, and I have seen the wall. The people who built those halls carved the same thing: their own kin turning on them, and the sign for red above. They had the Madness too. The lines after it, which I cannot yet read, begin with their sign for mending. I think they wrote down their cure. I have told no one. I must finish the copy."
-  "The last entry."
-  "The sick have broken loose, and the Abbot is not himself. He has taken the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out."
-  "The chapel is locked, and its key lies in the Abbot's rooms. His rooms are locked as well. Adila went into them once, the night she took her father's stone back from him, and I would wager the key she used is still in her room."
-  "Magister Dal'Ran and I are going down to the docks by the old way while we still can. I am leaving my paper and charcoal with this book."
-  "Talia, if you ever come looking and find this instead of me: the wall must be copied. It may be the only cure there is."
+  "Adila is gone. She left the key to the old way on my bed, and a note for me down in the old halls. I left it there. I will not do what she asks. I carry the key now."
+  "Midwinter."
+  "Today I went to look at the sick, and then at the wall. The people who built those halls carved the same thing: their own kin turning on them, and the sign for red above. They had the Madness too. The lines after it, which I cannot yet read, begin with their sign for mending. I think they wrote down their cure. I have told no one. I must finish the copy."
+  "Third night of the storm."
+  "The sick have broken loose, and some of our own have turned with them. I can hear them in the yard. The Abbot is not himself. He took the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out."
+  "The chapel is locked now, its key is in his rooms, and those are locked as well. I told no one that Adila had a key to his rooms. She used it the night she took her father's stone back, and I doubt she took it with her. But nobody here could face him."
+  "So it is the old way. Magister Dal'Ran is gathering the few of us who are still well, and we go down to the docks tonight. I am leaving my paper and charcoal with this book."
+  "Talia, if it is you who reads this: the wall must be copied. It may be the only cure there is."
   "Maren"
+)
+# EAM's "Scribbled Note" 0BA76B in the Ancient Chamber, by Adila: now written to Maren (user,
+# 2026-12-24). EAM's three translated runes are kept; they belong to the fountain. It lies on a shrine
+# deeper in than the fountain, about 10000 units from the wall.
+$adilaParagraphs = @(
+  "Maren,"
+  "I am leaving tonight."
+  "The black stone led me here, and it has shown me what these people could do. They were older than the Pyreans, and stronger."
+  "Be careful of the red water. They called it the blood of the goddess. It wakes the magic in whoever drinks it, but it takes something in return, and I do not know that it ever stops taking. It is dangerous, and I will not risk my life on it. The stone is all I need."
+  "But you have no stone, and you could make use of the power here. Then come and find me. There are people who murder and sleep soundly, and nobody lifts a hand against them. Help me punish the wicked, Maren. They have earned it."
+  "I have put the old runes into our tongue for you:"
+  "'Drink the blood of the goddess to receive her blessing.'"
+  "'Pain and Exhaustion for an eternity'"
+  "'Creation from two dimensions'"
+  "Adila"
 )
 $paperName = "Maren's Paper and Charcoal"
 # Names the design leaves open.
@@ -236,7 +278,7 @@ $wallName = 'Ancient Inscription'
 $wallVerb = 'Take a rubbing'
 
 # No Elder Scrolls term may reach the player (the wall is "the inscription" or "a wall of writing").
-$allText = @($noteName, $journal22, $journal23, $journal24, $journal25, $journal26, $journal27, $objective22, $objective23, $objective24, $objective25, $objective26, $objective27, $journal28, $objective28, $journal32, $objective32) + $noteParagraphs + @($questName, $journal10, $journal20, $journal30, $journal40, $journal50, $objective10, $objective20, $objective30, $objective40, $objective48, $wantPrompt, $reaskPrompt, $acceptPrompt, $declinePrompt, $helloAway, $handInPrompt, $sisterYesPrompt, $piecesPrompt, $helloDone, $resultPrompt, $letterName, $paperName, $rubbingName, $wallName, $wallVerb) + $greetLines + $wantLines + $acceptLines + $declineLines + $handInLines + $sisterYesLines + $piecesLines + $resultLines + $rewardLines + $letterParagraphs
+$allText = $adilaParagraphs + @($noteName, $journal42, $journal44, $objective42, $objective44, $helloFound, $helloReading, $helloReady, $curePrompt, $sorryPrompt, $journal22, $journal23, $journal24, $journal25, $journal26, $journal27, $objective22, $objective23, $objective24, $objective25, $objective26, $objective27, $journal28, $objective28, $journal32, $objective32) + $noteParagraphs + @($questName, $journal10, $journal20, $journal30, $journal40, $journal50, $objective10, $objective20, $objective30, $objective40, $objective48, $wantPrompt, $reaskPrompt, $acceptPrompt, $declinePrompt, $helloAway, $handInPrompt, $sisterYesPrompt, $piecesPrompt, $helloDone, $resultPrompt, $letterName, $paperName, $rubbingName, $wallName, $wallVerb) + $greetLines + $wantLines + $acceptLines + $declineLines + $handInLines + $sisterYesLines + $piecesLines + $cureLines + $sorryLines + $resultLines + $rewardLines + $letterParagraphs
 foreach ($s in $allText) { if ($s -match "(?i)\b(shout|thu'?um|draugr|dragon priest|word wall|dovah|nord|dwemer|daedr|tamriel|skyrim)") { throw "Elder Scrolls term in: $s" } }
 
 # What the first version wrote and this one does not.
@@ -400,6 +442,14 @@ VirtualMachineAdapter:
     Unknown2: 1
     ScriptName: _TSC_QF_SilentCloister
     FragmentName: Fragment_0
+  - Stage: 42
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_7
+  - Stage: 44
+    Unknown2: 1
+    ScriptName: _TSC_QF_SilentCloister
+    FragmentName: Fragment_8
   - Stage: 45
     Unknown2: 1
     ScriptName: _TSC_QF_SilentCloister
@@ -467,7 +517,15 @@ $(English $journal32 '      ')- Index: 40
   LogEntries:
   - Flags: []
     Entry:
-$(English $journal40 '      ')- Index: 45
+$(English $journal40 '      ')- Index: 42
+  LogEntries:
+  - Flags: []
+    Entry:
+$(English $journal42 '      ')- Index: 44
+  LogEntries:
+  - Flags: []
+    Entry:
+$(English $journal44 '      ')- Index: 45
   LogEntries:
   - Flags: []
 - Index: 46
@@ -537,6 +595,14 @@ $(English $objective32 '    ')  Targets:
   Flags: []
   DisplayText:
 $(English $objective40 '    ')  Targets:
+  - AliasID: 1
+- Index: 42
+  Flags: []
+  DisplayText:
+$(English $objective42 '    ')- Index: 44
+  Flags: []
+  DisplayText:
+$(English $objective44 '    ')  Targets:
   - AliasID: 1
 - Index: 48
   Flags: []
@@ -621,13 +687,15 @@ Write-Info (Write-PlayerTopic $ID.ReaskTopic '_TSC_Cloister_ReaskTopic' $reaskPr
 
 # ---------------------------------------------------------------- the quest's Hellos (one topic)
 $qHello = Write-BarkTopic $ID.QuestHello '_TSC_Cloister_Hello' $q 'Misc' 'Hello' 'HELO'
-Write-Info $qHello $ID.HelloAway (Info-Text $ID.HelloAway @($helloAway) ($isTalia + (& $stage 'GreaterThanOrEqualTo' 10) + (& $stage 'LessThan' 40)))
-Write-Info $qHello $ID.HelloDone (Info-Text $ID.HelloDone @($helloDone) ($isTalia + (& $stage '' 48)) (Fk $ID.HelloAway))
+Write-Info $qHello $ID.HelloAway (Info-Text $ID.HelloAway @($helloAway) ($isTalia + (& $stage 'GreaterThanOrEqualTo' 10) + (& $stage 'LessThan' 28)))
+Write-Info $qHello $ID.HelloFound (Info-Text $ID.HelloFound @($helloFound) ($isTalia + (& $stage 'GreaterThanOrEqualTo' 28) + (& $stage 'LessThan' 40)) (Fk $ID.HelloAway))
+Write-Info $qHello $ID.HelloReading (Info-Text $ID.HelloReading @($helloReading) ($isTalia + (& $stage '' 42)) (Fk $ID.HelloFound))
+Write-Info $qHello $ID.HelloReady (Info-Text $ID.HelloReady @($helloReady) ($isTalia + (& $stage '' 44)) (Fk $ID.HelloReading))
+Write-Info $qHello $ID.HelloDone (Info-Text $ID.HelloDone @($helloDone) ($isTalia + (& $stage '' 48)) (Fk $ID.HelloReady))
 
 # ---------------------------------------------------------------- the hand-in (stage 40)
 # "I've been to the monastery." -> "Maren is dead. ... She wrote you this." (she takes the letter
-# as the line BEGINS) -> "She asked for her work to be finished. ..." (she takes both pieces; the
-# scene). The two choices are told apart by whether the player still holds the letter, so one who
+# as the line BEGINS) -> "... I finished the copy." (she takes the rubbing; stage 42, her day). The two choices are told apart by whether the player still holds the letter, so one who
 # left half way is offered only the second.
 $at40 = $isTalia + (& $stage '' 40)
 $inShop = Cond 'GetInCellConditionData' @("Cell: $fkShopCell") '' 1
@@ -637,7 +705,15 @@ Write-Info (Write-PlayerTopic $ID.HandInTopic '_TSC_Cloister_HandInTopic' $handI
 Write-Info (Write-PlayerTopic $ID.SisterYesTopic '_TSC_Cloister_LetterTopic' $sisterYesPrompt $ID.HandInBranch $q) $ID.SisterYesInfo (Info-Text $ID.SisterYesInfo $sisterYesLines ($at40 + (Cond-PlayerHas (Fk $ID.Letter) 'GreaterThanOrEqualTo' 1)) 'Null' '' @($ID.PiecesTopic) @{ Script = '_TSC_TIF_CloisterLetter'; When = 'OnBegin' })
 Write-Info (Write-PlayerTopic $ID.PiecesTopic '_TSC_Cloister_PiecesTopic' $piecesPrompt $ID.HandInBranch $q) $ID.PiecesInfo (Info-Text $ID.PiecesInfo $piecesLines ($at40 + (Cond-PlayerHas (Fk $ID.Letter) '' 0) + $hasPieces) 'Null' '' @() @{ Script = '_TSC_TIF_CloisterHandIn'; When = 'OnEnd'; Props = @(@{ Name = 'Rubbing'; Object = (Fk $ID.Rubbing) }) })
 
-# ---------------------------------------------------------------- "Did it work?" and the three tomes
+# ---------------------------------------------------------------- a day later (stage 44)
+# "Is it the cure?" -> "I'm sorry. Was it all for nothing?" -> the scene at her table (stage 45).
+# In her shop only, like the hand-in: that is where the table is.
+$at44 = $isTalia + (& $stage '' 44) + $inShop
+Write-Branch $ID.CureBranch '_TSC_Cloister_Cure' $q $ID.CureTopic
+Write-Info (Write-PlayerTopic $ID.CureTopic '_TSC_Cloister_CureTopic' $curePrompt $ID.CureBranch $q) $ID.CureInfo (Info-Text $ID.CureInfo $cureLines $at44 'Null' '' @($ID.SorryTopic))
+Write-Info (Write-PlayerTopic $ID.SorryTopic '_TSC_Cloister_SorryTopic' $sorryPrompt $ID.CureBranch $q) $ID.SorryInfo (Info-Text $ID.SorryInfo $sorryLines $at44 'Null' '' @() @{ Script = '_TSC_TIF_CloisterTry'; When = 'OnEnd' })
+
+# ---------------------------------------------------------------- after the cast, and the three tomes
 $at48 = $isTalia + (& $stage '' 48)
 Write-Branch $ID.ResultBranch '_TSC_Cloister_Result' $q $ID.ResultTopic
 Write-Info (Write-PlayerTopic $ID.ResultTopic '_TSC_Cloister_ResultTopic' $resultPrompt $ID.ResultBranch $q) $ID.ResultInfo (Info-Text $ID.ResultInfo $resultLines $at48 'Null' '' @($rewards | ForEach-Object { $_.Topic }))
@@ -676,7 +752,10 @@ $letter = Sub $noteSrc "^FormKey: 0BA76D:$([regex]::Escape($EAM))$" "FormKey: $(
 $letter = Sub $letter '^EditorID: _00E_Notizblatt_EAMdocksnote$' 'EditorID: _TSC_UnsentLetter'
 $letter = Sub $letter "^  Value: Dal'Ran's Note$" "  Value: $letterName"
 foreach ($p in $letterParagraphs) { if ($p -match '["\\]') { throw "quote or backslash in the letter: $p" } }
-$letter = Sub $letter '^  Value: "Magisters and novices went mad[^\n]*"$' ('  Value: "' + ($letterParagraphs -join '\r\n\r\n') + '"')
+# The handwritten font, as the journal has it. Spliced with .Replace, not Sub: the text carries $.
+$letter = Sub $letter '^  Value: "Magisters and novices went mad[^\n]*"$' '  Value: @@LETTER@@'
+$letter = $letter.Replace('@@LETTER@@', '"<p align=\"left\"><font face=\"$HandwrittenFont\">\r\n' + ($letterParagraphs -join '\r\n\r\n') + '"')
+if (-not $letter.Contains('$HandwrittenFont') -or $letter.Contains('@@LETTER@@')) { throw 'the note for Talia was not written' }
 # `_TSC_Letter` reports a read or a pick-up to the quest (the archetype is SureAI's
 # _00E_SetStageOnRead, an ObjectReference script on the book itself).
 $letter = Sub $letter '^(EditorID: _TSC_UnsentLetter\n)' "`$1VirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_Letter`n    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: CloisterQuest`n      Object: $tsc`n"
@@ -805,6 +884,8 @@ if ($corpse.Text -notmatch "(?m)^  Base: 0A228A:$([regex]::Escape($EAM))$" -or $
 #   NPC  042F55  the Curarium's Grotesque Apothecarius: loses the Dock Tower Key
 #   NPC  0A228A  the dead Apothecarius in the Dock Storage (Maren): gains the cabinet key 043BE5
 #   REFR 043BE6  the cabinet key on the Library's upper floor: initially disabled
+#   REFR 042F47  the main gate key in Adila's cave: initially disabled (Talia gives it)
+#   BOOK 0BA76B  Adila's Scribbled Note in the Ancient Chamber: another text
 # The Abbot's Room Key in Adila's room is a ref of ours (RoomKeyRef), on EAM's key record.
 function Assert-OnlyEam([string]$hex) {
   foreach ($m in (Get-ChildItem (Join-Path $repo 'reference\mods') -Directory | Where-Object { $_.Name -ne 'EAM' })) {
@@ -849,6 +930,27 @@ $libKeyOff = Sub $libKey.Value '^  MajorRecordFlagsRaw: 536870912\n  SkyrimMajor
 if ($libKeyOff -match '(?m)^  MajorFlags:' -or $libKeyOff -notmatch '(?m)^    Rotation: [^\n]+\n$') { throw 'the Library key ref changed shape' }
 $libKeyOff += "  MajorFlags:`n  - InitiallyDisabled`n"
 Write-Text $lib.Out ((Cell-Header $lib.File) + "Temporary:`n" + $libKeyOff)
+# 5. the main gate's key in Adila's cave: disabled, because Talia gives it with stage 10 (user,
+# 2026-12-24; Started() in the quest script). The cell is base Enderal's, so its header is taken
+# from there (EAM changes nothing in it but the languages of the name).
+if ((Read-Text (Find-Record $eamTree 'Keys' '042F45')) -notmatch '(?m)^  Value: Monastery, Maingate Key$') { throw '042F45 is no longer the main gate key' }
+$gateHolders = 0; foreach ($hf in (Get-ChildItem -LiteralPath $eamTree -Recurse -Filter '*.yaml')) { $gateHolders += ([regex]::Matches((Read-Text $hf.FullName), "(?m)^\s+(Item|Base): 042F45:$esc$")).Count }
+if ($gateHolders -ne 1) { throw "the main gate key is handed out $gateHolders times in EAM, not once" }
+Assert-NotOverridden '04B25D' 'Skyrim.esm' @('EAM')
+$caveRel = 'Cells\5\0\MQ11AdilasCave - 04B25D_Skyrim.esm\RecordData.yaml'
+$gateRef = [regex]::Match((Read-Text (Join-Path $eamTree $caveRel)), "(?m)^- MutagenObjectType: PlacedObject\n  FormKey: 042F47:$esc\n(?:  [^\n]*\n)*")
+if (-not $gateRef.Success -or -not $gateRef.Value.Contains("  Base: 042F45:$EAM`n")) { throw 'EAM ref 042F47 is no longer the main gate key in the cave' }
+$gateOff = Sub $gateRef.Value '^  MajorRecordFlagsRaw: 536870912\n  SkyrimMajorRecordFlags:\n  - 0x20000000\n' "  MajorRecordFlagsRaw: 536872960`n  SkyrimMajorRecordFlags:`n  - 0x20000000`n  - InitiallyDisabled`n"
+Write-Text (Join-Path $tree $caveRel) ((Cell-Header (Join-Path (Join-Path $ref 'Skyrim') $caveRel)) + "Temporary:`n" + $gateOff + "  MajorFlags:`n  - InitiallyDisabled`n")
+if ((Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')) -notmatch [regex]::Escape("GetFormFromFile(0x042F45, `"$EAM`")")) { throw '_TSC_CloisterQuest.psc no longer hands out the main gate key' }
+# 6. Adila's note in the Ancient Chamber: EAM's record with another text, in her diaries' font
+Assert-OnlyEam '0BA76B'
+$adilaFile = Find-Record $eamTree 'Books' '0BA76B'; $adila = Read-Text $adilaFile
+foreach ($p in $adilaParagraphs) { if ($p -match '["\\]') { throw "quote or backslash in Adila's note: $p" } }
+$adila = Sub $adila '^BookText:\n(?:  [^\n]*\n|\n)+(?=PickUpSound:)' "BookText:`n  TargetLanguage: English`n  Value: @@ADILA@@`n"
+$adila = $adila.Replace('@@ADILA@@', '"<p align=\"left\"><font face=\"$HandwrittenFont\">\r\n' + ($adilaParagraphs -join '\r\n\r\n') + '"')
+if (-not $adila.Contains('\r\nMaren,\r\n') -or $adila.Contains('@@ADILA@@')) { throw "Adila's note was not written" }
+Write-Text (Join-Path $tree ('Books\' + [IO.Path]::GetFileName($adilaFile))) $adila
 # Where the Abbot's Room Key goes: as far from Adila's Year 1 diary, and turned the same, as EAM's
 # cabinet key lies from her Year 2 diary. Both diaries are turned alike, so the offset carries over.
 $year2 = Ref-Of $libText '02B31C'
@@ -861,7 +963,7 @@ if ($locks -ne 1 -or $dormSrc -notmatch "(?m)^  FormKey: 0148CA:$esc\n(?:  [^\n]
 $scriptText = Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')
 foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x043BE5', '0x02B32A', '0x0A228B', '0x02B320', '0x02B31F', '0x00220A') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
 if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID.WallRef, $ESP))) { throw '_TSC_CloisterQuest.psc no longer looks up the wall activator by its FormID' }
-foreach ($mine in 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
+foreach ($mine in 'MarenGate', 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
 foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE', 'EAMdockshop'))) {
   $dm = [regex]::Match($eamVyn, "(?m)^    FormKey: $($pair[0]):$esc\n(?:    [^\n]*\n)*?    TeleportDestination:\n      Door: $($pair[1]):$esc\n")
   if (-not $dm.Success -or $dm.Index -lt $eamVyn.IndexOf("`n  Persistent:`n") -or (Read-Text (Eam-Cell $pair[2]).File) -notmatch "(?m)^  FormKey: $($pair[1]):$esc$") { throw "EAM's outer door $($pair[0]) no longer leads into $($pair[2])" }
@@ -869,7 +971,15 @@ foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE',
 if ($dormSrc -notmatch "(?m)^  FormKey: 09223E:$esc\n(?:  [^\n]*\n)*?  TeleportDestination:\n    Door: 08C940:$esc\n" -or $ritualText -notmatch "(?m)^  FormKey: 08C940:$esc$") { throw 'the door 09223E behind the cabinet no longer leads into the Ancient Chamber' }
 
 # Her letter is on her body (round 7), with her key: no ref of ours lies beside her any more.
-Write-Text $dock.Out ((Cell-Header $dock.File) + @"
+# The body itself is not there before stage 26 (NO SHORT CUTS): the docks can be reached by water.
+# Its enable parent is a marker of ours that the quest script enables; the shape is SureAI's
+# _00E_NQ_G_07_MendelusBodyREF 13F9DE.
+$bodyM = [regex]::Match($dockText, "(?m)^- MutagenObjectType: PlacedNpc\n  FormKey: 0A228B:$esc\n(?:  [^\n]*\n)+")
+if (-not $bodyM.Success -or $bodyM.Value -match '(?m)^  EnableParent:') { throw 'the body 0A228B changed shape' }
+$bodyOff = Sub $bodyM.Value '^  MajorRecordFlagsRaw: 512\n  SkyrimMajorRecordFlags:\n  - 0x200\n' "  MajorRecordFlagsRaw: 2560`n  SkyrimMajorRecordFlags:`n  - 0x200`n  - InitiallyDisabled`n"
+$bodyOff = Sub $bodyOff '^  Placement:\n' "  EnableParent:`n    Reference: $(Fk $ID.MarenGate)`n    Unknown: 0x000000`n  Placement:`n"
+$bodyOff = Sub $bodyOff '^  - StartsDead\n' "  - StartsDead`n  - InitiallyDisabled`n"
+Write-Text $dock.Out (((Cell-Header $dock.File) + @"
 Persistent:
 - MutagenObjectType: PlacedObject
   FormKey: $(Fk $ID.MarenMarker)
@@ -882,8 +992,42 @@ Persistent:
     Position: $($corpse.Pos)
   MajorFlags:
   - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: $(Fk $ID.MarenGate)
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_MarenGate
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: $($corpse.Pos)
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+Temporary:
 
-"@ -replace "`r`n", "`n")
+"@ -replace "`r`n", "`n").TrimEnd("`n") + "`n" + $bodyOff)
+# ---------------------------------------------------------------- NO SHORT CUTS (user, 2026-12-24)
+# Every door of the Abbot's Room needs his key and every door of the chapel needs a chapel key.
+# EAM leaves 01130A pickable (Expert; its outside is reachable from the courtyard) and 00B516,
+# 00F97B and 00F97D without a lock. Each is EAM's ref with only its lock changed. The lock sits on
+# the inside half of the pair, as on EAM's own 00F968 and 005A0A. Nobody can be shut in: whoever
+# is inside came in with the key.
+$lockOf = { param([string]$hex) "  Lock:`n    Level: 255`n    Unused: 0x000000`n    Key: ${hex}:$EAM`n    Unused2: 0x0000000000000000000000`n" }
+function Door-Ref([string]$cellText, [string]$hex) {
+  $m = [regex]::Match($cellText, "(?m)^- MutagenObjectType: PlacedObject\n  FormKey: ${hex}:$esc\n(?:  [^\n]*\n)+")
+  if (-not $m.Success -or $m.Index -gt $cellText.IndexOf("`nTemporary:`n") -or $m.Value -notmatch '(?m)^  TeleportDestination:$') { throw "EAM's door $hex is not a persistent load door any more" }
+  $m.Value
+}
+function Add-Persistent([string]$cellOut, [string]$refs) { Write-Text $cellOut (Sub (Read-Text $cellOut) '^Persistent:\n' "Persistent:`n$refs") }
+$pick = Door-Ref $abbotRoom '01130A'
+$pick = Sub $pick '^    Level: Expert\n' "    Level: 255`n"
+$bare = Door-Ref $abbotRoom '00B516'; if ($bare -match '(?m)^  Lock:') { throw '00B516 has a lock now' }
+Add-Persistent (Join-Path $tree "Cells\7\5\EAMabbotroom - 0022FD_$EAM\RecordData.yaml") ($pick + (Sub $bare '^  Placement:\n' ((& $lockOf '02B32A') + "  Placement:`n")))
+$upper = ''
+foreach ($h in '00F97B', '00F97D') { $dr = Door-Ref $chapelText $h; if ($dr -match '(?m)^  Lock:') { throw "$h has a lock now" }; $upper += Sub $dr '^  Placement:\n' ((& $lockOf '02B330') + "  Placement:`n") }
+Add-Persistent (Join-Path $tree "Cells\5\1\EAMchapel - 00145F_$EAM\RecordData.yaml") $upper
 # THE MARKER ON MAREN (objective 27, alias 6). Her body 0A228B is a temporary ref, so from the Dock
 # Tower the alias holds our XMarker on the same spot (persistent, so it leads there through the
 # Dock Storage's one door); once the player is in the Dock Storage the script moves it onto her.
@@ -962,16 +1106,18 @@ Persistent:
   - Persistent
 - MutagenObjectType: PlacedObject
   FormKey: $(Fk $ID.RoomKeyRef)
-  MajorRecordFlagsRaw: 1024
+  MajorRecordFlagsRaw: 3072
   EditorID: _TSC_AbbotRoomKeyREF
   SkyrimMajorRecordFlags:
   - 0x400
+  - InitiallyDisabled
   Base: 02B32A:$EAM
   Placement:
     Position: $(F $kx), $(F $ky), $(F $kz)
     Rotation: $($libKeyAt.Rot)
   MajorFlags:
   - Persistent
+  - InitiallyDisabled
 - MutagenObjectType: PlacedObject
   FormKey: $(Fk $ID.Year3Marker)
   MajorRecordFlagsRaw: 1024

@@ -97,6 +97,13 @@ $ID = [ordered]@{
   ReaskBranch    = 0xDD1; ReaskTopic = 0xDD2; ReaskInfo = 0xDD3  # "You asked for my help."
   # --- DD4-DDF: markers placed in the monastery, round 7 (09)
   Year3Marker    = 0xDD4   # REFR XMarker at Adila's Year 3 diary 02B320 behind the cabinet in EAMdormitory
+  # --- DD7-DDF: the day she needs for the translation (09)
+  HelloReading   = 0xDD7                                         # stage 42: she is still at it
+  HelloReady     = 0xDD8                                         # stage 44: the day has passed
+  HelloFound     = 0xDD9                                         # stages 28-39: Maren is found, the copy is not made
+  CureBranch     = 0xDDA; CureTopic = 0xDDB; CureInfo = 0xDDC    # "Is it the cure?"
+  SorryTopic     = 0xDDD; SorryInfo = 0xDDE                      # "I'm sorry. Was it all for nothing?"
+  MarenGate      = 0xDDF   # REFR XMarker, initially disabled: enable parent of Maren's body 0A228B (09, NO SHORT CUTS)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
 $BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6)

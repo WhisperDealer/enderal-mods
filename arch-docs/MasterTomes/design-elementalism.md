@@ -79,7 +79,7 @@ produces Master-tier Elementalism, and from then on sells it.
   to `reference/mods/EAM/esp`. Spriggit's round-trip check failed on it and the cause was not
   looked into; the tree is complete for lookup.
 - It has **no quests and no dialogue**. Its story is told by 19 books and notes.
-- The main gate key `EAM_maingate 042F45` lies in `MQ11AdilasCave`, which is why MQ11b is the
+- (In EAM; since 2026-12-24 this plugin disables it there, ref `042F47`, and Talia gives the key at stage 10.) The main gate key `EAM_maingate 042F45` lies in `MQ11AdilasCave`, which is why MQ11b is the
   natural gate.
 - The story in the notes: the Order asked the League to cure the Red Madness; the Abbot took in
   live subjects; a snowstorm sealed the monastery; everyone went mad or died. Adila Dal'Varek
@@ -154,8 +154,10 @@ Title *The Silent Cloister*; EditorID prefix `_TSC_`. Generators `08-talia-npc.p
 | 26 | The player **holds the Dock Tower Key** `06D586` (or already holds a piece of the work). Two objectives: "Go down the Dock Tower and find Maren", marker on the tower's door in the grounds until the player is in the tower, in the Dock Storage or out on the docks, then on her letter; and "Recover the missing piece from the Dock Tower", whose marker shows only inside the tower. **The inscription is not asked for yet** |
 | 30 | The player **reads or takes the Unsent Letter** beside Maren's body in the Dock Storage, from any stage. The letter goes into the inventory, and so does **Maren's Key**, the key to the old way that her body carries. Now "Copy the inscription in the Ancient Chamber": marker on the door behind the dormitory's cabinet until the player is in the chamber, then on the wall |
 | 40 | Letter found, rubbing held, tablet held, in any order: bring Maren's letter and her work to Talia |
-| 45–48 | Hand-in: she takes the letter, then both pieces, reads the copy at her table and casts from it. A shorter version of Adrian's experiment |
-| 50 | "Is it the cure?": it is not. The player picks fire, frost or lightning and gets that Master tome; her shelf carries all eleven from then on. Quest complete, 300 experience |
+| 42 | Hand-in: she takes the note, then the rubbing, and asks for a day (user, 2026-12-24). "Give Talia a day to read the inscription", no marker. The quest script notes the game time and checks it every 5 seconds until 24 game hours have passed |
+| 44 | The day has passed: "Return to Talia Flamedrink". "Is it the cure?": it is not. In her shop only |
+| 45–48 | "Stand back from the table.": she casts from the copy. A shorter version of Adrian's experiment |
+| 50 | The player picks fire, frost or lightning and gets that Master tome; her shelf carries all eleven from then on. Quest complete, 300 experience |
 
 **The monastery's key order, as this plugin makes it** (user, round 5; EAM's own order in
 brackets). Four EAM records are overridden for it, each EAM's whole record with one change:
@@ -175,8 +177,19 @@ the path is one line: dormitory, Library, Abbot's Room, chapel, Dock Tower (the 
 near the bottom, by the Ancient Lost One), docks and Maren, and then back up to the dormitory
 and down the old way to the wall, leaving by the docks.
 
-A player without the quest finds the same keys in the same places; nothing depends on the quest
-running. With the quest, whoever has found Maren's letter is also given her key (taken from her
+**No short cuts (user, 2026-12-24).** What leads onward is not there before its turn:
+
+| Short cut | Closed by |
+|---|---|
+| Adila's room before Maren's journal: the Abbot's Room Key lay there from the start | our key ref `D7D` is initially disabled; the quest script enables it at stage 22 |
+| Abbot's Room: door `01130A` could be picked (Expert) from the courtyard, `00B516` had no lock | both need the Abbot's Room Key |
+| Chapel: the upper doors `00F97B` and `00F97D` had no lock | both need the Chapel Key |
+| The docks by water, straight to Maren's body | the body `0A228B` hangs on our marker `DDF` (enable parent), enabled at stage 26 (Dock Tower Key held) |
+
+EAM's boat needs nothing: the one near Ark (`09EFB0`) is initially disabled, and the trigger `09EFB1`
+around the boat at the docks (`09EFAF`) enables it when the player first stands there.
+
+Without the quest the main gate stays shut, and neither the key nor the body is there. With the quest, whoever has found Maren's letter is also given her key (taken from her
 body if it is still there), so that stage 30 never asks for a wall the player cannot reach.
 
 **No marker points where the player cannot go, or leaves the door to the engine.** A quest
@@ -289,6 +302,13 @@ cannot translate. No Elder Scrolls term is used: no "Thu'um", "shout", "dragon p
   conversation, reminders per stage, the hand-in, the experiment and the reward.
 - Leaving voice type `1485C4` also takes her out of the two ambient noblewoman conversations.
 
+### Her day
+
+She does not leave her shop (user, 2026-12-24). SureAI's schedule sent her to Ark's bath house from
+13 to 15 o'clock (`SuntempleTaliaBadehaus13x2 0F775A`); that package is dropped from her record. She
+works at her table from 7 to 20, spends the evening upstairs, and sleeps in her own bed upstairs
+(`0BD901`) from midnight to 7. Her shop trades from 8 to 20.
+
 ### Her shop
 
 Her own vendor faction, merchant chest and stock hook, with the eleven Master tomes in a
@@ -333,8 +353,8 @@ left as EAM has it).
 
 - MQ11b completes at **stage 250** **[read]**, so the gate is `GetStage MQ11b >= 250`. Still to
   check: that the player is free to travel between MQ11b and MQ12a.
-- A player who missed the gate key in Adila's cave cannot enter the monastery. The mod's page
-  calls it very hard to miss.
+- (Settled 2026-12-24) A player could miss the gate key in Adila's cave: Talia now gives it. Without
+  her quest nobody can open the main gate.
 - That EAM loads and its monastery is reachable on Enderal 2.1.4.4.
 - An actor in two Vendor factions: which chest opens. Talia may have to leave `0F76C8`, which
   also owns the shop.
@@ -398,18 +418,23 @@ P: "What is it?" (after a decline or a walk-away, as an ordinary topic: "You ask
 - "The road was snowed in, so I told myself that was the reason. Now the traders say it is open again, and still nothing comes down it."
 - "Will you go there and find her for me?"
 
-P: "I'll find her." (stage 10; she gives nothing)
+P: "I'll find her." (stage 10; she gives EAM's main gate key)
 
 - "Thank you. She has my face and worse manners. You will know her."
+- "Take this. It opens the main gate. I never gave it back when I stopped teaching there."
 - "Walk blessed. And dress warmly."
 
 P: "I can't promise that now."
 
 - "Then I will ask again."
 
-Hello while the player is away (stages 10 to 39):
+Hello while the player is away (stages 10 to 27):
 
 - "Back already? It is a long road north. I can wait."
+
+Hello once Maren is found and the copy is not made (stages 28 to 39):
+
+- "You have news. I can see it. Finish what you must, and then tell me all of it."
 
 ### The hand-in (stage 40)
 
@@ -417,28 +442,44 @@ P: "I've been to the monastery."
 
 - "You are back. And you are not smiling. Tell me plainly."
 
-P: "Maren is dead. The Red Madness broke out during the storm. She wrote you this." (she takes the letter)
+P: "Maren is dead. The Red Madness broke out during the storm. She wrote you this." (she takes the note)
 
 - "Give it here."
-- "She was always the one who ran towards things. I told her the north would cure her of it."
+- "'Do not be angry that I stayed.' Of course I am angry. I told her she would hate the cold, and she was happy there."
 - "Thank you for bringing it. I would rather know."
 
-P: "She believed a cure for the Red Madness is written here. This is her copy, and the piece that was missing." (she takes both; stage 45)
+P: "She thought the wall she was copying holds a cure for the Red Madness. I finished the copy." (she takes the rubbing; stage 42)
 
 - "A cure. So that is why she stayed when she could have run."
-- "Let me see. For two years she put strange signs in the margins of her letters and never said where she had them from. I can read more of this than she would have guessed."
-- "Give me a moment at the table. Maren would not forgive me if I left it unread."
+- "Let me see. These are the signs from her margins. I asked about them in every letter, and she only ever told me to guess. So I did. I can read more of this than she knew."
+- "But not at a glance. Give me a day. Maren would not forgive me if I did this badly."
 
-She speaks first after reading it and casting (stage 48):
+Hello while she translates (stage 42, 24 game hours; her shop stays open):
 
-- "I have read it. All of it."
+- "Not yet. Some of these signs fight me. Come back when the day is out."
+
+### A day later (stage 44)
+
+- "There you are. I have read it. All of it."
 
 P: "Is it the cure?"
 
-- "It is what they did about the Madness. They burned the afflicted. When that was not enough, they burned the houses."
+- "No. Maren took this sign for mending. It means cleansing. They burned the afflicted, and when that was not enough, they burned the houses."
 - "The Order does as much already. My sister died for something any Keeper could have told her."
-- "But the rest of the wall is not about the sick. It is how those people made their fire, and their frost, and their lightning, with a beast beside every line, its jaws open. They watched something breathe, and wrote down what the air did."
-- "That much I tried just now, and you saw how little it cost me. I can teach you one of them today. The others I will write out for sale. Which will it be?"
+
+P: "I'm sorry. Was it all for nothing?" (stage 45: she casts from the copy at her table)
+
+- "No. The rest of the wall is not about the sick. It is how those people made fire, and frost, and lightning. They watched some beast breathe, and wrote down what the air did."
+- "I wanted a witness before I tried it. Stand back from the table."
+
+She speaks first after the cast (stage 48):
+
+- "It works. Maren, you stubborn girl, it works."
+
+P: "What will you do with it?"
+
+- "Write it down, every line of it. She gave that wall everything she had, and I will not let it go back into the dark."
+- "The first tome is yours. The others go on my shelf. Fire, frost or lightning?"
 
 P: "Fire." / "Frost." / "Lightning." (gives the tome; stage 50)
 
@@ -446,69 +487,99 @@ P: "Fire." / "Frost." / "Lightning." (gives the tome; stage 50)
 
 Hello after the quest:
 
-- "Walk blessed. The shelf is full, if you have the coin."
+- "Walk blessed, my friend. I put Maren's name in the front of every copy."
 
 ### Written items
 
 Everything from stage 20 on (journal, letter, Talia's hand-in, journal entries) is a draft of
 2026-12-20 for the user to tweak.
 
-**Maren's Journal** (on a table in the dormitory; 445 words). What it rests on in EAM's own
+**Maren's Journal** (on a table in the dormitory; under 500 words). What it rests on in EAM's own
 books: Adila's three diaries (a novice who found the hidden room, kept her father's black stone,
 was watched by the Abbot, and left), the Research Orders and the Abbot's Notes (the Order's
 request, the sick brought in alive), the Novice Diary (Magister Dal'Ran). Ours: the year of
 copying the wall together; that Adila left Maren the key; and that the wall's makers had the
 Madness too and Maren takes its unread part for their cure. She is wrong, and does not know it.
+Revised 2026-12-24: the Order's request now comes before Adila leaves (her Year 2 diary), and
+Dal'Ran takes a few others down with him (his own note).
 
 > My first spring here.
 >
 > Talia said I would hate the cold. I do. I like everything else. The rooms are small, the Magisters are sharp, and the Abbot has an ear for every one of us. One of the older novices is Adila Dal'Varek. Everybody knows what happened to her family, and nobody says it to her face. She shares my table in the library and hardly speaks.
 >
+> Autumn.
+>
+> The Order has asked us for a cure for the Red Madness, and the Abbot is having the sick brought here alive. We hear them at night.
+>
 > My second winter.
 >
 > Adila showed me something tonight and made me swear to keep it. There is an old way down, behind the dormitory, into halls far older than the cloister. At the bottom is a chamber with a wall of writing, and a beast with open jaws beside every line. We have begun to copy it.
 >
-> Autumn.
+> Autumn again.
 >
-> A year of rubbings, and I can read one sign in five. A piece of the wall broke away long ago. We saw it once, in the lower halls under the Dock Tower, where something walks that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her.
+> Most of a year of rubbings, and I can read one sign in five. The lower halls under the Dock Tower are older still, and something walks down there that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her.
 >
 > First snow.
 >
-> Adila is gone. No word, no note. She left the key to the old way on my bed. I carry it now.
+> Adila is gone. She left the key to the old way on my bed, and a note for me down in the old halls. I left it there. I will not do what she asks. I carry the key now.
 >
-> Winter.
+> Midwinter.
 >
-> The Order asked us for a cure for the Red Madness, and the Abbot had the sick brought here alive. I have seen them, and I have seen the wall. The people who built those halls carved the same thing: their own kin turning on them, and the sign for red above. They had the Madness too. The lines after it, which I cannot yet read, begin with their sign for mending. I think they wrote down their cure. I have told no one. I must finish the copy.
+> Today I went to look at the sick, and then at the wall. The people who built those halls carved the same thing: their own kin turning on them, and the sign for red above. They had the Madness too. The lines after it, which I cannot yet read, begin with their sign for mending. I think they wrote down their cure. I have told no one. I must finish the copy.
 >
-> The last entry.
+> Third night of the storm.
 >
-> The sick have broken loose, and the Abbot is not himself. He has taken the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out.
+> The sick have broken loose, and some of our own have turned with them. I can hear them in the yard. The Abbot is not himself. He took the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out.
 >
-> The chapel is locked, and its key lies in the Abbot's rooms. His rooms are locked as well. A key to them is kept in the Library, on the upper floor.
+> The chapel is locked now, its key is in his rooms, and those are locked as well. I told no one that Adila had a key to his rooms. She used it the night she took her father's stone back, and I doubt she took it with her. But nobody here could face him.
 >
-> Magister Dal'Ran and I are going down to the docks by the old way while we still can. I am leaving my paper and charcoal with this book.
+> So it is the old way. Magister Dal'Ran is gathering the few of us who are still well, and we go down to the docks tonight. I am leaving my paper and charcoal with this book.
 >
-> Talia, if you ever come looking and find this instead of me: the wall must be copied, and the piece that broke from it is still in the lower tower. It may be the only cure there is.
+> Talia, if it is you who reads this: the wall must be copied. It may be the only cure there is.
 >
 > Maren
 
-**Unsent Letter** (beside the sister's body):
+**Note for Talia** (on her sister's body; EditorID `_TSC_UnsentLetter`):
 
 > Talia,
 >
-> You were right about the cold and wrong about everything else. I like it here. Or I did.
+> If anyone comes looking, I hope it is not you. But I know you, so I am keeping this on me.
 >
-> The sick ones the Order sent us broke loose in the storm. Magister Dal'Ran and I came down to the docks by the old way and barred the door. He stopped answering me this morning.
+> You were right about the cold and wrong about everything else. I was happy here.
 >
-> I never told you what I was working on. Another novice, Adila Dal'Varek, showed me ruins under the cloister, and for a year the two of us copied a wall of writing there. Then she left without a word. I went on alone, because the people who made it had the Red Madness too, and I believe the part I could not read is their cure.
+> Magister Dal'Ran brought a few of us down by the old way. Not all of us reached the docks. He stopped answering me this morning, and it is very quiet now.
 >
-> I never finished. The key to the old way is on me; it opens the cabinet in the cellar of the dormitory. Whoever finds this: finish the copy and take it to my sister in the Sun Temple, with the piece that broke from the wall. She will know how to read it.
+> You always asked about the signs in my letters. They come from a wall under the cloister. I think the people who carved it had the Red Madness too, and found a cure. I never finished the copy, and you could always read what I could not. The key I carry opens the cabinet in the cellar of the dormitory. The way down is behind it.
 >
-> I am cold, and I am writing badly. Do not come north.
+> Do not be angry that I stayed. I wanted to be the one who brought it to you.
+>
+> My fingers are too cold to go on. Walk blessed, big sister.
 >
 > Maren
 
-**Items:** "Maren's Journal", "Unsent Letter", "Maren's Key" (EAM's "Unknown Key", renamed),
+**Scribbled Note** (EAM's `0BA76B`, on a shrine in the old halls of the Ancient Chamber's cell, past the fountain; Adila to Maren, who left it there):
+
+> Maren,
+>
+> I am leaving tonight.
+>
+> The black stone led me here, and it has shown me what these people could do. They were older than the Pyreans, and stronger.
+>
+> Be careful of the red water. They called it the blood of the goddess. It wakes the magic in whoever drinks it, but it takes something in return, and I do not know that it ever stops taking. It is dangerous, and I will not risk my life on it. The stone is all I need.
+>
+> But you have no stone, and you could make use of the power here. Then come and find me. There are people who murder and sleep soundly, and nobody lifts a hand against them. Help me punish the wicked, Maren. They have earned it.
+>
+> I have put the old runes into our tongue for you:
+>
+> 'Drink the blood of the goddess to receive her blessing.'
+>
+> 'Pain and Exhaustion for an eternity'
+>
+> 'Creation from two dimensions'
+>
+> Adila
+
+**Items:** "Maren's Journal", "Note for Talia", "Maren's Key" (EAM's "Unknown Key", renamed),
 "Maren's Paper and Charcoal", "Rubbing of an Ancient Inscription", "Inscribed Tablet"; the wall
 reads "Ancient Inscription" / "Take a rubbing".
 
@@ -516,17 +587,20 @@ reads "Ancient Inscription" / "Take a rubbing".
 20 "Search the dormitory for Talia's sister"; 22 "Find the key to the chapel"; 24 "Deal with the
 Abbot in the chapel"; 25 "Take the Dock Tower Key from the Abbot's body"; 26 "Go down the Dock
 Tower and find Maren"; 30 "Copy the inscription in the Ancient Chamber"; 31 "Recover the missing
-piece from the Dock Tower"; 40 "Bring Maren's letter and her work to Talia Flamedrink"; 48 "Speak
+piece from the Dock Tower"; 40 "Bring Maren's note and her work to Talia Flamedrink"; 42 "Give Talia a day to read the inscription";
+44 "Return to Talia Flamedrink"; 48 "Speak
 to Talia Flamedrink".
 
 **Journal:**
 
-- 10: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her."
+- 10: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her, and gave me a key to its main gate."
 - 20: "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
-- 22: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran. The chapel is locked. Its key lies in the Abbot's rooms, which are locked too; a key to them is kept on the upper floor of the Library."
+- 22: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran and a few others. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
 - 24: "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
 - 25: "The Abbot is dead. He took the key to the Dock Tower into the chapel with him, so it should be on his body."
 - 26: "The Dock Tower is open to me. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
-- 30: "I found Maren dead in the dock storage, with a letter to her sister and the key to the old way behind the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, and asks that the copy be finished and brought to Talia with the piece that broke from it."
-- 40: "I have Maren's letter, a rubbing of the inscription and the piece that completes it. She believed it holds a cure for the Red Madness. I should bring it all to Talia in the Sun Temple."
+- 28: "I found Maren dead in the dock storage. On her body were a note for her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, but she never finished copying it. I should finish the copy and take it to Talia."
+- 40: "I have Maren's note and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
+- 42: "I gave Talia the note and the rubbing. She can read the signs, but she needs a day to do it properly."
+- 44: "A day has passed. Talia should have finished reading the inscription."
 - 50: "Talia read the inscription. The cure Maren hoped for was only fire: the old people burned their afflicted, as the Order does. But the wall also records how they shaped fire, frost and lightning, and from that Talia gave me a Master tome and now sells the others."

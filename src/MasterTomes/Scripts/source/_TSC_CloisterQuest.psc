@@ -44,6 +44,11 @@ Bool towerEntered = False     ; in the Dock Tower, the Dock Storage or on the do
 Bool year3Found = False       ; Adila's Year 3 diary (EAM's 02B31F, behind the cabinet) held at some point
 Bool chamberReached = False    ; on the Ancient Chamber's floor (below its entrance ledge) from stage 30 on
 
+Float translationStart = 0.0  ; game time (days) at which Talia took the rubbing; 0 = not yet
+
+Bool roomKeyLaidOut = False   ; the Abbot's Room Key in Adila's room has been enabled (stage 22)
+Bool marenLaidOut = False     ; Maren's body has been enabled (stage 26)
+
 Bool busy = False
 Bool running = False
 
@@ -68,7 +73,13 @@ Bool running = False
 ; every few seconds, so a lost event costs seconds and nothing else.
 
 Function Started()
-	; Stage 10.
+	; Stage 10. Talia's key to the monastery's main gate (EAM's 042F45). EAM's own copy, in Adila's
+	; cave, is disabled by this plugin, so a player who does not hold one yet gets it here. Done
+	; from the stage rather than from her line, so that setstage 10 gives it too.
+	Form gateKey = Game.GetFormFromFile(0x042F45, "EAM SE - Enderal Apothecarii Monastery.esp")
+	If gateKey && Game.GetPlayer().GetItemCount(gateKey) == 0
+		Game.GetPlayer().AddItem(gateKey, 1)
+	EndIf
 	Debug.Trace("[SilentCloister] started, watching every 5 seconds")
 	RegisterForSingleUpdate(5.0)
 EndFunction
@@ -99,7 +110,7 @@ Bool Function CanCopyWall()
 	; Asked by the inscription. The player can take a rubbing once they know of Maren's work, from
 	; her journal or from her letter, with or without her paper; and no longer after the hand-in.
 	Int stage = GetStage()
-	Return (noteFound || letterFound || stage >= 22) && stage >= 10 && stage < 45
+	Return (noteFound || letterFound || stage >= 22) && stage >= 10 && stage < 42
 EndFunction
 
 Function GiveLetter(Actor akTo)
@@ -402,9 +413,34 @@ Function Progress()
 		Debug.Trace("[SilentCloister] stage " + stage + " -> " + target + ": journal " + noteFound + ", room key " + roomKeyFound + ", chapel key " + chapelKeyFound + ", in chapel " + inChapel + ", abbot dead " + abbotDead + ", tower key " + towerKeyFound + ", in tower " + towerEntered + ", letter " + letterFound + ", Year 3 " + year3Found + ", rubbing " + hasRubbing)
 		SetStage(target)
 	EndIf
+	OpenTheWay(GetStage())
 	PointAlias6(player, inChapel)
 	ShowStage(GetStage())
 	busy = False
+EndFunction
+
+Function OpenTheWay(Int stage)
+	; Nothing that leads onward is there before its turn, so the monastery cannot be done out of
+	; order. Each is enabled once and never again: a key that was picked up must not come back.
+	If stage >= 22 && !roomKeyLaidOut
+		; Maren's journal says where it is; until then it is not in Adila's room.
+		roomKeyLaidOut = True
+		ObjectReference roomKey = Game.GetFormFromFile(0xD7D, "Master Tomes.esp") as ObjectReference
+		If roomKey && !roomKeyFound
+			roomKey.Enable()
+			Debug.Trace("[SilentCloister] the Abbot's Room Key is laid out in Adila's room")
+		EndIf
+	EndIf
+	If stage >= 26 && !marenLaidOut
+		; Her body, with her note and the cabinet's key, hangs on this marker (enable parent). The
+		; docks can be reached by water, without the Dock Tower Key.
+		ObjectReference gate = Game.GetFormFromFile(0xDDF, "Master Tomes.esp") as ObjectReference
+		If gate
+			marenLaidOut = True
+			gate.Enable()
+			Debug.Trace("[SilentCloister] Maren's body is laid out in the Dock Storage")
+		EndIf
+	EndIf
 EndFunction
 
 Bool Function InChamberFloor(Actor player)
@@ -562,14 +598,41 @@ Event OnUpdate()
 				RegisterForSingleUpdate(5.0)
 			EndIf
 		EndIf
+	ElseIf stage == 42
+		WaitForTranslation()
 	ElseIf stage == 45 && !running
 		RunExperiment()
 	EndIf
 EndEvent
 
+; ---------------------------------------------------------------- stages 42 to 44: her day
+
+Float Function TranslationDays()
+	; A function, not a property: a save that already runs the quest would not have a new property.
+	Return 1.0
+EndFunction
+
+Function WaitForTranslation()
+	; Asked every 5 seconds (real time, not while a menu is open), so waiting, sleeping and
+	; travelling all count, and it goes on after a load.
+	Float now = Utility.GetCurrentGameTime()
+	If translationStart <= 0.0 || translationStart > now
+		translationStart = now
+		Debug.Trace("[SilentCloister] stage 42: Talia begins at game day " + now)
+	EndIf
+	If now - translationStart >= TranslationDays()
+		Debug.Trace("[SilentCloister] Talia has finished at game day " + now)
+		SetStage(44)
+	Else
+		RegisterForSingleUpdate(5.0)
+	EndIf
+EndFunction
+
 ; ---------------------------------------------------------------- stages 45 to 48
 
 Function Begin()
+	; From the hand-in (stage 42) and from "Stand back from the table." (stage 45): OnUpdate looks
+	; at the stage and does the rest.
 	RegisterForSingleUpdate(0.5)
 EndFunction
 

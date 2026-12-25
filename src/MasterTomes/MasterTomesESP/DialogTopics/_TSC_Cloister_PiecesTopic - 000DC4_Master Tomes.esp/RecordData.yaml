@@ -4,7 +4,7 @@ Name:
   TargetLanguage: English
   Values:
   - Language: English
-    String: "She believed a cure for the Red Madness is written here. This is her copy."
+    String: "She thought the wall she was copying holds a cure for the Red Madness. I finished the copy."
 Branch: 000DBB:Master Tomes.esp
 Quest: 000DB0:Master Tomes.esp
 SubtypeName: CUST

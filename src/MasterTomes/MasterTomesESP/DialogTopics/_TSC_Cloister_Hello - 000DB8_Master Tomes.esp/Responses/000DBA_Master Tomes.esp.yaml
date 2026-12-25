@@ -1,6 +1,6 @@
 FormKey: 000DBA:Master Tomes.esp
 Flags: {}
-PreviousDialog: 000DB9:Master Tomes.esp
+PreviousDialog: 000DD8:Master Tomes.esp
 FavorLevel: None
 Responses:
 - EmotionValue: 50
@@ -13,7 +13,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "I have read it. All of it."
+      String: "It works. Maren, you stubborn girl, it works."
   ScriptNotes: ''
   Edits: ''
 Conditions:

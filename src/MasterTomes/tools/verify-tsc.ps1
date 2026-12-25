@@ -120,17 +120,25 @@ if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -j
 # refs in). Anything else under an EAM FormKey is an override nobody decided on.
 $eamOverrides = @($files | Where-Object { $_.FullName -match [regex]::Escape("_$EAM") } | ForEach-Object { $rel = $_.FullName.Substring($tree.Length + 1); [regex]::Match($rel, '([0-9A-F]{6})_EAM SE').Groups[1].Value } | Sort-Object)
 # Cells: chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library.
-# NPCs (THE KEY ORDER): the Arcanist 0BE5E0, the Grotesque Apothecarius 042F55, Maren 0A228A.
-$expectOverrides = @('00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A') | Sort-Object
+# Book: Adila's Scribbled Note 0BA76B. NPCs (THE KEY ORDER): the Arcanist 0BE5E0, the Grotesque Apothecarius 042F55, Maren 0A228A.
+$expectOverrides = @('00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B') | Sort-Object
 if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM records overridden: $($eamOverrides -join ' '); expected $($expectOverrides -join ' ')" }
 # every EAM cell override carries only refs of our own, except the Library's cabinet key, disabled
 foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") })) {
   $body = (Read-Text $f.FullName); $cut = [regex]::Match($body, '(?m)^(Persistent|Temporary):\n')
   foreach ($m in [regex]::Matches($body.Substring($cut.Index), '(?m)^  FormKey: ([0-9A-F]{6}:.+)$')) {
+    if (@("0A228B:$EAM", "01130A:$EAM", "00B516:$EAM", "00F97B:$EAM", "00F97D:$EAM") -contains $m.Groups[1].Value) { continue }   # checked under NO SHORT CUTS
     if ($m.Groups[1].Value -eq "043BE6:$EAM" -and $f.Directory.Name -like 'EAMsmallhouse1 - *') { continue }
     if (-not $m.Groups[1].Value.EndsWith(":$ESP")) { $fail += "$($f.Directory.Name) re-lists EAM's ref $($m.Groups[1].Value)" }
   }
 }
+# NO SHORT CUTS: four doors behind a key, and the two things that wait for their stage
+$cellOf = { param([string]$name) $h = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like "$name - *" }); if ($h.Count -eq 1) { Read-Text $h[0].FullName } else { '' } }
+foreach ($d in @(@('EAMabbotroom', '01130A', '02B32A'), @('EAMabbotroom', '00B516', '02B32A'), @('EAMchapel', '00F97B', '02B330'), @('EAMchapel', '00F97D', '02B330'))) {
+  if ((& $cellOf $d[0]) -notmatch "(?m)^  FormKey: $($d[1]):[^\n]*\n(?:  [^\n]*\n)*?  Lock:\n    Level: 255\n    Unused: [^\n]*\n    Key: $($d[2]):") { $fail += "door $($d[1]) in $($d[0]) is not locked behind key $($d[2])" }
+}
+if ((& $cellOf 'EAMdockshop') -notmatch "(?m)^  FormKey: 0A228B:[^\n]*\n  MajorRecordFlagsRaw: 2560\n(?:  [^\n]*\n)*?  EnableParent:\n    Reference: 000DDF:") { $fail += "Maren's body does not wait for _TSC_MarenGate" }
+if ((& $cellOf 'EAMdormitory') -notmatch "(?m)^  FormKey: 000D7D:[^\n]*\n  MajorRecordFlagsRaw: 3072\n") { $fail += "the Abbot's Room Key in Adila's room is not initially disabled" }
 # THE KEY ORDER, each override with its one change
 $npcOf = { param([string]$hex) $h = @($files | Where-Object { $_.FullName -like "*\Npcs\* - ${hex}_$EAM.yaml" }); if ($h.Count -ne 1) { $null } else { Read-Text $h[0].FullName } }
 $arcO = & $npcOf '0BE5E0'; $groO = & $npcOf '042F55'; $marO = & $npcOf '0A228A'
@@ -141,6 +149,8 @@ if (-not $marO -or $marO -notmatch "(?m)^    Item: 000D73:$([regex]::Escape($ESP
 if (@($files | Where-Object { $_.FullName -like "*EAMlongtower - 0647F3_*" }).Count) { $fail += 'the plugin still overrides the Dock Tower cell (nothing of ours is in it since round 8)' }
 $libO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMsmallhouse1 - *' })
 if ($libO.Count -ne 1 -or (Read-Text $libO[0].FullName) -notmatch "(?m)^  FormKey: 043BE6:[^\n]*\n  MajorRecordFlagsRaw: 536872960\n(?:  [^\n]*\n|    [^\n]*\n)*?  MajorFlags:\n  - InitiallyDisabled\n") { $fail += 'the Library cabinet key 043BE6 is not overridden as initially disabled' }
+$caveO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -eq 'MQ11AdilasCave - 04B25D_Skyrim.esm' })
+if ($caveO.Count -ne 1 -or (Read-Text $caveO[0].FullName) -notmatch "(?m)^  FormKey: 042F47:[^\n]*\n  MajorRecordFlagsRaw: 536872960\n(?:  [^\n]*\n|    [^\n]*\n)*?  MajorFlags:\n  - InitiallyDisabled\n" -or ([regex]::Matches((Read-Text $caveO[0].FullName), '(?m)^  FormKey: ')).Count -ne 1) { $fail += "the main gate key 042F47 in Adila's cave is not overridden as initially disabled, alone" }
 $dormO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMdormitory - *' })
 if ($dormO.Count -ne 1 -or (Read-Text $dormO[0].FullName) -notmatch "(?m)^  EditorID: _TSC_AbbotRoomKeyREF\n(?:  [^\n]*\n)*?  Base: 02B32A:") { $fail += "the Abbot's Room Key ref of ours is not in the dormitory" }
 

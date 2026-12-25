@@ -149,33 +149,41 @@ with *You asked for my help.*, which gets the same three lines as *What is it?*.
 $(Rows @($ID.AskTopic, $ID.WantTopic, $ID.ReaskTopic, $ID.AcceptTopic, $ID.DeclineTopic) @{ "$(& $x 'ReaskInfo')_1" = $same; "$(& $x 'ReaskInfo')_2" = $same; "$(& $x 'ReaskInfo')_3" = $same })
 Direction: ``$(& $x 'AskInfo')_1`` costs her something: she is not used to asking. In ``$(& $x 'WantInfo')`` the worry is kept under
 control in ``_1``, she admits she has been fooling herself in ``_2``, and ``_3`` is a plain request.
-``$(& $x 'AcceptInfo')_1`` is relief, with dry affection for her sister; ``_2`` is brisk again. ``$(& $x 'DeclineInfo')_1`` is level, without reproach.
+``$(& $x 'AcceptInfo')_1`` is relief, with dry affection for her sister; ``_2`` is offhand, a small confession; ``_3`` is brisk again. ``$(& $x 'DeclineInfo')_1`` is level, without reproach.
 **Record ``$(& $x 'WantInfo')`` once**; the same audio is used for ``$(& $x 'ReaskInfo')``, saved under both sets of file names.
 
 ## 5. While the player is away
 
 $(Rows @($ID.QuestHello) @{})
-Direction: ``$(& $x 'HelloAway')_1`` is patient, a little wry. ``$(& $x 'HelloDone')_1`` is spoken straight after she has read the copy and cast from it (section 7): spent, and holding something back.
+Direction: ``$(& $x 'HelloAway')_1`` is patient, a little wry. ``$(& $x 'HelloFound')_1`` is for a player who has found Maren
+and comes back too early: she reads it in their face and does not press. ``$(& $x 'HelloReading')_1`` is while she translates: distracted, tired.
+``$(& $x 'HelloReady')_1`` is a day later: spent, and holding something back. ``$(& $x 'HelloDone')_1`` is spoken straight after
+she casts from the copy (section 7): breathless, close to tears and laughing at once.
 
 ## 6. The hand-in
 
-The player has found Maren dead and brings her letter, then the rubbing and the tablet. Maren
+The player has found Maren dead and brings her note, then the rubbing. Maren
 believed the old inscription records a cure for the Red Madness.
 
 $(Rows @($ID.HandInTopic, $ID.SisterYesTopic, $ID.PiecesTopic) @{})
 Direction: ``$(& $x 'HandInInfo')_1`` reads the player's face and braces for it.
-``$(& $x 'SisterYesInfo')_1`` is abrupt; ``_2`` is said from far away, the grief held down; ``_3`` is steady and sincere.
+``$(& $x 'SisterYesInfo')_1`` is abrupt; ``_2`` reads the first sentence off the note, then anger that is really grief; ``_3`` is steady and sincere.
 In ``$(& $x 'PiecesInfo')``, ``_1`` is the moment she understands why her sister stayed: quiet, struck. ``_2`` turns to the
-work as something to hold on to, with pride in her sister under it. ``_3`` ends quietly on Maren's name.
+work as something to hold on to, with fondness under it. ``_3`` is firm, and ends quietly on Maren's name.
 
 ## 7. The result
 
-She then goes to her table, reads the copy and casts from it. Afterwards she speaks first
-(``$(& $x 'HelloDone')_1``, section 5). The cure was no cure: the old people only burned their sick.
+She asks for a day. When the player returns she greets them with ``$(& $x 'HelloReady')_1`` (section 5) and tells them
+what the wall says. The cure was no cure: the old people only burned their sick.
+
+$(Rows @($ID.CureTopic, $ID.SorryTopic) @{})
+Direction: ``$(& $x 'CureInfo')_1`` is flat, each sentence set down like a stone. ``_2`` is the bitterest line she has: no tears, no
+raised voice. ``$(& $x 'SorryInfo')_1`` lifts in spite of her, the scholar seeing what the wall is really for. ``_2`` is brisk, a little nervous.
+
+She goes to her table and casts from the copy, then speaks first (``$(& $x 'HelloDone')_1``, section 5):
 
 $(Rows @($ID.ResultTopic, $ID.FireTopic, $ID.FrostTopic, $ID.ShockTopic) @{ "$(& $x 'FrostInfo')_1" = $same; "$(& $x 'ShockInfo')_1" = $same })
-Direction: ``$(& $x 'ResultInfo')_1`` is flat, each sentence set down like a stone. ``_2`` is the bitterest line she has: no tears, no
-raised voice. ``_3`` lifts in spite of her, the scholar seeing what the wall is really for. ``_4`` is tired and generous.
+Direction: ``$(& $x 'ResultInfo')_1`` is resolve, for Maren. ``_2`` is tired and generous.
 **Record ``$(& $x 'FireInfo')_1`` once**; the same audio is used for the other two choices (``$(& $x 'FrostInfo')_1``, ``$(& $x 'ShockInfo')_1``),
 saved under all three file names.
 

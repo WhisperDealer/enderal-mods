@@ -16,7 +16,8 @@
     * out of `IsVoiceActorGenericFemaleNoblewoman01 1485C9`. All 13 lines she says today are
       conditioned on that faction, so she then says only what this plugin gives her
     * into `_TSC_TaliaVendorFaction`, listed FIRST (see THE SHOP)
-    * three packages ahead of her own five: two for the quest's stages 45 to 49, and the force
+    * without SureAI's bath house package 0F775A, so that she stays in the shop
+    * three packages ahead of her remaining four: two for the quest's stages 45 to 49, and the force
       greet with which she asks for the player's help (see THE FORCE GREET in the code)
     * the script `_TSC_TaliaBusy` ("This person is busy." while her activation is blocked)
   Her own packages, inventory, outfit and face are untouched.
@@ -41,8 +42,8 @@
 
   HER STANDING DIALOGUE (quest `_TSC_TaliaDialogue`, StartGameEnabled + SEQ):
     Hello    before induction her two old lines; after it two new ones (quest stage below 10, or
-             40); after the quest one more. The quest's own Hellos (09) cover stages 10-39 and 48.
-    Idle     two mutters, after induction; the one about letters stops at stage 40
+             40); after the quest one more. The quest's own Hellos (09) cover stages 10-39, 42, 44 and 48.
+    Idle     two mutters, after induction; the one about letters stops at stage 28 (Maren found)
     barks    trespass, corpse, assault, 3 attack, 3 hit, 2 death
     topics   "Who are you?" -> "An Apothecarius who teaches Elementalism?", "What do you have
              for sale?" (barter), "Tell me about your monastery." (until MQ11b is complete)
@@ -63,7 +64,7 @@ $helloNew = @(
   "Walk blessed, Prophet. Mind the retorts, they're hot."
   "If it's potions you want, Torius keeps the ledger. If it's fire, ask me."
 )
-$helloAfter = "Walk blessed. The shelf is full, if you have the coin."
+$helloAfter = "Walk blessed, my friend. I put Maren's name in the front of every copy."
 $idles = @(
   "Hm. Too much glimmerdust again."
   "Three moons, and not one letter."
@@ -113,6 +114,15 @@ if ($npc -match '(?m)^VirtualMachineAdapter:') { throw 'Talia now carries a scri
 $packagesBefore = [regex]::Match($npc, '(?m)^Packages:\n((?:- [^\n]+\n)+)').Groups[1].Value
 $itemsBefore = [regex]::Match($npc, '(?ms)^Items:\n.*?(?=^[A-Z])').Value
 if (([regex]::Matches($packagesBefore, '(?m)^- ')).Count -ne 5) { throw 'Talia no longer has five packages' }
+# SHE STAYS IN HER SHOP (user, 2026-12-24). Of SureAI's five, only the bath house visit (0F775A, 13 to
+# 15 o'clock) takes her out of SuntempleAlchemy, across Ark and back; it is dropped. Left are her
+# work at the table (7 to 20), the evening upstairs (20 to 24, around 0BD889) and her bed 0BD901
+# upstairs (0 to 7, when work begins), all in the shop cell, and the MQ17 purge.
+$packagesBefore = Sub $packagesBefore '^- 0F775A:Skyrim\.esm\n' ''
+$npc = Sub $npc '^- 0F775A:Skyrim\.esm\n' ''
+if ($packagesBefore -ne "- 14BD8B:Skyrim.esm`n- 0F7762:Skyrim.esm`n- 047E7F:Skyrim.esm`n- 047E80:Skyrim.esm`n") { throw 'her daily packages are not the ones known to keep her in the shop' }
+$shopText = Read-Text (Join-Path $ref 'Skyrim\Cells\5\0\SuntempleAlchemy - 0BCB8D_Skyrim.esm\RecordData.yaml')
+foreach ($spot in '0F83FE', '0BD901', '0BD889') { if ($shopText -notmatch "(?m)^  FormKey: ${spot}:Skyrim\.esm$") { throw "$spot is not in her shop" } }
 $npc = Sub $npc '^(EditorID: _00E_Suntemple_TaliaFlammentrunk\n)' "`$1VirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_TaliaBusy`n"
 $npc = Sub $npc '^- Faction: 1485C9:Skyrim\.esm\n  Fluff: 0x000000\n' ''
 $npc = Sub $npc '^Factions:\n' "Factions:`n- Faction: $(Fk $ID.VendorFaction)`n  Fluff: 0x000000`n"
@@ -138,7 +148,7 @@ if ($cst -match '(?m)^Conditions:') { throw 'MQ11a_SC25_DalGalarUseSpell now has
 $cst = $cst.TrimEnd("`n") + "`nConditions:`n" + (Cond-Stage (Fk $ID.Quest) '' 46)
 Write-Text (Join-Path $tree ('Packages\_TSC_TaliaCastAtTable - {0:X6}_{1}.yaml' -f $ID.CastPackage, $ESP)) $cst
 # Stages 45 to 49: walk to the stand marker and stay. With its OwnerQuest, or valid for one stage
-# only, Adrian's never ran (2026-12-03); below 45 and from 50 her own five packages apply.
+# only, Adrian's never ran (2026-12-03); below 45 and from 50 her own four packages apply.
 $trv = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Packages' '13C401')
 $trv = Sub $trv '^FormKey: 13C401:Skyrim\.esm$' "FormKey: $(Fk $ID.WalkPackage)"
 $trv = Sub $trv '^EditorID: _00E_DijaamWalkToDesk_Pkg$' 'EditorID: _TSC_TaliaWalkToTable'
@@ -288,7 +298,7 @@ $helloDir = Write-BarkTopic $ID.HelloTopic '_TSC_Talia_Hello' $dlg 'Misc' 'Hello
 Write-Info $helloDir $ID.HelloOld1 (Remade-Info '0727A6' '14BC77' $ID.HelloOld1 'Null' $notInducted "An Outlander... What are you doing in this part of the city? Shouldn't you be... I don't know somewhere else?")
 Write-Info $helloDir $ID.HelloOld2 (Remade-Info '0727A6' '14BC78' $ID.HelloOld2 (Fk $ID.HelloOld1) $notInducted 'Keep walking.')
 # After induction: ordinary at quest stages below 10 and at 40 (back with both pieces); the
-# quest's own Hellos take 10-39 and 48, and she cannot be spoken to at 45-47.
+# quest's own Hellos take 10-39, 42, 44 and 48, and she cannot be spoken to at 45-47.
 $tsc = Fk $ID.Quest
 $ordinary = $isTalia + $inducted + (Cond-Stage $tsc 'LessThan' 10 $true) + (Cond-Stage $tsc '' 40)
 Write-Info $helloDir $ID.HelloNew1 (Info-Text $ID.HelloNew1 @($helloNew[0]) $ordinary (Fk $ID.HelloOld2) 'Random')
@@ -299,7 +309,7 @@ Write-Info $helloDir $ID.HelloAfter (Info-Text $ID.HelloAfter @($helloAfter) ($i
 $idleDir = Write-BarkTopic $ID.IdleTopic '_TSC_Talia_Idle' $dlg 'Misc' 'Idle' 'IDLE'
 $idleFlags = "Flags:`n  Flags:`n  - Random`n  ResetHours: 12`n"
 $i1 = Info-Text $ID.Idle1 @($idles[0]) ($isTalia + $inducted + $notWorking) 'Null' 'Random'
-$i2 = Info-Text $ID.Idle2 @($idles[1]) ($isTalia + $inducted + (Cond-Stage $tsc 'LessThan' 40)) (Fk $ID.Idle1) 'Random'
+$i2 = Info-Text $ID.Idle2 @($idles[1]) ($isTalia + $inducted + (Cond-Stage $tsc 'LessThan' 28)) (Fk $ID.Idle1) 'Random'
 Write-Info $idleDir $ID.Idle1 (Sub $i1 '^Flags:\n  Flags:\n  - Random\n' $idleFlags)
 Write-Info $idleDir $ID.Idle2 (Sub $i2 '^Flags:\n  Flags:\n  - Random\n' $idleFlags)
 

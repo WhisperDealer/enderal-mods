@@ -12,7 +12,7 @@ Event OnActivate(ObjectReference akActionRef)
 	EndIf
 	Int stage = CloisterQuest.GetStage()
 	Debug.Trace("[SilentCloister] inscription activated at stage " + stage + ", rubbings held " + player.GetItemCount(Rubbing))
-	If stage >= 45 || player.GetItemCount(Rubbing) > 0
+	If stage >= 42 || player.GetItemCount(Rubbing) > 0
 		Debug.Notification("You have already taken a rubbing of the inscription.")
 	ElseIf !(CloisterQuest as _TSC_CloisterQuest).CanCopyWall()
 		; Before the quest, and until Maren's journal or her letter has been found.
