@@ -107,6 +107,21 @@ Function Show(Actor akGhost)
 	akGhost.SetGhost(True)
 EndFunction
 
+; The Red Madness in his eyes: the texture alone is too dull to be seen in a vision (20-mad-eyes.ps1).
+Function MadEyes(Bool abOn)
+	VisualEffect glow = Game.GetFormFromFile(0x000EE2, "Master Tomes.esp") as VisualEffect
+	TextureSet red = Game.GetFormFromFile(0x097C1E, "Skyrim.esm") as TextureSet
+	Debug.Trace("[TscKitchen] mad eyes " + abOn + ", light " + glow + ", texture " + red)
+	If abOn && red
+		Cook.SetEyeTexture(red)
+	EndIf
+	If glow && abOn
+		glow.Play(Cook)
+	ElseIf glow
+		glow.Stop(Cook)
+	EndIf
+EndFunction
+
 Function SendCook(Int aiPlace)
 	CookPlace.SetValueInt(aiPlace)
 	Cook.EvaluatePackage()
@@ -230,6 +245,7 @@ Function Play()
 	; has finished speaking. Nobody waits for anybody.
 	Heartbeat.Play(player)
 	PlayAt(Whisper, Cook, 0.6)
+	MadEyes(True)
 	Quartermaster.ClearLookAt()
 	SendQuartermaster(2)
 	Utility.Wait(0.5)
@@ -297,9 +313,11 @@ Function Play()
 	Cook.ClearLookAt()
 	; switched off and on again he is at his pot at once; only moved there, he took over 3 seconds
 	CookPlace.SetValueInt(0)
+	MadEyes(False)
 	Cook.Disable(False)
 	Cook.MoveTo(Stove, 0.0, 0.0, 0.0, False)
 	Show(Cook)
+	MadEyes(True)
 	Cook.EvaluatePackage()
 	ShowLimbs(True)
 	Utility.Wait(0.3)
@@ -329,6 +347,7 @@ Function Play()
 	If corpse
 		corpse.SetAlpha(1.0, True)
 	EndIf
+	MadEyes(False)
 	Cook.SetAlpha(0.0, True)
 	Utility.Wait(0.7)
 	; gone before the player is put back: he touched the pot from where the cook stands

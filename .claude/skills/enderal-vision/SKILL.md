@@ -104,14 +104,15 @@ no fade and no teleport at the start: the user had both removed.
   though old saves showed nothing wrong. Lay an activator of ours over it (`_TSC_KitchenPotAct`: an invisible
   model with collision, a hair larger). **Test every trigger in a new game too.**
 - **Check that a sound's file ships.** `_00E_MC_Calia_ItTransformationStartM` names a wav that is in no archive.
+- **The heartbeat means the madness is taking someone.** Leave it out where a person is only curious or afraid (user, the Abbot's room, 2026-12-26).
 - **Measure a sound before playing it.** `_00E_MQ10a_HeartbeatM` is 17 s long and ran on after the vision (user,
   2026-12-26). Keep what `Play()` returns and call `Sound.StopInstance()` on it at the end.
 - **A drawn weapon goes back by itself** unless the package running has the `WeaponDrawn` flag, and then the kill move is refused
   (`PlayIdleWithTarget` returned False behind the black, 2026-12-26). Give her a second package at the same spot with the flag.
 - **Madness shows in the eyes alone** (user, 2026-12-26), with no red shader on the person. **`SetEyeTexture(097C1E)` cannot be seen in a vision:** it brings
   SureAI's dull pink iris but not the glow, which is in their eye mesh, and the effect tints the picture blue. Play our `_TSC_MadEyesFemaleFX` (`EE0`) as well: a red
-  light in each eye (`20-mad-eyes.ps1`; `MadEyes()` in 18 and 19), verified in game. Stop it before the ghost fades or is disabled. A man needs his own
-  mesh: in `eye-glow-nif.py`, his irises are at x 2.22, z 3.71 and the front of the eye at y 8.73 (hers: 2.31, 3.17, 8.46). Sane eyes: `0242A0`.
+  light in each eye (`20-mad-eyes.ps1`; `MadEyes()` in 18 and 19), verified in game. Stop it before the ghost fades or is disabled. A man takes
+  `_TSC_MadEyesMaleFX` (`EE2`, on the kitchen's cook; verified in game). Both meshes come from `eye-glow-nif.py`, and the cook's own face was within 0.1 of the male measurements. Sane eyes: `0242A0`.
 - **Starting by walking near:** a trigger box wakes the quest script, which polls distance, floor and combat (`18-cellar-vision.ps1`).
 - A man busy at a wall: `_00E_IdleExamineWall 141D7C` (28 s). Knocking: `IdleMT_DoorBang 0ABEF2`. `DRSLocked` is a silent placeholder.
 - **Play no idle on a ghost that must walk next:** after `_00E_IdleExamineWall`, and again after the short `IdleActivatePickUp`, he ignored his walking

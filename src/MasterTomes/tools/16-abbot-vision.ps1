@@ -118,7 +118,7 @@ $props += @(
   @{ Name = 'Abbot'; Object = (Fk $ID.AbbRef) }, @{ Name = 'Quartermaster'; Object = (Fk $ID.AbbQMRef) }, @{ Name = 'VisionRefs'; Object = (Fk $ID.AbbVisionRefs) },
   @{ Name = 'AbbotChair'; Object = (Fk $ID.AbbChair) }, @{ Name = 'QuartermasterChair'; Object = (Fk $ID.AbbQMChair) },
   @{ Name = 'CandleMarker'; Object = (Fk $ID.AbbCandle) }, @{ Name = 'NoteCover'; Object = (Fk $ID.AbbNoteCover) })
-foreach ($o in @(@('Heartbeat', '153B51', '_00E_MQ10a_HeartbeatM'), @('Whisper', '0824AD', '_00E_VisionGlimpseWhisperM'))) {
+foreach ($o in @(, @('Whisper', '0824AD', '_00E_VisionGlimpseWhisperM'))) {
   if ((Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'SoundMarkers' $o[1])) -notmatch "(?m)^EditorID: $($o[2])$") { throw "$($o[1]) is not $($o[2])" }
   $props += @{ Name = $o[0]; Object = "$($o[1]):Skyrim.esm" }
 }

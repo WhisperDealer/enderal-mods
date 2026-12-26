@@ -21,7 +21,6 @@ Topic Property Line7 Auto
 Topic Property Line8 Auto
 Topic Property Line9 Auto
 
-Sound Property Heartbeat Auto
 Sound Property Whisper Auto
 
 Bool Property Played = False Auto Hidden
@@ -143,10 +142,9 @@ Function Play()
 	Abbot.SetLookAt(Quartermaster)
 	Utility.Wait(3.3)
 	Speak(Quartermaster, Line6, Abbot, 4.7, 6)
-	; No answer to that. What is coming for him is heard before he speaks.
+	; No answer to that. Only a whisper, and no heartbeat: this is his own curiosity and
+	; paranoia, not the madness (user, 2026-12-26).
 	Abbot.SetLookAt(CandleMarker)
-	; The heartbeat is a recording of 17 seconds, not one beat: played once, and stopped at the end.
-	Int beat = Heartbeat.Play(player)
 	Int murmur = Whisper.Play(Abbot)
 	Sound.SetInstanceVolume(murmur, 0.6)
 	Utility.Wait(1.6)
@@ -159,11 +157,7 @@ Function Play()
 
 	Abbot.SetAlpha(0.0, True)
 	Quartermaster.SetAlpha(0.0, True)
-	Sound.SetInstanceVolume(beat, 0.6)
-	Utility.Wait(0.35)
-	Sound.SetInstanceVolume(beat, 0.25)
-	Utility.Wait(0.35)
-	Sound.StopInstance(beat)
+	Utility.Wait(0.7)
 	Sound.StopInstance(murmur)
 	Abbot.Disable(False)
 	Quartermaster.Disable(False)

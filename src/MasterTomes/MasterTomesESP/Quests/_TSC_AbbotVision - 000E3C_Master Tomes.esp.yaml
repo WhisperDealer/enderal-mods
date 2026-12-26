@@ -14,9 +14,6 @@ VirtualMachineAdapter:
       Name: CandleMarker
       Object: 000E46:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: Heartbeat
-      Object: 153B51:Skyrim.esm
-    - MutagenObjectType: ScriptObjectProperty
       Name: Line1
       Object: 000E4A:Master Tomes.esp
     - MutagenObjectType: ScriptObjectProperty
