@@ -196,6 +196,16 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   Magister). A Magister begs him to let them leave; he turns into what the player has just killed, and burns them.
   **State: works in game, start to finish [verified in game 2026-12-26].** Generator `17-chapel-vision.ps1` (after 16, and after every run
   of 09, which writes that cell), quest `_TSC_ChapelVision`.
+- **The three at the cabinet** (dormitory cellar, `EAMdormitory 00220A`; the user's story and voices, 2026-12-26: Ava for the
+  jealous novice, Mark for the one who saw Adila, Otto for the Apothecarius). Survivors try the locked secret cabinet; the
+  novice Adila never confided in turns on the one who saw her use it. **State: works in game, start to finish [verified in game 2026-12-26].** Generator
+  `18-cellar-vision.ps1` (after 17, and after every run of 09, which writes that cell), quest `_TSC_CellarVision`.
+  - *EAM's:* the bodies `03FCBD` (a novice on the possessed base, with a dagger), `03FCBC`, `03FCBF`, their three bedrolls and
+    the barricade. *Ours:* the conversation, her two years beside Adila, and who killed whom.
+  - *Trigger:* a box around the bodies wakes the quest script, which starts within 280 units, out of combat, on the
+    cellar's floor. The user wants no wait for Maren's journal.
+  - *Eyes:* her head has possessed eyes, so `SetEyeTexture` gives her sane ones until she turns, as SureAI does in MQ14.
+    Nothing else marks her: the user had the red glow of the possessed removed.
   - *EAM's:* the heap of burnt and frozen bodies beside the pulpit, and Maren's journal (ours): those who went in after
     him did not come out. *Ours:* that the stone still speaks to him, and the change itself.
   - *Trigger:* no record. The quest script listens for the container menu closing in the chapel (SKSE) with the Dock

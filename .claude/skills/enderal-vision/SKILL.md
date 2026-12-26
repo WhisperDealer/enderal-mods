@@ -106,6 +106,11 @@ no fade and no teleport at the start: the user had both removed.
 - **Check that a sound's file ships.** `_00E_MC_Calia_ItTransformationStartM` names a wav that is in no archive.
 - **Measure a sound before playing it.** `_00E_MQ10a_HeartbeatM` is 17 s long and ran on after the vision (user,
   2026-12-26). Keep what `Play()` returns and call `Sound.StopInstance()` on it at the end.
+- **A drawn weapon goes back by itself** unless the package running has the `WeaponDrawn` flag, and then the kill move is refused
+  (`PlayIdleWithTarget` returned False behind the black, 2026-12-26). Give her a second package at the same spot with the flag.
+- **Madness shows in the eyes alone** (user, 2026-12-26): `SetEyeTexture(097C1E)`, sane `0242A0`. No red shader on a person.
+- **Starting by walking near:** a trigger box wakes the quest script, which polls distance, floor and combat (`18-cellar-vision.ps1`).
+- A man busy at a wall: `_00E_IdleExamineWall 141D7C` (28 s). Knocking: `IdleMT_DoorBang 0ABEF2`. `DRSLocked` is a silent placeholder.
 - `MoveTo` each ghost to its mark before `Enable`: one turned up outdoors.
 
 ## 6. Check, deploy, test

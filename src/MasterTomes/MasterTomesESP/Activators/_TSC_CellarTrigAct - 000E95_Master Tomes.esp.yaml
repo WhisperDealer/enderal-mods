@@ -1,0 +1,14 @@
+FormKey: 000E95:Master Tomes.esp
+EditorID: _TSC_CellarTrigAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_CellarTrigger
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000E7F:Master Tomes.esp
+ObjectBounds:
+  First: -350, -300, -120
+  Second: 350, 300, 120
+MarkerColor: '#00CC4C33'
+Flags: []

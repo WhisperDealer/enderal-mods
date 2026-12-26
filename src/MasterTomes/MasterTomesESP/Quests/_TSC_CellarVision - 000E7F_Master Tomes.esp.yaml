@@ -1,0 +1,142 @@
+FormKey: 000E7F:Master Tomes.esp
+EditorID: _TSC_CellarVision
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_CellarVision
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Apothecarius
+      Object: 000E85:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlackHold
+      Object: 0F756E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BodyFall
+      Object: 07BB9C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CabinetSpot
+      Object: 000E8F:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Dagger
+      Object: 07C9A8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DoorBang
+      Object: 0ABEF2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ExamineWall
+      Object: 141D7C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EyesMad
+      Object: 097C1E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EyesSane
+      Object: 0242A0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FadeBack
+      Object: 0F756F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FadeOut
+      Object: 0F756D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Gore
+      Object: 000E25:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Heartbeat
+      Object: 153B51:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: KillMove
+      Object: 0F469B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Knock
+      Object: 1067E5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line1
+      Object: 000E98:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line10
+      Object: 000EAA:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line11
+      Object: 000EAC:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line12
+      Object: 000EAE:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line2
+      Object: 000E9A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line3
+      Object: 000E9C:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line4
+      Object: 000E9E:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line5
+      Object: 000EA0:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line6
+      Object: 000EA2:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line7
+      Object: 000EA4:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line8
+      Object: 000EA6:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line9
+      Object: 000EA8:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookAtCabinet
+      Object: 000E94:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Man
+      Object: 000E84:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManMeet
+      Object: 000E91:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManPlace
+      Object: 000E87:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManStart
+      Object: 000E90:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MemoryFX
+      Object: 106ADC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PullOut
+      Object: 000E27:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Rattle
+      Object: 0C91DF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Stab
+      Object: 0137D4:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: VisionRefs
+      Object: 000E86:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Whisper
+      Object: 0824AD:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Woman
+      Object: 000E83:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WomanPlace
+      Object: 000E88:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WomanStart
+      Object: 000E92:Master Tomes.esp
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

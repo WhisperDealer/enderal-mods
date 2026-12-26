@@ -176,6 +176,28 @@ $ID = [ordered]@{
   ChaTopic6 = 0xE79; ChaInfo6 = 0xE7A
   ChaTopic7 = 0xE7B; ChaInfo7 = 0xE7C
   ChaTopic8 = 0xE7D; ChaInfo8 = 0xE7E
+  # --- E7F-EB1: the dormitory's cellar, before the secret cabinet (18)
+  CelQuest       = 0xE7F   # QUST _TSC_CellarVision
+  CelWoman       = 0xE80; CelMan = 0xE81; CelApo = 0xE82; CelWomanRef = 0xE83; CelManRef = 0xE84; CelApoRef = 0xE85
+  CelVisionRefs  = 0xE86   # FLST the three ghosts
+  CelManPlace    = 0xE87; CelWomanPlace = 0xE88                  # GLOB which package each follows
+  CelApoPackage  = 0xE89; CelManWaitPackage = 0xE8A; CelManMeetPackage = 0xE8B; CelWomanWaitPackage = 0xE8C; CelWomanMeetPackage = 0xE8D; CelWomanDoorPackage = 0xE8E
+  CelApoMarker   = 0xE8F; CelManStart = 0xE90; CelManMeet = 0xE91; CelWomanStart = 0xE92; CelWomanMeet = 0xE93; CelLook = 0xE94
+  CelTrigAct     = 0xE95; CelTrigger = 0xE96                     # ACTI and REFR, the box the player walks into
+  CelBranch      = 0xE97   # DLBR
+  CelWomanArmedPackage = 0xEB0; CelWomanHuntPackage = 0xEB1      # the same places with the dagger out
+  CelTopic1 = 0xE98; CelInfo1 = 0xE99
+  CelTopic2 = 0xE9A; CelInfo2 = 0xE9B
+  CelTopic3 = 0xE9C; CelInfo3 = 0xE9D
+  CelTopic4 = 0xE9E; CelInfo4 = 0xE9F
+  CelTopic5 = 0xEA0; CelInfo5 = 0xEA1
+  CelTopic6 = 0xEA2; CelInfo6 = 0xEA3
+  CelTopic7 = 0xEA4; CelInfo7 = 0xEA5
+  CelTopic8 = 0xEA6; CelInfo8 = 0xEA7
+  CelTopic9 = 0xEA8; CelInfo9 = 0xEA9
+  CelTopic10 = 0xEAA; CelInfo10 = 0xEAB
+  CelTopic11 = 0xEAC; CelInfo11 = 0xEAD
+  CelTopic12 = 0xEAE; CelInfo12 = 0xEAF
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)

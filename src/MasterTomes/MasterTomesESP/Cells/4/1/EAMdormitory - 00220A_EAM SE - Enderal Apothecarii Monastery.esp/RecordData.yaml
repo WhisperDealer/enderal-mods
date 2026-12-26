@@ -37,6 +37,135 @@ WaterHeight: 0
 AcousticSpace: 0C5B6B:Skyrim.esm
 Music: 0B366F:Skyrim.esm
 Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E83:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_CellarWomanREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E80:Master Tomes.esp
+  Placement:
+    Position: 2385, 330, -253.6781
+    Rotation: 0, 0, 5.69
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E84:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_CellarManREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E81:Master Tomes.esp
+  Placement:
+    Position: 2108, 560, -256
+    Rotation: 0, 0, 0.5155
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E85:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_CellarApothecariusREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E82:Master Tomes.esp
+  Placement:
+    Position: 2176, 618, -256
+    Rotation: 0, 0, 0
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000E8F:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_CellarApoMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 2176, 618, -256
+    Rotation: 0, 0, 0
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E90:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_CellarManStart
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 2108, 560, -256
+    Rotation: 0, 0, 0.5155
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E91:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_CellarManMeet
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 2135, 420, -255.6993
+    Rotation: 0, 0, 1.9196
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E92:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_CellarWomanStart
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 2385, 330, -253.6781
+    Rotation: 0, 0, 5.69
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E93:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_CellarWomanMeet
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 2212, 392, -255.3629
+    Rotation: 0, 0, 5.0612
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E94:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_CellarLookMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 2176, 662, -160
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E96:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_CellarTriggerREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000E95:Master Tomes.esp
+  Primitive:
+    Bounds: 350, 300, 120
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  Placement:
+    Position: 2170, 430, -180
+  MajorFlags:
+  - Persistent
 - MutagenObjectType: PlacedObject
   FormKey: 000D7B:Master Tomes.esp
   MajorRecordFlagsRaw: 1024
