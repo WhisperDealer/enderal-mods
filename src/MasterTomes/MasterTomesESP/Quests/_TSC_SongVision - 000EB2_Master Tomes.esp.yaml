@@ -1,0 +1,94 @@
+FormKey: 000EB2:Master Tomes.esp
+EditorID: _TSC_SongVision
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_SongVision
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Bench
+      Object: 000EC1:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Embers
+      Object: 137223:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EyesMad
+      Object: 097C1E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FireParent
+      Object: 000EC2:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Koppophon
+      Object: 000EC7:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line1
+      Object: 000ECD:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line2
+      Object: 000ECF:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line3
+      Object: 000ED1:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line4
+      Object: 000ED3:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line5
+      Object: 000ED5:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line6
+      Object: 000ED7:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line7
+      Object: 000ED9:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line8
+      Object: 000EDB:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line9
+      Object: 000EDD:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookAtDoor
+      Object: 000EC6:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookAtFire
+      Object: 000EC5:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Man
+      Object: 000EB5:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManHearth
+      Object: 000EBF:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManPlace
+      Object: 000EB8:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManWind
+      Object: 000EBE:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Screams
+      Object: 148977:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Song
+      Object: 000ECC:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: VisionRefs
+      Object: 000EB7:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Wind
+      Object: 02246F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Woman
+      Object: 000EB6:Master Tomes.esp
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

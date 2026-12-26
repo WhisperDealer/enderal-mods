@@ -198,12 +198,47 @@ $ID = [ordered]@{
   CelTopic10 = 0xEAA; CelInfo10 = 0xEAB
   CelTopic11 = 0xEAC; CelInfo11 = 0xEAD
   CelTopic12 = 0xEAE; CelInfo12 = 0xEAF
+  # --- EB2-EDE: the fireside room of the dormitory, the last song (19)
+  SonQuest            = 0xEB2   # QUST _TSC_SongVision
+  SonMan              = 0xEB3   # NPC_ the Apothecarius
+  SonWoman            = 0xEB4   # NPC_ the novice
+  SonManRef           = 0xEB5
+  SonWomanRef         = 0xEB6
+  SonVisionRefs       = 0xEB7   # FLST both ghosts
+  SonManPlace         = 0xEB8   # GLOB which package each follows
+  SonManWindPackage   = 0xEBA
+  SonManHearthPackage = 0xEBB
+  SonWomanSitPackage  = 0xEBC
+  SonManWind          = 0xEBE   # markers
+  SonManHearth        = 0xEBF
+  SonBench            = 0xEC1   # REFR a persistent twin of the bench 01D899
+  SonFireParent       = 0xEC2   # the fire of that night
+  SonFire             = 0xEC3
+  SonFireLight        = 0xEC4
+  SonLookFire         = 0xEC5
+  SonLookDoor         = 0xEC6
+  SonKoppophon        = 0xEC7   # REFR marker the song comes from
+  SonTrigAct          = 0xEC8   # ACTI and REFR, the box the player walks into
+  SonTrigger          = 0xEC9
+  SonBranch           = 0xECA   # DLBR
+  SonSongDesc         = 0xECB   # SNDR and SOUN, the Winter Sky without its singer
+  SonSong             = 0xECC
+  SonTopic1 = 0xECD; SonInfo1 = 0xECE
+  SonTopic2 = 0xECF; SonInfo2 = 0xED0
+  SonTopic3 = 0xED1; SonInfo3 = 0xED2
+  SonTopic4 = 0xED3; SonInfo4 = 0xED4
+  SonTopic5 = 0xED5; SonInfo5 = 0xED6
+  SonTopic6 = 0xED7; SonInfo6 = 0xED8
+  SonTopic7 = 0xED9; SonInfo7 = 0xEDA
+  SonTopic8 = 0xEDB; SonInfo8 = 0xEDC
+  SonTopic9 = 0xEDD; SonInfo9 = 0xEDE
+  # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {

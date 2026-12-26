@@ -38,6 +38,160 @@ AcousticSpace: 0C5B6B:Skyrim.esm
 Music: 0B366F:Skyrim.esm
 Persistent:
 - MutagenObjectType: PlacedNpc
+  FormKey: 000EB5:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_SongManREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000EB3:Master Tomes.esp
+  Placement:
+    Position: 3458, 672, -254.8845
+    Rotation: 0, 0, 4.9995
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000EB6:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_SongWomanREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000EB4:Master Tomes.esp
+  Placement:
+    Position: 3581.8547, 1218.0823, -255.4
+    Rotation: 0, -0, 3.1415927
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC1:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_SongBench
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 0C2A00:Skyrim.esm
+  Placement:
+    Position: 3581.8547, 1218.0823, -255.4
+    Rotation: 0, -0, 3.1415927
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC2:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_SongFireParent
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 3393.086, 1025.0132, -234
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC3:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_SongFire
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 04318B:Skyrim.esm
+  EnableParent:
+    Reference: 000EC2:Master Tomes.esp
+  Placement:
+    Position: 3393.086, 1025.0132, -234.05862
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC4:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_SongFireLight
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0CB92C:Skyrim.esm
+  EnableParent:
+    Reference: 000EC2:Master Tomes.esp
+  Placement:
+    Position: 3440, 1025, -190
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC5:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_SongLookFire
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 3393, 1025, -190
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC6:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_SongLookDoor
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 3985, 508, -150
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC7:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_SongKoppophon
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 3353, 703, -90
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000EBE:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_SongManWind
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 3458, 672, -254.8845
+    Rotation: 0, 0, 4.9995
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000EBF:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_SongManHearth
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 3482, 1065, -256.0473
+    Rotation: 0, 0, 4.29
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000EC9:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_SongTriggerREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000EC8:Master Tomes.esp
+  Primitive:
+    Bounds: 330, 390, 120
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  Placement:
+    Position: 3650, 890, -180
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedNpc
   FormKey: 000E83:Master Tomes.esp
   MajorRecordFlagsRaw: 3072
   EditorID: _TSC_CellarWomanREF

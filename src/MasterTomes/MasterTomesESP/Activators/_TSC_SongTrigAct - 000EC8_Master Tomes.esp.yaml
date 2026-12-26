@@ -1,0 +1,14 @@
+FormKey: 000EC8:Master Tomes.esp
+EditorID: _TSC_SongTrigAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_SongTrigger
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000EB2:Master Tomes.esp
+ObjectBounds:
+  First: -330, -390, -120
+  Second: 330, 390, 120
+MarkerColor: '#00CC4C33'
+Flags: []

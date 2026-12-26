@@ -111,6 +111,8 @@ no fade and no teleport at the start: the user had both removed.
 - **Madness shows in the eyes alone** (user, 2026-12-26): `SetEyeTexture(097C1E)`, sane `0242A0`. No red shader on a person.
 - **Starting by walking near:** a trigger box wakes the quest script, which polls distance, floor and combat (`18-cellar-vision.ps1`).
 - A man busy at a wall: `_00E_IdleExamineWall 141D7C` (28 s). Knocking: `IdleMT_DoorBang 0ABEF2`. `DRSLocked` is a silent placeholder.
+- **Play no idle on a ghost that must walk next:** after `_00E_IdleExamineWall`, and again after the short `IdleActivatePickUp`, he ignored his walking
+  package for the rest of the scene (2026-12-26). Log his distance to the goal and `GetCurrentPackage()` a second after sending him.
 - `MoveTo` each ghost to its mark before `Enable`: one turned up outdoors.
 
 ## 6. Check, deploy, test
