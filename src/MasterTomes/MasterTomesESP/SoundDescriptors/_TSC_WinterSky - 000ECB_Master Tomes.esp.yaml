@@ -1,0 +1,9 @@
+FormKey: 000ECB:Master Tomes.esp
+EditorID: _TSC_WinterSky
+Type: Standard
+Category: 000E9E:Skyrim.esm
+SoundFiles:
+- data\sound\FX\MasterTomes\TSC_WinterSky.wav
+OutputModel: 0E324B:Skyrim.esm
+LoopAndRumble: {}
+Priority: 128

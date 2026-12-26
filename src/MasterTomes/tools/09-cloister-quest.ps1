@@ -908,6 +908,11 @@ $itemBlock = { param([string]$hex) "- Item:`n    Item: ${hex}:$EAM`n    Count: 1
 Assert-OnlyEam '0BE5E0'; Assert-PlacedOnce '0BE5E0'
 $arc = Sub $arcanist ('^Items:\n' + [regex]::Escape((& $itemBlock '02B32A'))) ''
 if ($arc -match '(?m)^Items:' -or $arc.Contains("02B32A:$EAM")) { throw 'the Arcanist still carries something' }
+# ... and touching his body plays the vision of his death (13-visions.ps1). His ghost takes face AND
+# voice type from this record through its Traits template, so the voice is set here.
+if ($arc -match '(?m)^(VirtualMachineAdapter|Voice):') { throw 'EAM gave the Arcanist a script or a voice' }
+$arc = Sub $arc '^ObjectBounds:$' "VirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_ArcanistBody`n    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: Vision`n      Object: $(Fk $ID.Visions)`nObjectBounds:"
+$arc = Sub $arc '^Race:' "Voice: $(Fk $ID.ArcVoice)`nRace:"
 Write-Text (Join-Path $tree ('Npcs\' + [IO.Path]::GetFileName((Find-Record $eamTree 'Npcs' '0BE5E0')))) $arc
 $roomKeyHolders = @(Get-ChildItem -LiteralPath $eamTree -Recurse -Filter '*.yaml' | Where-Object { $_.Name -notlike "*02B32A_*" -and (Read-Text $_.FullName).Contains("Item: 02B32A:$EAM") })
 if ($roomKeyHolders.Count -ne 1) { throw "the Abbot's Room Key is carried by $($roomKeyHolders.Count) records in EAM, not just the Arcanist" }

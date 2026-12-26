@@ -36,7 +36,7 @@ line with the name and let the user judge before doing the rest.
 The **user** picks. The connector may be listed as `Higgsfield` or `Artlist`; the tool names carry
 that name. Filter `list_voices` by gender, age and `language: "English"`; the result has no accent
 field, so read it from the description. Shortlist up to eight with a reason each, and build a page
-of their preview clips (`previewUrl`; free). Taken: Bradford is Adrian, Lea is Talia (user, 2026-12-26).
+of their preview clips (`previewUrl`; free). Taken: Bradford is Adrian, Lea is Talia, Otto is the dead Arcanist, Declan Sage the Quartermaster, Father Christmas the cook, Clyde the Abbot, Ava and Mark the novices in the cellar, Christopher and Lily Wolff the Apothecarius and the novice of the last song; Otto is also the chapel's Magister and the cellar's Apothecarius (user, 2026-12-26). Sharing a voice is fine with the user, who wants to keep track: say when a suggestion is already in use. **Do not suggest Russell**: too British, like a TV presenter, wrong for a fantasy game. That is about him only: other British or similar voices may fit, so keep listing them (user, 2026-12-26). The user prefers English with a German accent; Otto is the only male voice described as German. Each voice offers its own accents in `get_model_config`: the British ones are British only. For those, start the text with the cue `[German accent]`: it is not read aloud, and the user kept both voices recorded that way. Lily Wolff is American only (`"accent": "British"` is refused, uncharged); offered her own accent or a `[British accent]` cue, the user took her own. **Check the accents before pitching a voice.** Otto's language list has no English: leave `language` out and send `{"accent": "German"}`.
 
 Tell the user how a voice's accent fits the character. SureAI's own lines for comparison: extract
 `sound\voice\skyrim.esm\<voicetype>\` from `L - Voices.bsa` (`bsa-extract`), then unpack the `.fuz`
@@ -63,7 +63,7 @@ from Enderal's actors.
   the speech can jump between lines (A74, user, 2026-12-24; his other speeches passed, so do not
   redo approved ones for this). Send them as one text, a blank line between
   responses and one opening cue for the whole arc, then cut it with `scripts/split-take.py` and
-  transcribe the pieces. List the topic's info in the converter's `$oneRead` so the pieces share a gain.
+  transcribe the pieces. List the topic's info in the converter's `$oneRead` so the pieces share a gain. A read spread over several infos goes in `$oneReadAcross`. The splitter takes the longest pauses, which can fall inside a line: if the transcripts show it, cut by hand from `silencedetect`'s times.
 - **Redoing a line:** make two takes that differ in one thing (cue, stability or respelling) and let
   the user choose. Keep the old take until they have.
 - **Grunts and death sounds:** the subtitle's `Uph....` or `Gah...` can be read out as a word (user, 2026-12-26,

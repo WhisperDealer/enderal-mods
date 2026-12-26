@@ -1,0 +1,76 @@
+FormKey: 000DE0:Master Tomes.esp
+EditorID: _TSC_MonasteryVisions
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_ArcanistVision
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BottleBreak
+      Object: 0A5EDF:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DoorRef
+      Object: 003137:EAM SE - Enderal Apothecarii Monastery.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Drink
+      Object: 0813BB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Ghost
+      Object: 000DE3:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IdleDrinkPotion
+      Object: 0D33B0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IdleStop_Loose
+      Object: 10D9EE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IdleWarmHandsCrouched
+      Object: 0E8643:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Knock
+      Object: 1067E5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line1
+      Object: 000DEF:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line2
+      Object: 000DF1:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line3
+      Object: 000DF3:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line4
+      Object: 000DF5:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line5
+      Object: 000DF7:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MemoryFX
+      Object: 106ADC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Scream
+      Object: 148977:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Turned
+      Object: 000DE5:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: VisionRefs
+      Object: 000DE4:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WarmParent
+      Object: 000DEA:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WindLoop
+      Object: 0DCE88:Skyrim.esm
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

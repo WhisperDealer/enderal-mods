@@ -91,6 +91,10 @@ EndEvent
 While the scene runs, hide the NPC's ordinary topics (see `enderal-dialogue`), so his first line
 afterwards is the only one shown.
 
+## A vision of the past
+
+Ghosts acting out what happened, with SureAI's flashback effect: use the `enderal-vision` skill.
+
 ## Quest aliases and markers
 
 - An alias can only hold a **persistent** ref. A persistent exterior ref lives in the

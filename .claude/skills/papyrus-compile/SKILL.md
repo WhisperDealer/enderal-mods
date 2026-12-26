@@ -32,6 +32,9 @@ file) are available as imports:
 
 `$Tools.gameSourceScripts` is the `GAME_SOURCE` import dir.
 
+**For a mod in this repo, run `.claude/skills/mod-test-loop/scripts/compile.ps1 -Mod <ModName>` instead of
+the steps below.** It uses the Enderal-first import order and touches only the `.pex` files that changed.
+
 ## Steps
 
 1. Compile all source in `src/<ModName>/Scripts/source/` into `src/<ModName>/Scripts/compiled/`. Paths come from the config;
@@ -67,6 +70,6 @@ Also note the import in `CLAUDE.md`'s per-project imports table once known.
 
 ## Notes
 
-- `.pex` output is gitignored (build artifact). Commit only the `.psc` source.
+- Commit the `.pex` with its `.psc`: CI cannot compile Papyrus (`CLAUDE.md`, guardrail 9).
 - For decompiled scripts that won't compile cleanly, use the **papyrus-script-engineer** subagent.
 - After a successful compile, use **package-mod** to assemble the installable mod folder.

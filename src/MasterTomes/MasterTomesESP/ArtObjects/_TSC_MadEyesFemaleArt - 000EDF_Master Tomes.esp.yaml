@@ -1,0 +1,9 @@
+FormKey: 000EDF:Master Tomes.esp
+EditorID: _TSC_MadEyesFemaleArt
+ObjectBounds:
+  First: -5, 5, 0
+  Second: 5, 10, 6
+Model:
+  File: MasterTomes\TSC_MadEyesFemale.nif
+Type:
+- MagicCasting

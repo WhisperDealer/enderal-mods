@@ -4,6 +4,13 @@ MajorRecordFlagsRaw: 262144
 EditorID: _00E_MQ04_DeadOrderArkanist02_EAMdeadABBOTSKEY
 SkyrimMajorRecordFlags:
 - Compressed
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_ArcanistBody
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000DE0:Master Tomes.esp
 ObjectBounds:
   First: -22, -14, 0
   Second: 22, 14, 128
@@ -13,6 +20,7 @@ Configuration:
     Level: 1
   SpeedMultiplier: 100
   DispositionBase: 35
+Voice: 000DE1:Master Tomes.esp
 Race: 013741:Skyrim.esm
 AttackRace: 013741:Skyrim.esm
 AIData:

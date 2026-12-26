@@ -1,0 +1,165 @@
+FormKey: 0022B0:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMkitchen
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Monastery, Kitchen
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+LightingTemplate: 0359CC:Skyrim.esm
+WaterHeight: 0
+AcousticSpace: 0C5B6B:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000DFD:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_KitchenCookREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000DFB:Master Tomes.esp
+  Placement:
+    Position: 58.1514, -129.6258, 0
+    Rotation: 0, -0, 5.9977875
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000DFE:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_KitchenQMREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000DFC:Master Tomes.esp
+  Placement:
+    Position: 0, -335, 0
+    Rotation: 0, 0, 0.2422
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000E0E:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_KitchenStove
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 10BFE3:Skyrim.esm
+  Placement:
+    Position: 58.15136, -99.625824, 6.3680243
+    Rotation: 0, -0, 5.9977875
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000E0D:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KitchenWaitMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 0, -335, 0
+    Rotation: 0, 0, 0.2422
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E08:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KitchenPotMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -22, -118, 0
+    Rotation: 0, 0, 1.1243
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E09:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KitchenLeaveMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 0, -310, 0
+    Rotation: 0, 0, 3.1416
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E0A:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KitchenTurnMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 0, -320, 0
+    Rotation: 0, 0, 0.1974
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E0B:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KitchenStalkMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 10, -245, 0
+    Rotation: 0, 0, 3.2741
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E23:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KitchenSoupMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 45.4821, -56.4461, 88
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E3B:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KitchenPotTrigger
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000E3A:Master Tomes.esp
+  Scale: 1.04
+  Placement:
+    Position: 58.5737, -101.0651, 7.068
+    Rotation: 0, -0, 5.9977875
+  MajorFlags:
+  - Persistent

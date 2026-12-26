@@ -135,6 +135,95 @@ Eleven books teach a spell tagged `DestructionMaster100 0C44C2`: Fire Cloak (`_5
 Skin (`_50E_`), Firebolt, Ice Spike and Blazing Spark (`_48E_`), and Fireball, Chain Lightning
 and Frostwind at two ranks each (`_44E_`, `_54E_`).
 
+## Visions of the monastery's last days
+
+Started 2026-12-26 at the user's request: the monastery's descent into madness, shown as echoes of
+the past like those in "The Voice from the Water" (`NQ15`) and "Fleshless" (`MQ17`). **State: the
+first one works in game, start to finish [verified in game 2026-12-26].** Generator `13-visions.ps1` (after 09).
+
+- **The effect is SureAI's**, one call: `_00E_PlayerFunctions.GetVisionControl()
+  .VisionEffectNoTimestop(<FormList of ghosts>)`, ended by `VisionEffectNoTimestopStop`. It does
+  the colours, particles, drone, silence and the ghosts' glow. It does not lock the player, and its
+  Stop sets the listed actors back to full alpha and moves the player to where the vision began
+  unless the third argument is True.
+- **The Arcanist** (Warmth Room, `EAMwarmthroom 002F9F`; user's choices: he poisoned himself; it
+  starts on touching his body; voice Otto). An Order mage counts the firewood to prove his mind is
+  his own, loses count, stops being afraid, and drinks. EAM's props carry it: the empty poison
+  bottle on the table, the firewood, the burnt-out fires (lit again during the vision).
+- **How:** `_TSC_ArcanistBody` on EAM's NPC `0BE5E0` (already overridden by 09) blocks the first
+  activation and starts `_TSC_ArcanistVision` on the quest `_TSC_MonasteryVisions`. A quest of its
+  own, so saves that already run The Silent Cloister are untouched. It plays once, not in combat.
+- **Round 2 (user, 2026-12-26):** line 2 is now about the Abbot; he looked at the player while
+  speaking, because `Say()` turns the speaker's head, so the script sets `SetLookAt` again after each
+  line has begun and uses SureAI's `StopRandomHeadTracking`; and he walks to where his corpse lies on
+  "Now I only want to open the door". The corpse is invisible during the vision and fades in as the
+  ghost fades out. The script reads the corpse's head and feet with SKSE's `NetImmerse` (EAM's ragdoll
+  data gives joints, not positions) and moves the ghost's marker there, turned along the body.
+
+- **The cook and the Quartermaster** (kitchen, `EAMkitchen 0022B0`; the user's story and voices,
+  2026-12-26: Father Christmas and Declan Sage, German accent asked for in the direction). The
+  Quartermaster blames the cook for the food shortage and tells him to find more meat; the Red Madness
+  takes the cook; cut to black on the Quartermaster's half-finished sentence; the cook is stirring
+  again, with a leg and a hand in the pot. **State: works in game, start to finish [verified in game 2026-12-26].**
+  Generator `14-kitchen-vision.ps1` (after 13), quest `_TSC_KitchenVision`.
+  - *EAM's:* the living "Mad Cook" `03FCA8`, the pot `003DD6` with the leg `04EB1D` and hand `04EB1F` in
+    it, and the Abbot's note that the cook feared for the winter's food. *Ours:* the blame and the
+    murder. The Quartermaster is named once in EAM, in the Abbot's note about Adila (`01D7D3`).
+  - *Trigger:* the cooking pot `003DD6` on the front of the hearth, once the Mad Cook is dead: an
+    invisible activator of ours over it. A script on EAM's own ref worked in old saves, but in a new game
+    the pot itself was missing (user, 2026-12-26). (`03194A`, in the big fireplace, is an
+    ordinary cooking pot, and was mistaken for it in the first test.)
+  - *Tuned with the user the same day:* the player walks freely, with no fade and no
+    move at the start, and is put back where he touched the pot at the end, as in SureAI's visions; both men look at a marker in the pot (`E23`), because the pot's own origin is on the floor;
+    the cook is after the Quartermaster before he has finished "Yes, of course", and the Quartermaster
+    turns wherever he has got to, instead of waiting at the door; the killing is a paired kill move, the
+    picture goes black 0.2 s after the blade lands, and the butchery is only heard.
+  - *Voices:* both ghosts take a face from somebody else's NPC, and the voice type with it, so the
+    recordings are filed under `VT_Male_Brigand01` and `VT_Male_Nobleman01`.
+  - *The living Mad Cook* (user, 2026-12-26, verified in game): ten lines, grunts included, of his own in the
+    vision's voice, from a dialogue quest at priority 100 (`15-mad-cook.ps1`), conditioned on EAM's NPC.
+    EAM gave him none, and he fails nearly every condition of SureAI's bandit lines.
+- **The Abbot and the Quartermaster** (the Abbot's room, `EAMabbotroom 0022FD`; the user's idea and voices, 2026-12-26:
+  Clyde for the Abbot, Declan Sage again for the Quartermaster). At supper, before the kitchen murder, the Abbot
+  talks himself into searching Adila's room. **State: works in game, start to finish [verified in game 2026-12-26].** Generator
+  `16-abbot-vision.ps1` (after 14, and again after every run of 09, which writes that cell), quest `_TSC_AbbotVision`.
+  - *EAM's:* the Abbot's note about her (`01D7D3`): no Arcane Fever, the ambrosia accounts in order, "I need to look
+    for clues in her room". *Ours:* the conversation, and the Quartermaster speaking up for her.
+  - *Trigger:* an invisible activator over the note `01D7D4` in the loft, once the Mad Magister `03FCB2` is dead.
+  - *Seats:* the two noble chairs at the round table are statics, pushed in too far to sit at, so the script swaps them
+    for two real ones drawn back 26 units while the vision lasts.
+- **The Abbot's change** (`EAMchapel 00145F`; the user's lines, 2026-12-26: Clyde for the Abbot, Otto again for the
+  Magister). A Magister begs him to let them leave; he turns into what the player has just killed, and burns them.
+  **State: works in game, start to finish [verified in game 2026-12-26].** Generator `17-chapel-vision.ps1` (after 16, and after every run
+  of 09, which writes that cell), quest `_TSC_ChapelVision`.
+- **The three at the cabinet** (dormitory cellar, `EAMdormitory 00220A`; the user's story and voices, 2026-12-26: Ava for the
+  jealous novice, Mark for the one who saw Adila, Otto for the Apothecarius). Survivors try the locked secret cabinet; the
+  novice Adila never confided in turns on the one who saw her use it. **State: works in game, start to finish [verified in game 2026-12-26].** Generator
+  `18-cellar-vision.ps1` (after 17, and after every run of 09, which writes that cell), quest `_TSC_CellarVision`.
+  - *EAM's:* the bodies `03FCBD` (a novice on the possessed base, with a dagger), `03FCBC`, `03FCBF`, their three bedrolls and
+    the barricade. *Ours:* the conversation, her two years beside Adila, and who killed whom.
+  - *Trigger:* a box around the bodies wakes the quest script, which starts within 280 units, out of combat, on the
+    cellar's floor. The user wants no wait for Maren's journal.
+  - *Eyes:* her head has possessed eyes, so `SetEyeTexture` gives her sane ones until she turns, as SureAI does in MQ14.
+    When she turns, a red light in each eye shows it (`20-mad-eyes.ps1`, verified in game 2026-12-26: the texture alone could not be seen). Nothing
+    else marks her: the user had the red glow on her body removed.
+  - *EAM's:* the heap of burnt and frozen bodies beside the pulpit, and Maren's journal (ours): those who went in after
+    him did not come out. *Ours:* that the stone still speaks to him, and the change itself.
+  - *Trigger:* no record. The quest script listens for the container menu closing in the chapel (SKSE) with the Dock
+    Tower Key held and the Abbot dead, so a save that took the key earlier gets it from any body or chest there.
+  - *The change:* a braced-pain idle and SureAI's red possession shader on the man; the monster's ghost fades in a step
+    behind him as he fades out, and he speaks the last line unseen. The five bodies come back during the black. The black ends the vision: the light returns on the present (user).
+- **The last song** (the dormitory's fireside room, `EAMdormitory 00220A`; the user's pick and voices, 2026-12-26: Christopher for the
+  Apothecarius, Lily Wolff in her own American accent for the novice). He plays the Koppophon so that she need not hear the yard; when it runs
+  down he has his back to her. Likely the first vision on the quest's way. It ends on his unanswered "...Child?" and her red eyes: no killing is shown or heard (user). **State: works in game, start to finish, red eyes included [verified in game 2026-12-26].** Generator
+  `19-song-vision.ps1` (after 18, and after every run of 09), quest `_TSC_SongVision`.
+  - *EAM's:* the bodies `03FCB6` and `03FCB7` (possessed), the dead hearth, the Koppophon `037283`. *Ours:* Henrik, her mother, the lit fire.
+  - *Her face:* her body is the cellar novice's NPC (`02E614`), so the ghost borrows SureAI's training novice `1496F2`. EAM's `03FCB5` gains a voice type.
+  - *The song:* the user's favourite, "The Song of the Winter Sky". The game has it only sung, so `19a-winter-sky.py` takes the voice out of Lara's recording
+    and slows the end. **It is SureAI's music, edited: gitignored, and not to be released before SureAI agrees.** A build without the file is silent there.
+- **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
+  put back beside the body at the end (verified in game).
+
 ## As built
 
 ### Quest flow

@@ -46,5 +46,6 @@ decompiled and edited.
 ## Notes
 
 - `.bsa`/`.ba2` archives are gitignored — never commit them; they're large and regenerable.
-- Drop the `-f` filter to extract everything; add more `-f`/`--exclude` filters to narrow.
+- Drop the `-f` filter to extract everything; add more `-f`/`--exclude` filters to narrow. Several `-f` narrow, they do not add up: for
+  files of different names run it once per filter (three name filters in one call extracted nothing, 2026-12-26). `-l` first shows what is there.
 - Use `-e:N` if you want files dumped flat without their subfolders.

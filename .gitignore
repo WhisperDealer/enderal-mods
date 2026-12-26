@@ -98,6 +98,16 @@ __pycache__/
 /src/QuestJournalOverhaul/veldun/interface/
 /src/QuestJournalOverhaul/base/
 
-# Talia's raw Artlist voice takes: local only until Artlist confirms they may be public.
+# Talia's and the Arcanist's raw Artlist voice takes: local only until Artlist confirms they may be public.
 # The game's .fuz files and the .takes.tsv record are committed.
 /src/MasterTomes/Voice/source/_TSC_VT_Talia/
+/src/MasterTomes/Voice/source/_TSC_VT_Arcanist/
+/src/MasterTomes/Voice/source/VT_Male_Brigand01/
+/src/MasterTomes/Voice/source/VT_Male_Nobleman01/
+/src/MasterTomes/Voice/source/VT_Male_Apothecarius01/
+/src/MasterTomes/Voice/source/VT_Female_Posessed_01/
+/src/MasterTomes/Voice/source/VT_Male_Novice_02/
+/src/MasterTomes/Voice/source/VT_FS_Male_Generic_08/
+/src/MasterTomes/Voice/source/VT_Female_Generic_Novice_02/
+# SureAI's Winter Sky with the singer taken out (tools/19a-winter-sky.py): local only until SureAI agrees.
+/src/MasterTomes/Sound/FX/

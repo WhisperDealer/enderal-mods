@@ -103,10 +103,144 @@ $ID = [ordered]@{
   HelloFound     = 0xDD9                                         # stages 28-39: Maren is found, the copy is not made
   CureBranch     = 0xDDA; CureTopic = 0xDDB; CureInfo = 0xDDC    # "Is it the cure?"
   SorryTopic     = 0xDDD; SorryInfo = 0xDDE                      # "I'm sorry. Was it all for nothing?"
+  # --- DE0-DFF: visions of the monastery's last days (13); the body's script and voice are set by 09
+  Visions        = 0xDE0   # QUST _TSC_MonasteryVisions
+  ArcVoice       = 0xDE1   # VTYP _TSC_VT_Arcanist
+  ArcGhost       = 0xDE2   # NPC_ _TSC_ArcanistGhost
+  ArcGhostRef    = 0xDE3   # REFR (ACHR) in EAMwarmthroom, initially disabled
+  ArcVisionRefs  = 0xDE4   # FLST _TSC_ArcanistVisionRefs
+  ArcTurned      = 0xDE5   # GLOB _TSC_ArcanistTurned
+  ArcFacePackage = 0xDE6   # PACK _TSC_ArcanistFaceFire
+  ArcDoorPackage = 0xDE7   # PACK _TSC_ArcanistFaceDoor
+  ArcFireMarker  = 0xDE8; ArcDoorMarker = 0xDE9; ArcWarmParent = 0xDEA
+  ArcFire1       = 0xDEB; ArcFire2 = 0xDEC; ArcFire3 = 0xDED
+  ArcBranch      = 0xDEE   # DLBR _TSC_ArcanistBranch
+  ArcTopic1 = 0xDEF; ArcInfo1 = 0xDF0; ArcTopic2 = 0xDF1; ArcInfo2 = 0xDF2; ArcTopic3 = 0xDF3; ArcInfo3 = 0xDF4
+  ArcTopic4 = 0xDF5; ArcInfo4 = 0xDF6; ArcTopic5 = 0xDF7; ArcInfo5 = 0xDF8
+  KitPotAct      = 0xE3A; KitPotTrigger = 0xE3B   # ACTI and REFR, invisible, over EAM's cooking pot
+  # --- E28-E39: the living Mad Cook's lines (15); a topic's infos are the IDs right after it
+  CookQuest = 0xE28; CookIdle = 0xE29; CookSpot = 0xE2B; CookTaunt = 0xE2D; CookHit = 0xE30; CookDeath = 0xE33; CookAttack = 0xE35; CookPower = 0xE38
+  CookInfoIdle = 0xE2A; CookInfoSpot = 0xE2C; CookInfoTaunt1 = 0xE2E; CookInfoTaunt2 = 0xE2F; CookInfoHit1 = 0xE31; CookInfoHit2 = 0xE32
+  CookInfoDeath = 0xE34; CookInfoAttack1 = 0xE36; CookInfoAttack2 = 0xE37; CookInfoPower = 0xE39
+  # DF9 burned: where the player was moved to if he stood in the ghost's way, until 2026-12-26
+  # --- DFA-E27: the kitchen's vision (14)
+  KitQuest       = 0xDFA   # QUST _TSC_KitchenVision
+  KitCookGhost   = 0xDFB; KitQMGhost = 0xDFC; KitCookRef = 0xDFD; KitQMRef = 0xDFE
+  KitVisionRefs  = 0xDFF   # FLST both ghosts
+  KitCookPlace   = 0xE00; KitQMPlace = 0xE01                     # GLOB which package each follows
+  KitStirPackage = 0xE02; KitStalkPackage = 0xE03; KitPotPackage = 0xE04; KitLeavePackage = 0xE05; KitTurnPackage = 0xE06; KitWaitPackage = 0xE07
+  KitPotMarker   = 0xE08; KitLeaveMarker = 0xE09; KitTurnMarker = 0xE0A; KitStalkMarker = 0xE0B; KitWaitMarker = 0xE0D
+  KitStove       = 0xE0E   # REFR invisible cooking pot over EAM's 003DD6, initially disabled
+  KitBranch      = 0xE0F   # DLBR
+  KitTopic1 = 0xE10; KitInfo1 = 0xE11
+  KitTopic2 = 0xE12; KitInfo2 = 0xE13
+  KitTopic3 = 0xE14; KitInfo3 = 0xE15
+  KitTopic4 = 0xE16; KitInfo4 = 0xE17
+  KitTopic5 = 0xE18; KitInfo5 = 0xE19
+  KitTopic6 = 0xE1A; KitInfo6 = 0xE1B
+  KitTopic7 = 0xE1C; KitInfo7 = 0xE1D
+  KitTopic8 = 0xE1E; KitInfo8 = 0xE1F
+  KitSoupMarker  = 0xE23   # REFR in the pot at eye-catching height: what the two look at (the script knows it by number)
+  KitSndChop     = 0xE24; KitSndGore = 0xE25; KitSndBones = 0xE26; KitSndPull = 0xE27   # SOUN over the game's kill-scene descriptors (known to the script by number)
+  # --- E3C-E5B: the Abbot's room (16)
+  AbbQuest       = 0xE3C   # QUST _TSC_AbbotVision
+  AbbGhost       = 0xE3D; AbbQMGhost = 0xE3E; AbbRef = 0xE3F; AbbQMRef = 0xE40
+  AbbVisionRefs  = 0xE41   # FLST both ghosts
+  AbbSitPackage  = 0xE42; AbbQMSitPackage = 0xE43
+  AbbChair       = 0xE44; AbbQMChair = 0xE45                     # REFR chairs for the two, initially disabled
+  AbbCandle      = 0xE46   # REFR XMarker at the candles on the round table: what they look at
+  AbbNoteAct     = 0xE47; AbbNoteCover = 0xE48                   # ACTI and REFR, invisible, over EAM's Abbot's Notes 01D7D4
+  AbbBranch      = 0xE49   # DLBR
+  AbbTopic1 = 0xE4A; AbbInfo1 = 0xE4B
+  AbbTopic2 = 0xE4C; AbbInfo2 = 0xE4D
+  AbbTopic3 = 0xE4E; AbbInfo3 = 0xE4F
+  AbbTopic4 = 0xE50; AbbInfo4 = 0xE51
+  AbbTopic5 = 0xE52; AbbInfo5 = 0xE53
+  AbbTopic6 = 0xE54; AbbInfo6 = 0xE55
+  AbbTopic7 = 0xE56; AbbInfo7 = 0xE57
+  AbbTopic8 = 0xE58; AbbInfo8 = 0xE59
+  AbbTopic9 = 0xE5A; AbbInfo9 = 0xE5B
+  # --- E5C-E7E: the chapel (17)
+  ChaQuest       = 0xE5C   # QUST _TSC_ChapelVision
+  ChaAbbot       = 0xE5D; ChaMagister = 0xE5E; ChaMonster = 0xE5F; ChaAbbotRef = 0xE60; ChaMagisterRef = 0xE61; ChaMonsterRef = 0xE62
+  ChaVisionRefs  = 0xE63   # FLST the two men
+  ChaMagPlace    = 0xE64   # GLOB which package the Magister follows
+  ChaStandPackage = 0xE65; ChaMagWaitPackage = 0xE66; ChaMagUpPackage = 0xE67; ChaMonsterPackage = 0xE68
+  ChaAbbotMarker = 0xE69; ChaMagStart = 0xE6A; ChaMagUp = 0xE6B; ChaMonsterMarker = 0xE6C; ChaBook = 0xE6D
+  ChaBranch      = 0xE6E   # DLBR
+  ChaTopic1 = 0xE6F; ChaInfo1 = 0xE70
+  ChaTopic2 = 0xE71; ChaInfo2 = 0xE72
+  ChaTopic3 = 0xE73; ChaInfo3 = 0xE74
+  ChaTopic4 = 0xE75; ChaInfo4 = 0xE76
+  ChaTopic5 = 0xE77; ChaInfo5 = 0xE78
+  ChaTopic6 = 0xE79; ChaInfo6 = 0xE7A
+  ChaTopic7 = 0xE7B; ChaInfo7 = 0xE7C
+  ChaTopic8 = 0xE7D; ChaInfo8 = 0xE7E
+  # --- E7F-EB1: the dormitory's cellar, before the secret cabinet (18)
+  CelQuest       = 0xE7F   # QUST _TSC_CellarVision
+  CelWoman       = 0xE80; CelMan = 0xE81; CelApo = 0xE82; CelWomanRef = 0xE83; CelManRef = 0xE84; CelApoRef = 0xE85
+  CelVisionRefs  = 0xE86   # FLST the three ghosts
+  CelManPlace    = 0xE87; CelWomanPlace = 0xE88                  # GLOB which package each follows
+  CelApoPackage  = 0xE89; CelManWaitPackage = 0xE8A; CelManMeetPackage = 0xE8B; CelWomanWaitPackage = 0xE8C; CelWomanMeetPackage = 0xE8D; CelWomanDoorPackage = 0xE8E
+  CelApoMarker   = 0xE8F; CelManStart = 0xE90; CelManMeet = 0xE91; CelWomanStart = 0xE92; CelWomanMeet = 0xE93; CelLook = 0xE94
+  CelTrigAct     = 0xE95; CelTrigger = 0xE96                     # ACTI and REFR, the box the player walks into
+  CelBranch      = 0xE97   # DLBR
+  CelWomanArmedPackage = 0xEB0; CelWomanHuntPackage = 0xEB1      # the same places with the dagger out
+  CelTopic1 = 0xE98; CelInfo1 = 0xE99
+  CelTopic2 = 0xE9A; CelInfo2 = 0xE9B
+  CelTopic3 = 0xE9C; CelInfo3 = 0xE9D
+  CelTopic4 = 0xE9E; CelInfo4 = 0xE9F
+  CelTopic5 = 0xEA0; CelInfo5 = 0xEA1
+  CelTopic6 = 0xEA2; CelInfo6 = 0xEA3
+  CelTopic7 = 0xEA4; CelInfo7 = 0xEA5
+  CelTopic8 = 0xEA6; CelInfo8 = 0xEA7
+  CelTopic9 = 0xEA8; CelInfo9 = 0xEA9
+  CelTopic10 = 0xEAA; CelInfo10 = 0xEAB
+  CelTopic11 = 0xEAC; CelInfo11 = 0xEAD
+  CelTopic12 = 0xEAE; CelInfo12 = 0xEAF
+  # --- EB2-EDE: the fireside room of the dormitory, the last song (19)
+  SonQuest            = 0xEB2   # QUST _TSC_SongVision
+  SonMan              = 0xEB3   # NPC_ the Apothecarius
+  SonWoman            = 0xEB4   # NPC_ the novice
+  SonManRef           = 0xEB5
+  SonWomanRef         = 0xEB6
+  SonVisionRefs       = 0xEB7   # FLST both ghosts
+  SonManPlace         = 0xEB8   # GLOB which package each follows
+  SonManWindPackage   = 0xEBA
+  SonManHearthPackage = 0xEBB
+  SonWomanSitPackage  = 0xEBC
+  SonManWind          = 0xEBE   # markers
+  SonManHearth        = 0xEBF
+  SonBench            = 0xEC1   # REFR a persistent twin of the bench 01D899
+  SonFireParent       = 0xEC2   # the fire of that night
+  SonFire             = 0xEC3
+  SonFireLight        = 0xEC4
+  SonLookFire         = 0xEC5
+  SonLookDoor         = 0xEC6
+  SonKoppophon        = 0xEC7   # REFR marker the song comes from
+  SonTrigAct          = 0xEC8   # ACTI and REFR, the box the player walks into
+  SonTrigger          = 0xEC9
+  SonBranch           = 0xECA   # DLBR
+  SonSongDesc         = 0xECB   # SNDR and SOUN, the Winter Sky without its singer
+  SonSong             = 0xECC
+  SonTopic1 = 0xECD; SonInfo1 = 0xECE
+  SonTopic2 = 0xECF; SonInfo2 = 0xED0
+  SonTopic3 = 0xED1; SonInfo3 = 0xED2
+  SonTopic4 = 0xED3; SonInfo4 = 0xED4
+  SonTopic5 = 0xED5; SonInfo5 = 0xED6
+  SonTopic6 = 0xED7; SonInfo6 = 0xED8
+  SonTopic7 = 0xED9; SonInfo7 = 0xEDA
+  SonTopic8 = 0xEDB; SonInfo8 = 0xEDC
+  SonTopic9 = 0xEDD; SonInfo9 = 0xEDE
+  MadEyesArt = 0xEDF; MadEyesFX = 0xEE0     # ARTO and RFCT, the red light in a mad woman's eyes (20)
+  MadEyesManArt = 0xEE1; MadEyesManFX = 0xEE2     # the same for a man's
+  # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
+  # E0C burned: the place the player was moved to, until the user had that removed
+  # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {
@@ -274,6 +408,27 @@ function Navmesh-Height([string]$cellFile, [double]$x, [double]$y) {
     }
   }
   $best
+}
+# Shared by the visions (13, 14).
+function Path-Of([string]$group, [string]$edid, [int]$id) { Join-Path $tree ('{0}\{1} - {2:X6}_{3}.yaml' -f $group, $edid, $id, $ESP) }
+function Placed([int]$id, [string]$edid, [string]$base, [string]$pos, [string]$rot, [bool]$off = $false, [bool]$npc = $false, [int]$parent = 0) {
+  $raw = 1024; if ($off) { $raw = 3072 }
+  $type = 'PlacedObject'; if ($npc) { $type = 'PlacedNpc' }
+  $t = "- MutagenObjectType: $type`n  FormKey: $(Fk $id)`n  MajorRecordFlagsRaw: $raw`n  EditorID: $edid`n  SkyrimMajorRecordFlags:`n  - 0x400`n"
+  if ($off) { $t += "  - InitiallyDisabled`n" }
+  $t += "  Base: $base`n"
+  if ($parent) { $t += "  EnableParent:`n    Reference: $(Fk $parent)`n" }
+  $t += "  Placement:`n    Position: $pos`n"
+  if ($rot) { $t += "    Rotation: $rot`n" }
+  $t += "  MajorFlags:`n  - Persistent`n"
+  if ($off) { $t += "  - InitiallyDisabled`n" }
+  $t
+}
+# Our refs for a cell that 09 writes: an earlier run's are taken out, 09's stay. $keys are names in $ID.
+function Merge-Refs([string]$cellOut, [string[]]$keys, [string]$refs) {
+  $cell = Read-Text $cellOut
+  foreach ($k in $keys) { $cell = [regex]::Replace($cell, "(?m)^- MutagenObjectType: \w+\n  FormKey: $([regex]::Escape((Fk $ID[$k])))\n(?:  [^\n]*\n)*", '') }
+  Write-Text $cellOut (Sub $cell '^Persistent:\n' "Persistent:`n$refs")
 }
 function F([double]$v) { $v.ToString('0.####', $inv) }
 
