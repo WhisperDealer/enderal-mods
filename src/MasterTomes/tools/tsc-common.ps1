@@ -234,13 +234,42 @@ $ID = [ordered]@{
   SonTopic9 = 0xEDD; SonInfo9 = 0xEDE
   MadEyesArt = 0xEDF; MadEyesFX = 0xEE0     # ARTO and RFCT, the red light in a mad woman's eyes (20)
   MadEyesManArt = 0xEE1; MadEyesManFX = 0xEE2     # the same for a man's
+  # --- EE3-F09: the Myrad Warden's tower, "Warm" (21); refs in Vyn's persistent cell
+  WarQuest = 0xEE3
+  WarMan = 0xEE4
+  WarManRef = 0xEE5
+  WarWoman = 0xEE6
+  WarWomanRef = 0xEE7
+  WarManMarker = 0xEE8
+  WarWomanMarker = 0xEE9
+  WarPlayerSpot = 0xEEA
+  WarVisionRefs = 0xEEB
+  WarManPackage = 0xEEC
+  WarWomanPackage = 0xEED
+  WarFlame = 0xEEE
+  # EEF burned: REFR a second flame, for the first two test rounds
+  WarLight = 0xEF0
+  WarLightBig = 0xEF1
+  WarBelow = 0xEF2
+  WarBranch = 0xEF3
+  WarTopic1 = 0xEF4; WarInfo1 = 0xEF5
+  WarTopic2 = 0xEF6; WarInfo2 = 0xEF7
+  WarTopic3 = 0xEF8; WarInfo3 = 0xEF9
+  WarTopic4 = 0xEFA; WarInfo4 = 0xEFB
+  WarTopic5 = 0xEFC; WarInfo5 = 0xEFD
+  WarTopic6 = 0xEFE; WarInfo6 = 0xEFF
+  WarTopic7 = 0xF00; WarInfo7 = 0xF01
+  WarTopic8 = 0xF02; WarInfo8 = 0xF03
+  WarTopic9 = 0xF04; WarInfo9 = 0xF05
+  WarTopic10 = 0xF06; WarInfo10 = 0xF07
+  WarTopic11 = 0xF08; WarInfo11 = 0xF09
   # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0, 0xEEF)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {
