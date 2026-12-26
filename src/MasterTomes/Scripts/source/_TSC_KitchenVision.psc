@@ -173,9 +173,17 @@ Function Play()
 	CookPlace.SetValueInt(0)
 	QuartermasterPlace.SetValueInt(0)
 	Stove.Enable()
-	If pot
-		pot.DisableNoWait()
+	; Only ever our invisible trigger. A save from before 2026-12-26 still has the script on the monastery's
+	; own pot, so what was touched may be that one: switched off, the pot was missing from the vision.
+	ObjectReference potCover = Game.GetFormFromFile(0xE3B, "Master Tomes.esp") as ObjectReference
+	ObjectReference theirPot = Theirs(0x003DD6)
+	If potCover
+		potCover.DisableNoWait()
 	EndIf
+	If theirPot && theirPot.IsDisabled()
+		theirPot.EnableNoWait()
+	EndIf
+	Debug.Trace("[TscKitchen] touched " + pot + ", trigger " + potCover + ", their pot " + theirPot)
 	; Put each where he belongs before he is seen: once the cook turned up out in the garden instead.
 	ObjectReference waitSpot = Game.GetFormFromFile(0xE0D, "Master Tomes.esp") as ObjectReference
 	Cook.MoveTo(Stove, 0.0, 0.0, 0.0, False)
@@ -340,7 +348,6 @@ Function Play()
 		corpse.SetAlpha(1.0)
 	EndIf
 	; a save from before 2026-12-26 may still have the monastery's own pot blocked
-	ObjectReference theirPot = Theirs(0x003DD6)
 	If theirPot
 		theirPot.BlockActivation(False)
 	EndIf
