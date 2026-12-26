@@ -119,9 +119,9 @@ if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -j
 # Exactly these, and each with exactly its one change (09, THE KEY ORDER, and the cells we place
 # refs in). Anything else under an EAM FormKey is an override nobody decided on.
 $eamOverrides = @($files | Where-Object { $_.FullName -match [regex]::Escape("_$EAM") } | ForEach-Object { $rel = $_.FullName.Substring($tree.Length + 1); [regex]::Match($rel, '([0-9A-F]{6})_EAM SE').Groups[1].Value } | Sort-Object)
-# Cells: chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library.
+# Cells: Warmth Room (002F9F, the Arcanist's vision), chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library.
 # Book: Adila's Scribbled Note 0BA76B. NPCs (THE KEY ORDER): the Arcanist 0BE5E0, the Grotesque Apothecarius 042F55, Maren 0A228A.
-$expectOverrides = @('00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B') | Sort-Object
+$expectOverrides = @('002F9F', '00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B') | Sort-Object
 if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM records overridden: $($eamOverrides -join ' '); expected $($expectOverrides -join ' ')" }
 # every EAM cell override carries only refs of our own, except the Library's cabinet key, disabled
 foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") })) {

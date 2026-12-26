@@ -36,7 +36,7 @@ line with the name and let the user judge before doing the rest.
 The **user** picks. The connector may be listed as `Higgsfield` or `Artlist`; the tool names carry
 that name. Filter `list_voices` by gender, age and `language: "English"`; the result has no accent
 field, so read it from the description. Shortlist up to eight with a reason each, and build a page
-of their preview clips (`previewUrl`; free). Taken: Bradford is Adrian, Lea is Talia (user, 2026-12-26).
+of their preview clips (`previewUrl`; free). Taken: Bradford is Adrian, Lea is Talia, Otto is the dead Arcanist (user, 2026-12-26). The user prefers English with a German accent; Otto is the only male voice described as German. Each voice offers its own accents in `get_model_config`: the British ones are British only. Otto's language list has no English: leave `language` out and send `{"accent": "German"}`.
 
 Tell the user how a voice's accent fits the character. SureAI's own lines for comparison: extract
 `sound\voice\skyrim.esm\<voicetype>\` from `L - Voices.bsa` (`bsa-extract`), then unpack the `.fuz`

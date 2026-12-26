@@ -103,6 +103,21 @@ $ID = [ordered]@{
   HelloFound     = 0xDD9                                         # stages 28-39: Maren is found, the copy is not made
   CureBranch     = 0xDDA; CureTopic = 0xDDB; CureInfo = 0xDDC    # "Is it the cure?"
   SorryTopic     = 0xDDD; SorryInfo = 0xDDE                      # "I'm sorry. Was it all for nothing?"
+  # --- DE0-DFF: visions of the monastery's last days (13); the body's script and voice are set by 09
+  Visions        = 0xDE0   # QUST _TSC_MonasteryVisions
+  ArcVoice       = 0xDE1   # VTYP _TSC_VT_Arcanist
+  ArcGhost       = 0xDE2   # NPC_ _TSC_ArcanistGhost
+  ArcGhostRef    = 0xDE3   # REFR (ACHR) in EAMwarmthroom, initially disabled
+  ArcVisionRefs  = 0xDE4   # FLST _TSC_ArcanistVisionRefs
+  ArcTurned      = 0xDE5   # GLOB _TSC_ArcanistTurned
+  ArcFacePackage = 0xDE6   # PACK _TSC_ArcanistFaceFire
+  ArcDoorPackage = 0xDE7   # PACK _TSC_ArcanistFaceDoor
+  ArcFireMarker  = 0xDE8; ArcDoorMarker = 0xDE9; ArcWarmParent = 0xDEA
+  ArcFire1       = 0xDEB; ArcFire2 = 0xDEC; ArcFire3 = 0xDED
+  ArcBranch      = 0xDEE   # DLBR _TSC_ArcanistBranch
+  ArcTopic1 = 0xDEF; ArcInfo1 = 0xDF0; ArcTopic2 = 0xDF1; ArcInfo2 = 0xDF2; ArcTopic3 = 0xDF3; ArcInfo3 = 0xDF4
+  ArcTopic4 = 0xDF5; ArcInfo4 = 0xDF6; ArcTopic5 = 0xDF7; ArcInfo5 = 0xDF8
+  ArcViewMarker  = 0xDF9   # REFR where the player is put if he stands in the ghost's way
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }

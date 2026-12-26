@@ -24,6 +24,7 @@ param([double]$SpokenLufs = -14, [double]$IdleLufs = -20, [double]$HushedLufs = 
 . (Join-Path (Split-Path -Parent (Split-Path -Parent $modDir)) '.claude\config\tools.ps1')
 
 $oneRead = @('A74', 'D9D', 'D9F', 'DA5', 'DB5', 'DD3', 'DB7', 'DC1', 'DC5', 'DDC', 'DDE', 'DC8')      # responses cut from one continuous read: one gain for all, or its build is flattened
+$oneReadAcross = @(, @('DF0', 'DF2', 'DF4', 'DF6', 'DF8'))      # one continuous read spread over several infos (the Arcanist's vision)
 $hushed = @('A53_2', 'D99_1', 'D9A_1')     # spoken almost in a whisper: not raised to full level
 $spokenAs = @{ '6136' = 'sixty-one thirty-six'; 'Pyrean' = 'Pie-ree-an'; 'Apothecarius' = 'Apothecairius'; 'Myrad' = 'My-red'; 'Torius' = 'Tour-ree-us' }  # what the voice says where the subtitle differs (lip-sync)
 
@@ -67,6 +68,13 @@ try {
       foreach ($k in $members) { $todo[$k] = $true }
       $power = @($members | ForEach-Object { [Math]::Pow(10, (Get-Lufs $takes[$_].Path) / 10) })
       $groupLufs[$g] = 10 * [Math]::Log10(($power | Measure-Object -Average).Average)
+    }
+    foreach ($set in $oneReadAcross) {
+      $members = @($takes.Keys | Where-Object { $set -contains $lines[$_].Id })
+      if (@($members | Where-Object { $todo.ContainsKey($_) }).Count -eq 0) { continue }
+      foreach ($k in $members) { $todo[$k] = $true }
+      $power = @($members | ForEach-Object { [Math]::Pow(10, (Get-Lufs $takes[$_].Path) / 10) })
+      foreach ($g in $set) { $groupLufs[$g] = 10 * [Math]::Log10(($power | Measure-Object -Average).Average) }
     }
     foreach ($k in @($todo.Keys | Sort-Object)) {
       $l = $lines[$k]; $name = $l.Name

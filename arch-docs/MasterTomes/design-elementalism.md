@@ -135,6 +135,31 @@ Eleven books teach a spell tagged `DestructionMaster100 0C44C2`: Fire Cloak (`_5
 Skin (`_50E_`), Firebolt, Ice Spike and Blazing Spark (`_48E_`), and Fireball, Chain Lightning
 and Frostwind at two ranks each (`_44E_`, `_54E_`).
 
+## Visions of the monastery's last days
+
+Started 2026-12-26 at the user's request: the monastery's descent into madness, shown as echoes of
+the past like those in "The Voice from the Water" (`NQ15`) and "Fleshless" (`MQ17`). **State: the
+first one works in game, start to finish [verified in game 2026-12-26].** Generator `13-visions.ps1` (after 09).
+
+- **The effect is SureAI's**, one call: `_00E_PlayerFunctions.GetVisionControl()
+  .VisionEffectNoTimestop(<FormList of ghosts>)`, ended by `VisionEffectNoTimestopStop`. It does
+  the colours, particles, drone, silence and the ghosts' glow. It does not lock the player, and its
+  Stop sets the listed actors back to full alpha and moves the player to where the vision began
+  unless the third argument is True.
+- **The Arcanist** (Warmth Room, `EAMwarmthroom 002F9F`; user's choices: he poisoned himself; it
+  starts on touching his body; voice Otto). An Order mage counts the firewood to prove his mind is
+  his own, loses count, stops being afraid, and drinks. EAM's props carry it: the empty poison
+  bottle on the table, the firewood, the burnt-out fires (lit again during the vision).
+- **How:** `_TSC_ArcanistBody` on EAM's NPC `0BE5E0` (already overridden by 09) blocks the first
+  activation and starts `_TSC_ArcanistVision` on the quest `_TSC_MonasteryVisions`. A quest of its
+  own, so saves that already run The Silent Cloister are untouched. It plays once, not in combat.
+- **Round 2 (user, 2026-12-26):** line 2 is now about the Abbot; he looked at the player while
+  speaking, because `Say()` turns the speaker's head, so the script sets `SetLookAt` again after each
+  line has begun and uses SureAI's `StopRandomHeadTracking`; and he walks to where his corpse lies on
+  "Now I only want to open the door". The corpse is invisible during the vision and fades in as the
+  ghost fades out. The script reads the corpse's head and feet with SKSE's `NetImmerse` (EAM's ragdoll
+  data gives joints, not positions) and moves the ghost's marker there, turned along the body.
+
 ## As built
 
 ### Quest flow

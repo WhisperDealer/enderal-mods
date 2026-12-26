@@ -1,0 +1,141 @@
+FormKey: 002F9F:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMwarmthroom
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Monastery, Warmth Room
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+LightingTemplate: 0359CC:Skyrim.esm
+WaterHeight: 0
+AcousticSpace: 0E3261:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000DE3:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_ArcanistGhostREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000DE2:Master Tomes.esp
+  Placement:
+    Position: -60, -284, 34
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000DE8:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ArcanistFireMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -60, -284, 34
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000DE9:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ArcanistDoorMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 73.0517, -238.8227, 10.0863
+    Rotation: 0, 0, 0.4016
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000DF9:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ArcanistViewMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 175, -110, 6.5507
+    Rotation: 0, 0, 3.8111
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000DEA:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_ArcanistWarmParent
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -60, -130, 45
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000DEB:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ArcanistFire1
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 04318B:Skyrim.esm
+  EnableParent:
+    Reference: 000DEA:Master Tomes.esp
+  Placement:
+    Position: -132.6897, -128.46196, 23.332611
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000DEC:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ArcanistFire2
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 04318B:Skyrim.esm
+  EnableParent:
+    Reference: 000DEA:Master Tomes.esp
+  Placement:
+    Position: 3.799584, -128.46196, 23.332611
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000DED:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ArcanistFire3
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 04318B:Skyrim.esm
+  EnableParent:
+    Reference: 000DEA:Master Tomes.esp
+  Placement:
+    Position: 537.2812, -122.13918, 16.141264
+    Rotation: 0, -0, 5.683187
+  MajorFlags:
+  - Persistent
