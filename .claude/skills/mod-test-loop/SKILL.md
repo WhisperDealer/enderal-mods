@@ -37,6 +37,11 @@ blocks of `old` / `====` / `new` separated by `@@@@` lines. Each `old` must occu
 .claude/skills/mod-test-loop/scripts/compile.ps1 -Mod MasterTomes
 ```
 
+It compiles every script but replaces only the `.pex` files whose code really differs (`pex-sync.py`), so
+**every `.pex` that `git status` shows is a real change: commit it with its `.psc`.** A plain compiler run
+restamps and reshuffles all of them, and writes your Windows user and PC name into each. On a compile
+error nothing is replaced.
+
 ## 2b. Voice files (whenever a voiced NPC's dialogue changed)
 
 ```powershell
