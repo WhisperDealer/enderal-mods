@@ -117,7 +117,12 @@ $ID = [ordered]@{
   ArcBranch      = 0xDEE   # DLBR _TSC_ArcanistBranch
   ArcTopic1 = 0xDEF; ArcInfo1 = 0xDF0; ArcTopic2 = 0xDF1; ArcInfo2 = 0xDF2; ArcTopic3 = 0xDF3; ArcInfo3 = 0xDF4
   ArcTopic4 = 0xDF5; ArcInfo4 = 0xDF6; ArcTopic5 = 0xDF7; ArcInfo5 = 0xDF8
-  ArcViewMarker  = 0xDF9   # REFR where the player is put if he stands in the ghost's way
+  KitPotAct      = 0xE3A; KitPotTrigger = 0xE3B   # ACTI and REFR, invisible, over EAM's cooking pot
+  # --- E28-E39: the living Mad Cook's lines (15); a topic's infos are the IDs right after it
+  CookQuest = 0xE28; CookIdle = 0xE29; CookSpot = 0xE2B; CookTaunt = 0xE2D; CookHit = 0xE30; CookDeath = 0xE33; CookAttack = 0xE35; CookPower = 0xE38
+  CookInfoIdle = 0xE2A; CookInfoSpot = 0xE2C; CookInfoTaunt1 = 0xE2E; CookInfoTaunt2 = 0xE2F; CookInfoHit1 = 0xE31; CookInfoHit2 = 0xE32
+  CookInfoDeath = 0xE34; CookInfoAttack1 = 0xE36; CookInfoAttack2 = 0xE37; CookInfoPower = 0xE39
+  # DF9 burned: where the player was moved to if he stood in the ghost's way, until 2026-12-26
   # --- DFA-E27: the kitchen's vision (14)
   KitQuest       = 0xDFA   # QUST _TSC_KitchenVision
   KitCookGhost   = 0xDFB; KitQMGhost = 0xDFC; KitCookRef = 0xDFD; KitQMRef = 0xDFE
@@ -142,7 +147,7 @@ $ID = [ordered]@{
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xE0C, 0xE20, 0xE21, 0xE22)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {

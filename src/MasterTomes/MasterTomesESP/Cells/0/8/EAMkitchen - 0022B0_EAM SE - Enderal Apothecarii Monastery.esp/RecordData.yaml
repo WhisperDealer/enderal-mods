@@ -150,17 +150,16 @@ Persistent:
     Position: 45.4821, -56.4461, 88
   MajorFlags:
   - Persistent
-Temporary:
 - MutagenObjectType: PlacedObject
-  FormKey: 003DD6:EAM SE - Enderal Apothecarii Monastery.esp
-  VirtualMachineAdapter:
-    Scripts:
-    - Name: _TSC_KitchenPot
-      Properties:
-      - MutagenObjectType: ScriptObjectProperty
-        Name: Vision
-        Object: 000DFA:Master Tomes.esp
-  Base: 108230:Skyrim.esm
+  FormKey: 000E3B:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KitchenPotTrigger
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000E3A:Master Tomes.esp
+  Scale: 1.04
   Placement:
-    Position: 58.15136, -99.625824, 6.3680243
+    Position: 58.5737, -101.0651, 7.068
     Rotation: 0, -0, 5.9977875
+  MajorFlags:
+  - Persistent

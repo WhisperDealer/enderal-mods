@@ -14,8 +14,9 @@
     packages swapped by two Globals; the stirring is the game's own, at an invisible cooking pot
       laid over EAM's
     eight topics that are never offered to the player
-  The cell override carries our refs and ONE of EAM's: the cooking pot 003DD6, for its script. (It is the
-  pot on the front of the hearth; 03194A in the big fireplace is an ordinary one.)
+  The trigger is an activator with the invisible pot's model over EAM's cooking pot 003DD6, on the front of
+  the hearth (03194A in the big fireplace is an ordinary one). A script on EAM's OWN ref worked in old
+  saves, but in a new game the pot did not appear. The cell override carries our refs only.
   EAM's leg and hand in the pot (04EB1D, 04EB1F) are hidden by the script until after the murder.
 #>
 [CmdletBinding()] param()
@@ -132,8 +133,24 @@ foreach ($s in $SPOTS) { $refs += Placed $s[1] "_TSC_Kitchen$($s[0])Marker" '000
 # the pot in front of the furniture's origin, where the soup is
 $rot = [double]::Parse($potRef.Groups[4].Value.Split(',')[2], $inv)
 $refs += Placed $ID.KitSoupMarker '_TSC_KitchenSoupMarker' '000034:Skyrim.esm' "$(F ($px + 45 * [Math]::Sin($rot))), $(F ($py + 45 * [Math]::Cos($rot))), 88" ''
-$scripted = Sub $potRef.Value '^  Base: ' "  VirtualMachineAdapter:`n    Scripts:`n    - Name: _TSC_KitchenPot`n      Properties:`n      - MutagenObjectType: ScriptObjectProperty`n        Name: Vision`n        Object: $(Fk $ID.KitQuest)`n  Base: "
-Write-Text (Join-Path $tree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml") ((Cell-Header $cellFile) + "Persistent:`n" + $refs + "Temporary:`n" + $scripted)
+# a hair larger, nearer and higher than the pot, so that the crosshair meets it first
+$pot = Placed $ID.KitPotTrigger '_TSC_KitchenPotTrigger' (Fk $ID.KitPotAct) "$(F ($px - 1.5 * [Math]::Sin($rot))), $(F ($py - 1.5 * [Math]::Cos($rot))), $(F ([double]::Parse($potRef.Groups[3].Value, $inv) + 0.7))" $potRef.Groups[4].Value
+$refs += Sub $pot '^  Placement:$' "  Scale: 1.04`n  Placement:"
+$inv10 = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Furniture' '10BFE3')
+$shape = [regex]::Match($inv10, '(?m)^ObjectBounds:
+  First: [^
+]+
+  Second: [^
+]+
+').Value; $model = [regex]::Match($inv10, '(?m)^Model:
+  File: [^
+]+
+  Data: [^
+]+
+').Value
+if (-not $shape -or -not $model) { throw 'the invisible pot has no bounds or model' }
+Write-Text (Path-Of 'Activators' '_TSC_KitchenPotAct' $ID.KitPotAct) ("FormKey: $(Fk $ID.KitPotAct)`nEditorID: _TSC_KitchenPotAct`nVirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_KitchenPot`n    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: Vision`n      Object: $(Fk $ID.KitQuest)`n" + $shape + "Name:`n" + (English 'Cooking Pot' '  ') + $model + "MarkerColor: '#00CC4C33'`nActivateTextOverride:`n" + (English 'Examine' '  ') + "Flags: []`n")
+Write-Text (Join-Path $tree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml") ((Cell-Header $cellFile) + "Persistent:`n" + $refs)
 
 # ---------------------------------------------------------------- the lines
 $props = @()

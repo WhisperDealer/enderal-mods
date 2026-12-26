@@ -1,0 +1,27 @@
+FormKey: 000E2A:Master Tomes.esp
+Flags:
+  Flags:
+  - Random
+  ResetHours: 1
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "A little salt, Quartermaster. You were always so bland."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 03FCA7:EAM SE - Enderal Apothecarii Monastery.esp
+  ComparisonValue: 1

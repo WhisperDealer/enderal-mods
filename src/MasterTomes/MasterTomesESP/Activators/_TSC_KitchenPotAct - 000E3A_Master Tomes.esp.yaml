@@ -1,0 +1,27 @@
+FormKey: 000E3A:Master Tomes.esp
+EditorID: _TSC_KitchenPotAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_KitchenPot
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000DFA:Master Tomes.esp
+ObjectBounds:
+  First: -32, -10, -34
+  Second: 32, 64, 64
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Cooking Pot"
+Model:
+  File: Furniture\SmallCookingPotNoHandleInv.nif
+  Data: 0x020000000200000000000000F52C40D664647300D6E93BAD9FA23ACC64647300D6E93BAD
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Examine"
+Flags: []

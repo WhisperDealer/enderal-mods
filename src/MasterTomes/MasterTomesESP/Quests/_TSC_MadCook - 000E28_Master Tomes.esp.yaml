@@ -1,0 +1,15 @@
+FormKey: 000E28:Master Tomes.esp
+EditorID: _TSC_MadCook
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 100
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

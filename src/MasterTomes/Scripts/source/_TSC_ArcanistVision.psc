@@ -32,8 +32,8 @@ Bool Property Played = False Auto Hidden
 
 Bool running = False
 ObjectReference body
-; No new property may be added: a save that already runs this quest would not have it. The two
-; markers below are looked up instead.
+; No new property may be added: a save that already runs this quest would not have it. The marker
+; below is looked up instead.
 ObjectReference spot          ; where he stands to die: the door marker, moved to the corpse's feet
 Float fallX = 0.0             ; the way the corpse lies, feet to head
 Float fallY = 0.0
@@ -143,8 +143,8 @@ Function Play()
 	_00E_PlayerFunctions playerScript = player as _00E_PlayerFunctions
 	Actor corpse = body as Actor
 	_FS_TheriantrophistControlQuest.TransformBackIfTransformed()
-	; he may look round, and nothing else
-	Game.DisablePlayerControls(True, True, True, False, True, True, True, False)
+	; as in SureAI's visions, he may walk about and look, and nothing else. He is not moved until the end.
+	Game.DisablePlayerControls(False, True, True, False, True, True, True, False)
 	Game.ForceFirstPerson()
 	LineUpWithBody()
 
@@ -163,13 +163,6 @@ Function Play()
 	Bool crouched = Ghost.PlayIdle(IdleWarmHandsCrouched)
 	Debug.Trace("[TscVision] ghost loaded " + loaded + ", crouch idle " + crouched + ", player " + FromSpot(player) + " from the spot at " + player.X + ", " + player.Y)
 
-	; the player must not stand where he will walk and fall
-	If FromSpot(player) < 90.0
-		ObjectReference view = Game.GetFormFromFile(0xDF9, "Master Tomes.esp") as ObjectReference
-		If view
-			player.MoveTo(view)
-		EndIf
-	EndIf
 	; the corpse is not there yet
 	If corpse
 		corpse.SetAlpha(0.0)
@@ -228,23 +221,23 @@ Function Play()
 		Ghost.ApplyHavokImpulse(fallX, fallY, 0.0, 15.0)
 	EndIf
 	Utility.Wait(1.2)
-	; the ghost goes as the corpse comes, and the player is free while the colours return: the rest
-	; of the clean-up takes the game several seconds
+	; the ghost goes as the corpse comes
 	If corpse
 		corpse.SetAlpha(1.0, True)
 	EndIf
 	Ghost.SetAlpha(0.0, True)
 	Sound.StopInstance(wind)
 	WarmParent.DisableNoWait(True)
-	Utility.Wait(0.5)
-	Game.EnablePlayerControls()
-	Mark("controls back")
-	; True: the player is not put back where he stood
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, True)
-	Mark("effect over")
-	playerScript.ResumeRandomHeadTracking()
+	Utility.Wait(0.7)
+	; gone before the player is put back beside the body
 	MemoryFX.Stop(Ghost)
-	Ghost.DisableNoWait()
+	Ghost.Disable(False)
+	; The player ends where he was when it began: what SureAI's effect does unless its third argument
+	; is True.
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)
+	Game.EnablePlayerControls()
+	Mark("effect over, controls back, player at " + player.X + ", " + player.Y)
+	playerScript.ResumeRandomHeadTracking()
 	If corpse
 		corpse.SetAlpha(1.0)
 	EndIf

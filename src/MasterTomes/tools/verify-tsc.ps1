@@ -128,15 +128,10 @@ foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Fu
   $body = (Read-Text $f.FullName); $cut = [regex]::Match($body, '(?m)^(Persistent|Temporary):\n')
   foreach ($m in [regex]::Matches($body.Substring($cut.Index), '(?m)^  FormKey: ([0-9A-F]{6}:.+)$')) {
     if (@("066EDE:$EAM", "01130A:$EAM", "00B516:$EAM", "00F97B:$EAM", "00F97D:$EAM") -contains $m.Groups[1].Value) { continue }   # checked under NO SHORT CUTS
-    if ($m.Groups[1].Value -eq "003DD6:$EAM" -and $f.Directory.Name -like 'EAMkitchen - *') { continue }   # checked under THE COOKING POT
     if ($m.Groups[1].Value -eq "043BE6:$EAM" -and $f.Directory.Name -like 'EAMsmallhouse1 - *') { continue }
     if (-not $m.Groups[1].Value.EndsWith(":$ESP")) { $fail += "$($f.Directory.Name) re-lists EAM's ref $($m.Groups[1].Value)" }
   }
 }
-# THE COOKING POT (14): EAM's own ref, with our script and nothing else changed
-$potOurs = [regex]::Match((Read-Text (Join-Path $tree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml")), '(?ms)^- MutagenObjectType: PlacedObject\n  FormKey: 003DD6:.*?(?=^- |\z)').Value
-$potTheirs = [regex]::Match((Read-Text (Join-Path $eamTree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml")), '(?ms)^- MutagenObjectType: PlacedObject\n  FormKey: 003DD6:.*?(?=^- |\z)').Value
-if ($potOurs -notmatch 'Name: _TSC_KitchenPot\n' -or ($potOurs -replace '(?m)^  VirtualMachineAdapter:\n(?:    [^\n]*\n)+', '') -ne $potTheirs) { $fail += "the kitchen's cooking pot 003DD6 differs from EAM's by more than its script" }
 # NO SHORT CUTS: four doors behind a key, and the two things that wait for their stage
 $cellOf = { param([string]$name) $h = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like "$name - *" }); if ($h.Count -eq 1) { Read-Text $h[0].FullName } else { '' } }
 foreach ($d in @(@('EAMabbotroom', '01130A', '02B32A'), @('EAMabbotroom', '00B516', '02B32A'), @('EAMchapel', '00F97B', '02B330'), @('EAMchapel', '00F97D', '02B330'), @('EAMdockshop', '066EDE', '06D586'))) {

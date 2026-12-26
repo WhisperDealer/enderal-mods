@@ -173,8 +173,18 @@ Function Play()
 	CookPlace.SetValueInt(0)
 	QuartermasterPlace.SetValueInt(0)
 	Stove.Enable()
+	If pot
+		pot.DisableNoWait()
+	EndIf
+	; Put each where he belongs before he is seen: once the cook turned up out in the garden instead.
+	ObjectReference waitSpot = Game.GetFormFromFile(0xE0D, "Master Tomes.esp") as ObjectReference
+	Cook.MoveTo(Stove, 0.0, 0.0, 0.0, False)
+	If waitSpot
+		Quartermaster.MoveTo(waitSpot)
+	EndIf
 	Show(Cook)
 	Show(Quartermaster)
+	Debug.Trace("[TscKitchen] player " + player.X + ", " + player.Y + " in " + player.GetParentCell() + "; stove " + Stove.X + ", " + Stove.Y + " in " + Stove.GetParentCell() + "; cook " + Cook.X + ", " + Cook.Y + " in " + Cook.GetParentCell() + "; quartermaster " + Quartermaster.X + ", " + Quartermaster.Y)
 	Cook.EvaluatePackage()
 	Cook.SetLookAt(soup)
 	WaitForStirring(2.0)
@@ -329,8 +339,10 @@ Function Play()
 	If corpse
 		corpse.SetAlpha(1.0)
 	EndIf
-	If pot
-		pot.BlockActivation(False)
+	; a save from before 2026-12-26 may still have the monastery's own pot blocked
+	ObjectReference theirPot = Theirs(0x003DD6)
+	If theirPot
+		theirPot.BlockActivation(False)
 	EndIf
 	running = False
 	Mark("end")

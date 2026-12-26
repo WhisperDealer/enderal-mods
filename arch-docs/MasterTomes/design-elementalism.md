@@ -169,8 +169,9 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *EAM's:* the living "Mad Cook" `03FCA8`, the pot `003DD6` with the leg `04EB1D` and hand `04EB1F` in
     it, and the Abbot's note that the cook feared for the winter's food. *Ours:* the blame and the
     murder. The Quartermaster is named once in EAM, in the Abbot's note about Adila (`01D7D3`).
-  - *Trigger:* the cooking pot `003DD6` on the front of the hearth, once the Mad Cook is dead: our script
-    on EAM's own ref, the one ref of theirs the override carries. (`03194A`, in the big fireplace, is an
+  - *Trigger:* the cooking pot `003DD6` on the front of the hearth, once the Mad Cook is dead: an
+    invisible activator of ours over it. A script on EAM's own ref worked in old saves, but in a new game
+    the pot itself was missing (user, 2026-12-26). (`03194A`, in the big fireplace, is an
     ordinary cooking pot, and was mistaken for it in the first test.)
   - *Tuned with the user the same day:* the player walks freely, with no fade and no
     move at the start, and is put back where he touched the pot at the end, as in SureAI's visions; both men look at a marker in the pot (`E23`), because the pot's own origin is on the floor;
@@ -179,6 +180,11 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
     picture goes black 0.2 s after the blade lands, and the butchery is only heard.
   - *Voices:* both ghosts take a face from somebody else's NPC, and the voice type with it, so the
     recordings are filed under `VT_Male_Brigand01` and `VT_Male_Nobleman01`.
+  - *The living Mad Cook* (user, 2026-12-26, verified in game): ten lines, grunts included, of his own in the
+    vision's voice, from a dialogue quest at priority 100 (`15-mad-cook.ps1`), conditioned on EAM's NPC.
+    EAM gave him none, and he fails nearly every condition of SureAI's bandit lines.
+- **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
+  put back beside the body at the end (verified in game).
 
 ## As built
 

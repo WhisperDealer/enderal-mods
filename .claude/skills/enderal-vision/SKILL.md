@@ -8,7 +8,7 @@ description: Build a vision of the past for Enderal SE without the Creation Kit 
 Worked example, verified in game 2026-12-26: the dead Arcanist in the monastery's Warmth Room
 (Master Tomes). Generator `src/MasterTomes/tools/13-visions.ps1`, scripts `_TSC_ArcanistVision.psc`
 (scene) and `_TSC_ArcanistBody.psc` (trigger). **Copy these and change them**; do not start afresh.
-Second example, same day: a murder with **two ghosts**, a cut to black and a free player, in the kitchen
+The living cook's shouts, a dialogue quest at priority 100: `15-mad-cook.ps1`. Second example, same day: a murder with **two ghosts**, a cut to black and a free player, in the kitchen
 (`14-kitchen-vision.ps1`, `_TSC_KitchenVision.psc`, `_TSC_KitchenPot.psc`). Prefer it for anything new.
 Design notes: `arch-docs/MasterTomes/design-elementalism.md`, "Visions of the monastery's last days".
 
@@ -100,7 +100,10 @@ no fade and no teleport at the start: the user had both removed.
   marker there, instead of having him wait at a fixed one.
 - **Kill-scene sounds** (`NPCKillChop`, `NPCKillGore`...) are descriptors only: add a `SoundMarkers` record.
 - **A ghost with somebody else's face has that NPC's voice type**: file the recordings under it.
-- A trigger on **their** placed object: a script on their ref, carried in our cell override.
+- **Never put a script on their placed object through our cell override**: the pot vanished in a new game,
+  though old saves showed nothing wrong. Lay an activator of ours over it (`_TSC_KitchenPotAct`: an invisible
+  model with collision, a hair larger). **Test every trigger in a new game too.**
+- `MoveTo` each ghost to its mark before `Enable`: one turned up outdoors.
 
 ## 6. Check, deploy, test
 

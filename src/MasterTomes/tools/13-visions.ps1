@@ -49,9 +49,6 @@ if ($toBody -lt 100 -or $toBody -gt 250) { throw "the ghost is $toBody units fro
 $bx = [double]::Parse($body.Groups[1].Value, $inv); $by = [double]::Parse($body.Groups[2].Value, $inv)
 $bz = Navmesh-Height $cellFile $bx $by; if ($null -eq $bz) { throw 'the corpse is off the navmesh' }
 $toDoor = [Math]::Atan2(256 - $bx, 192 - $by)
-# The player's place if he stands in the way: open floor north-east of the corpse, facing it.
-$vx = 175.0; $vy = -110.0; $vz = Navmesh-Height $cellFile $vx $vy; if ($null -eq $vz) { throw 'the view marker is off the navmesh' }
-$toCorpse = [Math]::Atan2($bx - $vx, $by - $vy); if ($toCorpse -lt 0) { $toCorpse += 2 * [Math]::PI }
 
 # ---------------------------------------------------------------- small records
 Write-Text (Path-Of 'VoiceTypes' '_TSC_VT_Arcanist' $ID.ArcVoice) "FormKey: $(Fk $ID.ArcVoice)`nEditorID: _TSC_VT_Arcanist`n"
@@ -91,7 +88,6 @@ $spot = "$(F $gx), $(F $gy), $(F $gz)"
 $refs = (Placed $ID.ArcGhostRef '_TSC_ArcanistGhostREF' (Fk $ID.ArcGhost) $spot '' $true $true) +
   (Placed $ID.ArcFireMarker '_TSC_ArcanistFireMarker' '000034:Skyrim.esm' $spot '') +
   (Placed $ID.ArcDoorMarker '_TSC_ArcanistDoorMarker' '000034:Skyrim.esm' "$(F $bx), $(F $by), $(F $bz)" "0, 0, $(F $toDoor)") +
-  (Placed $ID.ArcViewMarker '_TSC_ArcanistViewMarker' '000034:Skyrim.esm' "$(F $vx), $(F $vy), $(F $vz)" "0, 0, $(F $toCorpse)") +
   (Placed $ID.ArcWarmParent '_TSC_ArcanistWarmParent' '00003B:Skyrim.esm' '-60, -130, 45' '' $true)
 $fires = @($ID.ArcFire1, $ID.ArcFire2, $ID.ArcFire3)
 for ($i = 0; $i -lt 3; $i++) { $refs += Placed $fires[$i] "_TSC_ArcanistFire$($i + 1)" '04318B:Skyrim.esm' $dead[$i].Groups[1].Value $dead[$i].Groups[2].Value $false $false $ID.ArcWarmParent }
