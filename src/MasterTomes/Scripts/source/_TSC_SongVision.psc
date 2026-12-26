@@ -87,6 +87,19 @@ Function Speak(Actor akWho, Topic akLine, ObjectReference akLook, Float afSecond
 	Utility.Wait(afSeconds - 0.5)
 EndFunction
 
+; The light in her eyes: SetEyeTexture alone is too dull to be seen in a vision (20-mad-eyes.ps1).
+Function MadEyes(Bool abOn)
+	VisualEffect glow = Game.GetFormFromFile(0x000EE0, "Master Tomes.esp") as VisualEffect
+	If !glow
+		Mark("no eye effect")
+	ElseIf abOn
+		Woman.SetEyeTexture(EyesMad)
+		glow.Play(Woman)
+	Else
+		glow.Stop(Woman)
+	EndIf
+EndFunction
+
 Function Show(Actor akGhost, ObjectReference akWhere)
 	akGhost.MoveTo(akWhere)
 	akGhost.Enable(False)
@@ -216,7 +229,7 @@ Function Play()
 		Utility.Wait(0.1)
 	EndWhile
 	Mark("it runs down")
-	Woman.SetEyeTexture(EyesMad)
+	MadEyes(True)
 	Woman.SetLookAt(Man)
 	; it is heard for about four and a half seconds more, and he asks as soon as it is still (user)
 	Utility.Wait(4.6)
@@ -240,6 +253,7 @@ Function Play()
 	EndIf
 	Utility.Wait(2.3)
 
+	MadEyes(False)
 	Man.SetAlpha(0.0, True)
 	Woman.SetAlpha(0.0, True)
 	Sound.SetInstanceVolume(storm, 0.15)

@@ -75,6 +75,7 @@
       "assets": [
         { "from": "src/MasterTomes/SEQ", "to": "SEQ" },
         { "from": "src/MasterTomes/Sound", "to": "Sound" },
+        { "from": "src/MasterTomes/Meshes", "to": "Meshes" },
         { "from": "src/MasterTomes/README.md", "to": "" }
       ]
     },

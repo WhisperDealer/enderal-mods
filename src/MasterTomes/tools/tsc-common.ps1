@@ -232,6 +232,7 @@ $ID = [ordered]@{
   SonTopic7 = 0xED9; SonInfo7 = 0xEDA
   SonTopic8 = 0xEDB; SonInfo8 = 0xEDC
   SonTopic9 = 0xEDD; SonInfo9 = 0xEDE
+  MadEyesArt = 0xEDF; MadEyesFX = 0xEE0     # ARTO and RFCT, the red light in a mad ghost's eyes (20)
   # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round

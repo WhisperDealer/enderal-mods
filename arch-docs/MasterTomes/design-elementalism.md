@@ -205,7 +205,8 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *Trigger:* a box around the bodies wakes the quest script, which starts within 280 units, out of combat, on the
     cellar's floor. The user wants no wait for Maren's journal.
   - *Eyes:* her head has possessed eyes, so `SetEyeTexture` gives her sane ones until she turns, as SureAI does in MQ14.
-    Nothing else marks her: the user had the red glow of the possessed removed.
+    When she turns, a red light in each eye shows it (`20-mad-eyes.ps1`, verified in game 2026-12-26: the texture alone could not be seen). Nothing
+    else marks her: the user had the red glow on her body removed.
   - *EAM's:* the heap of burnt and frozen bodies beside the pulpit, and Maren's journal (ours): those who went in after
     him did not come out. *Ours:* that the stone still speaks to him, and the change itself.
   - *Trigger:* no record. The quest script listens for the container menu closing in the chapel (SKSE) with the Dock
@@ -214,7 +215,7 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
     behind him as he fades out, and he speaks the last line unseen. The five bodies come back during the black. The black ends the vision: the light returns on the present (user).
 - **The last song** (the dormitory's fireside room, `EAMdormitory 00220A`; the user's pick and voices, 2026-12-26: Christopher for the
   Apothecarius, Lily Wolff in her own American accent for the novice). He plays the Koppophon so that she need not hear the yard; when it runs
-  down he has his back to her. Likely the first vision on the quest's way. It ends on his unanswered "...Child?" and her red eyes: no killing is shown or heard (user). **State: works in game, start to finish [verified in game 2026-12-26]**, but the user did not see her eyes turn red, here or in any of the visions (open). Generator
+  down he has his back to her. Likely the first vision on the quest's way. It ends on his unanswered "...Child?" and her red eyes: no killing is shown or heard (user). **State: works in game, start to finish, red eyes included [verified in game 2026-12-26].** Generator
   `19-song-vision.ps1` (after 18, and after every run of 09), quest `_TSC_SongVision`.
   - *EAM's:* the bodies `03FCB6` and `03FCB7` (possessed), the dead hearth, the Koppophon `037283`. *Ours:* Henrik, her mother, the lit fire.
   - *Her face:* her body is the cellar novice's NPC (`02E614`), so the ghost borrows SureAI's training novice `1496F2`. EAM's `03FCB5` gains a voice type.

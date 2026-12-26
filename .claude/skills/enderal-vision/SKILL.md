@@ -9,7 +9,7 @@ Worked example, verified in game 2026-12-26: the dead Arcanist in the monastery'
 (Master Tomes). Generator `src/MasterTomes/tools/13-visions.ps1`, scripts `_TSC_ArcanistVision.psc`
 (scene) and `_TSC_ArcanistBody.psc` (trigger). **Copy these and change them**; do not start afresh.
 The living cook's shouts, a dialogue quest at priority 100: `15-mad-cook.ps1`. Second example, same day: a murder with **two ghosts**, a cut to black and a free player, in the kitchen
-(`14-kitchen-vision.ps1`, `_TSC_KitchenVision.psc`, `_TSC_KitchenPot.psc`). Prefer it for anything new.
+(`14-kitchen-vision.ps1`, `_TSC_KitchenVision.psc`, `_TSC_KitchenPot.psc`). For anything new prefer the latest, `19-song-vision.ps1` with `_TSC_SongVision.psc`.
 Design notes: `arch-docs/MasterTomes/design-elementalism.md`, "Visions of the monastery's last days".
 
 ## 1. Read the room, then pitch
@@ -108,12 +108,35 @@ no fade and no teleport at the start: the user had both removed.
   2026-12-26). Keep what `Play()` returns and call `Sound.StopInstance()` on it at the end.
 - **A drawn weapon goes back by itself** unless the package running has the `WeaponDrawn` flag, and then the kill move is refused
   (`PlayIdleWithTarget` returned False behind the black, 2026-12-26). Give her a second package at the same spot with the flag.
-- **Madness shows in the eyes alone** (user, 2026-12-26): `SetEyeTexture(097C1E)`, sane `0242A0`. No red shader on a person.
+- **Madness shows in the eyes alone** (user, 2026-12-26), with no red shader on the person. **`SetEyeTexture(097C1E)` cannot be seen in a vision:** it brings
+  SureAI's dull pink iris but not the glow, which is in their eye mesh, and the effect tints the picture blue. Play our `_TSC_MadEyesFemaleFX` (`EE0`) as well: a red
+  light in each eye (`20-mad-eyes.ps1`; `MadEyes()` in 18 and 19), verified in game. Stop it before the ghost fades or is disabled. A man needs his own
+  mesh: in `eye-glow-nif.py`, his irises are at x 2.22, z 3.71 and the front of the eye at y 8.73 (hers: 2.31, 3.17, 8.46). Sane eyes: `0242A0`.
 - **Starting by walking near:** a trigger box wakes the quest script, which polls distance, floor and combat (`18-cellar-vision.ps1`).
 - A man busy at a wall: `_00E_IdleExamineWall 141D7C` (28 s). Knocking: `IdleMT_DoorBang 0ABEF2`. `DRSLocked` is a silent placeholder.
 - **Play no idle on a ghost that must walk next:** after `_00E_IdleExamineWall`, and again after the short `IdleActivatePickUp`, he ignored his walking
   package for the rest of the scene (2026-12-26). Log his distance to the goal and `GetCurrentPackage()` a second after sending him.
 - `MoveTo` each ghost to its mark before `Enable`: one turned up outdoors.
+- **Put marks on open floor.** A chair 45 units off pushed a ghost off his. A navmesh point is not enough: look for furniture round it.
+- **A walk needs a safety net:** a second after sending him, compare his distance; if he has not moved, `MoveTo(himself)` and `EvaluatePackage()`; as a last
+  resort fade him out and in at the goal. The user sees that as a teleport, so it is a sign that something is still wrong.
+- **A marker moved by script stays moved in that save**, whatever the plugin says later. Set it from script at the start while tuning.
+
+**Music, and an ending without a killing** (the last song, `19-song-vision.ps1`, verified in game 2026-12-26):
+
+- **Let the player put the pieces together** (user): the killing, its sounds and the cut to black were all cut. It ends about two seconds after his unanswered
+  question. The bodies in the room tell the rest. Offer this ending first; a killing on screen is the exception.
+- **The first vision on the quest's way has to introduce the Madness by itself.** Work out which one the player meets first, from the doors and the markers.
+- **A song sets the length.** Add up the lines (fuz lengths + 0.5 s each) and the pauses first, then cut the song to end just after them. Loud (0.8) in the pauses, 0.45 under speech.
+- **No dead air:** the line after the music comes about half a second after it is still. Two seconds was "a bit of a gap" (user).
+- **Which songs there are:** `E - Sounds.bsa` `sound\fx\enderal\bards\` (instrumentals), and sung ones as voice files in `L - Voices.bsa` (`barddialog_*`, topic `BardDialogueShared`).
+  The songs' names are in the `BardDialogue_Song*` topics. A Koppophon is Enderal's gramophone.
+- **An instrumental of a sung one:** `19a-winter-sky.py` (Demucs in a venv, on this PC). The result is SureAI's music, edited: gitignored, and it needs their consent before a release.
+- **A new sound:** copy a `SoundDescriptors` record, point it at `data\sound\FX\MasterTomes\...wav` (mono), and add a `SoundMarkers` record. The vision effect mutes footsteps only.
+- **Someone seated:** a persistent twin of the monastery's bench or chair, swapped in for the vision (a package cannot name their temporary ref), and the Abbot's sit package.
+- **A body whose NPC has no voice type** (`03FCB5`): override that NPC with a `Voice:` and nothing else, as the ghost takes it from the template.
+- **Two bodies on one NPC base have one face.** Give the second ghost another face and voice, and say so to the user.
+- **A small effect mesh of our own** (`eye-glow-nif.py`): PyNifly cannot write the `AttachT` tag that hangs an effect on the head, so the script writes the bytes; load it back with PyNifly to check.
 
 ## 6. Check, deploy, test
 

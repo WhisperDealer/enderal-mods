@@ -101,6 +101,19 @@ Function Speak(Actor akWho, Topic akLine, ObjectReference akLook, Float afSecond
 	Utility.Wait(afSeconds - 0.5)
 EndFunction
 
+; The light in her eyes: SetEyeTexture alone is too dull to be seen in a vision (20-mad-eyes.ps1).
+Function MadEyes(Bool abOn)
+	VisualEffect glow = Game.GetFormFromFile(0x000EE0, "Master Tomes.esp") as VisualEffect
+	If !glow
+		Mark("no eye effect")
+	ElseIf abOn
+		Woman.SetEyeTexture(EyesMad)
+		glow.Play(Woman)
+	Else
+		glow.Stop(Woman)
+	EndIf
+EndFunction
+
 Function Show(Actor akGhost, ObjectReference akWhere)
 	akGhost.MoveTo(akWhere)
 	akGhost.Enable(False)
@@ -183,7 +196,7 @@ Function Play()
 	Int beat = Heartbeat.Play(player)
 	Int murmur = Whisper.Play(Woman)
 	; nothing but her eyes shows it (user, 2026-12-26: no red glow)
-	Woman.SetEyeTexture(EyesMad)
+	MadEyes(True)
 	Speak(Woman, Line8, Man, 5.2, 8)
 	Woman.EquipItem(Dagger, True, True)
 	Speak(Man, Line9, Woman, 4.4, 9)
@@ -266,13 +279,14 @@ Function Play()
 	MemoryFX.Stop(Apothecarius)
 	Man.Disable(False)
 	Apothecarius.Disable(False)
+	MadEyes(False)
 	Woman.SheatheWeapon()
 	Woman.UnequipItem(Dagger, False, True)
 	Woman.ClearLookAt()
 	WomanPlace.SetValueInt(2)
 	Woman.Disable(False)
 	Show(Woman, CabinetSpot)
-	Woman.SetEyeTexture(EyesMad)
+	MadEyes(True)
 	MemoryFX.Play(Woman)
 	Woman.SetLookAt(LookAtCabinet)
 	Utility.Wait(1.2)
@@ -295,6 +309,7 @@ Function Play()
 	Sound.StopInstance(murmur)
 	Sound.StopInstance(tap)
 	MemoryFX.Stop(Woman)
+	MadEyes(False)
 	Woman.Disable(False)
 	BodiesAlpha(1.0)
 	; the player ends where the vision began, as in SureAI's
