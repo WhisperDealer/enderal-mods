@@ -146,8 +146,8 @@ Title *The Silent Cloister*; EditorID prefix `_TSC_`. Generators `08-talia-npc.p
 |---|---|
 | — | Before induction: her two Hellos, revoiced. After induction: "Who are you?", her shop, and "Tell me about your monastery." (until MQ11b is complete) |
 | — | **Force greet.** Inducted and MQ11b complete: in her shop she walks up and speaks first. "What is it?" leads to "I'll find her." or "I can't promise that now." Afterwards the ordinary topic "You asked for my help." re-opens the same ask |
-| 10 | "I'll find her." Objective: travel to the monastery (marker on EAM's map marker `0415E4`). She gives nothing |
-| 20 | On arrival (within 6000 units of that marker): "Search the dormitory for Talia's sister", marker on **Maren's Journal** on a table by a bed on the dormitory's ground floor |
+| 10 | "I'll find her." Objective: travel to the monastery (marker on EAM's map marker `0415E4`, and on the main gate `032677` itself once it is loaded; alias 0, moved by `CheckGate`). She gives the gate's key |
+| 20 | The **main gate is unlocked** (user, 2026-12-26, **[verified in game 2026-12-26]**; it was "within 6000 units of that marker", which changed the objective in front of a locked gate), or the player is in a room inside the walls: "Search the dormitory for Talia's sister", marker on **Maren's Journal** on a table by a bed on the dormitory's ground floor |
 | 22 | The player **reads or takes the journal**. Maren's paper and charcoal come with it. "Find the key to the chapel": no marker (the journal says where) until the player enters the Abbot's Room, and then the marker is on the Chapel Key itself |
 | 24 | The player **holds the Chapel Key** (EAM `02B330`, from the Abbot's Room), or stands in the chapel anyway. "Deal with the Abbot in the chapel", marker **on the Abbot himself** |
 | 25 | **The Abbot is dead.** "Take the Dock Tower Key from the Abbot's body", marker on the body |

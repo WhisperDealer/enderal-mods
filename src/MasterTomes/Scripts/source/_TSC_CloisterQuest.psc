@@ -3,7 +3,7 @@ Scriptname _TSC_CloisterQuest Extends Quest
 
 Actor Property TaliaRef Auto
 ObjectReference Property MonasteryMarker Auto
-{The monastery mod's own map marker. Being near it is "arriving".}
+{The monastery mod's own map marker. Objective 10 points at it until the main gate behind it is loaded.}
 WorldSpace Property Vyn Auto
 MiscObject Property Rubbing Auto
 Book Property Note Auto
@@ -23,6 +23,7 @@ ObjectReference Property CastTarget Auto
 {What she casts at, on the table.}
 
 Float Property ArrivalDistance = 6000.0 Auto
+{How near the map marker the main gate is watched, every second. Near is not arrived: see CheckGate.}
 
 ; What the player has done. Each is a latch: once true it stays true. They are kept from before
 ; the quest too (this script runs from game start), so that somebody who cleared the monastery
@@ -53,7 +54,7 @@ Bool running = False
 
 ; ---------------------------------------------------------------- stages 10 to 39
 ;
-;   10  on the way            20  arrived: search the dormitory
+;   10  on the way            20  the main gate unlocked: search the dormitory
 ;   22  Maren's journal found: go to Adila's room (the Abbot's Room Key lies there)
 ;   23  the Abbot's Room Key held: gain access to the chapel (its key lies in the Abbot's Room)
 ;   24  the Chapel Key held, or the player is in the chapel anyway: confront the Abbot
@@ -553,24 +554,72 @@ Function Settle(Int objective, Bool done)
 	EndIf
 EndFunction
 
-Function Arrived()
+Function Arrived(String how)
 	If GetStage() != 10
 		Return
 	EndIf
-	Debug.Trace("[SilentCloister] the player has reached the monastery")
+	Debug.Trace("[SilentCloister] the player has entered the monastery (signal: " + how + ")")
 	SetStage(20)
+EndFunction
+
+Bool Function CheckGate(Actor player)
+	; Stage 10. "Arrived" is the main gate unlocked (EAM's 032677, Talia's key), so that the marker
+	; never moves to the dormitory while the gate is still shut. The gate is a temporary ref: objective
+	; 10's alias (0) holds EAM's map marker, 13 m in front of it, and is moved onto the gate only
+	; while the gate is loaded. Returns True while the player is near, for a check every second.
+	If player.IsInInterior()
+		; Past the gate without unlocking it (the console, or over the walls).
+		If InMonasteryRoom(player.GetParentCell())
+			Arrived("a room inside")
+		EndIf
+		Return False
+	EndIf
+	Bool near = False
+	ObjectReference gate = None
+	If player.GetWorldSpace() == Vyn
+		; GetDistance is only meaningful inside one worldspace, hence the checks above.
+		Float distance = player.GetDistance(MonasteryMarker)
+		near = distance > 0.0 && distance < ArrivalDistance
+	EndIf
+	If near
+		gate = Game.GetFormFromFile(0x032677, "EAM SE - Enderal Apothecarii Monastery.esp") as ObjectReference
+		If gate && !gate.Is3DLoaded()
+			gate = None
+		EndIf
+	EndIf
+	If gate && !gate.IsLocked()
+		Arrived("the main gate is unlocked")
+		Return False
+	EndIf
+	ReferenceAlias target = GetAlias(0) as ReferenceAlias
+	ObjectReference want = MonasteryMarker
+	If gate
+		want = gate
+	EndIf
+	If target && target.GetReference() != want
+		target.ForceRefTo(want)
+		Debug.Trace("[SilentCloister] objective 10 now points at " + want)
+	EndIf
+	Return near
+EndFunction
+
+Bool Function InMonasteryRoom(Cell here)
+	; The rooms whose doors lie well inside the walls: dormitory, chapel, Abbot's Room, kitchen,
+	; refectory, study room, warmth room. Not the docks, which are reached by water.
+	String eam = "EAM SE - Enderal Apothecarii Monastery.esp"
+	If !here
+		Return False
+	EndIf
+	Return here == ChapelCell || here == (Game.GetFormFromFile(0x00220A, eam) as Cell) || here == (Game.GetFormFromFile(0x0022FD, eam) as Cell) || here == (Game.GetFormFromFile(0x0022B0, eam) as Cell) || here == (Game.GetFormFromFile(0x002122, eam) as Cell) || here == (Game.GetFormFromFile(0x002FD1, eam) as Cell) || here == (Game.GetFormFromFile(0x002F9F, eam) as Cell)
 EndFunction
 
 Event OnUpdate()
 	Int stage = GetStage()
 	If stage >= 10 && stage < 40
 		Actor player = Game.GetPlayer()
-		If stage == 10 && !player.IsInInterior() && player.GetWorldSpace() == Vyn
-			; GetDistance is only meaningful inside one worldspace, hence the checks above.
-			Float distance = player.GetDistance(MonasteryMarker)
-			If distance > 0.0 && distance < ArrivalDistance
-				Arrived()
-			EndIf
+		Bool nearGate = False
+		If stage == 10
+			nearGate = CheckGate(player)
 		EndIf
 		; Also re-applies the objectives, which covers a stage set from the console.
 		Progress()
@@ -579,6 +628,9 @@ Event OnUpdate()
 			; Every second in the chapel while the Abbot matters, so that his death shows at once.
 			Cell here = player.GetParentCell()
 			If stage >= 22 && stage < 26 && (here == ChapelCell || (stage == 23 && here == Game.GetFormFromFile(0x0022FD, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell))
+				RegisterForSingleUpdate(1.0)
+			ElseIf stage == 10 && nearGate
+				; So that the objective changes as the gate opens.
 				RegisterForSingleUpdate(1.0)
 			ElseIf stage >= 22
 				; In the monastery the markers follow the player from room to room.
