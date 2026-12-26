@@ -184,12 +184,12 @@ and down the old way to the wall, leaving by the docks.
 | Adila's room before Maren's journal: the Abbot's Room Key lay there from the start | our key ref `D7D` is initially disabled; the quest script enables it at stage 22 |
 | Abbot's Room: door `01130A` could be picked (Expert) from the courtyard, `00B516` had no lock | both need the Abbot's Room Key |
 | Chapel: the upper doors `00F97B` and `00F97D` had no lock | both need the Chapel Key |
-| The docks by water, straight to Maren's body | the body `0A228B` hangs on our marker `DDF` (enable parent), enabled at stage 26 (Dock Tower Key held) |
+| The docks by water, straight to Maren's body | the Dock Storage's only door (`066EDE`/`066ED2`) needs the Dock Tower Key `06D586`. Her body `0A228B` is EAM's, untouched: hiding it behind an enable parent until stage 26 (2026-12-24 to 26) left it missing on the first visit and naked after a reload **[seen in game 2026-12-26]** |
 
 EAM's boat needs nothing: the one near Ark (`09EFB0`) is initially disabled, and the trigger `09EFB1`
 around the boat at the docks (`09EFAF`) enables it when the player first stands there.
 
-Without the quest the main gate stays shut, and neither the key nor the body is there. With the quest, whoever has found Maren's letter is also given her key (taken from her
+Without the quest the main gate stays shut, and the Abbot's Room Key is not there and the Dock Storage is locked. With the quest, whoever has found Maren's letter is also given her key (taken from her
 body if it is still there), so that stage 30 never asks for a wall the player cannot reach.
 
 **No marker points where the player cannot go, or leaves the door to the engine.** A quest
@@ -306,8 +306,13 @@ cannot translate. No Elder Scrolls term is used: no "Thu'um", "shout", "dragon p
 
 She does not leave her shop (user, 2026-12-24). SureAI's schedule sent her to Ark's bath house from
 13 to 15 o'clock (`SuntempleTaliaBadehaus13x2 0F775A`); that package is dropped from her record. She
-works at her table from 7 to 20, spends the evening upstairs, and sleeps in her own bed upstairs
+works from 7 to 20, spends the evening upstairs, and sleeps in her own bed upstairs
 (`0BD901`) from midnight to 7. Her shop trades from 8 to 20.
+
+Her work (`0F7762`) is a patrol along linked refs, not a stand at the table. SureAI's round was table
+`0F83FE`, enchanter `0BD8B0`, then a broom, a prayer and a bench in the temple outside, so she was
+away from the shop, and from her quest dialogue, for much of the day **[seen in game 2026-12-26]**.
+Our override of `0BD8B0` links it back to the table: table, enchanter, table.
 
 ### Her shop
 

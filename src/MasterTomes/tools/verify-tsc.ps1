@@ -127,18 +127,31 @@ if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM 
 foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") })) {
   $body = (Read-Text $f.FullName); $cut = [regex]::Match($body, '(?m)^(Persistent|Temporary):\n')
   foreach ($m in [regex]::Matches($body.Substring($cut.Index), '(?m)^  FormKey: ([0-9A-F]{6}:.+)$')) {
-    if (@("0A228B:$EAM", "01130A:$EAM", "00B516:$EAM", "00F97B:$EAM", "00F97D:$EAM") -contains $m.Groups[1].Value) { continue }   # checked under NO SHORT CUTS
+    if (@("066EDE:$EAM", "01130A:$EAM", "00B516:$EAM", "00F97B:$EAM", "00F97D:$EAM") -contains $m.Groups[1].Value) { continue }   # checked under NO SHORT CUTS
     if ($m.Groups[1].Value -eq "043BE6:$EAM" -and $f.Directory.Name -like 'EAMsmallhouse1 - *') { continue }
     if (-not $m.Groups[1].Value.EndsWith(":$ESP")) { $fail += "$($f.Directory.Name) re-lists EAM's ref $($m.Groups[1].Value)" }
   }
 }
 # NO SHORT CUTS: four doors behind a key, and the two things that wait for their stage
 $cellOf = { param([string]$name) $h = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like "$name - *" }); if ($h.Count -eq 1) { Read-Text $h[0].FullName } else { '' } }
-foreach ($d in @(@('EAMabbotroom', '01130A', '02B32A'), @('EAMabbotroom', '00B516', '02B32A'), @('EAMchapel', '00F97B', '02B330'), @('EAMchapel', '00F97D', '02B330'))) {
+foreach ($d in @(@('EAMabbotroom', '01130A', '02B32A'), @('EAMabbotroom', '00B516', '02B32A'), @('EAMchapel', '00F97B', '02B330'), @('EAMchapel', '00F97D', '02B330'), @('EAMdockshop', '066EDE', '06D586'))) {
   if ((& $cellOf $d[0]) -notmatch "(?m)^  FormKey: $($d[1]):[^\n]*\n(?:  [^\n]*\n)*?  Lock:\n    Level: 255\n    Unused: [^\n]*\n    Key: $($d[2]):") { $fail += "door $($d[1]) in $($d[0]) is not locked behind key $($d[2])" }
 }
-if ((& $cellOf 'EAMdockshop') -notmatch "(?m)^  FormKey: 0A228B:[^\n]*\n  MajorRecordFlagsRaw: 2560\n(?:  [^\n]*\n)*?  EnableParent:\n    Reference: 000DDF:") { $fail += "Maren's body does not wait for _TSC_MarenGate" }
+if ((& $cellOf 'EAMdockshop') -match '0A228B:') { $fail += "Maren's body is overridden: switching it on by script left it missing in game (2026-12-26)" }
 if ((& $cellOf 'EAMdormitory') -notmatch "(?m)^  FormKey: 000D7D:[^\n]*\n  MajorRecordFlagsRaw: 3072\n") { $fail += "the Abbot's Room Key in Adila's room is not initially disabled" }
+# HER ROUND (08): every stop of Talia's work patrol, ours before SureAI's, is in her shop
+$shopOurs = & $cellOf 'SuntempleAlchemy'; $shopBase = Read-Text (Join-Path $ref 'Skyrim\Cells\5\0\SuntempleAlchemy - 0BCB8D_Skyrim.esm\RecordData.yaml')
+$stop = '0F83FE'; $walked = @()
+while ($walked -notcontains $stop) {
+  $walked += $stop; $next = $null
+  foreach ($cellText in $shopOurs, $shopBase) {
+    $rm = [regex]::Match($cellText, "(?m)^  FormKey: ${stop}:Skyrim\.esm\n(?:  [^\n]*\n)*?  LinkedReferences:\n  - Reference: ([0-9A-F]{6}):")
+    if ($rm.Success) { $next = $rm.Groups[1].Value; break }
+  }
+  if (-not $next) { $fail += "Talia's work round leaves her shop at $stop ($($walked -join ' -> '))"; break }
+  $stop = $next
+}
+"Talia's round: $($walked -join ' -> ') -> $stop"
 # THE KEY ORDER, each override with its one change
 $npcOf = { param([string]$hex) $h = @($files | Where-Object { $_.FullName -like "*\Npcs\* - ${hex}_$EAM.yaml" }); if ($h.Count -ne 1) { $null } else { Read-Text $h[0].FullName } }
 $arcO = & $npcOf '0BE5E0'; $groO = & $npcOf '042F55'; $marO = & $npcOf '0A228A'

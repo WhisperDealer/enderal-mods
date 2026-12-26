@@ -115,8 +115,9 @@ $packagesBefore = [regex]::Match($npc, '(?m)^Packages:\n((?:- [^\n]+\n)+)').Grou
 $itemsBefore = [regex]::Match($npc, '(?ms)^Items:\n.*?(?=^[A-Z])').Value
 if (([regex]::Matches($packagesBefore, '(?m)^- ')).Count -ne 5) { throw 'Talia no longer has five packages' }
 # SHE STAYS IN HER SHOP (user, 2026-12-24). Of SureAI's five, only the bath house visit (0F775A, 13 to
-# 15 o'clock) takes her out of SuntempleAlchemy, across Ark and back; it is dropped. Left are her
-# work at the table (7 to 20), the evening upstairs (20 to 24, around 0BD889) and her bed 0BD901
+# 15 o'clock) sends her to another building; it is dropped. But her work 0F7762 (7 to 20) is a PATROL along linked
+# refs, and three of its five stops are in the temple outside (seen in game 2026-12-26: on the bench
+# 0E91ED); the loop is closed inside the shop below, HER ROUND. Left are her work, the evening upstairs (20 to 24, around 0BD889) and her bed 0BD901
 # upstairs (0 to 7, when work begins), all in the shop cell, and the MQ17 purge.
 $packagesBefore = Sub $packagesBefore '^- 0F775A:Skyrim\.esm\n' ''
 $npc = Sub $npc '^- 0F775A:Skyrim\.esm\n' ''
@@ -372,6 +373,12 @@ $torius = [regex]::Match($shopText, '(?m)^  FormKey: 11804F:Skyrim\.esm\n(?:  [^
 if (-not $torius.Success) { throw "Torius's chest ref 11804F not found" }
 # Her chest: beside Torius's, which SureAI keeps out of reach in a corner of the cell.
 $chestPos = '{0}, {1}, {2}' -f $torius.Groups[1].Value, (F ([double]::Parse($torius.Groups[2].Value, $inv) - 150)), $torius.Groups[3].Value
+# HER ROUND. SureAI's: table 0F83FE -> enchanter 0BD8B0 -> sweep 0F794E, meditate 0F794D, bench 0E91ED
+# (all three in CapitalCityUpperTemple) -> table. Ours: table -> enchanter -> table.
+$round = [regex]::Match($shopText, '(?m)^- MutagenObjectType: PlacedObject\n  FormKey: 0BD8B0:Skyrim\.esm\n(?:  [^\n]*\n)+').Value
+if (([regex]::Matches($shopText, '(?m)^\s*(?:- )?Reference: 0BD8B0:Skyrim\.esm$')).Count -ne 1) { throw 'the enchanter 0BD8B0 is on more rounds than hers' }
+$round = Sub $round '^  - Reference: 0F794E:Skyrim\.esm$' '  - Reference: 0F83FE:Skyrim.esm'
+$round = Sub $round '^  Version2: \d+\n' ''
 $refs = @"
 Persistent:
 - MutagenObjectType: PlacedObject
@@ -409,7 +416,7 @@ Persistent:
   - Persistent
 
 "@ -replace "`r`n", "`n"
-Write-Text (Join-Path $tree 'Cells\5\0\SuntempleAlchemy - 0BCB8D_Skyrim.esm\RecordData.yaml') ($shopHeader + $refs.TrimEnd("`n") + "`n")
+Write-Text (Join-Path $tree 'Cells\5\0\SuntempleAlchemy - 0BCB8D_Skyrim.esm\RecordData.yaml') ($shopHeader + $refs.TrimEnd("`n") + "`n" + $round)
 
 Write-Seq
 "Talia ${fkTalia}: voice $(Fk $ID.VoiceType), vendor faction $(Fk $ID.VendorFaction) listed first, chest $(Fk $ID.Chest) (ref $(Fk $ID.ChestRef) at $chestPos)"

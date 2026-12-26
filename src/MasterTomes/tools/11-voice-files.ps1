@@ -23,9 +23,9 @@ param([double]$SpokenLufs = -14, [double]$IdleLufs = -20, [double]$HushedLufs = 
 . (Join-Path $PSScriptRoot 'voice-common.ps1')
 . (Join-Path (Split-Path -Parent (Split-Path -Parent $modDir)) '.claude\config\tools.ps1')
 
-$oneRead = @('A74')      # responses cut from one continuous read: one gain for all, or its build is flattened
-$hushed = @('A53_2')     # spoken almost in a whisper: not raised to full level
-$spokenAs = @{ '6136' = 'sixty-one thirty-six'; 'Pyrean' = 'Pie-ree-an' }  # what the voice says where the subtitle differs (lip-sync)
+$oneRead = @('A74', 'D9D', 'D9F', 'DA5', 'DB5', 'DD3', 'DB7', 'DC1', 'DC5', 'DDC', 'DDE', 'DC8')      # responses cut from one continuous read: one gain for all, or its build is flattened
+$hushed = @('A53_2', 'D99_1', 'D9A_1')     # spoken almost in a whisper: not raised to full level
+$spokenAs = @{ '6136' = 'sixty-one thirty-six'; 'Pyrean' = 'Pie-ree-an'; 'Apothecarius' = 'Apothecairius'; 'Myrad' = 'My-red'; 'Torius' = 'Tour-ree-us' }  # what the voice says where the subtitle differs (lip-sync)
 
 $ckTools = Join-Path $Tools.skyrimSeRoot 'Tools'
 $xwma = Assert-Tool (Join-Path $ckTools 'Audio\xwmaencode.exe') 'xwmaencode'

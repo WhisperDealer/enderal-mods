@@ -83,13 +83,18 @@ who hurt themselves. Before the player joins the Holy Order she is a haughty str
 she is a colleague. Her younger sister Maren is a novice at the League's monastery in the north,
 and her worry about her sits under everything she says in the quest.
 
-**Voice reference:** her current voice is Enderal's female noblewoman (``VT_Female_Noblewoman01``).
+**Voice reference:** her voice in the base game is Enderal's female noblewoman (``VT_Female_Noblewoman01``).
 The new recording replaces it, so it need not match it; she should sound educated and in her thirties or forties.
 
 **Delivery:** all lines are neutral unless a direction says otherwise. Record each response as a
 separate file named by its **Line ID** (e.g. ``$(& $x 'WantInfo')_2.wav``), 44.1 kHz mono WAV, with ~0.2 s of silence at each end.
 
-**Pronunciation to agree first:** *Apothecarius*, *Maren*, *Myrad*, *Frostcliff*, *Torius*.
+**Pronunciation:** the agreed names (*Apothecarius*, *Maren*, *Myrad*, *Torius*) are listed in the
+``enderal-voice-lines`` skill.
+
+**Recorded 2026-12-26** with Artlist's Eleven v4, voice *Lea*, accent setting German. The takes are in
+``Voice/source/_TSC_VT_Talia/`` (gitignored: local only, until Artlist confirms raw takes may be public), named by Line ID; ``tools/11-voice-files.ps1`` turns them into the game's
+``.fuz`` files. To redo a line, replace its take and re-run it.
 
 **Where the game looks for the files.** Talia has a voice type of her own, ``$voiceType``. Each
 finished line goes, as a ``.fuz`` (or ``.wav`` + ``.lip``), into
@@ -107,10 +112,10 @@ in game with Adrian's lines on 2026-12-24.
 ## 1. Greetings, and her lines from the base game
 
 Thirteen lines are hers already: the first two greetings below and all of "Crime and combat".
-She says them today in the noblewoman's voice, and their text is unchanged. Until they are re-recorded
-she is silent on them (subtitles only): the existing audio can stand in if it is copied from
+Enderal has her say them in the noblewoman's voice; their text is unchanged and they are re-recorded
+in her own. The originals, for comparison, are
 ``sound\voice\skyrim.esm\vt_female_noblewoman01\genericdia_genericdialogue_00<FormID>_1.fuz`` in
-``L - Voices.bsa`` to the new name. The old FormIDs, in the order of the tables: Hellos ``14BC77``,
+``L - Voices.bsa``. The old FormIDs, in the order of the tables: Hellos ``14BC77``,
 ``14BC78``; trespass ``14BC5C``; corpse ``14BC7E``; assault ``14BC60``; attack ``096841``-``096843``; hit ``09683D``-``09683F``;
 death ``09684A``, ``09684B``.
 

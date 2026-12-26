@@ -102,3 +102,18 @@ Persistent:
     Position: -2286.6172, -474.4989, 167
   MajorFlags:
   - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 0BD8B0:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0BAD0D:Skyrim.esm
+  LinkedReferences:
+  - Reference: 0F83FE:Skyrim.esm
+  Patrol:
+    IdleTime: 20
+    Topics:
+    - MutagenObjectType: TopicReference
+  Placement:
+    Position: -2031.8324, -1048.4763, 72
+    Rotation: 0, -0, 3.1050928

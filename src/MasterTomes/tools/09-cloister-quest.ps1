@@ -963,7 +963,7 @@ if ($locks -ne 1 -or $dormSrc -notmatch "(?m)^  FormKey: 0148CA:$esc\n(?:  [^\n]
 $scriptText = Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')
 foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x043BE5', '0x02B32A', '0x0A228B', '0x02B320', '0x02B31F', '0x00220A') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
 if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID.WallRef, $ESP))) { throw '_TSC_CloisterQuest.psc no longer looks up the wall activator by its FormID' }
-foreach ($mine in 'MarenGate', 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
+foreach ($mine in 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
 foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE', 'EAMdockshop'))) {
   $dm = [regex]::Match($eamVyn, "(?m)^    FormKey: $($pair[0]):$esc\n(?:    [^\n]*\n)*?    TeleportDestination:\n      Door: $($pair[1]):$esc\n")
   if (-not $dm.Success -or $dm.Index -lt $eamVyn.IndexOf("`n  Persistent:`n") -or (Read-Text (Eam-Cell $pair[2]).File) -notmatch "(?m)^  FormKey: $($pair[1]):$esc$") { throw "EAM's outer door $($pair[0]) no longer leads into $($pair[2])" }
@@ -971,14 +971,10 @@ foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE',
 if ($dormSrc -notmatch "(?m)^  FormKey: 09223E:$esc\n(?:  [^\n]*\n)*?  TeleportDestination:\n    Door: 08C940:$esc\n" -or $ritualText -notmatch "(?m)^  FormKey: 08C940:$esc$") { throw 'the door 09223E behind the cabinet no longer leads into the Ancient Chamber' }
 
 # Her letter is on her body (round 7), with her key: no ref of ours lies beside her any more.
-# The body itself is not there before stage 26 (NO SHORT CUTS): the docks can be reached by water.
-# Its enable parent is a marker of ours that the quest script enables; the shape is SureAI's
-# _00E_NQ_G_07_MendelusBodyREF 13F9DE.
-$bodyM = [regex]::Match($dockText, "(?m)^- MutagenObjectType: PlacedNpc\n  FormKey: 0A228B:$esc\n(?:  [^\n]*\n)+")
-if (-not $bodyM.Success -or $bodyM.Value -match '(?m)^  EnableParent:') { throw 'the body 0A228B changed shape' }
-$bodyOff = Sub $bodyM.Value '^  MajorRecordFlagsRaw: 512\n  SkyrimMajorRecordFlags:\n  - 0x200\n' "  MajorRecordFlagsRaw: 2560`n  SkyrimMajorRecordFlags:`n  - 0x200`n  - InitiallyDisabled`n"
-$bodyOff = Sub $bodyOff '^  Placement:\n' "  EnableParent:`n    Reference: $(Fk $ID.MarenGate)`n    Unknown: 0x000000`n  Placement:`n"
-$bodyOff = Sub $bodyOff '^  - StartsDead\n' "  - StartsDead`n  - InitiallyDisabled`n"
+# The body is EAM's own ref, untouched. From 2026-12-24 to 26 it was initially disabled behind an
+# enable parent that the quest script enabled at stage 26: in game she was missing on the first
+# visit and naked after a reload. Do not switch this corpse. The docks can be reached by water, so
+# the Dock Storage's only door needs the Dock Tower Key instead (NO SHORT CUTS, below).
 Write-Text $dock.Out (((Cell-Header $dock.File) + @"
 Persistent:
 - MutagenObjectType: PlacedObject
@@ -992,22 +988,8 @@ Persistent:
     Position: $($corpse.Pos)
   MajorFlags:
   - Persistent
-- MutagenObjectType: PlacedObject
-  FormKey: $(Fk $ID.MarenGate)
-  MajorRecordFlagsRaw: 3072
-  EditorID: _TSC_MarenGate
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: $($corpse.Pos)
-  MajorFlags:
-  - Persistent
-  - InitiallyDisabled
-Temporary:
 
-"@ -replace "`r`n", "`n").TrimEnd("`n") + "`n" + $bodyOff)
+"@ -replace "`r`n", "`n").TrimEnd("`n") + "`n")
 # ---------------------------------------------------------------- NO SHORT CUTS (user, 2026-12-24)
 # Every door of the Abbot's Room needs his key and every door of the chapel needs a chapel key.
 # EAM leaves 01130A pickable (Expert; its outside is reachable from the courtyard) and 00B516,
@@ -1028,6 +1010,8 @@ Add-Persistent (Join-Path $tree "Cells\7\5\EAMabbotroom - 0022FD_$EAM\RecordData
 $upper = ''
 foreach ($h in '00F97B', '00F97D') { $dr = Door-Ref $chapelText $h; if ($dr -match '(?m)^  Lock:') { throw "$h has a lock now" }; $upper += Sub $dr '^  Placement:\n' ((& $lockOf '02B330') + "  Placement:`n") }
 Add-Persistent (Join-Path $tree "Cells\5\1\EAMchapel - 00145F_$EAM\RecordData.yaml") $upper
+$store = Door-Ref $dockText '066EDE'; if ($store -match '(?m)^  Lock:') { throw '066EDE has a lock now' }
+Add-Persistent $dock.Out (Sub $store '^  Placement:\n' ((& $lockOf '06D586') + "  Placement:`n"))
 # THE MARKER ON MAREN (objective 27, alias 6). Her body 0A228B is a temporary ref, so from the Dock
 # Tower the alias holds our XMarker on the same spot (persistent, so it leads there through the
 # Dock Storage's one door); once the player is in the Dock Storage the script moves it onto her.
