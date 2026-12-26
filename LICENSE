@@ -28,11 +28,16 @@ This licence covers the workspace tooling in this repository: the build scripts,
 Claude Code skills and subagents, configuration, documentation, and the bundled
 ExampleMod source.
 
-It does NOT cover, and this repository does not distribute:
+It does NOT cover:
 
-  - Bethesda game assets, scripts, or plugin files. The `reference/` and
+  - Bethesda game assets, scripts, or plugin files, which this repository does
+    not distribute. The `reference/` and
     `modlist/` trees are gitignored; you generate them locally from your own
     legally-obtained copy of the game and mods.
+  - The AI-generated voice audio in `src/MasterTomes/Sound/` and
+    `src/MasterTomes/Voice/`. It was made with Artlist's text-to-speech and is
+    here only as part of the Master Tomes mod. No licence is granted to reuse it
+    separately, or to train or clone AI voices with it.
   - Any third-party mod content. Patches you author here may reference other
     mods as masters, but their content remains under their authors' terms.
 

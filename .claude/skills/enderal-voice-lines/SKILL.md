@@ -103,8 +103,11 @@ spoken or a line cut short. Look for **repeated sentences** too: Talia's `DB5` r
 6. **Before a release: the Artlist licence**, looked up 2026-12-26 from search excerpts of artlist.io (the site refuses automated reads,
    so not from the full text). AI output may be used commercially, and the AI plan comparison marks "Apps, software & games" as
    covered on every AI plan, for AI output only. The licence says AI output must be **clearly disclosed as AI**: say so on the mod
-   page and in the README. The ban on standalone files is written for stock assets; whether raw takes in a public repo are
-   fine is not stated anywhere we found.
+   page and in the README. The ban on standalone files is written for "Assets". The Terms of Use (dated
+   2026-12-14, read in full 2026-12-26, section 14) call what a user generates "Output", assign it to the user and do not restrict its
+   commercial use; only AI content made by Artlist counts as an Asset. They do not mention games, disclosure or repositories, and
+   section 7 forbids training or cloning voices from the Voice Over tool, and reading the site by automated means: ask the
+   user to open the Licence and Acceptable Use Policy pages.
 
 Facts behind the converter, measured on SureAI's files or seen in game:
 
