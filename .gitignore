@@ -97,3 +97,7 @@ __pycache__/
 /src/EnderalKnotworks/veldun/interface/
 /src/QuestJournalOverhaul/veldun/interface/
 /src/QuestJournalOverhaul/base/
+
+# Talia's raw Artlist voice takes: local only until Artlist confirms they may be public.
+# The game's .fuz files and the .takes.tsv record are committed.
+/src/MasterTomes/Voice/source/_TSC_VT_Talia/

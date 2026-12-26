@@ -12,7 +12,10 @@ $soundDir = Join-Path $modDir "Sound\Voice\$esp"
 $utf8 = [Text.UTF8Encoding]::new($false)
 
 # lines that share another line's recording (VOICE-SCRIPT.md, "reused"); the text must be the same
-$reuse = @{ 'A6E_4' = 'A6C_1'; 'A5D_1' = 'A5B_1'; 'A5F_1' = 'A5B_1'; 'A61_1' = 'A5B_1'; 'A63_1' = 'A5B_1' }
+$reuse = @{
+  'A6E_4' = 'A6C_1'; 'A5D_1' = 'A5B_1'; 'A5F_1' = 'A5B_1'; 'A61_1' = 'A5B_1'; 'A63_1' = 'A5B_1'   # Adrian
+  'DD3_1' = 'DB5_1'; 'DD3_2' = 'DB5_2'; 'DD3_3' = 'DB5_3'; 'DCC_1' = 'DCA_1'; 'DCE_1' = 'DCA_1'   # Talia
+}
 
 function Read-Utf8([string]$Path) { [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) }
 function Get-Field([string]$Text, [string]$Name) {
@@ -36,7 +39,8 @@ function Get-PluginLines {
     foreach ($f in Get-ChildItem -LiteralPath $dir -Filter "000*_$esp.yaml") {
       $body = Read-Utf8 $f.FullName; $id = $f.Name.Substring(3, 3)
       $npcs = @([regex]::Matches($body, 'MutagenObjectType: GetIsIDConditionData\r?\n\s+Object: (\S.*?)\r?\n') | ForEach-Object { $_.Groups[1].Value })
-      $found = [regex]::Matches($body, '(?ms)^  ResponseNumber: (\d+)\r?$.*?^      String: (.+?)\r?$')
+      # the English text: a line copied from SureAI holds every language, Chinese first
+      $found = [regex]::Matches($body, '(?ms)^  ResponseNumber: (\d+)\r?$.*?^    - Language: English\r?\n      String: (.+?)\r?$')
       if ($found.Count -ne [regex]::Matches($body, '(?m)^  ResponseNumber: ').Count) { throw "$($f.Name): a response has no text this script can read" }
       foreach ($m in $found) {
         $line = $m.Groups[2].Value.Trim()
@@ -46,7 +50,9 @@ function Get-PluginLines {
         $num = $m.Groups[1].Value
         $all["${id}_$num"] = [pscustomobject]@{
           LineId = "${id}_$num"; Id = $id; Text = $line; Npcs = $npcs; Idle = ($topic -match '(?m)^Subtype: Idle\r?$')
-          NameProven = ($q.Length -ge 10 -and $te.Length -ge 15)
+          # 14 letters with a longer quest: SureAI's NQ10_Elfride + NQ10_ElfridePA is nq10_elfri_nq10_elfridepa (2 files).
+          # Not proven: a pair of 25 letters or fewer keeps the whole quest name (banditdialogue_targetlost).
+          NameProven = ($q.Length -ge 10 -and ($te.Length -ge 15 -or ($te.Length -eq 14 -and $q.Length -ge 12)))
           Name = '{0}_{1}_00000{2}_{3}' -f $q.Substring(0, [Math]::Min(10, $q.Length)), $te.Substring(0, [Math]::Min(15, $te.Length)), $id, $num
         }
       }

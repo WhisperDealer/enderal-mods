@@ -5,8 +5,8 @@ description: Voice an Enderal NPC's dialogue with Artlist (ElevenLabs) text-to-s
 
 # Voicing an NPC
 
-Worked example: Adrian Sunwright (Master Tomes), 38 recordings for 43 lines, heard working in game
-2026-12-24. The script with each line's context and direction is `src/MasterTomes/VOICE-SCRIPT.md`;
+Worked examples in Master Tomes: Adrian Sunwright, 38 recordings for 43 lines, heard working in game
+2026-12-24; Talia Flamedrink, 52 for 57, converted 2026-12-26. The script with each line's context and direction is `src/MasterTomes/VOICE-SCRIPT.md`;
 approved takes sit in `src/MasterTomes/Voice/source/<VoiceType>/<Line ID>.mp3`.
 
 You cannot hear audio. Say so, tell the user what to listen for, and never call a take good.
@@ -21,11 +21,14 @@ corrects a name, add it here first, then redo **every** line that contains it (g
 | Written | Said | Send as | Status |
 |---|---|---|---|
 | Pyrean | Pie Re An | `Pie-ree-an` | user's correction; take approved 2026-12-24 |
+| Apothecarius | A pof e care re us | `Apothecairius` | user approved `D9D_1` 2026-12-26 ("really good"). As written it says "car" instead of "care"; hyphenated it drags |
+| Myrad | My red | `My-red` | take approved 2026-12-26 (`DA5_2`) |
+| Torius | Tour ree us | `Tour-ree-us` | take approved 2026-12-26 (`D85_1`) |
 | 6136 (a year) | sixty-one thirty-six | `sixty-one thirty-six` | from the voice script |
 | Nehrimese | | as written | take approved by the user |
 | Dal'Marak | | as written | approved in `A7E_1`; the user raised no issue elsewhere |
 
-Not yet settled: Sunborn, Sunwheel, Thalgard, Apothecarius, Maren, Myrad, Frostcliff, Torius. Ask, or generate one short
+Not yet settled: Sunborn, Sunwheel, Thalgard. Maren and Frostcliff go as written (takes approved 2026-12-26). Ask, or generate one short
 line with the name and let the user judge before doing the rest.
 
 ## 2. Pick a voice
@@ -33,7 +36,7 @@ line with the name and let the user judge before doing the rest.
 The **user** picks. The connector may be listed as `Higgsfield` or `Artlist`; the tool names carry
 that name. Filter `list_voices` by gender, age and `language: "English"`; the result has no accent
 field, so read it from the description. Shortlist up to eight with a reason each, and build a page
-of their preview clips (`previewUrl`; free). Bradford is taken: he is Adrian.
+of their preview clips (`previewUrl`; free). Taken: Bradford is Adrian, Lea is Talia (user, 2026-12-26).
 
 Tell the user how a voice's accent fits the character. SureAI's own lines for comparison: extract
 `sound\voice\skyrim.esm\<voicetype>\` from `L - Voices.bsa` (`bsa-extract`), then unpack the `.fuz`
@@ -43,7 +46,7 @@ from Enderal's actors.
 ## 3. Direct and generate
 
 - **Model:** Eleven v4 (`modelId` 3334), about 0.13 credits a character, cues included. Settings
-  `{"language": "English", "accent": "British"}`; `voice_stability` 0-1 is the only other lever. One
+  `{"language": "English", "accent": "British"}` (Talia: `"accent": "German"`, the audition the user chose her from); `voice_stability` 0-1 is the only other lever. One
   `generate_voiceover` call per line (`generate_batch` is images and video only). Pass the `folderId`
   the first result reports. If a result says `confirmation_required`, stop and ask.
 - **Direction goes in square brackets before the words:** `[irritated] I'm not an idiot.` The tool
@@ -63,6 +66,10 @@ from Enderal's actors.
   transcribe the pieces. List the topic's info in the converter's `$oneRead` so the pieces share a gain.
 - **Redoing a line:** make two takes that differ in one thing (cue, stability or respelling) and let
   the user choose. Keep the old take until they have.
+- **Grunts and death sounds:** the subtitle's `Uph....` or `Gah...` can be read out as a word (user, 2026-12-26,
+  `D99_1` and `D9A_1`; Talia's other grunts passed). Bracketed cues alone fail with `PROVIDER_REQUEST_FAILED`, uncharged, so add
+  unreadable breath letters: `[winded, exhales sharply] Hhff...`.
+- **Hyphens in a respelling slow the word down** (`A-poth-e-care-ree-us` took 1.7 s, `Apothecarius` 1.0 s). Try the plain spelling first, then change only the wrong syllable, without hyphens (`Apothecairius`).
 - Lines marked *(reused)* are generated once.
 
 ## 4. Collect and check the takes
@@ -78,7 +85,7 @@ py -I .claude/skills/enderal-voice-lines/scripts/takes-page.py $S/takes $S/takes
 `fetch-takes` reads the long signed URLs out of this session's own log
 (`~/.claude/projects/<project>/<session>.jsonl`), so they are never retyped. `transcribe` uses
 Windows' offline recogniser: it garbles names and British vowels, and only shows whether a cue was
-spoken or a line cut short. Run several `-Match` groups at once. `-Match` takes `*` and `?` only.
+spoken or a line cut short. Look for **repeated sentences** too: Talia's `DB5` read said one twice (2026-12-26), which showed as a doubled transcript, a long duration and a wrong automatic split; a repeat between clean pauses can be cut out. Run several `-Match` groups at once. `-Match` takes `*` and `?` only.
 
 ## 5. Convert, deploy, test
 
@@ -93,14 +100,22 @@ spoken or a line cut short. Run several `-Match` groups at once. `-Match` takes 
 5. Give the user the quickest way to each line. For Adrian: `coc _SFL_SunwrightWorkshop`;
    `set _SFL_DebugOrderMember to 1` stands in for joining the Order (his post-induction lines), on a
    save they won't keep; `player.moveto FE004A50` is the Sunfire crystal on Basenderal.
-6. **Before a release**, ask the user to confirm that their Artlist licence covers sharing the generated
-   audio in a released mod and in this public repo. Not checked as of 2026-12-24.
+6. **Before a release: the Artlist licence**, looked up 2026-12-26 from search excerpts of artlist.io (the site refuses automated reads,
+   so not from the full text). AI output may be used commercially, and the AI plan comparison marks "Apps, software & games" as
+   covered on every AI plan, for AI output only. The licence says AI output must be **clearly disclosed as AI**: say so on the mod
+   page and in the README. The ban on standalone files is written for stock assets; whether raw takes in a public repo are
+   fine is not stated anywhere we found.
 
 Facts behind the converter, measured on SureAI's files or seen in game:
 
 - **Name:** `Sound/Voice/<plugin>/<VoiceType EditorID>/<quest, 10 chars>_<topic, 15 chars>_<FormID, 8 hex>_<response>.fuz`.
   A light plugin's FormID has its load index zeroed (`00000A46`). An NPC with a Traits template uses the
   template's voice type.
+- **Short topic names:** a 14-letter topic under a longer quest name follows the same rule (SureAI's `NQ10_Elfride`). When
+  quest and topic together have 25 letters or fewer, the quest name is not cut (`banditdialogue_targetlost`). The converter refuses
+  what is not proven.
+- **Lines copied from SureAI hold every language**, Chinese first: check that the converter prints the English text.
+- **Grunt loudness:** SureAI's attack, hit and death cries are as loud as speech (about -14 LUFS), so they need no special level.
 - **Format:** xWMA, 44.1 kHz mono, 48 kbps. **Loudness:** SureAI's spoken Magister lines sit around
   -14 LUFS, and raw takes are 5-13 dB quieter. Mutters go to -20, a near-whisper to -18.
 - `xwmaencode`, `LipGenerator` and `LIPFuzer` are in Skyrim SE's `Tools/`. LIPFuzer's `-i` filter
