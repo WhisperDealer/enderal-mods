@@ -32,6 +32,14 @@
   (`src/Apocalypse/tools/18-shrouded-mage-riverville.ps1`) is the worked example. Note also that a
   copied FS vendor NPC gets its whole voiced dialogue for free when FS conditions the lines on a
   *faction* (here `FS_IsVoiceActorWildmage`) rather than on the NPC - check the topic's conditions.
+- **Do not switch a corpse on by script.** **[seen in game 2026-12-26]** A `StartsDead` actor made
+  initially disabled, with an enable parent enabled mid-game from another cell, was missing on the
+  first visit and naked after a reload. Leave the body in place and gate the way to it (a locked
+  door), as Master Tomes does for Maren (works in game). The exact engine cause is not known.
+- **An NPC's "work" package may be a patrol that leaves the building.** **[seen in game 2026-12-26]**
+  SureAI's `Suntemple*Work*` packages use the Patrol template `017723`: the NPC walks the chain of
+  keyword-less `LinkedReferences` from its start ref, across cells. Follow the whole chain before
+  saying where an NPC spends the day; to keep one indoors, re-link the last stop you want to the first (works in game).
 - **Wiring a new load door: a door's `TeleportDestination` is where the player ARRIVES, by the
   partner door.** **[verified 2026-11-30]**, from all 1124 teleport pairs in base Enderal. So each
   door of a pair carries a point in front of the *other* door. Derive that point from the

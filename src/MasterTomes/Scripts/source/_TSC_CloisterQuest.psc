@@ -47,7 +47,6 @@ Bool chamberReached = False    ; on the Ancient Chamber's floor (below its entra
 Float translationStart = 0.0  ; game time (days) at which Talia took the rubbing; 0 = not yet
 
 Bool roomKeyLaidOut = False   ; the Abbot's Room Key in Adila's room has been enabled (stage 22)
-Bool marenLaidOut = False     ; Maren's body has been enabled (stage 26)
 
 Bool busy = False
 Bool running = False
@@ -429,16 +428,6 @@ Function OpenTheWay(Int stage)
 		If roomKey && !roomKeyFound
 			roomKey.Enable()
 			Debug.Trace("[SilentCloister] the Abbot's Room Key is laid out in Adila's room")
-		EndIf
-	EndIf
-	If stage >= 26 && !marenLaidOut
-		; Her body, with her note and the cabinet's key, hangs on this marker (enable parent). The
-		; docks can be reached by water, without the Dock Tower Key.
-		ObjectReference gate = Game.GetFormFromFile(0xDDF, "Master Tomes.esp") as ObjectReference
-		If gate
-			marenLaidOut = True
-			gate.Enable()
-			Debug.Trace("[SilentCloister] Maren's body is laid out in the Dock Storage")
 		EndIf
 	EndIf
 EndFunction
