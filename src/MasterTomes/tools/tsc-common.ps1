@@ -142,6 +142,24 @@ $ID = [ordered]@{
   KitTopic8 = 0xE1E; KitInfo8 = 0xE1F
   KitSoupMarker  = 0xE23   # REFR in the pot at eye-catching height: what the two look at (the script knows it by number)
   KitSndChop     = 0xE24; KitSndGore = 0xE25; KitSndBones = 0xE26; KitSndPull = 0xE27   # SOUN over the game's kill-scene descriptors (known to the script by number)
+  # --- E3C-E5B: the Abbot's room (16)
+  AbbQuest       = 0xE3C   # QUST _TSC_AbbotVision
+  AbbGhost       = 0xE3D; AbbQMGhost = 0xE3E; AbbRef = 0xE3F; AbbQMRef = 0xE40
+  AbbVisionRefs  = 0xE41   # FLST both ghosts
+  AbbSitPackage  = 0xE42; AbbQMSitPackage = 0xE43
+  AbbChair       = 0xE44; AbbQMChair = 0xE45                     # REFR chairs for the two, initially disabled
+  AbbCandle      = 0xE46   # REFR XMarker at the candles on the round table: what they look at
+  AbbNoteAct     = 0xE47; AbbNoteCover = 0xE48                   # ACTI and REFR, invisible, over EAM's Abbot's Notes 01D7D4
+  AbbBranch      = 0xE49   # DLBR
+  AbbTopic1 = 0xE4A; AbbInfo1 = 0xE4B
+  AbbTopic2 = 0xE4C; AbbInfo2 = 0xE4D
+  AbbTopic3 = 0xE4E; AbbInfo3 = 0xE4F
+  AbbTopic4 = 0xE50; AbbInfo4 = 0xE51
+  AbbTopic5 = 0xE52; AbbInfo5 = 0xE53
+  AbbTopic6 = 0xE54; AbbInfo6 = 0xE55
+  AbbTopic7 = 0xE56; AbbInfo7 = 0xE57
+  AbbTopic8 = 0xE58; AbbInfo8 = 0xE59
+  AbbTopic9 = 0xE5A; AbbInfo9 = 0xE5B
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)

@@ -1,0 +1,27 @@
+FormKey: 000E47:Master Tomes.esp
+EditorID: _TSC_AbbotNoteAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_AbbotNoteCover
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000E3C:Master Tomes.esp
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Abbot's Notes"
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+  Data: 0x020000000000000000000000
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Read"
+Flags: []

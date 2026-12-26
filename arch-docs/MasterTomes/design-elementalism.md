@@ -183,6 +183,15 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *The living Mad Cook* (user, 2026-12-26, verified in game): ten lines, grunts included, of his own in the
     vision's voice, from a dialogue quest at priority 100 (`15-mad-cook.ps1`), conditioned on EAM's NPC.
     EAM gave him none, and he fails nearly every condition of SureAI's bandit lines.
+- **The Abbot and the Quartermaster** (the Abbot's room, `EAMabbotroom 0022FD`; the user's idea and voices, 2026-12-26:
+  Clyde for the Abbot, Declan Sage again for the Quartermaster). At supper, before the kitchen murder, the Abbot
+  talks himself into searching Adila's room. **State: works in game, start to finish [verified in game 2026-12-26].** Generator
+  `16-abbot-vision.ps1` (after 14, and again after every run of 09, which writes that cell), quest `_TSC_AbbotVision`.
+  - *EAM's:* the Abbot's note about her (`01D7D3`): no Arcane Fever, the ambrosia accounts in order, "I need to look
+    for clues in her room". *Ours:* the conversation, and the Quartermaster speaking up for her.
+  - *Trigger:* an invisible activator over the note `01D7D4` in the loft, once the Mad Magister `03FCB2` is dead.
+  - *Seats:* the two noble chairs at the round table are statics, pushed in too far to sit at, so the script swaps them
+    for two real ones drawn back 26 units while the vision lasts.
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 

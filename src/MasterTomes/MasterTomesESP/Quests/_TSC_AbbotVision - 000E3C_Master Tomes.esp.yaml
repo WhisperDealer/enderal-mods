@@ -1,0 +1,73 @@
+FormKey: 000E3C:Master Tomes.esp
+EditorID: _TSC_AbbotVision
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_AbbotVision
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Abbot
+      Object: 000E3F:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AbbotChair
+      Object: 000E44:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CandleMarker
+      Object: 000E46:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Heartbeat
+      Object: 153B51:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line1
+      Object: 000E4A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line2
+      Object: 000E4C:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line3
+      Object: 000E4E:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line4
+      Object: 000E50:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line5
+      Object: 000E52:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line6
+      Object: 000E54:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line7
+      Object: 000E56:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line8
+      Object: 000E58:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line9
+      Object: 000E5A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: NoteCover
+      Object: 000E48:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Quartermaster
+      Object: 000E40:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: QuartermasterChair
+      Object: 000E45:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: VisionRefs
+      Object: 000E41:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Whisper
+      Object: 0824AD:Skyrim.esm
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

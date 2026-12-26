@@ -137,6 +137,8 @@ $cellOf = { param([string]$name) $h = @($files | Where-Object { $_.Name -eq 'Rec
 foreach ($d in @(@('EAMabbotroom', '01130A', '02B32A'), @('EAMabbotroom', '00B516', '02B32A'), @('EAMchapel', '00F97B', '02B330'), @('EAMchapel', '00F97D', '02B330'), @('EAMdockshop', '066EDE', '06D586'))) {
   if ((& $cellOf $d[0]) -notmatch "(?m)^  FormKey: $($d[1]):[^\n]*\n(?:  [^\n]*\n)*?  Lock:\n    Level: 255\n    Unused: [^\n]*\n    Key: $($d[2]):") { $fail += "door $($d[1]) in $($d[0]) is not locked behind key $($d[2])" }
 }
+# 09 writes the Abbot's room, 16 adds the vision to it: a run of 09 alone drops it
+foreach ($r in 'AbbRef', 'AbbQMRef', 'AbbChair', 'AbbQMChair', 'AbbCandle', 'AbbNoteCover') { if (-not (& $cellOf 'EAMabbotroom').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the Abbot's room: run 16 after 09" } }
 if ((& $cellOf 'EAMdockshop') -match '0A228B:') { $fail += "Maren's body is overridden: switching it on by script left it missing in game (2026-12-26)" }
 if ((& $cellOf 'EAMdormitory') -notmatch "(?m)^  FormKey: 000D7D:[^\n]*\n  MajorRecordFlagsRaw: 3072\n") { $fail += "the Abbot's Room Key in Adila's room is not initially disabled" }
 # HER ROUND (08): every stop of Talia's work patrol, ours before SureAI's, is in her shop
