@@ -63,7 +63,7 @@ from Enderal's actors.
   the speech can jump between lines (A74, user, 2026-12-24; his other speeches passed, so do not
   redo approved ones for this). Send them as one text, a blank line between
   responses and one opening cue for the whole arc, then cut it with `scripts/split-take.py` and
-  transcribe the pieces. List the topic's info in the converter's `$oneRead` so the pieces share a gain.
+  transcribe the pieces. List the topic's info in the converter's `$oneRead` so the pieces share a gain. A read spread over several infos goes in `$oneReadAcross`. The splitter takes the longest pauses, which can fall inside a line: if the transcripts show it, cut by hand from `silencedetect`'s times.
 - **Redoing a line:** make two takes that differ in one thing (cue, stability or respelling) and let
   the user choose. Keep the old take until they have.
 - **Grunts and death sounds:** the subtitle's `Uph....` or `Gah...` can be read out as a word (user, 2026-12-26,

@@ -406,6 +406,8 @@ The rules; the full notes, with evidence, the knotwork frame table and the FFDec
 - **Enderal finishes quests with objectives still open**; only an explicitly failed objective
   means failure. Enderal has **no misc objectives**.
 - **Test a UI change against the longest titles**: fixed-width Scaleform fields clip them.
+- **A vision of the past** (a ghost acting out what happened, with SureAI's flashback effect): the
+  `enderal-vision` skill.
 - **Voicing an NPC, or redoing a line or a pronunciation**: the `enderal-voice-lines` skill (Artlist
   text-to-speech, Enderal name respellings, `.fuz` conversion).
 - **New or redrawn UI emblem art** (knotworks, header emblems, icons): the `ui-emblem-art` skill

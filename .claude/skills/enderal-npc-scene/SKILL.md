@@ -91,24 +91,9 @@ EndEvent
 While the scene runs, hide the NPC's ordinary topics (see `enderal-dialogue`), so his first line
 afterwards is the only one shown.
 
-## A vision of the past (ghosts acting out what happened)
+## A vision of the past
 
-Worked example, verified in game 2026-12-26: the dead Arcanist, `src/MasterTomes/tools/13-visions.ps1`
-and `_TSC_ArcanistVision.psc`. SureAI's effect is one call, `_00E_PlayerFunctions.GetVisionControl()
-.VisionEffectNoTimestop(<FormList of ghost refs>)`; the rest is a scene script. What cost a test round:
-
-- **`Say()` turns the speaker's head to the player.** Call `SetLookAt(target)` again just after it, and
-  wrap the scene in the player script's `StopRandomHeadTracking()` / `ResumeRandomHeadTracking()`.
-- **Let an idle play to its end.** `PlayIdle` returning True does not mean it was seen. Read the clip's
-  length from its `.hkx` (`idledrinkpotion.hkx` is 5.67 s); SureAI's own waits are a good guide.
-- **Starting and stopping the effect each take the game some seconds.** Pose the ghost before the
-  start, and give the controls back before the stop.
-- **To make a ghost fall where its corpse lies:** hide the corpse with `SetAlpha(0)`, read its head and
-  feet with `NetImmerse.GetNodeWorldPositionX/Y`, stand the ghost at the feet, `Kill()`, a small
-  `ApplyHavokImpulse` along the body, then fade one out and the other in.
-- **Touching a body starts it:** a script on the NPC base with `BlockActivation` until it has played.
-- Never name a Papyrus variable `length`; it is a reserved word.
-- Put it on a quest of its own, and add no script property once a save runs it: use `GetFormFromFile`.
+Ghosts acting out what happened, with SureAI's flashback effect: use the `enderal-vision` skill.
 
 ## Quest aliases and markers
 
