@@ -18,9 +18,10 @@
         switches the package off for good and shows "You asked for my help." instead, for a
         player who declined or walked away.
     10  "I'll find her." Objective 10 points at the monastery mod's own map marker (0415E4,
-        persistent, so alias 0 can hold it). The quest script then checks every 5 seconds
-        whether the player is within 6000 units of it.
-    20  Arrived. "Search the dormitory for Talia's sister": the marker is on Maren's Journal, on
+        persistent, so alias 0 can hold it). The quest script checks every 5 seconds, and every
+        second within 6000 units of it; once the main gate (032677, temporary) is loaded, alias 0
+        is moved onto the gate.
+    20  The main gate is unlocked, or the player is in a room inside the walls. "Search the dormitory for Talia's sister": the marker is on Maren's Journal, on
         a table by a bed on the dormitory's ground floor (alias 5).
     22  The journal read or taken (`_TSC_MarenNote`). Her paper and charcoal come with it. "Find
         the key to the chapel": no marker (the journal says where) until the player is in the
@@ -300,6 +301,11 @@ $eamVyn = Read-Text (Join-Path $eamTree 'Worldspaces\Vyn - 001D3C_Skyrim.esm\Rec
 $mk = [regex]::Match($eamVyn, "(?m)^  - MutagenObjectType: PlacedObject\n    FormKey: 0415E4:$([regex]::Escape($EAM))\n    MajorRecordFlagsRaw: 1024\n    SkyrimMajorRecordFlags:\n    - 0x400\n    Base: 000010:Skyrim\.esm\n    MapMarker:\n      Name:\n        TargetLanguage: English\n        Value: Apothecarii Monastery\n")
 if (-not $mk.Success -or $mk.Index -lt $eamVyn.IndexOf("`n  Persistent:`n")) { throw "EAM's map marker 0415E4 is missing, renamed or no longer persistent" }
 $fkMonastery = "0415E4:$EAM"
+# The main gate behind it, which the quest script watches (CheckGate): locked, and only by Talia's key.
+$gateCell = Read-Text (Join-Path $eamTree 'Worldspaces\Vyn - 001D3C_Skyrim.esm\-1, 1\-3, 4\EAMmain - 11A55C_Skyrim.esm\RecordData.yaml')
+if ($gateCell -notmatch "(?m)^  FormKey: 032677:$([regex]::Escape($EAM))\n  Base: 1092A9:Skyrim\.esm\n(?:  [^\n]*\n)*?  Lock:\n    Level: 255\n(?:    [^\n]*\n)*?    Key: 042F45:$([regex]::Escape($EAM))\n") { throw "EAM's 032677 is no longer the main gate, locked to the key 042F45" }
+foreach ($lookup in '0x032677', '0x00220A', '0x0022FD', '0x0022B0', '0x002122', '0x002FD1', '0x002F9F') { if (-not (Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')).Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
+foreach ($room in 'EAMdormitory - 00220A', 'EAMabbotroom - 0022FD', 'EAMkitchen - 0022B0', 'EAMrefectory - 002122', 'EAMstudyroom - 002FD1', 'EAMwarmthroom - 002F9F') { if (@(Get-ChildItem -Path (Join-Path $eamTree 'Cells\*\*\*') -Directory -Filter "${room}_*").Count -ne 1) { throw "EAM's room $room is gone" } }
 # The Abbot. A temporary ref in EAM's chapel, so no alias can hold him and we do not override
 # him: the quest script looks him up by FormID (0x042F60, hardcoded there) while the player is
 # in the chapel, and also takes the Dock Tower Key he carries as proof. Objective 22's marker is
