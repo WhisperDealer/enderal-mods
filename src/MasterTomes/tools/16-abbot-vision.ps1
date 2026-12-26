@@ -100,9 +100,8 @@ $refs = (Placed $ID.AbbRef '_TSC_AbbotGhostREF' (Fk $ID.AbbGhost) $posA $rotA $t
 if ((Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Furniture' '0C8DB9')) -notmatch '(?m)^EditorID: NobleChair02RL$') { throw '0C8DB9 is not the noble chair' }
 $out = Join-Path $tree "Cells\7\5\EAMabbotroom - 0022FD_$EAM\RecordData.yaml"
 $cell = Read-Text $out
-foreach ($k in 'AbbRef', 'AbbQMRef', 'AbbChair', 'AbbQMChair', 'AbbCandle', 'AbbNoteCover') { $cell = [regex]::Replace($cell, "(?m)^- MutagenObjectType: \w+\n  FormKey: $([regex]::Escape((Fk $ID[$k])))\n(?:  [^\n]*\n)*", '') }
 foreach ($h in "01130A:$EAM", "00B516:$EAM", (Fk $ID.ChapelKeyMarker)) { if (-not $cell.Contains("  FormKey: $h`n")) { throw "$h is gone from the cell: run 09 first" } }
-Write-Text $out (Sub $cell '^Persistent:\n' "Persistent:`n$refs")
+Merge-Refs $out @('AbbRef', 'AbbQMRef', 'AbbChair', 'AbbQMChair', 'AbbCandle', 'AbbNoteCover') $refs
 
 # ---------------------------------------------------------------- the lines
 $props = @()

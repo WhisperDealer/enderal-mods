@@ -38,6 +38,107 @@ WaterHeight: 0
 AcousticSpace: 0C5B6D:Skyrim.esm
 Music: 0B366F:Skyrim.esm
 Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E60:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_ChapelAbbotREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E5D:Master Tomes.esp
+  Placement:
+    Position: 508, 1871, 62.0021
+    Rotation: 0, 0, 2.6661
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E61:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_ChapelMagisterREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E5E:Master Tomes.esp
+  Placement:
+    Position: 700, 1590, 0
+    Rotation: 0, 0, 5.9027
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E62:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_ChapelMonsterREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E5F:Master Tomes.esp
+  Placement:
+    Position: 515, 1916, 61.9947
+    Rotation: 0, 0, 2.6308
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000E69:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelAbbotMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 508, 1871, 62.0021
+    Rotation: 0, 0, 2.6661
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E6A:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelMagStartMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 700, 1590, 0
+    Rotation: 0, 0, 5.9027
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E6B:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelMagUpMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 608, 1800, 61.9587
+    Rotation: 0, 0, 5.3298
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E6C:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelMonsterMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 515, 1916, 61.9947
+    Rotation: 0, 0, 2.6308
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E6D:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelBookMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 511, 1690, 146
+  MajorFlags:
+  - Persistent
 - MutagenObjectType: PlacedObject
   FormKey: 00F97B:EAM SE - Enderal Apothecarii Monastery.esp
   MajorRecordFlagsRaw: 1024

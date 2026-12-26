@@ -192,6 +192,16 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *Trigger:* an invisible activator over the note `01D7D4` in the loft, once the Mad Magister `03FCB2` is dead.
   - *Seats:* the two noble chairs at the round table are statics, pushed in too far to sit at, so the script swaps them
     for two real ones drawn back 26 units while the vision lasts.
+- **The Abbot's change** (`EAMchapel 00145F`; the user's lines, 2026-12-26: Clyde for the Abbot, Otto again for the
+  Magister). A Magister begs him to let them leave; he turns into what the player has just killed, and burns them.
+  **State: works in game, start to finish [verified in game 2026-12-26].** Generator `17-chapel-vision.ps1` (after 16, and after every run
+  of 09, which writes that cell), quest `_TSC_ChapelVision`.
+  - *EAM's:* the heap of burnt and frozen bodies beside the pulpit, and Maren's journal (ours): those who went in after
+    him did not come out. *Ours:* that the stone still speaks to him, and the change itself.
+  - *Trigger:* no record. The quest script listens for the container menu closing in the chapel (SKSE) with the Dock
+    Tower Key held and the Abbot dead, so a save that took the key earlier gets it from any body or chest there.
+  - *The change:* a braced-pain idle and SureAI's red possession shader on the man; the monster's ghost fades in a step
+    behind him as he fades out, and he speaks the last line unseen. The five bodies come back during the black. The black ends the vision: the light returns on the present (user).
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 

@@ -160,6 +160,22 @@ $ID = [ordered]@{
   AbbTopic7 = 0xE56; AbbInfo7 = 0xE57
   AbbTopic8 = 0xE58; AbbInfo8 = 0xE59
   AbbTopic9 = 0xE5A; AbbInfo9 = 0xE5B
+  # --- E5C-E7E: the chapel (17)
+  ChaQuest       = 0xE5C   # QUST _TSC_ChapelVision
+  ChaAbbot       = 0xE5D; ChaMagister = 0xE5E; ChaMonster = 0xE5F; ChaAbbotRef = 0xE60; ChaMagisterRef = 0xE61; ChaMonsterRef = 0xE62
+  ChaVisionRefs  = 0xE63   # FLST the two men
+  ChaMagPlace    = 0xE64   # GLOB which package the Magister follows
+  ChaStandPackage = 0xE65; ChaMagWaitPackage = 0xE66; ChaMagUpPackage = 0xE67; ChaMonsterPackage = 0xE68
+  ChaAbbotMarker = 0xE69; ChaMagStart = 0xE6A; ChaMagUp = 0xE6B; ChaMonsterMarker = 0xE6C; ChaBook = 0xE6D
+  ChaBranch      = 0xE6E   # DLBR
+  ChaTopic1 = 0xE6F; ChaInfo1 = 0xE70
+  ChaTopic2 = 0xE71; ChaInfo2 = 0xE72
+  ChaTopic3 = 0xE73; ChaInfo3 = 0xE74
+  ChaTopic4 = 0xE75; ChaInfo4 = 0xE76
+  ChaTopic5 = 0xE77; ChaInfo5 = 0xE78
+  ChaTopic6 = 0xE79; ChaInfo6 = 0xE7A
+  ChaTopic7 = 0xE7B; ChaInfo7 = 0xE7C
+  ChaTopic8 = 0xE7D; ChaInfo8 = 0xE7E
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
@@ -348,6 +364,12 @@ function Placed([int]$id, [string]$edid, [string]$base, [string]$pos, [string]$r
   $t += "  MajorFlags:`n  - Persistent`n"
   if ($off) { $t += "  - InitiallyDisabled`n" }
   $t
+}
+# Our refs for a cell that 09 writes: an earlier run's are taken out, 09's stay. $keys are names in $ID.
+function Merge-Refs([string]$cellOut, [string[]]$keys, [string]$refs) {
+  $cell = Read-Text $cellOut
+  foreach ($k in $keys) { $cell = [regex]::Replace($cell, "(?m)^- MutagenObjectType: \w+\n  FormKey: $([regex]::Escape((Fk $ID[$k])))\n(?:  [^\n]*\n)*", '') }
+  Write-Text $cellOut (Sub $cell '^Persistent:\n' "Persistent:`n$refs")
 }
 function F([double]$v) { $v.ToString('0.####', $inv) }
 

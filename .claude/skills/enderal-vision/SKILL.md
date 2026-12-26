@@ -103,6 +103,7 @@ no fade and no teleport at the start: the user had both removed.
 - **Never put a script on their placed object through our cell override**: the pot vanished in a new game,
   though old saves showed nothing wrong. Lay an activator of ours over it (`_TSC_KitchenPotAct`: an invisible
   model with collision, a hair larger). **Test every trigger in a new game too.**
+- **Check that a sound's file ships.** `_00E_MC_Calia_ItTransformationStartM` names a wav that is in no archive.
 - **Measure a sound before playing it.** `_00E_MQ10a_HeartbeatM` is 17 s long and ran on after the vision (user,
   2026-12-26). Keep what `Play()` returns and call `Sound.StopInstance()` on it at the end.
 - `MoveTo` each ghost to its mark before `Enable`: one turned up outdoors.
