@@ -119,19 +119,24 @@ if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -j
 # Exactly these, and each with exactly its one change (09, THE KEY ORDER, and the cells we place
 # refs in). Anything else under an EAM FormKey is an override nobody decided on.
 $eamOverrides = @($files | Where-Object { $_.FullName -match [regex]::Escape("_$EAM") } | ForEach-Object { $rel = $_.FullName.Substring($tree.Length + 1); [regex]::Match($rel, '([0-9A-F]{6})_EAM SE').Groups[1].Value } | Sort-Object)
-# Cells: Warmth Room (002F9F, the Arcanist's vision), chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library.
+# Cells: Warmth Room (002F9F, the Arcanist's vision), kitchen (0022B0, the cook's vision), chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library.
 # Book: Adila's Scribbled Note 0BA76B. NPCs (THE KEY ORDER): the Arcanist 0BE5E0, the Grotesque Apothecarius 042F55, Maren 0A228A.
-$expectOverrides = @('002F9F', '00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B') | Sort-Object
+$expectOverrides = @('002F9F', '0022B0', '00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B') | Sort-Object
 if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM records overridden: $($eamOverrides -join ' '); expected $($expectOverrides -join ' ')" }
 # every EAM cell override carries only refs of our own, except the Library's cabinet key, disabled
 foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") })) {
   $body = (Read-Text $f.FullName); $cut = [regex]::Match($body, '(?m)^(Persistent|Temporary):\n')
   foreach ($m in [regex]::Matches($body.Substring($cut.Index), '(?m)^  FormKey: ([0-9A-F]{6}:.+)$')) {
     if (@("066EDE:$EAM", "01130A:$EAM", "00B516:$EAM", "00F97B:$EAM", "00F97D:$EAM") -contains $m.Groups[1].Value) { continue }   # checked under NO SHORT CUTS
+    if ($m.Groups[1].Value -eq "003DD6:$EAM" -and $f.Directory.Name -like 'EAMkitchen - *') { continue }   # checked under THE COOKING POT
     if ($m.Groups[1].Value -eq "043BE6:$EAM" -and $f.Directory.Name -like 'EAMsmallhouse1 - *') { continue }
     if (-not $m.Groups[1].Value.EndsWith(":$ESP")) { $fail += "$($f.Directory.Name) re-lists EAM's ref $($m.Groups[1].Value)" }
   }
 }
+# THE COOKING POT (14): EAM's own ref, with our script and nothing else changed
+$potOurs = [regex]::Match((Read-Text (Join-Path $tree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml")), '(?ms)^- MutagenObjectType: PlacedObject\n  FormKey: 003DD6:.*?(?=^- |\z)').Value
+$potTheirs = [regex]::Match((Read-Text (Join-Path $eamTree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml")), '(?ms)^- MutagenObjectType: PlacedObject\n  FormKey: 003DD6:.*?(?=^- |\z)').Value
+if ($potOurs -notmatch 'Name: _TSC_KitchenPot\n' -or ($potOurs -replace '(?m)^  VirtualMachineAdapter:\n(?:    [^\n]*\n)+', '') -ne $potTheirs) { $fail += "the kitchen's cooking pot 003DD6 differs from EAM's by more than its script" }
 # NO SHORT CUTS: four doors behind a key, and the two things that wait for their stage
 $cellOf = { param([string]$name) $h = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like "$name - *" }); if ($h.Count -eq 1) { Read-Text $h[0].FullName } else { '' } }
 foreach ($d in @(@('EAMabbotroom', '01130A', '02B32A'), @('EAMabbotroom', '00B516', '02B32A'), @('EAMchapel', '00F97B', '02B330'), @('EAMchapel', '00F97D', '02B330'), @('EAMdockshop', '066EDE', '06D586'))) {

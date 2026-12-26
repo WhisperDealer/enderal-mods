@@ -18,7 +18,6 @@
 [CmdletBinding()] param()
 . (Join-Path $PSScriptRoot 'tsc-common.ps1')
 $esc = [regex]::Escape($EAM)
-function Path-Of([string]$group, [string]$edid, [int]$id) { Join-Path $tree ('{0}\{1} - {2:X6}_{3}.yaml' -f $group, $edid, $id, $ESP) }
 foreach ($s in '_TSC_ArcanistVision', '_TSC_ArcanistBody') { if (-not (Test-Path (Join-Path $repo "src\MasterTomes\Scripts\compiled\$s.pex"))) { throw "compile $s.psc first" } }
 
 # ---------------------------------------------------------------- the lines (Otto, one continuous read)
@@ -88,19 +87,6 @@ $ghost = Sub $ghost '^MajorFlags:\n- 0x40000\n?' ''
 Write-Text (Path-Of 'Npcs' '_TSC_ArcanistGhost' $ID.ArcGhost) $ghost
 
 # ---------------------------------------------------------------- the cell
-function Placed([int]$id, [string]$edid, [string]$base, [string]$pos, [string]$rot, [bool]$off = $false, [bool]$npc = $false, [int]$parent = 0) {
-  $raw = 1024; if ($off) { $raw = 3072 }
-  $type = 'PlacedObject'; if ($npc) { $type = 'PlacedNpc' }
-  $t = "- MutagenObjectType: $type`n  FormKey: $(Fk $id)`n  MajorRecordFlagsRaw: $raw`n  EditorID: $edid`n  SkyrimMajorRecordFlags:`n  - 0x400`n"
-  if ($off) { $t += "  - InitiallyDisabled`n" }
-  $t += "  Base: $base`n"
-  if ($parent) { $t += "  EnableParent:`n    Reference: $(Fk $parent)`n" }
-  $t += "  Placement:`n    Position: $pos`n"
-  if ($rot) { $t += "    Rotation: $rot`n" }
-  $t += "  MajorFlags:`n  - Persistent`n"
-  if ($off) { $t += "  - InitiallyDisabled`n" }
-  $t
-}
 $spot = "$(F $gx), $(F $gy), $(F $gz)"
 $refs = (Placed $ID.ArcGhostRef '_TSC_ArcanistGhostREF' (Fk $ID.ArcGhost) $spot '' $true $true) +
   (Placed $ID.ArcFireMarker '_TSC_ArcanistFireMarker' '000034:Skyrim.esm' $spot '') +

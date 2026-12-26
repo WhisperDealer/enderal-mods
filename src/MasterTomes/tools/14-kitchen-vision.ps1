@@ -1,0 +1,172 @@
+#requires -Version 5.1
+<#
+.SYNOPSIS
+  The second vision of the monastery's last days: the cook and the Quartermaster in EAM's kitchen
+  (EAMkitchen 0022B0), played when the player touches the cooking pot after killing the Mad Cook.
+  Run after 13 (its ghost and package are the patterns) and before 11.
+
+.DESCRIPTION
+  A quest of its own, so a save that already runs the Arcanist's vision is untouched. What it writes:
+    two ghosts, each with a face and a VOICE TYPE through a Traits template: the cook's is the one
+      EAM's Mad Cook takes his face from (VT_Male_Brigand01), the Quartermaster's a grey-haired
+      citizen of Ark (VT_Male_Nobleman01). Neither template is ours, so the recordings go under
+      those voice types' folders.
+    packages swapped by two Globals; the stirring is the game's own, at an invisible cooking pot
+      laid over EAM's
+    eight topics that are never offered to the player
+  The cell override carries our refs and ONE of EAM's: the cooking pot 003DD6, for its script. (It is the
+  pot on the front of the hearth; 03194A in the big fireplace is an ordinary one.)
+  EAM's leg and hand in the pot (04EB1D, 04EB1F) are hidden by the script until after the murder.
+#>
+[CmdletBinding()] param()
+. (Join-Path $PSScriptRoot 'tsc-common.ps1')
+$esc = [regex]::Escape($EAM)
+$FS = 'Enderal - Forgotten Stories.esm'
+foreach ($s in '_TSC_KitchenVision', '_TSC_KitchenPot') { if (-not (Test-Path (Join-Path $repo "src\MasterTomes\Scripts\compiled\$s.pex"))) { throw "compile $s.psc first" } }
+
+# ---------------------------------------------------------------- the lines
+$LINES = @(
+  @('QM', 'Water and turnips. Is this what you call supper?'),
+  @('Cook', 'You told the Abbot I wasted the food. I warned him in autumn. You both laughed.'),
+  @('QM', 'Someone has to take the blame. Better a cook than me.'),
+  @('QM', 'You want to be useful? Then find more meat.'),
+  @('Cook', 'More meat. Yes... yes, of course.'),
+  @('QM', "What was that, cook? Wait... your eyes, they're-"),
+  @('Cook', 'There. Plenty for everyone.'),
+  @('Cook', 'And you said I was wasteful.'))
+
+# ---------------------------------------------------------------- the room, asserted
+$cellFile = Join-Path $eamTree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml"
+Assert-NotOverridden '0022B0' $EAM @('EAM')
+$room = Read-Text $cellFile
+$potRef = [regex]::Match($room, "(?m)^- MutagenObjectType: PlacedObject\n  FormKey: 003DD6:$esc\n  Base: 108230:Skyrim\.esm\n  Placement:\n    Position: ([^,]+), ([^,]+), ([^\n]+)\n    Rotation: ([^\n]+)\n")
+if (-not $potRef.Success) { throw 'the cooking pot 003DD6 moved' }
+foreach ($o in @(@('03FCA8', "03FCA7:$esc", 'the Mad Cook'), @('04EB1D', '097D3C:Skyrim\.esm', 'the leg'), @('003DAD', '[0-9A-F]{6}:Skyrim\.esm', 'the inner door'))) {
+  if ($room -notmatch "(?m)^  FormKey: $($o[0]):$esc\n(?:  [^\n]*\n)*?  Base: $($o[1])\n") { throw "$($o[2]) $($o[0]) is not in the kitchen" }
+}
+if ($room -notmatch "(?m)^  FormKey: 04EB1F:$esc\n") { throw 'the hand 04EB1F is not in the kitchen' }
+if ((Read-Text (Find-Record $eamTree 'Npcs' '03FCA7')) -notmatch '(?m)^Template: 0450AC:Skyrim\.esm$') { throw "the Mad Cook's face no longer comes from 0450AC" }
+$px = [double]::Parse($potRef.Groups[1].Value, $inv); $py = [double]::Parse($potRef.Groups[2].Value, $inv)
+
+# Where everyone stands: x, y and what he faces. The Quartermaster comes from the inner door (0, -384).
+function Heading([double]$x, [double]$y, [double]$tx, [double]$ty) { $h = [Math]::Atan2($tx - $x, $ty - $y); if ($h -lt 0) { $h += 2 * [Math]::PI }; $h }
+$SPOTS = @(
+  @('Wait', $ID.KitWaitMarker, 0, -335, $px, $py),
+  @('Pot', $ID.KitPotMarker, -22, -118, $px, ($py + 20)),
+  @('Leave', $ID.KitLeaveMarker, 0, -310, 0, -450),
+  @('Turn', $ID.KitTurnMarker, 0, -320, 14, -250),
+  @('Stalk', $ID.KitStalkMarker, 10, -245, 0, -320))   # Turn and Stalk are moved by the script to wherever he has got to
+$at = @{}
+foreach ($s in $SPOTS) {
+  $z = Navmesh-Height $cellFile $s[2] $s[3]; if ($null -eq $z) { throw "the $($s[0]) marker is off the navmesh" }
+  $at[$s[0]] = @("$(F $s[2]), $(F $s[3]), $(F $z)", "0, 0, $(F (Heading $s[2] $s[3] $s[4] $s[5]))")
+}
+$cookZ = Navmesh-Height $cellFile $px ($py - 30); if ($null -eq $cookZ) { throw 'the cook starts off the navmesh' }
+
+# ---------------------------------------------------------------- small records
+foreach ($g in @(@('_TSC_KitchenCookPlace', $ID.KitCookPlace), @('_TSC_KitchenQMPlace', $ID.KitQMPlace))) { Write-Text (Path-Of 'Globals' $g[0] $g[1]) "MutagenObjectType: GlobalShort`nFormKey: $(Fk $g[1])`nEditorID: $($g[0])`nData: 0`n" }
+Write-Text (Path-Of 'FormLists' '_TSC_KitchenVisionRefs' $ID.KitVisionRefs) "FormKey: $(Fk $ID.KitVisionRefs)`nEditorID: _TSC_KitchenVisionRefs`nItems:`n- $(Fk $ID.KitCookRef)`n- $(Fk $ID.KitQMRef)`n"
+
+# the game's own kill-scene sounds have no marker a script can play
+foreach ($s in @(@('_TSC_KitchenChopM', $ID.KitSndChop, '0E8E8B', 'NPCKillChop'), @('_TSC_KitchenGoreM', $ID.KitSndGore, '0DAB82', 'NPCKillGore'), @('_TSC_KitchenBonesM', $ID.KitSndBones, '0F7B61', 'PHYBodyBonesH'), @('_TSC_KitchenPullM', $ID.KitSndPull, '0DAB7F', 'NPCKillStabOut'))) {
+  if ((Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'SoundDescriptors' $s[2])) -notmatch "(?m)^EditorID: $($s[3])$") { throw "$($s[2]) is not $($s[3])" }
+  Write-Text (Path-Of 'SoundMarkers' $s[0] $s[1]) "FormKey: $(Fk $s[1])`nEditorID: $($s[0])`nSoundDescriptor: $($s[2]):Skyrim.esm`n"
+}
+
+# ---------------------------------------------------------------- packages
+$walk = Read-Text (Path-Of 'Packages' '_TSC_ArcanistFaceDoor' $ID.ArcDoorPackage)
+foreach ($p in @(
+    @('_TSC_KitchenQMWait', $ID.KitWaitPackage, $ID.KitWaitMarker, $ID.KitQMPlace, 0), @('_TSC_KitchenQMToPot', $ID.KitPotPackage, $ID.KitPotMarker, $ID.KitQMPlace, 1),
+    @('_TSC_KitchenQMLeave', $ID.KitLeavePackage, $ID.KitLeaveMarker, $ID.KitQMPlace, 2), @('_TSC_KitchenQMTurn', $ID.KitTurnPackage, $ID.KitTurnMarker, $ID.KitQMPlace, 3),
+    @('_TSC_KitchenCookStalk', $ID.KitStalkPackage, $ID.KitStalkMarker, $ID.KitCookPlace, 1))) {
+  $t = Sub $walk '^FormKey: .+$' "FormKey: $(Fk $p[1])"
+  $t = Sub $t '^EditorID: .+$' "EditorID: $($p[0])"
+  $t = Sub $t '^        Link: .+$' "        Link: $(Fk $p[2])"
+  if ($p[0] -like '*Stalk') { $t = Sub $t '^- PreferredSpeed$' "- PreferredSpeed`n- WeaponDrawn"; $t = Sub $t '^PreferredSpeed: Walk$' 'PreferredSpeed: FastWalk' }
+  $cut = $t.IndexOf("`nConditions:`n"); if ($cut -lt 0) { throw 'the travel package has no conditions' }
+  Write-Text (Path-Of 'Packages' $p[0] $p[1]) ($t.Substring(0, $cut + 1) + "Conditions:`n" + (Cond-Global (Fk $p[3]) $p[4]))
+}
+# at the pot: SureAI's furniture package, the one Adrian stands at his bench with
+$stir = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Packages' '141D7B')
+$stir = Sub $stir '^FormKey: .+$' "FormKey: $(Fk $ID.KitStirPackage)"
+$stir = Sub $stir '^EditorID: UseFurnitureNoIdleChatter$' 'EditorID: _TSC_KitchenCookStir'
+$stir = Sub $stir '^Version2: \d+\n' ''
+$stir = Sub $stir '^      Reference: .+$' "      Reference: $(Fk $ID.KitStove)"
+if ($stir -match '(?m)^Conditions:') { throw 'the furniture package has conditions' }
+Write-Text (Path-Of 'Packages' '_TSC_KitchenCookStir' $ID.KitStirPackage) ($stir.TrimEnd("`n") + "`nConditions:`n" + (Cond-Global (Fk $ID.KitCookPlace) 0))
+
+# ---------------------------------------------------------------- the ghosts: the Arcanist's, with another face
+$cleaver = "01C742:$FS"
+if ((Read-Text (Find-Record (Join-Path $ref 'EnderalFS') 'Weapons' '01C742')) -notmatch '(?m)^EditorID: _05E_45_Unique_BloodyCleaver$') { throw '01C742 is not the cleaver' }
+$pattern = Read-Text (Path-Of 'Npcs' '_TSC_ArcanistGhost' $ID.ArcGhost)
+foreach ($n in @(
+    @('_TSC_KitchenCookGhost', $ID.KitCookGhost, '0450AC', 'BarkeepClothes01', 'Cook', @($ID.KitStalkPackage, $ID.KitStirPackage), $cleaver),
+    @('_TSC_KitchenQMGhost', $ID.KitQMGhost, '0E95D2', 'FineClothesOutfit02', 'Quartermaster', @($ID.KitTurnPackage, $ID.KitLeavePackage, $ID.KitPotPackage, $ID.KitWaitPackage), ''))) {
+  $root = 'Skyrim'; if (@(Get-ChildItem -LiteralPath (Join-Path $ref 'EnderalFS\Npcs') -Filter "*$($n[2])_*").Count) { $root = 'EnderalFS' }   # the winning copy
+  $face = Read-Text (Find-Record (Join-Path $ref $root) 'Npcs' $n[2])
+  if ($face -match '(?m)^  - Female$' -or $face -match '(?m)^Template: ') { throw "$($n[2]) is a woman or takes his face from someone else" }
+  $race = [regex]::Match($face, '(?m)^Race: (.+)$').Groups[1].Value; $voice = [regex]::Match($face, '(?m)^Voice: (.+)$').Groups[1].Value
+  $outfit = @(Get-ChildItem -LiteralPath (Join-Path $ref 'Skyrim\Outfits') -Filter "$($n[3]) - *"); if ($outfit.Count -ne 1) { throw "outfit $($n[3])?" }
+  $t = Sub $pattern '^FormKey: .+$' "FormKey: $(Fk $n[1])"
+  $t = Sub $t '^EditorID: .+$' "EditorID: $($n[0])"
+  $t = Sub $t '^Voice: .+$' "Voice: $voice"
+  $t = Sub $t '^Template: .+$' "Template: $($n[2]):Skyrim.esm"
+  $t = Sub $t '^Race: .+$' "Race: $race"
+  $t = Sub $t '^AttackRace: .+\n' ''
+  $t = Sub $t '^Packages:\n(?:- .+\n)+' ("Packages:`n" + (($n[5] | ForEach-Object { "- $(Fk $_)`n" }) -join ''))
+  $t = Sub $t '^  Value: Arcanist$' "  Value: $($n[4])"
+  $t = Sub $t '^DefaultOutfit: .+$' "DefaultOutfit: $([regex]::Match($outfit[0].Name, ' - ([0-9A-F]{6})_').Groups[1].Value):Skyrim.esm"
+  # the template gives the face; the Arcanist's own features go
+  $t = Sub $t '^HeadParts:\n(?:- .+\n)+HairColor: .+\n' ''
+  $t = Sub $t '^HeadTexture: .+\n(?:.*\n)*\z' ''
+  if ($n[6]) { $t = Sub $t '^AIData:$' "Items:`n- Item:`n    Item: $($n[6])`n    Count: 1`nAIData:" }
+  Write-Text (Path-Of 'Npcs' $n[0] $n[1]) $t
+}
+
+# ---------------------------------------------------------------- the cell
+if ((Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Furniture' '10BFE3')) -notmatch '(?m)^EditorID: CraftingCookingPotInvisible$') { throw '10BFE3 is not the invisible pot' }
+$refs = (Placed $ID.KitCookRef '_TSC_KitchenCookREF' (Fk $ID.KitCookGhost) "$(F $px), $(F ($py - 30)), $(F $cookZ)" $potRef.Groups[4].Value $true $true) +
+  (Placed $ID.KitQMRef '_TSC_KitchenQMREF' (Fk $ID.KitQMGhost) $at.Wait[0] $at.Wait[1] $true $true) +
+  (Placed $ID.KitStove '_TSC_KitchenStove' '10BFE3:Skyrim.esm' "$($potRef.Groups[1].Value), $($potRef.Groups[2].Value), $($potRef.Groups[3].Value)" $potRef.Groups[4].Value $true)
+foreach ($s in $SPOTS) { $refs += Placed $s[1] "_TSC_Kitchen$($s[0])Marker" '000034:Skyrim.esm' $at[$s[0]][0] $at[$s[0]][1] }
+# the pot in front of the furniture's origin, where the soup is
+$rot = [double]::Parse($potRef.Groups[4].Value.Split(',')[2], $inv)
+$refs += Placed $ID.KitSoupMarker '_TSC_KitchenSoupMarker' '000034:Skyrim.esm' "$(F ($px + 45 * [Math]::Sin($rot))), $(F ($py + 45 * [Math]::Cos($rot))), 88" ''
+$scripted = Sub $potRef.Value '^  Base: ' "  VirtualMachineAdapter:`n    Scripts:`n    - Name: _TSC_KitchenPot`n      Properties:`n      - MutagenObjectType: ScriptObjectProperty`n        Name: Vision`n        Object: $(Fk $ID.KitQuest)`n  Base: "
+Write-Text (Join-Path $tree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml") ((Cell-Header $cellFile) + "Persistent:`n" + $refs + "Temporary:`n" + $scripted)
+
+# ---------------------------------------------------------------- the lines
+$props = @()
+for ($i = 1; $i -le $LINES.Count; $i++) {
+  $who = $ID.KitCookGhost; if ($LINES[$i - 1][0] -eq 'QM') { $who = $ID.KitQMGhost }
+  $dir = Write-PlayerTopic $ID["KitTopic$i"] "_TSC_KitchenVisionLine$i" '' $ID.KitBranch $ID.KitQuest
+  Write-Info $dir $ID["KitInfo$i"] (Info-Text $ID["KitInfo$i"] @($LINES[$i - 1][1]) (Cond 'GetIsIDConditionData' @("Object: $(Fk $who)") '' 1))
+  $props += @{ Name = "Line$i"; Object = (Fk $ID["KitTopic$i"]) }
+}
+Write-Text (Path-Of 'DialogBranches' '_TSC_KitchenVisionBranch' $ID.KitBranch) "FormKey: $(Fk $ID.KitBranch)`nEditorID: _TSC_KitchenVisionBranch`nQuest: $(Fk $ID.KitQuest)`nCategory: Player`nFlags: []`nStartingTopic: $(Fk $ID.KitTopic1)`n"
+
+# ---------------------------------------------------------------- the quest
+$props += @(
+  @{ Name = 'Cook'; Object = (Fk $ID.KitCookRef) }, @{ Name = 'Quartermaster'; Object = (Fk $ID.KitQMRef) }, @{ Name = 'VisionRefs'; Object = (Fk $ID.KitVisionRefs) },
+  @{ Name = 'Stove'; Object = (Fk $ID.KitStove) }, @{ Name = 'TurnMarker'; Object = (Fk $ID.KitTurnMarker) },
+  @{ Name = 'StalkMarker'; Object = (Fk $ID.KitStalkMarker) }, @{ Name = 'CookPlace'; Object = (Fk $ID.KitCookPlace) }, @{ Name = 'QuartermasterPlace'; Object = (Fk $ID.KitQMPlace) },
+  @{ Name = 'Cleaver'; Object = $cleaver })
+# SureAI's records, each checked by EditorID
+foreach ($o in @(
+    @('AddIngredient', 'IdleAnimations', '103278', 'IdleCraftingCookingPotAddIngredient'), @('MemoryFX', 'VisualEffects', '106ADC', 'MS04MemoryFXBody01VFX'),
+    @('FadeOut', 'ImageSpaceAdapters', '0F756D', 'FadeToBlackImod'), @('BlackHold', 'ImageSpaceAdapters', '0F756E', 'FadeToBlackHoldImod'), @('FadeBack', 'ImageSpaceAdapters', '0F756F', 'FadeToBlackBackImod'),
+    @('Heartbeat', 'SoundMarkers', '153B51', '_00E_MQ10a_HeartbeatM'), @('Whisper', 'SoundMarkers', '0824AD', '_00E_VisionGlimpseWhisperM'), @('AxeFlesh', 'SoundMarkers', '01939D', 'WPNImpactAxeVsFlesh'),
+    @('BodyFall', 'SoundMarkers', '07BB9C', '_00E_NPCKillBodyfall'))) {
+  if ((Read-Text (Find-Record (Join-Path $ref 'Skyrim') $o[1] $o[2])) -notmatch "(?m)^EditorID: $($o[3])$") { throw "$($o[2]) is not $($o[3])" }
+  $props += @{ Name = $o[0]; Object = "$($o[2]):Skyrim.esm" }
+}
+$psc = Read-Text (Join-Path $repo 'src\MasterTomes\Scripts\source\_TSC_KitchenVision.psc')
+$wanted = @([regex]::Matches($psc, '(?m)^\w+(?: \w+)? Property (\w+) Auto$') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
+$given = @($props | ForEach-Object { $_.Name } | Sort-Object)
+if (($wanted -join ' ') -ne ($given -join ' ')) { throw "script properties '$($wanted -join ' ')' but the quest fills '$($given -join ' ')'" }
+$quest = "FormKey: $(Fk $ID.KitQuest)`nEditorID: _TSC_KitchenVision`nVirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_KitchenVision`n    Properties:`n"
+foreach ($p in ($props | Sort-Object { $_.Name })) { $quest += "    - MutagenObjectType: ScriptObjectProperty`n      Name: $($p.Name)`n      Object: $($p.Object)`n" }
+$quest += "Flags:`n- StartGameEnabled`n- 0x10`nPriority: 50`nType: Misc`nFilter: Generic\`nStages:`n- Index: 5`n  Flags:`n  - StartUpStage`n  LogEntries:`n  - Flags: []`nNextAliasID: 0`n"
+Write-Text (Path-Of 'Quests' '_TSC_KitchenVision' $ID.KitQuest) $quest
+Write-Seq
+"kitchen vision: $($props.Count) properties, $($LINES.Count) lines, pot at $($potRef.Groups[1].Value), $($potRef.Groups[2].Value)"

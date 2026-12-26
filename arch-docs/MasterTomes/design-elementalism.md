@@ -160,6 +160,26 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   ghost fades out. The script reads the corpse's head and feet with SKSE's `NetImmerse` (EAM's ragdoll
   data gives joints, not positions) and moves the ghost's marker there, turned along the body.
 
+- **The cook and the Quartermaster** (kitchen, `EAMkitchen 0022B0`; the user's story and voices,
+  2026-12-26: Father Christmas and Declan Sage, German accent asked for in the direction). The
+  Quartermaster blames the cook for the food shortage and tells him to find more meat; the Red Madness
+  takes the cook; cut to black on the Quartermaster's half-finished sentence; the cook is stirring
+  again, with a leg and a hand in the pot. **State: works in game, start to finish [verified in game 2026-12-26].**
+  Generator `14-kitchen-vision.ps1` (after 13), quest `_TSC_KitchenVision`.
+  - *EAM's:* the living "Mad Cook" `03FCA8`, the pot `003DD6` with the leg `04EB1D` and hand `04EB1F` in
+    it, and the Abbot's note that the cook feared for the winter's food. *Ours:* the blame and the
+    murder. The Quartermaster is named once in EAM, in the Abbot's note about Adila (`01D7D3`).
+  - *Trigger:* the cooking pot `003DD6` on the front of the hearth, once the Mad Cook is dead: our script
+    on EAM's own ref, the one ref of theirs the override carries. (`03194A`, in the big fireplace, is an
+    ordinary cooking pot, and was mistaken for it in the first test.)
+  - *Tuned with the user the same day:* the player walks freely, with no fade and no
+    move at the start, and is put back where he touched the pot at the end, as in SureAI's visions; both men look at a marker in the pot (`E23`), because the pot's own origin is on the floor;
+    the cook is after the Quartermaster before he has finished "Yes, of course", and the Quartermaster
+    turns wherever he has got to, instead of waiting at the door; the killing is a paired kill move, the
+    picture goes black 0.2 s after the blade lands, and the butchery is only heard.
+  - *Voices:* both ghosts take a face from somebody else's NPC, and the voice type with it, so the
+    recordings are filed under `VT_Male_Brigand01` and `VT_Male_Nobleman01`.
+
 ## As built
 
 ### Quest flow

@@ -10,7 +10,8 @@ def groups(t):
     m=re.search(r'^(Persistent|Temporary):\n',t,re.M)
     if not m: sys.exit('a cell without refs')
     parts=re.split(r'^(Persistent|Temporary):\n',t[m.start():],flags=re.M)
-    return t[:m.start()],dict(zip(parts[1::2],parts[2::2]))
+    # the cell's own fields after its refs (MajorFlags) end the block: refs appended behind them are lost
+    return t[:m.start()],{k:re.split(r'^(?=[A-Za-z])',v,flags=re.M)[0] for k,v in zip(parts[1::2],parts[2::2])}
 head,a=groups(read(theirs)); _,b=groups(read(ours))
 mine=set(re.findall(r'^  FormKey: (.+)$',''.join(b.values()),re.M))
 def keep(block): return ''.join(r for r in re.split(r'(?m)^(?=- MutagenObjectType: )',block) if r and re.search(r'^  FormKey: (.+)$',r,re.M).group(1) not in mine)

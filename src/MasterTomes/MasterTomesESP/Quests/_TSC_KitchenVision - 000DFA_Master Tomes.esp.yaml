@@ -1,0 +1,97 @@
+FormKey: 000DFA:Master Tomes.esp
+EditorID: _TSC_KitchenVision
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_KitchenVision
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AddIngredient
+      Object: 103278:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AxeFlesh
+      Object: 01939D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlackHold
+      Object: 0F756E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BodyFall
+      Object: 07BB9C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Cleaver
+      Object: 01C742:Enderal - Forgotten Stories.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Cook
+      Object: 000DFD:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CookPlace
+      Object: 000E00:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FadeBack
+      Object: 0F756F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FadeOut
+      Object: 0F756D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Heartbeat
+      Object: 153B51:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line1
+      Object: 000E10:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line2
+      Object: 000E12:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line3
+      Object: 000E14:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line4
+      Object: 000E16:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line5
+      Object: 000E18:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line6
+      Object: 000E1A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line7
+      Object: 000E1C:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line8
+      Object: 000E1E:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MemoryFX
+      Object: 106ADC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Quartermaster
+      Object: 000DFE:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: QuartermasterPlace
+      Object: 000E01:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StalkMarker
+      Object: 000E0B:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Stove
+      Object: 000E0E:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TurnMarker
+      Object: 000E0A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: VisionRefs
+      Object: 000DFF:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Whisper
+      Object: 0824AD:Skyrim.esm
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

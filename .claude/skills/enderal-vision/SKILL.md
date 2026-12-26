@@ -8,6 +8,8 @@ description: Build a vision of the past for Enderal SE without the Creation Kit 
 Worked example, verified in game 2026-12-26: the dead Arcanist in the monastery's Warmth Room
 (Master Tomes). Generator `src/MasterTomes/tools/13-visions.ps1`, scripts `_TSC_ArcanistVision.psc`
 (scene) and `_TSC_ArcanistBody.psc` (trigger). **Copy these and change them**; do not start afresh.
+Second example, same day: a murder with **two ghosts**, a cut to black and a free player, in the kitchen
+(`14-kitchen-vision.ps1`, `_TSC_KitchenVision.psc`, `_TSC_KitchenPot.psc`). Prefer it for anything new.
 Design notes: `arch-docs/MasterTomes/design-elementalism.md`, "Visions of the monastery's last days".
 
 ## 1. Read the room, then pitch
@@ -18,7 +20,7 @@ bottle, plenty of wood and food, dead fires and one bedroll.) Check that nothing
 
 Give the user a few short causes with your pick, then the scene as a table: what is seen and heard, and
 the line. Say which facts are **our invention**. Settle story, trigger and lines before recording.
-Keep it to one ghost, about five short lines and under a minute.
+Keep it to one or two ghosts, five to eight short lines and about a minute.
 
 ## 2. Voice
 
@@ -39,7 +41,8 @@ Keep it to one ghost, about five short lines and under a minute.
 | `VisionEffectNoTimestop(<ghosts FormList>, <actors to freeze>)` | colours, blur, particles, drone, silence; slows the player; ghosts glow at half alpha | lock the player |
 | `VisionEffectNoTimestopStop(None, None, True)` | undoes it | - |
 
-- Stop's third argument **True** leaves the player where they are; False moves them back to the start.
+- Stop's third argument **True** leaves the player where they are; **False puts them back where the vision
+  began, which is what the user wants** (as SureAI's do). Disable the ghosts first if one stands there.
 - Pass `None` for the ghosts at Stop: it sets every listed actor back to full alpha.
 - **Both calls take the game some seconds.** Pose the ghost before Start. Give the controls back before Stop.
 
@@ -78,6 +81,26 @@ change (here `09` owns the corpse's NPC), change it **there**, or the next run u
 - `Debug.Trace` each step with `Utility.GetCurrentRealTime()`: it showed a 6 s gap before the crouch.
 - **Add no script property once a save runs the quest**; use `Game.GetFormFromFile`.
 - Never name a variable `length`: it is a reserved word.
+
+**The player walks freely** (`DisablePlayerControls(False, True, True, False, True, True, True, False)`), with
+no fade and no teleport at the start: the user had both removed.
+
+**Two people, a killing, a cut to black** (all seen working in game 2026-12-26):
+
+- **A line is lost if its speaker is still speaking.** Wait the converted `.fuz`'s length + 0.5 s
+  (3.7 s for a line of 3.67 lost the next one). Start a gesture after `Say()`, not before.
+- **Look at a marker at the height of the thing**, not at the thing: a pot's origin was on the floor.
+- **Killing: `PlayIdleWithTarget(pa_1HMKillMoveShortB 0F469B, victim)`**, both with `SetGhost(False)` and the
+  weapon drawn. `attackStart` and `attackPowerStartInPlace` are refused outside combat. The blade lands at
+  0.5 s; the move is 2.7 s long, so remove nobody before it ends.
+- **Cut to black:** `FadeToBlackHoldImod.Apply()`, later `.PopTo(FadeToBlackBackImod)`; `.Remove()` at the end.
+- **Furniture (stirring a pot):** SureAI's furniture package on an invisible twin of the furniture. An actor
+  enabled there is using it at once; one moved there took over 3 s, so disable, move, enable.
+- **No standing about:** let actions overlap lines, and turn a man where he has got to by moving his
+  marker there, instead of having him wait at a fixed one.
+- **Kill-scene sounds** (`NPCKillChop`, `NPCKillGore`...) are descriptors only: add a `SoundMarkers` record.
+- **A ghost with somebody else's face has that NPC's voice type**: file the recordings under it.
+- A trigger on **their** placed object: a script on their ref, carried in our cell override.
 
 ## 6. Check, deploy, test
 

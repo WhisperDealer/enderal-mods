@@ -118,10 +118,31 @@ $ID = [ordered]@{
   ArcTopic1 = 0xDEF; ArcInfo1 = 0xDF0; ArcTopic2 = 0xDF1; ArcInfo2 = 0xDF2; ArcTopic3 = 0xDF3; ArcInfo3 = 0xDF4
   ArcTopic4 = 0xDF5; ArcInfo4 = 0xDF6; ArcTopic5 = 0xDF7; ArcInfo5 = 0xDF8
   ArcViewMarker  = 0xDF9   # REFR where the player is put if he stands in the ghost's way
+  # --- DFA-E27: the kitchen's vision (14)
+  KitQuest       = 0xDFA   # QUST _TSC_KitchenVision
+  KitCookGhost   = 0xDFB; KitQMGhost = 0xDFC; KitCookRef = 0xDFD; KitQMRef = 0xDFE
+  KitVisionRefs  = 0xDFF   # FLST both ghosts
+  KitCookPlace   = 0xE00; KitQMPlace = 0xE01                     # GLOB which package each follows
+  KitStirPackage = 0xE02; KitStalkPackage = 0xE03; KitPotPackage = 0xE04; KitLeavePackage = 0xE05; KitTurnPackage = 0xE06; KitWaitPackage = 0xE07
+  KitPotMarker   = 0xE08; KitLeaveMarker = 0xE09; KitTurnMarker = 0xE0A; KitStalkMarker = 0xE0B; KitWaitMarker = 0xE0D
+  KitStove       = 0xE0E   # REFR invisible cooking pot over EAM's 003DD6, initially disabled
+  KitBranch      = 0xE0F   # DLBR
+  KitTopic1 = 0xE10; KitInfo1 = 0xE11
+  KitTopic2 = 0xE12; KitInfo2 = 0xE13
+  KitTopic3 = 0xE14; KitInfo3 = 0xE15
+  KitTopic4 = 0xE16; KitInfo4 = 0xE17
+  KitTopic5 = 0xE18; KitInfo5 = 0xE19
+  KitTopic6 = 0xE1A; KitInfo6 = 0xE1B
+  KitTopic7 = 0xE1C; KitInfo7 = 0xE1D
+  KitTopic8 = 0xE1E; KitInfo8 = 0xE1F
+  KitSoupMarker  = 0xE23   # REFR in the pot at eye-catching height: what the two look at (the script knows it by number)
+  KitSndChop     = 0xE24; KitSndGore = 0xE25; KitSndBones = 0xE26; KitSndPull = 0xE27   # SOUN over the game's kill-scene descriptors (known to the script by number)
+  # E0C burned: the place the player was moved to, until the user had that removed
+  # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xE0C, 0xE20, 0xE21, 0xE22)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {
@@ -289,6 +310,21 @@ function Navmesh-Height([string]$cellFile, [double]$x, [double]$y) {
     }
   }
   $best
+}
+# Shared by the visions (13, 14).
+function Path-Of([string]$group, [string]$edid, [int]$id) { Join-Path $tree ('{0}\{1} - {2:X6}_{3}.yaml' -f $group, $edid, $id, $ESP) }
+function Placed([int]$id, [string]$edid, [string]$base, [string]$pos, [string]$rot, [bool]$off = $false, [bool]$npc = $false, [int]$parent = 0) {
+  $raw = 1024; if ($off) { $raw = 3072 }
+  $type = 'PlacedObject'; if ($npc) { $type = 'PlacedNpc' }
+  $t = "- MutagenObjectType: $type`n  FormKey: $(Fk $id)`n  MajorRecordFlagsRaw: $raw`n  EditorID: $edid`n  SkyrimMajorRecordFlags:`n  - 0x400`n"
+  if ($off) { $t += "  - InitiallyDisabled`n" }
+  $t += "  Base: $base`n"
+  if ($parent) { $t += "  EnableParent:`n    Reference: $(Fk $parent)`n" }
+  $t += "  Placement:`n    Position: $pos`n"
+  if ($rot) { $t += "    Rotation: $rot`n" }
+  $t += "  MajorFlags:`n  - Persistent`n"
+  if ($off) { $t += "  - InitiallyDisabled`n" }
+  $t
 }
 function F([double]$v) { $v.ToString('0.####', $inv) }
 
