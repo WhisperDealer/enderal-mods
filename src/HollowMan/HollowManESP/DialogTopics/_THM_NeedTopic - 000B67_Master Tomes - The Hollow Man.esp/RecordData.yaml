@@ -1,0 +1,10 @@
+FormKey: 000B67:Master Tomes - The Hollow Man.esp
+EditorID: _THM_NeedTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "What do you need from me?"
+Branch: 000B60:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

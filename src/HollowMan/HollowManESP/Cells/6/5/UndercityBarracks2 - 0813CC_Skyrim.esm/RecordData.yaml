@@ -1,0 +1,141 @@
+FormKey: 0813CC:Skyrim.esm
+EditorID: UndercityBarracks2
+Version2: 12
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: Chinese
+    String: 地下城，市场
+  - Language: Czech
+    String: Tržiště v Podměstí
+  - Language: English
+    String: Undercity, Marketplace
+  - Language: French
+    String: Outreville - Place du marché
+  - Language: German
+    String: Unterstadt, Marktplatz
+  - Language: Italian
+    String: Città Sotterranea - Mercato
+  - Language: Japanese
+    String: 'アンダーシティ: 市場'
+  - Language: Korean
+    String: 지하도시, 시장
+  - Language: Polish
+    String: Podmiasto, Targowisko
+  - Language: Russian
+    String: Подгород, Рынок
+  - Language: Spanish
+    String: Entrañas, Mercado
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#001D1C22'
+  DirectionalColor: '#001A2222'
+  FogNearColor: '#001D2023'
+  FogFar: 6000
+  FogClipDistance: 6000
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#001F1C23'
+    DirectionalXMinus: '#001A1C20'
+    DirectionalYPlus: '#001D1D22'
+    DirectionalYMinus: '#001D1A22'
+    DirectionalZPlus: '#000D0D0F'
+    DirectionalZMinus: '#002C2A34'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00121516'
+  FogMax: 0.9
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+WaterHeight: 0
+Location: 103392:Skyrim.esm
+AcousticSpace: 02B961:Skyrim.esm
+Music: 074A75:Skyrim.esm
+ImageSpace: 0DEC0D:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 0CC545:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 04D6ED:Skyrim.esm
+  TeleportDestination:
+    Door: 000801:Master Tomes - The Hollow Man.esp
+    Position: 8.232386, -494.78824, -60.81503
+    Rotation: 0, -0, 0.07079834
+  Scale: 1.08
+  Placement:
+    Position: 2509.729, 1496.1332, -370.44235
+    Rotation: 0, -0, 4.285401
+- MutagenObjectType: PlacedObject
+  FormKey: 000D40:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_ClosedSignsParent
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 2282, 1309, -245
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 0CC03C:Skyrim.esm
+  MajorRecordFlagsRaw: 2048
+  SkyrimMajorRecordFlags:
+  - InitiallyDisabled
+  Base: 02702D:Skyrim.esm
+  Placement:
+    Position: 2260.3003, 1452.8069, -369.28986
+    Rotation: 0, -0, 5.883192
+  MajorFlags:
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 0CC03D:Skyrim.esm
+  MajorRecordFlagsRaw: 2048
+  SkyrimMajorRecordFlags:
+  - InitiallyDisabled
+  Base: 02702E:Skyrim.esm
+  Placement:
+    Position: 2260.3003, 1452.8069, -369.28986
+    Rotation: 0, -0, 5.883192
+  MajorFlags:
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 0CC52D:Skyrim.esm
+  MajorRecordFlagsRaw: 2048
+  SkyrimMajorRecordFlags:
+  - InitiallyDisabled
+  Base: 0183CF:Skyrim.esm
+  Scale: 0.92
+  Placement:
+    Position: 2219.7583, 1462.8088, -404.86255
+    Rotation: -1.5707963, 1.2707976, 4.712389
+  MajorFlags:
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 0EEDA4:Skyrim.esm
+  Base: 06C75C:Skyrim.esm
+  EnableParent:
+    Reference: 000D40:Master Tomes - The Hollow Man.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 2282.0422, 1309.4879, -245.34918
+    Rotation: 0.19999999, -0, 1.2
+- MutagenObjectType: PlacedObject
+  FormKey: 0EEDA5:Skyrim.esm
+  Base: 06C75C:Skyrim.esm
+  EnableParent:
+    Reference: 000D40:Master Tomes - The Hollow Man.esp
+    Unknown: 0x000000
+  Placement:
+    Position: 2266.6, 1300.2904, -243.33362
+    Rotation: 0.24105614, 0.08702037, 4.33785

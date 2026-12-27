@@ -101,6 +101,32 @@
       ]
     },
     {
+      "$comment": "Master Tomes: The Hollow Man. New content (Jira epic WD-113): Isra Candlewick, an entropist behind the closed stall in Ark's Undercity marketplace, sells the Master Entropy tomes after a quest to Fortress Rockwatch. ESL-flagged, ships no meshes, needs no other mod.",
+      "name": "Master Tomes - The Hollow Man",
+      "archiveName": "Master Tomes - The Hollow Man",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/HollowMan/HollowManESP",
+          "dest": "Master Tomes - The Hollow Man.esp"
+        }
+      ],
+      "scripts": {
+        "from": "src/HollowMan/Scripts/compiled",
+        "to": "Scripts"
+      },
+      "assets": [
+        {
+          "from": "src/HollowMan/SEQ",
+          "to": "SEQ"
+        },
+        {
+          "from": "src/HollowMan/README.md",
+          "to": ""
+        }
+      ]
+    },
+    {
       "$comment": "Standalone Enderal conversion of jpsteel's Quest Journal Overhaul (GPL-3.0). NO plugin: an SKSE DLL rebuilt for SkyrimSE 1.7.104 (src/QuestJournalOverhaul/cpp, committed like a .pex; tools/04-dll-provenance.py checks it is not stale), Enderal's own quest_journal.swf with QJO's hooks ported in (tools/01), QJO's menu fixed to file a quest as failed only on a failed objective (tools/02) and dressed in Enderal's own journal frame (tools/08), and strings, categories and knotwork (tools/03). Quests carry no location: Enderal's regions are not holds, so the location banner shows the quest's difficulty instead, with chess-piece shields added to location_icons.swf (tools/05). Golden Sickle and Rhalata quests draw their own knotwork, traced to vector and added to knotwork_endpieces.swf (tools/06). The user does NOT install the original mod.",
       "name": "Quest Journal Overhaul - Enderal Conversion",
       "archiveName": "Quest Journal Overhaul - Enderal Conversion",

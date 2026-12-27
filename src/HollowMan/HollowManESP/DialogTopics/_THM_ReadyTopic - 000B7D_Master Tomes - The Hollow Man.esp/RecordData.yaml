@@ -1,0 +1,10 @@
+FormKey: 000B7D:Master Tomes - The Hollow Man.esp
+EditorID: _THM_ReadyTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "What happens now?"
+Branch: 000B78:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

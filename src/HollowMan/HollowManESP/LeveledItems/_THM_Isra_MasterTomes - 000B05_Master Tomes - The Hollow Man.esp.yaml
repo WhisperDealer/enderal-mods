@@ -1,0 +1,54 @@
+FormKey: 000B05:Master Tomes - The Hollow Man.esp
+EditorID: _THM_Isra_MasterTomes
+Global: 000B06:Master Tomes - The Hollow Man.esp
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 13798B:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137986:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 04325D:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 137981:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E0:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793E:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1377B1:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E4:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F2A5:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 02F289:Enderal - Forgotten Stories.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 1379E6:Skyrim.esm
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 13793F:Skyrim.esm
+    Count: 1

@@ -1,0 +1,10 @@
+FormKey: 000B85:Master Tomes - The Hollow Man.esp
+EditorID: _THM_BreakTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Break the stone. Let him go."
+Branch: 000B80:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

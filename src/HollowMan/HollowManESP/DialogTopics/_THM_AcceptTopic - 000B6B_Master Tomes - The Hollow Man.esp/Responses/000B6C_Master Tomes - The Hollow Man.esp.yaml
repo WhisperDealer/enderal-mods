@@ -1,0 +1,47 @@
+FormKey: 000B6C:Master Tomes - The Hollow Man.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_TIF_Accept
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _THM_TIF_Accept
+    OnEnd:
+      ExtraBindDataVersion: 1
+      ScriptName: _THM_TIF_Accept
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Then take the stone, and don't go up there half asleep. There are wild mages, things he built, and trolls the cold brought in."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "He's at the very top. He always did like a view."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000B00:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1

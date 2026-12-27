@@ -1,0 +1,10 @@
+FormKey: 000B87:Master Tomes - The Hollow Man.esp
+EditorID: _THM_YoursTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "He was your teacher. You decide."
+Branch: 000B80:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

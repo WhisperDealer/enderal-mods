@@ -1,0 +1,113 @@
+FormKey: 0375C5:Skyrim.esm
+EditorID: Felsenwacht
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: Chinese
+    String: 石哨堡垒
+  - Language: Czech
+    String: Pevnost Věskal
+  - Language: English
+    String: Fortress Rockwatch
+  - Language: French
+    String: Forteresse Garderoc
+  - Language: German
+    String: Festung Felsenwacht
+  - Language: Italian
+    String: Fortezza Rocciaguardiana
+  - Language: Japanese
+    String: ロックウォッチ要塞
+  - Language: Korean
+    String: 록워치 요새
+  - Language: Polish
+    String: Forteca Kamiennego Czuwania
+  - Language: Russian
+    String: Крепость Скалистый дозор
+  - Language: Spanish
+    String: Fortaleza Vistarroca
+Flags:
+- IsInteriorCell
+- HasWater
+- ShowSky
+Lighting:
+  AmbientColor: '#001E1A11'
+  DirectionalColor: '#001A1C1C'
+  FogNearColor: '#009B8A6A'
+  FogFar: 8500
+  FogPower: 0.7
+  AmbientColors:
+    DirectionalXPlus: '#00211A11'
+    DirectionalXMinus: '#001A1A10'
+    DirectionalYPlus: '#001E1B11'
+    DirectionalYMinus: '#001E1811'
+    DirectionalZPlus: '#000E0C07'
+    DirectionalZMinus: '#002D271A'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#0030343F'
+  FogMax: 0.9
+LightingTemplate: 06909B:Skyrim.esm
+WaterHeight: 0
+SkyAndWeatherFromRegion: 0823E4:Skyrim.esm
+AcousticSpace: 02B3AE:Skyrim.esm
+Music: 0E48AF:Skyrim.esm
+ImageSpace: 0F1CB8:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000D20:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_ToyShipREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000D03:Master Tomes - The Hollow Man.esp
+  Scale: 1.03
+  Placement:
+    Position: -3636.9172, -1059.4475, 1133.7683
+    Rotation: 0.45212355, -0.14303169, 2.0072598
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D21:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_ToyShipGlowREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 11E2E4:Skyrim.esm
+  Radius: -1340
+  EnableParent:
+    Reference: 000D20:Master Tomes - The Hollow Man.esp
+  Placement:
+    Position: -3636.9172, -1059.4475, 1163.7683
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D22:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_ToyShipMistREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 077775:Skyrim.esm
+  EnableParent:
+    Reference: 000D20:Master Tomes - The Hollow Man.esp
+  Scale: 0.35
+  Placement:
+    Position: -3636.9172, -1059.4475, 1137.7683
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D23:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_ExperimenterMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -3709.7646, -343.60468, 1075
+  MajorFlags:
+  - Persistent

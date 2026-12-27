@@ -1,0 +1,13 @@
+FormKey: 000B03:Master Tomes - The Hollow Man.esp
+EditorID: _THM_Isra_CustomMerchandise
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000B04:Master Tomes - The Hollow Man.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000B05:Master Tomes - The Hollow Man.esp
+    Count: 1

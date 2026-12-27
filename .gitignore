@@ -61,6 +61,7 @@ Thumbs.db
 !src/SunfiresLight/Scripts/compiled/*.pex
 !src/SilentCloister/Scripts/compiled/
 !src/SilentCloister/Scripts/compiled/*.pex
+!src/HollowMan/Scripts/compiled/*.pex
 
 # Reference decompiles — vanilla and third-party plugins serialized ONLY for FormKey lookups.
 # Large, regenerated locally from each machine's own copy of the source mod, never committed.

@@ -1,0 +1,7 @@
+FormKey: 000B80:Master Tomes - The Hollow Man.esp
+EditorID: _THM_ChoiceBranch
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+Category: Player
+Flags:
+- TopLevel
+StartingTopic: 000B81:Master Tomes - The Hollow Man.esp

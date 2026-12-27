@@ -1,0 +1,20 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Master Tomes - The Hollow Man.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: whisperdealer
+  Description: >-
+    Master Tomes: The Hollow Man. An entropist behind a closed stall in Ark's Undercity sells the
+    tomes no shop carries, once you have brought her what is left of her teacher.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Enderal - Forgotten Stories.esm
+    FileSize: 0
+  INTV: 1
