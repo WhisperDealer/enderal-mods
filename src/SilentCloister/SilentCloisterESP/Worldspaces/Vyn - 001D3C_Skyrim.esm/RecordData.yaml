@@ -1,0 +1,169 @@
+FormKey: 001D3C:Skyrim.esm
+EditorID: Vyn
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: Chinese
+    String: 维恩，恩达瑞尔
+  - Language: Czech
+    String: Enderal
+  - Language: English
+    String: Vyn, Enderal
+  - Language: French
+    String: Vyn - Enderal
+  - Language: German
+    String: Vyn, Enderal
+  - Language: Italian
+    String: Vyn - Enderal
+  - Language: Japanese
+    String: 'ヴィン: エンデラル'
+  - Language: Korean
+    String: 빈, 엔데랄
+  - Language: Polish
+    String: Vyn, Enderal
+  - Language: Russian
+    String: Вин, Эндерал
+  - Language: Spanish
+    String: Vyn, Enderal
+Location: 066859:Skyrim.esm
+Climate: 00015F:Skyrim.esm
+Water: 000018:Skyrim.esm
+LodWater: 000018:Skyrim.esm
+LodWaterHeight: 0
+LandDefaults:
+  DefaultLandHeight: -2048
+MapData:
+  NorthwestCellCoords: -40, 40
+  SoutheastCellCoords: 30, -30
+  CameraMinHeight: 190000
+  CameraMaxHeight: 375000
+  CameraInitialPitch: 90
+WorldMapOffsetScale: 1
+WorldMapCellOffset: 0, 0, 100000.16
+DistantLodMultiplier: 1
+Flags:
+- CannotFastTravel
+ObjectBoundsMin: -69, -55
+ObjectBoundsMax: 67, 134
+HdLodDiffuseTexture: data\textures\landscape\mountains\mountainslab02.dds
+HdLodNormalTexture: data\textures\landscape\mountains\mountainslab02_n.dds
+TopCell:
+  FormKey: 001D40:Skyrim.esm
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Persistent:
+  - MutagenObjectType: PlacedNpc
+    FormKey: 000EE5:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: _TSC_WardenManREF
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 000EE4:Master Tomes - The Silent Cloister.esp
+    Placement:
+      Position: -85600.5, 152012.5, 36864
+      Rotation: 0, 0, 0.7854
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedNpc
+    FormKey: 000EE7:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: _TSC_WardenWomanREF
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 000EE6:Master Tomes - The Silent Cloister.esp
+    Placement:
+      Position: -85549.5, 152063.5, 36864
+      Rotation: 0, 0, 3.927
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EE8:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenManMarker
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -85600.5, 152012.5, 36864
+      Rotation: 0, 0, 0.7854
+    MajorFlags:
+    - Persistent
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EE9:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenWomanMarker
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -85549.5, 152063.5, 36864
+      Rotation: 0, 0, 3.927
+    MajorFlags:
+    - Persistent
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EEA:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenPlayerSpot
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -85690, 152085, 36866
+      Rotation: 0, 0, 1.9588
+    MajorFlags:
+    - Persistent
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EEE:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenFlame
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -85575, 152038, 36889
+    MajorFlags:
+    - Persistent
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EF0:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: _TSC_WardenLight
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0CB92C:Skyrim.esm
+    Placement:
+      Position: -85575, 152038, 36904
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EF1:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: _TSC_WardenLightBig
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0CB92C:Skyrim.esm
+    Placement:
+      Position: -85575, 152038, 36914
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EF2:Master Tomes - The Silent Cloister.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenBelow
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -86300, 151600, 36364
+    MajorFlags:
+    - Persistent
+  MajorFlags:
+  - Persistent

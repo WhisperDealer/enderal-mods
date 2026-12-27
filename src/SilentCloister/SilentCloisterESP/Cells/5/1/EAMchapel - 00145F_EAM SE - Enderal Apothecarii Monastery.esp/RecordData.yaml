@@ -1,0 +1,194 @@
+FormKey: 00145F:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMchapel
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Monastery, Chapel
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+LightingTemplate: 0C4954:EAM SE - Enderal Apothecarii Monastery.esp
+WaterHeight: 0
+AcousticSpace: 0C5B6D:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E60:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_ChapelAbbotREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E5D:Master Tomes - The Silent Cloister.esp
+  Placement:
+    Position: 508, 1871, 62.0021
+    Rotation: 0, 0, 2.6661
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E61:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_ChapelMagisterREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E5E:Master Tomes - The Silent Cloister.esp
+  Placement:
+    Position: 700, 1590, 0
+    Rotation: 0, 0, 5.9027
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000E62:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_ChapelMonsterREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000E5F:Master Tomes - The Silent Cloister.esp
+  Placement:
+    Position: 515, 1916, 61.9947
+    Rotation: 0, 0, 2.6308
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000E69:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelAbbotMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 508, 1871, 62.0021
+    Rotation: 0, 0, 2.6661
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E6A:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelMagStartMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 700, 1590, 0
+    Rotation: 0, 0, 5.9027
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E6B:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelMagUpMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 608, 1800, 61.9587
+    Rotation: 0, 0, 5.3298
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E6C:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelMonsterMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 515, 1916, 61.9947
+    Rotation: 0, 0, 2.6308
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000E6D:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_ChapelBookMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 511, 1690, 146
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 00F97B:EAM SE - Enderal Apothecarii Monastery.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0ECF90:Skyrim.esm
+  TeleportDestination:
+    Door: 00A812:EAM SE - Enderal Apothecarii Monastery.esp
+    Position: -91181.805, 151581.06, 36090.043
+    Rotation: 0, -0, 0.7853982
+  NavigationDoorLink:
+    NavMesh: 038BC9:EAM SE - Enderal Apothecarii Monastery.esp
+    TeleportMarkerTriangle: 398
+  Lock:
+    Level: 255
+    Unused: 0x000000
+    Key: 02B330:EAM SE - Enderal Apothecarii Monastery.esp
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 1120, 1536, 196.61246
+    Rotation: 0, -0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 00F97D:EAM SE - Enderal Apothecarii Monastery.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 0ECF90:Skyrim.esm
+  TeleportDestination:
+    Door: 00DF16:EAM SE - Enderal Apothecarii Monastery.esp
+    Position: -89720, 150035.47, 36415
+    Rotation: 0, -0, 0.7853982
+  NavigationDoorLink:
+    NavMesh: 038BC9:EAM SE - Enderal Apothecarii Monastery.esp
+    TeleportMarkerTriangle: 122
+  Lock:
+    Level: 255
+    Unused: 0x000000
+    Key: 02B330:EAM SE - Enderal Apothecarii Monastery.esp
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 1216, 0, 608
+    Rotation: 0, -0, 1.5707964
+- MutagenObjectType: PlacedObject
+  FormKey: 000D7C:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_AbbotMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: 508.4135, 1870.9891, 61.977287
+  MajorFlags:
+  - Persistent

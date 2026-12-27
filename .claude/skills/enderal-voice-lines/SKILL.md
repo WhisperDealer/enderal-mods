@@ -6,8 +6,8 @@ description: Voice an Enderal NPC's dialogue with Artlist (ElevenLabs) text-to-s
 # Voicing an NPC
 
 Worked examples in Master Tomes: Adrian Sunwright, 38 recordings for 43 lines, heard working in game
-2026-12-24; Talia Flamedrink, 52 for 57, converted 2026-12-26. The script with each line's context and direction is `src/MasterTomes/VOICE-SCRIPT.md`;
-approved takes sit in `src/MasterTomes/Voice/source/<VoiceType>/<Line ID>.mp3`.
+2026-12-24; Talia Flamedrink, 52 for 57, converted 2026-12-26. The script with each line's context and direction is `src/<Mod>/VOICE-SCRIPT.md`;
+approved takes sit in `src/<Mod>/Voice/source/<VoiceType>/<Line ID>.mp3`.
 
 You cannot hear audio. Say so, tell the user what to listen for, and never call a take good.
 **Always give the full path of the file or page to listen to.**
@@ -91,12 +91,12 @@ spoken or a line cut short. Look for **repeated sentences** too: Talia's `DB5` r
 
 1. Copy approved takes to `src/<Mod>/Voice/source/<VoiceType>/<Line ID>.mp3` or `.wav`, one file per line. The Line ID is the
    info's last three hex digits and the response number.
-2. Run `src/MasterTomes/tools/11-voice-files.ps1` (about 20 s for 43 lines; only new or replaced
+2. Run `tools/voice-files/11-voice-files.ps1 -Mod SunfiresLight` (or `SilentCloister`) (about 20 s for 43 lines; only new or replaced
    takes are converted, `-Force` redoes all). It trims, levels, makes the lip-sync from the plugin's text and packs the `.fuz`. Reused lines, near-whispers, continuous reads and
    respelled words are the tables at its top. `$reuse` is in
-   `voice-common.ps1`. For another mod, copy `11`, `12` and `voice-common.ps1` and change the names there.
+   `voice-common.ps1`. Another mod uses the same scripts with its own `-Mod`; if its line IDs overlap with the tables there, key them by mod first.
 3. The release needs `{ "from": "src/<Mod>/Sound", "to": "Sound" }` in `build/manifest.json`.
-4. Run `12-verify-voice.ps1`, then build and deploy with the `mod-test-loop` skill. Voice files need no new save.
+4. Run `12-verify-voice.ps1 -Mod <Mod>`, then build and deploy with the `mod-test-loop` skill. Voice files need no new save.
 5. Give the user the quickest way to each line. For Adrian: `coc _SFL_SunwrightWorkshop`;
    `set _SFL_DebugOrderMember to 1` stands in for joining the Order (his post-induction lines), on a
    save they won't keep; `player.moveto FE004A50` is the Sunfire crystal on Basenderal.

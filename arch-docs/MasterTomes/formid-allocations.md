@@ -4,6 +4,13 @@
 > unchanged. "Above", "below" and "guardrail N" refer to `CLAUDE.md`, which keeps a
 > one-line summary of each rule here.
 
+> **Two plugins since 2026-12-27.** Everything below `D60` is in `Master Tomes - Sunfire's Light.esp`
+> (`src/SunfiresLight/`), `D60–FFF` in `Master Tomes - The Silent Cloister.esp` (`src/SilentCloister/`).
+> The IDs did not change. New then: **`DA6` `_TSC_DebugOrderMember`**, the Cloister's own test switch
+> for the Order induction (it used Adrian's `A0D` before). Vision 21's refs now sit in the Cloister's
+> own `Vyn` override. SEQ plugin index: 2 for Sunfire's Light, 3 for the Cloister. Below,
+> "`Master Tomes.esp`" and `src/MasterTomes/` mean whichever mod owns the ID.
+
 Each record family's block in `Master Tomes.esp`, as `CLAUDE.md`'s allocation table carried
 it until 2026-12-20. Record new IDs here.
 
@@ -21,4 +28,4 @@ it until 2026-12-20. Record new IDs here.
 
 **`FB1–FE3` (2026-12-27): the hall under the Dock Tower, "The End of the Kalpa"** (generator 25). `FB1` quest; `FB2–FB7` three ghosts, each followed by its ref; `FB8` FormList; `FB9–FBF` marks; `FC0–FC3` look markers; `FC4–FC6` packages; `FC7` branch; `FC8–FE3` fourteen topics, each followed by its info.
 
-**`FE4–FFD` (2026-12-27): Maren's room, "My Sister Might"** (generator 26). `FE4` quest; `FE5–FE8` two unseen ghosts, each followed by its ref; `FE9` branch; `FEA–FFD` ten topics, each followed by its info. Free after this: `DA6–DAF`, `F55`, `FFE`, `FFF`.
+**`FE4–FFD` (2026-12-27): Maren's room, "My Sister Might"** (generator 26). `FE4` quest; `FE5–FE8` two unseen ghosts, each followed by its ref; `FE9` branch; `FEA–FFD` ten topics, each followed by its info. Free after this: `DA7–DAF`, `F55`, `FFE`, `FFF`.

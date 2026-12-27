@@ -1,7 +1,7 @@
 # The Silent Cloister — Elementalism design
 
 The **Elementalism** discipline of **Master Tomes** (see [`README.md`](README.md)). Jira epic
-**WD-113**. Same plugin, `Master Tomes.esp` (ESL), FormID block `D60–FFF`.
+**WD-113**. Plugin `Master Tomes - The Silent Cloister.esp` (ESL), source in `src/SilentCloister/`, FormID block `D60–FFF`. (One plugin with Light Magic, `Master Tomes.esp`, until 2026-12-27.)
 
 Written 2026-12-19. Facts marked **[read]** were read from the serialized trees; **[agent]**
 were reported by a research agent from the same trees and not re-checked by hand. **State:**
@@ -37,7 +37,7 @@ produces Master-tier Elementalism, and from then on sells it.
 | The master is **Talia Flamedrink** | Existing NPC. She is revoiced, and keeps her present lines until the player joins the Order |
 | New dialogue opens **after induction** | Same gate as Adrian: `GetStage MQ06 >= 52` |
 | The quest opens **after MQ11b**, "All the Dead Souls" | She **force-greets** the player in her shop and asks them to find her sister (user, round 3) |
-| **EAM is a hard dependency** | `Master Tomes.esp` masters it. No second plugin |
+| **EAM is a hard dependency** | The Silent Cloister masters it; Sunfire's Light does not |
 | Hooks to use | The word wall as the source; the frost-breathing Lost One as the proof; Adila's trail as the route down (now through Maren's letter: the two novices worked together) |
 | **Dal'Ran gets no new lines, and his note no part** | Round 2 made "Dal'Ran's Note" the turning point; round 3 dropped it. EAM's book is no longer overridden |
 | **The dead Apothecarius with Talia's face is her sister Maren** | Finding her is the quest. Her letter sends the player to the ruins (user, round 3) |
@@ -386,7 +386,7 @@ left open:
 prompt, of a branch flagged `Blocking` (`14CF14`); the infos carry the same Global and
 `IsInDialogueWithPlayer`, and a fragment sets the Global. Ours is `_TSC_TaliaForceGreet`
 (third in her package list), Global `_TSC_TaliaAsked`, set as her opening line begins. The
-package runs only when all of these hold: MQ06 >= 52 or `_SFL_DebugOrderMember`; MQ11b >= 250
+package runs only when all of these hold: MQ06 >= 52 or `_TSC_DebugOrderMember`; MQ11b >= 250
 or `_TSC_DebugMQ11bDone`; quest below stage 10; `_TSC_TaliaAsked` = 0; MQ17 not running; she is
 in `SuntempleAlchemy` (so not in the bath house) and not asleep; the player is in that cell.
 The trigger area is 800 units around her alchemy table.
@@ -489,7 +489,7 @@ left as EAM has it).
   the chapel cell `00145F`, the Dock Tower Key `06D586` and the chapel's outer door `00A80F`.
 - FormIDs: `D60`–`DD3` in use, of which `D6D`, `DBE`, `DBF`, `DC2`, `DC3` are burned (records
   of the first version). `D7A`/`D7B` are Maren's Journal and its ref, `D7C` the marker at the Abbot's place. The table is in
-  `src/MasterTomes/tools/tsc-common.ps1`.
+  `src/SilentCloister/tools/tsc-common.ps1`.
 
 ## To verify before building
 
@@ -504,7 +504,7 @@ left as EAM has it).
 ## Script (as built, 2026-12-19)
 
 Talia's lines. "P:" is the player's prompt. The text is the user's; the generators hold it
-verbatim and `src/MasterTomes/VOICE-SCRIPT.md` is generated from the built records.
+verbatim and `src/SilentCloister/VOICE-SCRIPT.md` is generated from the built records.
 
 ### Before induction (MQ06 below stage 52)
 

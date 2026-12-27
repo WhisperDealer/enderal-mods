@@ -1,0 +1,30 @@
+FormKey: 000D7A:Master Tomes - The Silent Cloister.esp
+EditorID: _TSC_MarenNote
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_MarenNote
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CloisterQuest
+      Object: 000DB0:Master Tomes - The Silent Cloister.esp
+ObjectBounds:
+  First: -6, -9, 0
+  Second: 6, 8, 1
+Name:
+  TargetLanguage: English
+  Value: Maren's Journal
+Model:
+  File: Clutter\Books\JournalThirst02.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: "<p align=\"left\"><font face=\"$HandwrittenFont\">\r\nMy first spring here.\r\n\r\nTalia said I would hate the cold. I do. I like everything else. Adila Dal'Varek shares my table in the library. Everybody knows what happened to her family, and nobody says it to her face.\r\n\r\nMy second winter.\r\n\r\nAdila showed me something tonight and made me swear to keep it. I will not write it down, not even here. We have begun to work on it together.\r\n\r\nAutumn.\r\n\r\nWe work most nights now. Adila has changed. The Abbot took something of her father's, so she stole a key to his rooms and took it back. She keeps the key in her own room, and laughs when I tell her to get rid of it.\r\n\r\nFirst snow.\r\n\r\nAdila is gone. I will finish it without her.\r\n\r\nSecond night of the snow.\r\n\r\nThe storm has everyone uneasy. We can hear the sick over the wind, and nobody says aloud what we are all thinking: what if they get out?\r\n\r\nI have been asking how a person might leave. The Myrad cannot fly in this. The pass is snowed in. That leaves the docks, and no boat would last an hour in that sea.\r\n\r\nWe could not even reach them. The Dock Tower is locked, and there are only three keys. The Abbot has one, but he never leaves the chapel now, and he keeps the door locked. There is a spare key to it in his rooms, not that I would dare. The Quartermaster has another, and he was not at dinner tonight. The cook says he went to look for meat. There was meat in the stew, the first in weeks.\r\n\r\nSo that leaves Magister Dal'Ran. He wears furs to his lessons, and we all laugh at him. I will ask him in the morning."
+Keywords:
+- 0937A2:Skyrim.esm
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+Weight: 1
+InventoryArt: 02A9C4:Enderal - Forgotten Stories.esm
+Description:
+  TargetLanguage: English
+  Value: ''

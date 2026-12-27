@@ -4,7 +4,7 @@ Renders an interior cell straight from its Spriggit YAML, in headless Blender, s
 checked from pictures before anyone builds, deploys and launches the game.
 
 ```powershell
-py tools/cell-render/render_cell.py "src/MasterTomes/MasterTomesESP/Cells/8/4/_SFL_SunwrightWorkshop - 000800_Master Tomes.esp/RecordData.yaml" --look-at _SFL_AdrianSunwrightREF
+py tools/cell-render/render_cell.py "src/SunfiresLight/SunfiresLightESP/Cells/8/4/_SFL_SunwrightWorkshop - 000800_Master Tomes - Sunfire's Light.esp/RecordData.yaml" --look-at _SFL_AdrianSunwrightREF
 ```
 
 Output lands in `reference/renders/<cell EditorID>/` (gitignored):

@@ -1,0 +1,10 @@
+FormKey: 000D9E:Master Tomes - The Silent Cloister.esp
+EditorID: _TSC_Talia_TeachTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "An Apothecarius who teaches Elementalism?"
+Branch: 000D9B:Master Tomes - The Silent Cloister.esp
+Quest: 000D80:Master Tomes - The Silent Cloister.esp
+SubtypeName: CUST
