@@ -85,7 +85,7 @@ Branch 'Advice'
 Line 'Advice' 'Advice' 'Is there anything I should know about Corvan?' @("He'll come at you with lightning. And he won't tire. That was the point.") (Between 10 30)
 
 Branch 'HandIn'
-$asks = @('Ship', 'Circle', 'Lantern', 'Ready')
+$asks = @('Ship', 'Circle', 'Ready')
 Line 'HandIn' 'HandIn' "It's done." @("Give it here. ...It's warm. He was never warm.") (St 'EqualTo' 40) $asks
 Line 'Ship' 'HandIn' 'What was left of him went to a toy ship by his bed.' @(
   "He kept it? ...It was his boy's. The fever took him, the winter before I came."
@@ -93,9 +93,6 @@ Line 'Ship' 'HandIn' 'What was left of him went to a toy ship by his bed.' @(
 # What she says to a player who has seen it (07). Whether she meant to leave the circle open is never settled (user, 2026-12-27).
 Line 'Circle' 'HandIn' 'You told him the third circle was closed.' @('I thought it was.') (Cond-Global (Fk $ID.SeenCircle) 1) (@('DidYou') + $asks)
 Line 'DidYou' 'HandIn' 'Did you?' @("I've had six years to make up my mind. I still change it.") '' $asks
-Line 'Lantern' 'HandIn' 'The last prisoner asked you to leave the lamp.' @(
-  "I did leave it. I went back every night to fill it."
-  "He kept asking me who'd put it out.") (Cond-Global (Fk $ID.SeenEleventh) 1) $asks
 Line 'Ready' 'HandIn' 'What happens now?' @("Now I wake him. Stay, if you like. I'd rather not be alone with him.") '' @() @{ Script = '_THM_TIF_HandIn'; When = 'OnEnd' }
 
 Branch 'Choice'

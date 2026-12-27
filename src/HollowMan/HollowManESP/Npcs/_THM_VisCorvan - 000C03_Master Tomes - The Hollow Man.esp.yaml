@@ -19,7 +19,6 @@ AIData:
   EnergyLevel: 100
   Responsibility: NoCrime
 Packages:
-- 000C10:Master Tomes - The Hollow Man.esp
 - 000C11:Master Tomes - The Hollow Man.esp
 - 000C12:Master Tomes - The Hollow Man.esp
 Class: 042DC6:Skyrim.esm

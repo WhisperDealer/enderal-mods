@@ -46,8 +46,7 @@ OnChange:
   - MutagenObjectType: TopicReference
 Conditions:
 - MutagenObjectType: ConditionFloat
-  CompareOperator: LessThan
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 000C02:Master Tomes - The Hollow Man.esp
-  ComparisonValue: 5
+  ComparisonValue: 4

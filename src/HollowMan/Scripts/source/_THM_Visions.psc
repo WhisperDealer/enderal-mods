@@ -1,33 +1,31 @@
 Scriptname _THM_Visions Extends Quest
-{Four visions in the Experimenter's room, once he is dead: The Eleventh (the cage), The Third Circle (the bed), The Empty Chair (the throne) and A Lamp (the toy ship, where what is left of him has gone). Only the ship is needed for the quest. The effect is SureAI's own. Generator: 07-visions.ps1.}
+{Four visions in the Experimenter's room, once he is dead: The Name (the caged corpse), The Third Circle (the bed), The Empty Chair (the throne) and A Lamp (the toy ship, where what is left of him has gone). Only the ship is needed for the quest. The effect is SureAI's own. Generator: 07-visions.ps1.}
 
 ActorBase Property CorvanBase Auto
 ActorBase Property IsraBase Auto
 ActorBase Property PrisonerBase Auto
-{Only heard, like the boy.}
+{The man in the cage.}
 ActorBase Property BoyBase Auto
 GlobalVariable Property Place Auto
-{Who goes where: 1 the eleventh; 2 beside the bed, 4 she goes out; 5 the chair; 6 before the throne, 7 the shade goes to where it sees the ship, 8 the mage leaves}
+{Who goes where: 1 the shade at the cage; 2 beside the bed, 4 she goes out; 5 the chair; 6 before the throne, 7 the shade goes to where it sees the ship, 8 the mage leaves}
 GlobalVariable Property SeenEleventh Auto
+{The Name. It kept the name of the scene it replaced, because saves know it.}
 GlobalVariable Property SeenCircle Auto
 GlobalVariable Property SeenLamp Auto
 ObjectReference Property CageCover Auto
 ObjectReference Property CageCoverBack Auto
 ObjectReference Property BedCover Auto
-ObjectReference Property CorvanDesk Auto
 ObjectReference Property CorvanBed Auto
-ObjectReference Property IsraCage Auto
 ObjectReference Property IsraBed Auto
 ObjectReference Property IsraOut Auto
 ObjectReference Property Chair Auto
-ObjectReference Property LookGem Auto
 ObjectReference Property LookPillow Auto
 ObjectReference Property LookLamp Auto
 {The lamp by the bed.}
 ObjectReference Property LookShip Auto
-ObjectReference Property CageLamp Auto
 ObjectReference Property BedLamp Auto
 ObjectReference Property CageFlash Auto
+{Never lit since The Eleventh went: the middle of the cage, where the man in it is heard.}
 ObjectReference Property GemGlow Auto
 ObjectReference Property ViewCage Auto
 {Where the player is put if they stand where somebody has to.}
@@ -38,14 +36,6 @@ Sound Property Cold Auto
 ImageSpaceModifier Property BlackHold Auto
 ImageSpaceModifier Property FadeBack Auto
 
-Topic Property Eleventh1 Auto
-Topic Property Eleventh2 Auto
-Topic Property Eleventh3 Auto
-Topic Property Eleventh4 Auto
-Topic Property Eleventh5 Auto
-Topic Property Eleventh6 Auto
-Topic Property Eleventh7 Auto
-Topic Property Eleventh8 Auto
 Topic Property Circle1 Auto
 Topic Property Circle2 Auto
 Topic Property Circle3 Auto
@@ -159,7 +149,7 @@ EndFunction
 Event OnUpdate()
 	If running == 1 && !Seen(1)
 		SeenEleventh.SetValue(1)
-		Eleventh()
+		TheName()
 	ElseIf running == 2 && !Seen(2)
 		SeenCircle.SetValue(1)
 		Circle()
@@ -237,10 +227,8 @@ EndFunction
 
 Function Restore()
 	Actor player = Game.GetPlayer()
-	CageLamp.DisableNoWait()
 	BedLamp.DisableNoWait()
 	GemGlow.DisableNoWait()
-	CageFlash.DisableNoWait()
 	(Ours(0xD3B) as ObjectReference).DisableNoWait()
 	Winter(True)
 	Utility.Wait(0.2)
@@ -278,6 +266,66 @@ Actor Function MakeUnseen(ActorBase akWho, ObjectReference akWhere)
 	made.BlockActivation(True)
 	made.SetPosition(akWhere.X, akWhere.Y, akWhere.Z)
 	Return made
+EndFunction
+
+; Somebody sitting wounded where there is no navmesh (in the cage). As the Warden's couple (_TSC_WardenVision): pinned first,
+; to a marker as his "vehicle", and only then set in the pose. His package is DoNothing: without one he tried to walk
+; off, and stood up (user, 2026-12-27).
+Function Pin(Actor akWho, ObjectReference akWhere)
+	akWho.SetVehicle(None)
+	akWho.SetPosition(akWhere.X, akWhere.Y, akWhere.Z)
+	akWho.SetAngle(0.0, 0.0, akWhere.GetAngleZ())
+	akWho.SetRestrained(True)
+	akWho.SetVehicle(akWhere)
+EndFunction
+
+; How high his head is over his feet: about 120 standing, half that sitting.
+Float Function HeadHeight(Actor akWho)
+	Return NetImmerse.GetNodeWorldPositionZ(akWho, "NPC Head [Head]", False) - akWho.Z
+EndFunction
+
+; Before every line of his: is he where he belongs, and still sitting?
+Function KeepSitting(Actor akWho, ObjectReference akWhere)
+	Float head = HeadHeight(akWho)
+	Float away = akWho.GetDistance(akWhere)
+	Mark("the man's head is at " + head + ", he is " + away + " from his place")
+	If away > 15.0
+		Pin(akWho, akWhere)
+	EndIf
+	If away > 15.0 || head > 85.0
+		Debug.SendAnimationEvent(akWho, "IdleWounded_03")
+	EndIf
+EndFunction
+
+Actor Function MakeWounded(ActorBase akWho, ObjectReference akWhere)
+	Actor made = Make(akWho, akWhere)
+	made.BlockActivation(True)
+	Pin(made, akWhere)
+	Utility.Wait(0.2)
+	; an arm round himself and his head hanging
+	Bool sits = made.PlayIdle(Game.GetFormFromFile(0x0B8F1B, "Skyrim.esm") as Idle)
+	Mark("wounded pose " + sits)
+	; unseen until he sits
+	Int tries = 0
+	Utility.Wait(0.8)
+	While tries < 4 && HeadHeight(made) > 85.0
+		Mark("still standing, his head at " + HeadHeight(made))
+		Pin(made, akWhere)
+		Debug.SendAnimationEvent(made, "IdleWounded_03")
+		Utility.Wait(0.8)
+		tries += 1
+	EndWhile
+	KeepSitting(made, akWhere)
+	Return made
+EndFunction
+
+; The corpse in the cage. Only faded: switched off and on it would fall into another pose.
+Function Body(Actor akDead, Float afAlpha)
+	If akDead && akDead.Is3DLoaded()
+		akDead.SetAlpha(afAlpha)
+	Else
+		Mark("no corpse to fade: " + akDead)
+	EndIf
 EndFunction
 
 Function Glow(Actor akGhost)
@@ -367,57 +415,62 @@ Function Send(Actor akWho, Int aiPlace, ObjectReference akGoal, Float afNear, Fl
 	Mark("still " + akWho.GetDistance(akGoal) + " from the goal after " + waited + " s, at " + akWho.X + ", " + akWho.Y)
 EndFunction
 
-; ---------------------------------------------------------------- 1. The Eleventh
+; ---------------------------------------------------------------- 1. The Name
 
-Function Eleventh()
-	Prepare(1)
-	If InTheWay(IsraCage) || InTheWay(CorvanDesk) || InTheWay(CageLamp)
+Topic Function NameLine(Int aiNumber)
+	Return Ours(0xC68 + (aiNumber - 1) * 2) as Topic
+EndFunction
+
+Function TheName()
+	; the room as it is now, snow and all, and the man still alive in the cage
+	Prepare(1, False)
+	ObjectReference shadeMark = Ours(0xD47) as ObjectReference
+	If InTheWay(shadeMark)
 		Game.GetPlayer().MoveTo(ViewCage)
 	EndIf
-	CageLamp.EnableNoWait()
-	Actor corvan = Make(CorvanBase, CorvanDesk)
-	Actor isra = Make(IsraBase, IsraCage)
-	; first in the cage, then in the stone
-	Actor prisoner = MakeUnseen(PrisonerBase, CageFlash)
+	; his body gives way to the man himself, sitting wounded in the cage
+	Actor dead = Game.GetFormFromFile(0x01EC0C, "Enderal - Forgotten Stories.esm") as Actor
+	ObjectReference seat = Ours(0xD49) as ObjectReference
+	Actor prisoner = MakeWounded(PrisonerBase, seat)
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
-	Glow(corvan)
-	Glow(isra)
-	prisoner.SetAlpha(0.0)
+	Glow(prisoner)
+	Body(dead, 0.0)
+	Actor shade = MakeShade(shadeMark)
 	Mark("effect on")
-	corvan.SetLookAt(LookGem)
-	isra.SetLookAt(CageLamp)
+	shade.SetLookAt(CageFlash)
 	Utility.Wait(2.0)
 
-	Speak(prisoner, Eleventh1, None, 4.4, 1)
-	isra.SetLookAt(CageFlash)
-	Speak(isra, Eleventh2, CageLamp, 1.5, 2)
-	Speak(corvan, Eleventh3, LookGem, 3.1, 3)
+	KeepSitting(prisoner, seat)
+	Speak(prisoner, NameLine(1), None, 4.1, 1)
+	Utility.Wait(0.6)
+	Speak(shade, NameLine(2), CageFlash, 2.3, 2)
+	KeepSitting(prisoner, seat)
+	Speak(prisoner, NameLine(3), None, 3.1, 3)
 	Utility.Wait(0.5)
-	Speak(isra, Eleventh4, CageLamp, 1.7, 4)
-
-	CageFlash.Enable(False)
-	Capture.Play(CageFlash)
-	Utility.Wait(0.7)
-	CageFlash.DisableNoWait(True)
-	prisoner.SetPosition(LookGem.X, LookGem.Y, LookGem.Z)
+	TurnTo(shade, shadeMark, LookPillow)
+	Speak(shade, NameLine(4), LookPillow, 4.9, 4)
 	Utility.Wait(1.2)
-	GemGlow.EnableNoWait(True)
+	KeepSitting(prisoner, seat)
+	Speak(prisoner, NameLine(5), None, 1.5, 5)
+	; for a moment it might be right
+	TurnTo(shade, shadeMark, CageFlash)
+	Utility.Wait(1.0)
+	Speak(shade, NameLine(6), CageFlash, 1.4, 6)
+	Utility.Wait(1.2)
+	Speak(shade, NameLine(7), CageFlash, 2.4, 7)
+	KeepSitting(prisoner, seat)
+	Speak(prisoner, NameLine(8), None, 1.6, 8)
 	Utility.Wait(0.8)
-	Speak(prisoner, Eleventh5, None, 2.0, 5)
-	TurnTo(isra, IsraCage, LookGem)
-	Speak(isra, Eleventh6, LookGem, 2.7, 6)
-	Speak(corvan, Eleventh7, LookGem, 5.6, 7)
-	Speak(isra, Eleventh8, corvan, 2.3, 8)
-	; he has not heard her. The stone, and then the bed.
-	Utility.Wait(0.8)
-	TurnTo(corvan, CorvanDesk, LookPillow)
-	Utility.Wait(3.0)
+	Speak(shade, NameLine(9), CageFlash, 2.7, 9)
+	; no answer comes
+	Utility.Wait(4.0)
+	Speak(shade, NameLine(10), CageFlash, 3.1, 10)
+	Utility.Wait(2.0)
 
-	corvan.SetAlpha(0.0, True)
-	isra.SetAlpha(0.0, True)
+	prisoner.SetAlpha(0.0, True)
 	Utility.Wait(0.8)
-	Remove(corvan)
-	Remove(isra)
+	Body(dead, 1.0)
+	Remove(shade)
 	Remove(prisoner)
 	Restore()
 EndFunction

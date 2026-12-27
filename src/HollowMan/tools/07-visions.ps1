@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  Four visions in the Experimenter's room in Fortress Rockwatch: "The Eleventh" (the cage), "The Third Circle"
+  Four visions in the Experimenter's room in Fortress Rockwatch: "The Name" (the caged corpse), "The Third Circle"
   (the bed), "The Empty Chair" (the throne), "A Lamp" (the toy ship). After 05, which wipes what this writes into dialogue and that cell.
 .DESCRIPTION
   They play once he is dead, while the player looks for what is left of him. The ship's is the only one the quest
@@ -9,7 +9,7 @@
   SureAI's: the maimed corpse 01EC0C in the hanging cage 03CFBD, the enchanter with a filled Grand Soul Gem, the bed
   under icicles, the toy ship, the chair by the shelf. The script takes the snow, ice and rubble away for as long as
   a vision lasts; under them the floor is level at about 1066, which is where the marks stand.
-  Ours: a living Corvan and Isra (made for each scene), a prisoner and a boy who are only heard, two lamps, a chair
+  Ours: a living Corvan and Isra (made for each scene), a man in the cage, a boy who is only heard, a lamp, a chair
   by the bed, solid, invisible boxes over the cage, the bed and the throne to touch, a mage, and a harmless copy of
   the boss. The shade has the wisp's body, which has no sitting animation: hence a throne he has no use for.
 #>
@@ -21,15 +21,17 @@ $psc = Read-Text (Join-Path $repo 'src\HollowMan\Scripts\source\_THM_Visions.psc
 foreach ($s in '_THM_Visions', '_THM_VisionTrigger') { if (-not (Test-Path (Join-Path $repo "src\HollowMan\Scripts\compiled\$s.pex"))) { throw "compile $s.psc first" } }
 
 $LINES = [ordered]@{
-  Eleventh = @(
-    @('Prisoner', 'Leave the lamp on. When you go. Please.'),
-    @('Isra', 'I will.'),
-    @('Corvan', 'Isra. Close the circle.'),
-    @('Isra', "It's closed."),
-    @('Prisoner', '...Who put the lamp out?'),
-    @('Isra', "It's on. It's right here."),
-    @('Corvan', "This morning he couldn't lift his head. Listen to him. He isn't even tired."),
-    @('Isra', "That's eleven, Corvan."))
+  Name = @(
+    @('Prisoner', '...Senn. Sillas. Merrel.'),
+    @('Shade', 'No. Another.'),
+    @('Prisoner', "I don't know any more. Please."),
+    @('Shade', "A boy's name. It was short. I used to say it every night."),
+    @('Prisoner', '...Tavin.'),
+    @('Shade', 'Tavin.'),
+    @('Shade', 'No. Whose is that?'),
+    @('Prisoner', "My son's."),
+    @('Shade', "It's a good name. Another."),
+    @('Shade', "You're tired. We'll go on in the morning."))
   Circle = @(
     @('Corvan', 'The first circle?'),
     @('Isra', 'Closed.'),
@@ -74,16 +76,17 @@ foreach ($m in [regex]::Matches($psc, 'Snow\((0x0(\w{5})), ')) { [void](Get-Ref 
 
 $Z = 1068.0
 function Heading([double]$x, [double]$y, [double]$tx, [double]$ty) { $h = [Math]::Atan2($tx - $x, $ty - $y); if ($h -lt 0) { $h += 2 * [Math]::PI }; $h }
-# where each stands: x, y, and what they face. A pillar (03A3C3) fills the floor round -3500, -740: from Isra's mark the cage and the enchanter are both in sight
+# where each stands: x, y, and what they face. A pillar (03A3C3) fills the floor round -3500, -740. The cage and the throne play with the snow in: their marks are clear of it
 $SPOTS = @(
-  @('VisCorvanDesk', -3050, -1085, -2966, -1177), @('VisCorvanBed', -3745, -1000, -3900, -945),
-  @('VisIsraCage', -3720, -785, -3662, -601), @('VisIsraBed', -3900, -945, -3745, -1000),
+  @('VisShadeCage', -3795, -620, -3662, -601), @('VisManCage', -3627.4, -596, -3795, -620), @('VisCorvanBed', -3745, -1000, -3900, -945),
+  @('VisIsraBed', -3900, -945, -3745, -1000),
   @('VisIsraOut', -4790, -600, -5080, -560),
-  @('VisViewCage', -3790, -900, -3450, -830), @('VisViewBed', -3640, -880, -3830, -980), @('VisViewShip', -3740, -960, -3790, -1180),
+  @('VisViewCage', -3850, -450, -3720, -610), @('VisViewBed', -3640, -880, -3830, -980), @('VisViewShip', -3740, -960, -3790, -1180),
   @('VisShadeThrone', -3440, -500, -3200, -434), @('VisShadeShip', -3600, -330, -3637, -1059), @('VisMageThrone', -3360, -350, -3440, -500),
   @('VisMageOut', -4300, -350, -4800, -350), @('VisViewThrone', -3570, -470, -3300, -420))
 $refs = ''
-foreach ($s in $SPOTS) { $refs += Placed $ID[$s[0]] "_THM_$($s[0])" '000034:Skyrim.esm' "$($s[1]), $($s[2]), $(F $Z)" "0, 0, $(F (Heading $s[1] $s[2] $s[3] $s[4]))" }
+# he sits on the cage's own floor, where he came to stand in game
+foreach ($s in $SPOTS) { $h = $Z; if ($s[0] -eq 'VisManCage') { $h = 1074.5 }; $refs += Placed $ID[$s[0]] "_THM_$($s[0])" '000034:Skyrim.esm' "$($s[1]), $($s[2]), $(F $h)" "0, 0, $(F (Heading $s[1] $s[2] $s[3] $s[4]))" }
 
 # ---------------------------------------------------------------- packages
 Write-Text (Path-Of 'Globals' '_THM_VisionPlace' $ID.VisPlace) "MutagenObjectType: GlobalShort`nFormKey: $(Fk $ID.VisPlace)`nEditorID: _THM_VisionPlace`nData: 0`n"
@@ -92,10 +95,10 @@ $walk = Read-Text (Path-Of 'Packages' '_THM_IsraWalkToDesk' $ID.WalkPackage)
 $cut = $walk.IndexOf("`nConditions:`n"); if ($cut -lt 0) { throw 'the walking package has no conditions' }
 $walk = Sub $walk.Substring(0, $cut + 1) '^- HellosToPlayer\n' ''
 foreach ($p in @(
-    @('VisPkCorvanDesk', 'VisCorvanDesk', 'Walk', (At 'EqualTo' 1)), @('VisPkCorvanBed', 'VisCorvanBed', 'Walk', ((At 'GreaterThanOrEqualTo' 2) + (At 'LessThan' 5))),
-    @('VisPkIsraCage', 'VisIsraCage', 'Walk', (At 'EqualTo' 1)), @('VisPkIsraBed', 'VisIsraBed', 'Walk', (At 'EqualTo' 2)),
+    @('VisPkShadeCage', 'VisShadeCage', 'Walk', (At 'EqualTo' 1)), @('VisPkCorvanBed', 'VisCorvanBed', 'Walk', ((At 'GreaterThanOrEqualTo' 2) + (At 'LessThan' 5))),
+    @('VisPkIsraBed', 'VisIsraBed', 'Walk', (At 'EqualTo' 2)),
     @('VisPkIsraOut', 'VisIsraOut', 'FastWalk', (At 'EqualTo' 4)),
-    @('VisPkShadeBed', 'VisCorvanBed', 'Walk', (At 'LessThan' 5)), @('VisPkShadeThrone', 'VisShadeThrone', 'Walk', (At 'EqualTo' 6)), @('VisPkShadeShip', 'VisShadeShip', 'Walk', (At 'GreaterThanOrEqualTo' 7)),
+    @('VisPkShadeBed', 'VisCorvanBed', 'Walk', (At 'EqualTo' 4)), @('VisPkShadeThrone', 'VisShadeThrone', 'Walk', (At 'EqualTo' 6)), @('VisPkShadeShip', 'VisShadeShip', 'Walk', (At 'GreaterThanOrEqualTo' 7)),
     @('VisPkMage', 'VisMageThrone', 'Walk', (At 'LessThan' 8)), @('VisPkMageOut', 'VisMageOut', 'FastWalk', (At 'EqualTo' 8)))) {
   $t = Sub $walk '^FormKey: .+$' "FormKey: $(Fk $ID[$p[0]])"; $t = Sub $t '^EditorID: .+$' "EditorID: _THM_$($p[0])"
   $t = Sub $t '^        Link: .+$' "        Link: $(Fk $ID[$p[1]])"; $t = Sub $t '^PreferredSpeed: Walk$' "PreferredSpeed: $($p[2])"
@@ -107,24 +110,34 @@ $sit = Sub $sit '^Version2: \d+\n' ''; $sit = Sub $sit '^FormKey: .+$' "FormKey:
 $sit = Sub $sit '^      Reference: .+$' "      Reference: $(Fk $ID.VisChair)"
 Write-Text (Path-Of 'Packages' '_THM_VisPkCorvanSit' $ID.VisPkCorvanSit) ($sit.TrimEnd("`n") + "`nConditions:`n" + (At 'EqualTo' 5))
 
+# the man in the cage: SureAI's DoNothing, without its condition
+$idle = Read-Text (Find-Record $sky 'Packages' '13C405'); if ($idle -notmatch '(?m)^PackageTemplate: 0654E2:Skyrim\.esm$') { throw '13C405 is no longer a DoNothing package' }
+$idle = Sub $idle '^Conditions:\n(?:(?:- |  )[^\n]*\n)+' ''; $idle = Sub $idle '^FormKey: .+$' "FormKey: $(Fk $ID.VisPkManCage)"
+Write-Text (Path-Of 'Packages' '_THM_VisPkManCage' $ID.VisPkManCage) (Sub $idle '^EditorID: .+$' 'EditorID: _THM_VisPkManCage')
+
 # ---------------------------------------------------------------- the people
 function Pk([string[]]$names) { "Packages:`n" + (($names | ForEach-Object { "- $(Fk $ID[$_])`n" }) -join '') }
 if ((Read-Text (Find-Record $sky 'Outfits' '091ECF')) -notmatch '(?m)^- 091EC5:Skyrim\.esm$') { throw '091ECF is not the Entropy robe' }
 $voice = Read-Text (Path-Of 'Npcs' '_THM_CorvanVoice' $ID.Corvan)      # the face and voice type of the man in the stone
 $cv = Sub $voice '^FormKey: .+$' "FormKey: $(Fk $ID.VisCorvan)"; $cv = Sub $cv '^EditorID: .+$' 'EditorID: _THM_VisCorvan'
-$cv = Sub $cv '^(Class: .+\n)' "$(Pk @('VisPkCorvanDesk', 'VisPkCorvanBed', 'VisPkCorvanSit'))`$1"
+$cv = Sub $cv '^(Class: .+\n)' "$(Pk @('VisPkCorvanBed', 'VisPkCorvanSit'))`$1"
 Write-Text (Path-Of 'Npcs' '_THM_VisCorvan' $ID.VisCorvan) ($cv.TrimEnd("`n") + "`nDefaultOutfit: 091ECF:Skyrim.esm`n")
 $is = Read-Text (Path-Of 'Npcs' '_THM_IsraCandlewick' $ID.Isra)
 $is = Sub $is '^FormKey: .+$' "FormKey: $(Fk $ID.VisIsra)"; $is = Sub $is '^EditorID: .+$' 'EditorID: _THM_VisIsra'
 $is = Sub $is '^  - Essential\n  - Unique\n' ''; $is = Sub $is '^Factions:\n- Faction: .+\n  Fluff: .+\n' ''
-$is = Sub $is '^Packages:\n(?:- .+\n)+' (Pk @('VisPkIsraCage', 'VisPkIsraBed', 'VisPkIsraOut'))
+$is = Sub $is '^Packages:\n(?:- .+\n)+' (Pk @('VisPkIsraBed', 'VisPkIsraOut'))
 Write-Text (Path-Of 'Npcs' '_THM_VisIsra' $ID.VisIsra) $is
 foreach ($n in @(@('VisPrisoner', 'Prisoner', '15035C', '_00E_CapitalCityJail_Prisoner_01'), @('VisBoy', 'Boy', '0228E9', '_00E_Silberhain_Junge'))) {
-  $who = Read-Text (Find-Record $sky 'Npcs' $n[2]); if ($who -notmatch "(?m)^EditorID: $($n[3])$" -or $who -match '(?m)^(Template: |  - Female$)') { throw "$($n[2]) is not $($n[3])" }
+  # the winning record: FS gives the jail's prisoner another voice type, and a Traits template takes that one
+  $from = $sky; if (@(Get-ChildItem -LiteralPath (Join-Path $fsTree 'Npcs') -Filter "*$($n[2])_*").Count) { $from = $fsTree }
+  $who = Read-Text (Find-Record $from 'Npcs' $n[2]); if ($who -notmatch "(?m)^EditorID: $($n[3])$" -or $who -match '(?m)^(Template: |  - Female$)') { throw "$($n[2]) is not $($n[3])" }
   $t = Sub $voice '^FormKey: .+$' "FormKey: $(Fk $ID[$n[0]])"; $t = Sub $t '^EditorID: .+$' "EditorID: _THM_$($n[0])"
   $t = Sub $t '^Template: .+$' "Template: $($n[2]):Skyrim.esm"
   foreach ($k in 'Voice', 'Race') { $t = Sub $t "^${k}: .+$" ([regex]::Match($who, "(?m)^${k}: .+$").Value) }
-  Write-Text (Path-Of 'Npcs' "_THM_$($n[0])" $ID[$n[0]]) (Name-Block $t $n[1])
+  $t = Name-Block $t $n[1]
+  # the hood and rags of the corpse he will be, so his face does not matter
+  if ($n[0] -eq 'VisPrisoner') { $t = Sub $t '^(Class: .+\n)' "$(Pk @('VisPkManCage'))`$1"; $t = $t.TrimEnd("`n") + "`nDefaultOutfit: 01EC0A:Enderal - Forgotten Stories.esm`n" }
+  Write-Text (Path-Of 'Npcs' "_THM_$($n[0])" $ID[$n[0]]) $t
 }
 
 # the mage: one of Rockwatch's own wild mages, hooded
@@ -141,7 +154,7 @@ $t = Sub $t '(?s)^VirtualMachineAdapter:\n.*?(?=^ObjectBounds:)' ''
 foreach ($k in 'Factions', 'ActorEffect', 'Items', 'Keywords') { $t = Sub $t "^${k}:\n(?:(?:- |  )[^\n]*\n)+" '' }
 foreach ($k in 'DeathItem', 'CombatStyle', 'DefaultPackageList') { $t = Sub $t "^${k}: .+\n" '' }
 $t = Sub $t '^AIData:\n(?:  [^\n]*\n)+' "AIData:`n  Confidence: Average`n  EnergyLevel: 50`n  Responsibility: NoCrime`n"
-$t = Sub $t '^(Class: .+\n)' "$(Pk @('VisPkShadeBed', 'VisPkShadeThrone', 'VisPkShadeShip'))`$1"
+$t = Sub $t '^(Class: .+\n)' "$(Pk @('VisPkShadeCage', 'VisPkShadeBed', 'VisPkShadeThrone', 'VisPkShadeShip'))`$1"
 Write-Text (Path-Of 'Npcs' '_THM_VisShade' $ID.VisShade) (Name-Block $t 'Corvan')
 if ((Read-Text (Find-Record $sky 'VisualEffects' '092A96')) -notmatch '(?m)^EditorID: _00E_FXShadowWispParticleAttach$') { throw "092A96 is not the shade's smoke" }
 # her steps: SureAI's running on stone, moved out of the footsteps' category, which the vision effect mutes, and heard from further off
@@ -174,7 +187,7 @@ $refs += Scaled (Placed $ID.VisThroneCover '_THM_VisThroneCover' (Fk $ID.VisThro
 # ---------------------------------------------------------------- the chair, the lamps, the lights, and what they look at
 if ((Read-Text (Find-Record $sky 'Furniture' '036340')) -notmatch '(?m)^EditorID: WoodenChair01$') { throw '036340 is not the wooden chair' }
 $refs += Placed $ID.VisChair '_THM_VisChair' '036340:Skyrim.esm' "-3870, -1150, $(F 1063)" '0, 0, 1.570796' $true
-foreach ($l in @(@('VisCageLamp', -3705, -692), @('VisBedLamp', -3598, -1000))) {
+foreach ($l in @(,@('VisBedLamp', -3598, -1000))) {
   $refs += Placed $ID[$l[0]] "_THM_$($l[0])" '02D847:Skyrim.esm' "$($l[1]), $($l[2]), $(F 1065)" '' $true
   $refs += Placed $ID["$($l[0])Light"] "_THM_$($l[0])Light" '0D22D3:Skyrim.esm' "$($l[1]), $($l[2]), $(F 1105)" '' $true $false $ID[$l[0]]
 }
@@ -184,7 +197,7 @@ $refs += Lit (Placed $ID.VisGemGlow '_THM_VisGemGlow' '11E2E4:Skyrim.esm' '-2966
 $refs += Lit (Placed $ID.VisChange '_THM_VisChange' '11E2E4:Skyrim.esm' '-3745, -1000, 1085' '' $true) -1200
 $refs += Lit (Placed $ID.VisChangeFlash '_THM_VisChangeFlash' '11E2E4:Skyrim.esm' '-3745, -1000, 1140' '' $true) -600
 $refs += (Placed $ID.VisChangeMist '_THM_VisChangeMist' '077775:Skyrim.esm' '-3745, -1000, 1070' '' $true $false $ID.VisChange).Replace("  Placement:`n", "  Scale: 0.6`n  Placement:`n")
-foreach ($l in @(@('VisSteps', '-4450, -720, 1080'), @('VisSeat', '-3190, -434, 1130'), @('VisLookGem', '-2966, -1177, 1141'), @('VisLookPillow', '-3702, -1205, 1125'), @('VisLookShip', '-3636.9, -1059.5, 1140'))) { $refs += Placed $ID[$l[0]] "_THM_$($l[0])" '000034:Skyrim.esm' $l[1] '' }
+foreach ($l in @(@('VisSteps', '-4450, -720, 1080'), @('VisSeat', '-3190, -434, 1130'), @('VisLookPillow', '-3702, -1205, 1125'), @('VisLookShip', '-3636.9, -1059.5, 1140'))) { $refs += Placed $ID[$l[0]] "_THM_$($l[0])" '000034:Skyrim.esm' $l[1] '' }
 $keys = @([regex]::Matches($refs, '(?m)^  EditorID: _THM_(\w+)$') | ForEach-Object { $_.Groups[1].Value })
 Merge-Refs (Join-Path $tree $cellRel) $keys $refs
 
@@ -194,19 +207,19 @@ foreach ($sc in $LINES.Keys) { for ($i = 1; $i -le $LINES[$sc].Count; $i++) {
   $ln = $LINES[$sc][$i - 1]
   $dir = Write-PlayerTopic $ID["Vis$sc$i"] "_THM_Vision$sc$i" '' $ID.VisBranch $ID.VisQuest
   Write-Info $dir $ID["Vis${sc}Info$i"] (Info-Text $ID["Vis${sc}Info$i"] @($ln[1]) (Cond 'GetIsIDConditionData' @("Object: $(Fk $ID["Vis$($ln[0])"])") '' 1))
-  $call = "$sc$i"; if ($sc -eq 'Throne') { $call = "ThroneLine\($i\)" } else { $props["$sc$i"] = Fk $ID["Vis$sc$i"] }
+  $call = "$sc$i"; if ('Throne', 'Name' -contains $sc) { $call = "${sc}Line\($i\)" } else { $props["$sc$i"] = Fk $ID["Vis$sc$i"] }
   if (@([regex]::Matches($psc, "Speak\($($ln[0].ToLower()), $call, ")).Count -ne 1) { throw "the script does not have $($ln[0]) say $sc$i" }
 } }
-Write-Text (Path-Of 'DialogBranches' '_THM_VisionBranch' $ID.VisBranch) "FormKey: $(Fk $ID.VisBranch)`nEditorID: _THM_VisionBranch`nQuest: $VQ`nCategory: Player`nFlags: []`nStartingTopic: $(Fk $ID.VisEleventh1)`n"
+Write-Text (Path-Of 'DialogBranches' '_THM_VisionBranch' $ID.VisBranch) "FormKey: $(Fk $ID.VisBranch)`nEditorID: _THM_VisionBranch`nQuest: $VQ`nCategory: Player`nFlags: []`nStartingTopic: $(Fk $ID.VisName1)`n"
 
 # what the script looks up by number
-foreach ($k in 'SeenThrone', 'VisThroneCover', 'VisChange', 'VisShade', 'VisMage', 'VisStepLeft', 'VisStepRight', 'VisSteps', 'VisShadeThrone', 'VisShadeShip', 'VisMageThrone', 'VisMageOut', 'VisViewThrone', 'VisSeat', 'VisChangeFlash', 'VisThrone1') {
+foreach ($k in 'SeenThrone', 'VisThroneCover', 'VisChange', 'VisShade', 'VisMage', 'VisStepLeft', 'VisStepRight', 'VisSteps', 'VisShadeThrone', 'VisShadeShip', 'VisMageThrone', 'VisMageOut', 'VisViewThrone', 'VisSeat', 'VisChangeFlash', 'VisThrone1', 'VisShadeCage', 'VisManCage', 'VisName1') {
   if ($psc -notmatch ('Ours\(0x{0:X3}\b' -f $ID[$k])) { throw "the script does not look up $k" }
 }
-if (@([regex]::Matches($psc, 'Ours\(0x(\w{3})') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique).Count -ne 16) { throw 'the script looks up something this list does not have' }
+if (@([regex]::Matches($psc, 'Ours\(0x(\w{3})') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique).Count -ne 19) { throw 'the script looks up something this list does not have' }
 
 # ---------------------------------------------------------------- the quest
-foreach ($k in 'CageCover', 'CageCoverBack', 'BedCover', 'CorvanDesk', 'CorvanBed', 'IsraCage', 'IsraBed', 'IsraOut', 'Chair', 'LookGem', 'LookPillow', 'LookShip', 'CageLamp', 'BedLamp', 'CageFlash', 'GemGlow', 'ViewCage', 'ViewBed', 'ViewShip', 'Place') { $props[$k] = Fk $ID["Vis$k"] }
+foreach ($k in 'CageCover', 'CageCoverBack', 'BedCover', 'CorvanBed', 'IsraBed', 'IsraOut', 'Chair', 'LookPillow', 'LookShip', 'BedLamp', 'CageFlash', 'GemGlow', 'ViewCage', 'ViewBed', 'ViewShip', 'Place') { $props[$k] = Fk $ID["Vis$k"] }
 foreach ($k in 'Corvan', 'Isra', 'Prisoner', 'Boy') { $props["${k}Base"] = Fk $ID["Vis$k"] }
 foreach ($k in 'SeenEleventh', 'SeenCircle', 'SeenLamp') { $props[$k] = Fk $ID[$k] }
 $props.LookLamp = Fk $ID.VisBedLamp

@@ -26,9 +26,6 @@ VirtualMachineAdapter:
       Name: CageFlash
       Object: 000D35:Master Tomes - The Hollow Man.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: CageLamp
-      Object: 000D31:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
       Name: Capture
       Object: 056AC6:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -74,33 +71,6 @@ VirtualMachineAdapter:
       Name: CorvanBed
       Object: 000D28:Master Tomes - The Hollow Man.esp
     - MutagenObjectType: ScriptObjectProperty
-      Name: CorvanDesk
-      Object: 000D27:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Eleventh1
-      Object: 000C20:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Eleventh2
-      Object: 000C22:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Eleventh3
-      Object: 000C24:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Eleventh4
-      Object: 000C26:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Eleventh5
-      Object: 000C28:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Eleventh6
-      Object: 000C2A:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Eleventh7
-      Object: 000C2C:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: Eleventh8
-      Object: 000C2E:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
       Name: FadeBack
       Object: 0F756F:Skyrim.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -112,9 +82,6 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: IsraBed
       Object: 000D2A:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: IsraCage
-      Object: 000D29:Master Tomes - The Hollow Man.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: IsraOut
       Object: 000D2C:Master Tomes - The Hollow Man.esp
@@ -145,9 +112,6 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: Lamp9
       Object: 000C56:Master Tomes - The Hollow Man.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: LookGem
-      Object: 000D2E:Master Tomes - The Hollow Man.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: LookLamp
       Object: 000D33:Master Tomes - The Hollow Man.esp

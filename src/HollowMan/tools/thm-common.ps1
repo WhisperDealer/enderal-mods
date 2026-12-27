@@ -57,14 +57,16 @@ $ID = [ordered]@{
   NobodyTopic = 0xBB8; NobodyInfo = 0xBB9; ReportTopic = 0xBBA; ReportInfo = 0xBBB; KeeperTopic = 0xBBC; KeeperInfo = 0xBBD
   WhereTopic = 0xBC0; WhereInfo = 0xBC1; WhyTopic = 0xBC2; WhyInfo = 0xBC3; StopTopic = 0xBC4; StopInfo = 0xBC5; LearnTopic = 0xBC6; LearnInfo = 0xBC7
   # Isra's answers to what the visions showed (05), each behind a Global that its vision sets (07)
-  CircleTopic = 0xBC8; CircleInfo = 0xBC9; DidYouTopic = 0xBCA; DidYouInfo = 0xBCB; LanternTopic = 0xBCC; LanternInfo = 0xBCD; PromiseTopic = 0xBCE; PromiseInfo = 0xBCF
+  CircleTopic = 0xBC8; CircleInfo = 0xBC9; DidYouTopic = 0xBCA; DidYouInfo = 0xBCB; PromiseTopic = 0xBCE; PromiseInfo = 0xBCF
+  # BCC, BCD burned: what she said about the prisoner's lamp (removed at the user's request, 2026-12-27)
   SeenEleventh = 0xBD0; SeenCircle = 0xBD1; SeenLamp = 0xBD2; SeenThrone = 0xBD3   # GLOB
   # --- C00-C7F: the visions in Rockwatch (07). The lines' IDs are added below the table: C20 on, a topic followed by its info
   VisQuest = 0xC00; VisBranch = 0xC01; VisPlace = 0xC02; VisCorvan = 0xC03; VisIsra = 0xC04; VisPrisoner = 0xC05; VisBoy = 0xC06
-  VisCageAct = 0xC07; VisBedAct = 0xC08; VisShade = 0xC09; VisMage = 0xC0A; VisThroneAct = 0xC0B
-  VisPkCorvanDesk = 0xC10; VisPkCorvanBed = 0xC11; VisPkCorvanSit = 0xC12; VisPkIsraCage = 0xC13; VisPkIsraBed = 0xC14; VisPkIsraOut = 0xC16
+  VisCageAct = 0xC07; VisBedAct = 0xC08; VisShade = 0xC09; VisMage = 0xC0A; VisThroneAct = 0xC0B; VisPkShadeCage = 0xC0C; VisPkManCage = 0xC0D
+  VisPkCorvanBed = 0xC11; VisPkCorvanSit = 0xC12; VisPkIsraBed = 0xC14; VisPkIsraOut = 0xC16
   VisPkShadeBed = 0xC17; VisPkShadeThrone = 0xC18; VisPkShadeShip = 0xC19; VisPkMage = 0xC1A; VisPkMageOut = 0xC1F
   VisStepLeftSD = 0xC1B; VisStepRightSD = 0xC1C; VisStepLeft = 0xC1D; VisStepRight = 0xC1E
+  # burned with The Eleventh, which The Name replaced (2026-12-27): C10, C13, C20-C2F, D27, D29, D2E, D31, D32
   # C15, D2B, C44 and C45 burned: her walk to the workbench and an eleventh line, first build (2026-12-27)
   # --- D00-D7F: items, and what is placed in SureAI's cells
   StoneEmpty = 0xD00; StoneFilled = 0xD01; StoneStatic = 0xD02; ShipAct = 0xD03
@@ -72,16 +74,16 @@ $ID = [ordered]@{
   ShipGlow = 0xD21; ShipMist = 0xD22; BossMarker = 0xD23
   # the visions' refs (07)
   VisCageCover = 0xD24; VisCageCoverBack = 0xD25; VisBedCover = 0xD26
-  VisCorvanDesk = 0xD27; VisCorvanBed = 0xD28; VisIsraCage = 0xD29; VisIsraBed = 0xD2A; VisIsraOut = 0xD2C; VisChair = 0xD2D
-  VisLookGem = 0xD2E; VisLookPillow = 0xD2F; VisLookShip = 0xD30; VisCageLamp = 0xD31; VisCageLampLight = 0xD32; VisBedLamp = 0xD33; VisBedLampLight = 0xD34
+  VisCorvanBed = 0xD28; VisIsraBed = 0xD2A; VisIsraOut = 0xD2C; VisChair = 0xD2D
+  VisLookPillow = 0xD2F; VisLookShip = 0xD30; VisBedLamp = 0xD33; VisBedLampLight = 0xD34
   VisCageFlash = 0xD35; VisGemGlow = 0xD36; VisViewCage = 0xD37; VisViewBed = 0xD38; VisViewShip = 0xD39; VisRoomLight = 0xD3A
   VisChange = 0xD3B; VisChangeMist = 0xD3C; VisThroneCover = 0xD3D; VisShadeThrone = 0xD3E; VisShadeShip = 0xD3F
-  VisMageThrone = 0xD41; VisMageOut = 0xD42; VisViewThrone = 0xD43; VisSteps = 0xD44; VisSeat = 0xD45; VisChangeFlash = 0xD46
+  VisMageThrone = 0xD41; VisMageOut = 0xD42; VisViewThrone = 0xD43; VisSteps = 0xD44; VisSeat = 0xD45; VisChangeFlash = 0xD46; VisShadeCage = 0xD47; VisManCage = 0xD49   # D48 burned: the same marker, a little off
   SignParent = 0xD40   # REFR XMarker in the marketplace; disabling it takes both "closed" signs down
 }
 
 # The visions' lines: scene, first ID, how many. Saves know these IDs, so a scene keeps its first one.
-foreach ($sc in @(@('Eleventh', 0xC20, 8), @('Circle', 0xC30, 10), @('Lamp', 0xC46, 9), @('Throne', 0xC58, 8))) { for ($n = 1; $n -le $sc[2]; $n++) { $ID["Vis$($sc[0])$n"] = $sc[1] + 2 * ($n - 1); $ID["Vis$($sc[0])Info$n"] = $sc[1] + 2 * ($n - 1) + 1 } }
+foreach ($sc in @(@('Circle', 0xC30, 10), @('Lamp', 0xC46, 9), @('Throne', 0xC58, 8), @('Name', 0xC68, 10))) { for ($n = 1; $n -le $sc[2]; $n++) { $ID["Vis$($sc[0])$n"] = $sc[1] + 2 * ($n - 1); $ID["Vis$($sc[0])Info$n"] = $sc[1] + 2 * ($n - 1) + 1 } }
 
 function Read-Text([string]$p) { if (-not (Test-Path -LiteralPath $p)) { throw "missing: $p" }; ([IO.File]::ReadAllText($p)) -replace "`r`n", "`n" }
 function Write-Text([string]$p, [string]$t) {
