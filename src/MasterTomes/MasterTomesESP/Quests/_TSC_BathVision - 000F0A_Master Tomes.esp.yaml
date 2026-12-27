@@ -1,0 +1,136 @@
+FormKey: 000F0A:Master Tomes.esp
+EditorID: _TSC_BathVision
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_BathVision
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Blaze
+      Object: 1496ED:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BodyFall
+      Object: 07BB9C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Corridor
+      Object: 000F1C:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FireLight
+      Object: 000F19:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FireOut
+      Object: 1080CD:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Fists
+      Object: 000F21:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Hammer
+      Object: 0EA51D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Ignite
+      Object: 0A5EE0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line1
+      Object: 000F23:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line10
+      Object: 000F35:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line11
+      Object: 000F37:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line12
+      Object: 000F39:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line13
+      Object: 000F3B:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line14
+      Object: 000F3D:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line15
+      Object: 000F3F:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line16
+      Object: 000F41:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line2
+      Object: 000F25:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line3
+      Object: 000F27:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line4
+      Object: 000F29:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line5
+      Object: 000F2B:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line6
+      Object: 000F2D:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line7
+      Object: 000F2F:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line8
+      Object: 000F31:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line9
+      Object: 000F33:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookDoor
+      Object: 000F1B:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Man
+      Object: 000F0C:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ManMarker
+      Object: 000F11:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Mist
+      Object: 000F1A:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerSpot
+      Object: 000F14:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Screams
+      Object: 148977:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Sister
+      Object: 000F10:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SisterMarker
+      Object: 000F13:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SitHuddled
+      Object: 0B8F1B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SitPropped
+      Object: 0B8F19:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SteamLoop
+      Object: 0F9B47:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Tray
+      Object: 000F22:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: VisionRefs
+      Object: 000F15:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Woman
+      Object: 000F0E:Master Tomes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WomanMarker
+      Object: 000F12:Master Tomes.esp
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

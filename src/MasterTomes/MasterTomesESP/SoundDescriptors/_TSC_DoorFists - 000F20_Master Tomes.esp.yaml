@@ -1,0 +1,9 @@
+FormKey: 000F20:Master Tomes.esp
+EditorID: _TSC_DoorFists
+Type: Standard
+Category: 0172A1:Skyrim.esm
+SoundFiles:
+- data\Sound\FX\MasterTomes\TSC_DoorFists.wav
+OutputModel: 10C2ED:Skyrim.esm
+LoopAndRumble: {}
+Priority: 128

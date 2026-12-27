@@ -119,9 +119,9 @@ if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -j
 # Exactly these, and each with exactly its one change (09, THE KEY ORDER, and the cells we place
 # refs in). Anything else under an EAM FormKey is an override nobody decided on.
 $eamOverrides = @($files | Where-Object { $_.FullName -match [regex]::Escape("_$EAM") } | ForEach-Object { $rel = $_.FullName.Substring($tree.Length + 1); [regex]::Match($rel, '([0-9A-F]{6})_EAM SE').Groups[1].Value } | Sort-Object)
-# Cells: Warmth Room (002F9F, the Arcanist's vision), kitchen (0022B0, the cook's vision), chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library.
+# Cells: Warmth Room (002F9F, the Arcanist's vision), kitchen (0022B0, the cook's vision), chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library, bathhouse (00671D).
 # Book: Adila's Scribbled Note 0BA76B. NPCs (THE KEY ORDER): the Arcanist 0BE5E0, the Grotesque Apothecarius 042F55, Maren 0A228A. The dead Apothecarius 03FCB5 only gains a voice type (19).
-$expectOverrides = @('002F9F', '0022B0', '00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B', '03FCB5') | Sort-Object
+$expectOverrides = @('002F9F', '0022B0', '00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B', '03FCB5', '00671D') | Sort-Object
 if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM records overridden: $($eamOverrides -join ' '); expected $($expectOverrides -join ' ')" }
 # every EAM cell override carries only refs of our own, except the Library's cabinet key, disabled
 foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") })) {
@@ -142,6 +142,7 @@ foreach ($r in 'AbbRef', 'AbbQMRef', 'AbbChair', 'AbbQMChair', 'AbbCandle', 'Abb
 foreach ($r in 'ChaAbbotRef', 'ChaMagisterRef', 'ChaMonsterRef', 'ChaAbbotMarker', 'ChaMagStart', 'ChaMagUp', 'ChaMonsterMarker', 'ChaBook') { if (-not (& $cellOf 'EAMchapel').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the chapel: run 17 after 09" } }
 foreach ($r in 'CelWomanRef', 'CelManRef', 'CelApoRef', 'CelApoMarker', 'CelManStart', 'CelManMeet', 'CelWomanStart', 'CelWomanMeet', 'CelLook', 'CelTrigger') { if (-not (& $cellOf 'EAMdormitory').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the dormitory: run 18 after 09" } }
 foreach ($r in 'SonManRef', 'SonWomanRef', 'SonBench', 'SonFireParent', 'SonFire', 'SonFireLight', 'SonLookFire', 'SonLookDoor', 'SonKoppophon', 'SonManWind', 'SonManHearth', 'SonTrigger') { if (-not (& $cellOf 'EAMdormitory').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the dormitory: run 19 after 09" } }
+foreach ($r in 'BatManRef', 'BatWomanRef', 'BatSisterRef', 'BatManMarker', 'BatWomanMarker', 'BatSisterMarker', 'BatPlayerSpot', 'BatFireLight', 'BatSteam', 'BatLookDoor', 'BatCorridor', 'BatTrigger') { if (-not (& $cellOf 'EAMbathhouse').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the bathhouse: run 22" } }
 $vyn = & $cellOf 'Vyn'; foreach ($r in 'WarManRef', 'WarWomanRef', 'WarManMarker', 'WarWomanMarker', 'WarPlayerSpot', 'WarFlame', 'WarLight', 'WarLightBig', 'WarBelow') { if (-not $vyn.Contains("    FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from Vyn's persistent cell: run 21 after 07" } }
 if ((& $cellOf 'EAMdockshop') -match '0A228B:') { $fail += "Maren's body is overridden: switching it on by script left it missing in game (2026-12-26)" }
 if ((& $cellOf 'EAMdormitory') -notmatch "(?m)^  FormKey: 000D7D:[^\n]*\n  MajorRecordFlagsRaw: 3072\n") { $fail += "the Abbot's Room Key in Adila's room is not initially disabled" }

@@ -231,6 +231,15 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *An exterior:* our refs are persistent, in Vyn's persistent cell `001D40`. The room has no navmesh: the engine
     carried both ghosts 1,800 units off to the nearest one **[seen in the log 2026-12-26]**, so the script pins them and checks before each line. `SkyrimStormSnow` is forced for the vision.
   - *Pose* (user): sitting face to face by where the bodies lie, in SureAI's wounded poses: hers `IdleWounded_01` (the Cleansing's), his `IdleWounded_03`. No hug.
+- **Ten Steps** (the locked steam bath, `EAMbathhouse 00671D`; the user's pick and voices, 2026-12-27: Mark, Natural Conversations, with a German cue
+  for him, Ava for her, Zara with the German setting for her sister). A couple hears the madness break out through a shut door. They leave her sister
+  outside, hear the big bath nailed shut and burned, and never dare the ten steps to their clothes. **State: works in game, in a new game too [verified in game 2026-12-27].**
+  Generator `22-bathhouse-vision.ps1` (after 22a), quest `_TSC_BathVision`.
+  - *EAM's:* the bodies `027F66` and `027F68`, their clothes across the corridor, the big bath's door boarded from the corridor side, the oil barrel and
+    burnt bodies in it, and the dead woman `051CF8`, who has nearly the same face. *Ours:* that she is the sister, the conversation, and that the couple froze (never said).
+  - *Trigger:* a box over the room; the script shuts the door behind the player. Everything outside is only heard. The sister is an unseen ghost in the
+    corridor, so that her lines have a subtitle; her takes are muffled before conversion.
+  - *Fists on the door:* `22a-door-fists.py` makes them. The wav SureAI's knock `1067E5` names was not found in the archives.
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 

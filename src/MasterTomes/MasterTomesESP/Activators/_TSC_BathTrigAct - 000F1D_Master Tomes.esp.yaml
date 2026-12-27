@@ -1,0 +1,14 @@
+FormKey: 000F1D:Master Tomes.esp
+EditorID: _TSC_BathTrigAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TSC_BathTrigger
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000F0A:Master Tomes.esp
+ObjectBounds:
+  First: -110, -100, -90
+  Second: 110, 100, 90
+MarkerColor: '#00CC4C33'
+Flags: []
