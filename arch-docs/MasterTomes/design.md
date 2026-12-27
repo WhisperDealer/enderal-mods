@@ -1,7 +1,7 @@
 # The Sunfire's Light — design (WD-114)
 
 The **Light Magic** discipline of **Master Tomes** (see [`README.md`](README.md)). Jira epic
-**WD-113**. Plugin `Master Tomes.esp` (ESL), source in `src/MasterTomes/`. This was the whole
+**WD-113**. Plugin `Master Tomes - Sunfire's Light.esp` (ESL), source in `src/SunfiresLight/`. This was the whole
 mod, under the name *The Sunfire's Light*, until 2026-12-19.
 
 The research behind this document is in two companion files:

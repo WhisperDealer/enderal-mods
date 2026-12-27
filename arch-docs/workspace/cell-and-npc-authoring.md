@@ -105,7 +105,7 @@
   - **Bring a navmesh.** It has none, so it needs a Creation Kit pass before an NPC can walk it.
 - **Dressing a room without the Creation Kit: transplant SureAI's own clusters, and know which
   way furniture faces.** **[2026-12-01; built and overlap-checked, not yet seen in game]**
-  `src/MasterTomes/tools/03-workshop-dressing.ps1` lifts an anchor (table, shelf) plus
+  `src/SunfiresLight/tools/03-workshop-dressing.ps1` lifts an anchor (table, shelf) plus
   everything standing on it from a room SureAI dressed, turns the group about the vertical and
   translates it, so every book keeps its place on its surface. Two facts it rests on:
   - `Noble*` and `Orc*` shelves, desks, cupboards, wardrobes and lecterns have their **back at
@@ -134,7 +134,7 @@
     `SLg*Col*` columns far more. Test each piece's world box against them. The first layout
     had 16 overlaps, and a rotated piece's box is wider than the piece.
 - **A navmesh can be written straight into the Spriggit YAML, without the Creation Kit.**
-  **[built 2026-12-01; NOT yet seen in game]** `src/MasterTomes/tools/06-navmesh.ps1` does it
+  **[built 2026-12-01; NOT yet seen in game]** `src/SunfiresLight/tools/06-navmesh.ps1` does it
   for the workshop and the closet. What it rests on:
   - A cell's `NavigationMeshes:` block sits between the header and `Persistent:`. One NAVM is
     `Vertices` (x, y, z), `Triangles` (three vertex indices, `EdgeLink_0_1/1_2/2_0` = the

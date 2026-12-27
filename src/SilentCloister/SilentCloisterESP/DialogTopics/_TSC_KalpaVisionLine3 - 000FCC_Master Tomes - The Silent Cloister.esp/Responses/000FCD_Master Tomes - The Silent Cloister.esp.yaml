@@ -1,0 +1,24 @@
+FormKey: 000FCD:Master Tomes - The Silent Cloister.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Much older. The Pyreans only found it. Some of the writing here is theirs. The rest is in a language I have never seen."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000FB6:Master Tomes - The Silent Cloister.esp
+  ComparisonValue: 1

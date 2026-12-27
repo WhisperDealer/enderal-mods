@@ -1,0 +1,74 @@
+FormKey: 066ED3:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMdockshop
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Dock Storage
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+LightingTemplate: 0C3D39:Skyrim.esm
+WaterHeight: 0
+AcousticSpace: 0C5B6B:Skyrim.esm
+Music: 0B3674:Skyrim.esm
+ImageSpace: 0780AC:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 066EDE:EAM SE - Enderal Apothecarii Monastery.esp
+  MajorRecordFlagsRaw: 1024
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 037E41:Skyrim.esm
+  TeleportDestination:
+    Door: 066ED2:EAM SE - Enderal Apothecarii Monastery.esp
+    Position: -66731.766, 161231.22, 78.53044
+    Rotation: 0, -0, 0.9650976
+  NavigationDoorLink:
+    NavMesh: 0A2293:EAM SE - Enderal Apothecarii Monastery.esp
+    TeleportMarkerTriangle: 2
+  Lock:
+    Level: 255
+    Unused: 0x000000
+    Key: 06D586:EAM SE - Enderal Apothecarii Monastery.esp
+    Unused2: 0x0000000000000000000000
+  Placement:
+    Position: 199.2404, 0, -6.2010026
+- MutagenObjectType: PlacedObject
+  FormKey: 000D7F:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_MarenMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 00003B:Skyrim.esm
+  Placement:
+    Position: -866.2724, -201.90298, 5.8615417
+  MajorFlags:
+  - Persistent

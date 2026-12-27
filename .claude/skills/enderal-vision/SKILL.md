@@ -6,7 +6,7 @@ description: Build a vision of the past for Enderal SE without the Creation Kit 
 # A vision of the past
 
 Worked example, verified in game 2026-12-26: the dead Arcanist in the monastery's Warmth Room
-(Master Tomes). Generator `src/MasterTomes/tools/13-visions.ps1`, scripts `_TSC_ArcanistVision.psc`
+(Master Tomes: The Silent Cloister). Generator `src/SilentCloister/tools/13-visions.ps1`, scripts `_TSC_ArcanistVision.psc`
 (scene) and `_TSC_ArcanistBody.psc` (trigger). **Copy these and change them**; do not start afresh.
 The living cook's shouts, a dialogue quest at priority 100: `15-mad-cook.ps1`. Second example, same day: a murder with **two ghosts**, a cut to black and a free player, in the kitchen
 (`14-kitchen-vision.ps1`, `_TSC_KitchenVision.psc`, `_TSC_KitchenPot.psc`). For anything new prefer the latest, `19-song-vision.ps1` with `_TSC_SongVision.psc`.
@@ -27,7 +27,7 @@ Keep it to one or two ghosts, five to eight short lines and about a minute.
 `enderal-voice-lines` covers casting, recording and conversion. For a vision:
 
 - The user chooses the voice. Test the line that carries the turn first, then record all lines as **one
-  read**, and list its infos in `$oneReadAcross` (`11-voice-files.ps1`) so they share one gain.
+  read**, and list its infos in `$oneReadAcross` (`tools/voice-files/11-voice-files.ps1`) so they share one gain.
 - `split-take.py` cuts at the longest pauses, which are often inside a line. If the transcript shows
   that, cut by hand from `silencedetect`'s times.
 - A transcript far worse than its siblings' suggests a rushed take. Record a slower one.

@@ -1,0 +1,209 @@
+FormKey: 00C194:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMsmallhouse2
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Monastery, Administration
+Flags:
+- IsInteriorCell
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+LightingTemplate: 0359CC:Skyrim.esm
+WaterHeight: 0
+AcousticSpace: 0C5B6B:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000F45:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_LettersManREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000F44:Master Tomes - The Silent Cloister.esp
+  Placement:
+    Position: 58.081, -986.3445, 256
+    Rotation: 0, 0, 1.1708
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000F47:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_LettersWomanREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000F46:Master Tomes - The Silent Cloister.esp
+  Placement:
+    Position: 239.916, -642.6607, 256
+    Rotation: 0, 0, 1.05
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000F4B:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_LettersChair
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 139DF8:Skyrim.esm
+  Placement:
+    Position: 58.081, -986.3445, 256
+    Rotation: 0, 0, 1.1708
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000F4C:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_LettersStove
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 10BFE3:Skyrim.esm
+  Placement:
+    Position: 239.916, -642.6607, 256
+    Rotation: 0, 0, 1.05
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000F4D:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_LettersSheet
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 090440:Skyrim.esm
+  Placement:
+    Position: 102.292, -967.6526, 320.55
+    Rotation: 0, 0, 1.1708
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000F52:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_LettersLookPages
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 136, -927, 322
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F53:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_LettersLookPot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 279, -620, 305
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F54:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_LettersLookStairs
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 110, -100, 350
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F4E:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_LettersWomanTable
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 130, -806, 256.1453
+    Rotation: 0, 0, 3.2707
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F4F:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_LettersWomanBack
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 173, -716, 256.3911
+    Rotation: 0, 0, 3.554
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F51:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_LettersManKill
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 145, -780, 256.2396
+    Rotation: 0, 0, 0.4124
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F50:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_LettersManDesk
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 60, -1130, 0.0406
+    Rotation: 0, 0, 1.599
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F5D:Master Tomes - The Silent Cloister.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_LettersTriggerREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000F5C:Master Tomes - The Silent Cloister.esp
+  Primitive:
+    Bounds: 260, 340, 80
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  Placement:
+    Position: 100, -680, 330
+  MajorFlags:
+  - Persistent

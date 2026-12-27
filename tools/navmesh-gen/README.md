@@ -12,7 +12,7 @@ py tools/navmesh-gen/navmesh_gen.py "<cell RecordData.yaml>" --navmesh 93F --doo
    --arrival=-2601.4,-1052.6,248 --reach "Adrian=-2264,-1770,-8" ... --write
 ```
 
-For the workshop, `src/MasterTomes/tools/06-navmesh.ps1` makes that call with the door's arrival
+For the workshop, `src/SunfiresLight/tools/06-navmesh.ps1` makes that call with the door's arrival
 point and its named spots, so regenerating the mod reproduces the mesh (byte-identical on a
 re-run). Needs Blender with PyNifly (`tools.json` `blender`) and Enderal's BSAs.
 

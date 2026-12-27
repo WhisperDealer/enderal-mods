@@ -1,0 +1,24 @@
+FormKey: 000FD3:Master Tomes - The Silent Cloister.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "The shepherds say there are still dragons in these mountains. I always took it for a tale."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000FB2:Master Tomes - The Silent Cloister.esp
+  ComparisonValue: 1

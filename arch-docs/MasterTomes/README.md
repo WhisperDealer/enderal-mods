@@ -1,7 +1,15 @@
 # Master Tomes
 
-Jira epic **WD-113**. Plugin `Master Tomes.esp` (ESL), source in `src/MasterTomes/`, release
-`Master Tomes` in `build/manifest.json`.
+Jira epic **WD-113**. A series of independent mods, one per discipline. Neither needs the other:
+
+| Mod | Plugin and release name | Source | Needs |
+|---|---|---|---|
+| Master Tomes: Sunfire's Light | `Master Tomes - Sunfire's Light` | `src/SunfiresLight/` | Enderal SE |
+| Master Tomes: The Silent Cloister | `Master Tomes - The Silent Cloister` | `src/SilentCloister/` | Enderal SE, EAM monastery mod |
+
+They were one plugin, `Master Tomes.esp`, until 2026-12-27, and were split before any public
+release. FormIDs were kept, so a note about `A47` or `DB0` in these documents is still right. Both quests start in game as separate
+mods (user, 2026-12-27).
 
 ## Premise
 
@@ -26,15 +34,14 @@ Restoration is Light Magic, Alteration is Mentalism, Illusion is Psionics (see C
 
 ## Conventions
 
-- **One ESL plugin for now.** The Light Magic discipline used 542 of the 2048 new FormIDs an
-  ESL allows, most of them the workshop's placed refs. A second discipline fits; all five at
-  that size would not. Revisit (drop the ESL flag, or one plugin per discipline) before a third.
-- **FormID blocks.** Everything below `D60` belongs to Light Magic; `D60–FFF` is reserved for
-  Elementalism. The live map is the allocation row in CLAUDE.md.
+- **One ESL plugin per discipline** (user, 2026-12-27), so each has 2048 FormIDs of its own and only
+  the players who want the monastery quest need the monastery mod.
+- **FormID blocks.** Sunfire's Light uses `800–D5F`, The Silent Cloister `D60–FFF`; the rest of each
+  plugin's range is free. The live map is [`formid-allocations.md`](formid-allocations.md).
 - **EditorID and script prefixes are per discipline.** Light Magic keeps `_SFL_`. Give each new
   discipline its own, so a FormID or script name says which discipline it belongs to.
-- **Generators are per discipline** in `src/MasterTomes/tools/`. The `01`–`07` scripts are
-  Light Magic's; number a new discipline's after them.
+- **Generators are per discipline** in its mod's `tools/`: `01`–`07` are Sunfire's Light's, `08`–`26` The
+  Silent Cloister's. The voice tools `11` and `12` are shared, in `tools/voice-files/`, and take `-Mod`.
 - The new-content skills (`enderal-new-interior`, `enderal-new-npc`, `enderal-dialogue`,
   `enderal-npc-scene`, `enderal-navmesh`) and the `enderal-quest-author` agent use the Light
   Magic discipline as their worked example.

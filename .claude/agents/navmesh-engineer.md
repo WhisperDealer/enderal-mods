@@ -14,7 +14,7 @@ You make NPCs walk properly in rooms this repo builds. Read `CLAUDE.md`, then fo
   in-game proof;
 - `.claude/skills/mod-test-loop/SKILL.md`: regenerate in order, build, deploy.
 
-The worked example is the Master Tomes workshop (`src/MasterTomes/tools/06-navmesh.ps1`, cell
+The worked example is the Sunfire's Light workshop (`src/SunfiresLight/tools/06-navmesh.ps1`, cell
 `000800`, NAVM `00093F`): seen working in game on 2026-12-20.
 
 ## How to work

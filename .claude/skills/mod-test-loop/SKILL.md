@@ -34,7 +34,7 @@ blocks of `old` / `====` / `new` separated by `@@@@` lines. Each `old` must occu
 ## 2. Compile Papyrus (whenever any .psc changed — guardrail 9)
 
 ```powershell
-.claude/skills/mod-test-loop/scripts/compile.ps1 -Mod MasterTomes
+.claude/skills/mod-test-loop/scripts/compile.ps1 -Mod SunfiresLight
 ```
 
 It compiles every script but replaces only the `.pex` files whose code really differs (`pex-sync.py`), so
@@ -45,7 +45,7 @@ error nothing is replaced.
 ## 2b. Voice files (whenever a voiced NPC's dialogue changed)
 
 ```powershell
-src/MasterTomes/tools/12-verify-voice.ps1    # under a second, read-only
+tools/voice-files/12-verify-voice.ps1 -Mod SunfiresLight    # under a second, read-only
 ```
 
 The build ships whatever audio is there, so a text edit alone goes out with the old recording. The
@@ -64,7 +64,7 @@ not, so step 2 is not optional.
 ## 4. Deploy (and prove it landed)
 
 ```powershell
-.claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "Master Tomes"   # -Modlist Basenderal by default
+.claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "Master Tomes - Sunfire's Light"   # -Modlist Basenderal by default
 ```
 
 To put a build in another list, pass `-Modlist <name>`, and only when the user asks. A new mod folder must also

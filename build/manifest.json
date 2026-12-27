@@ -58,25 +58,46 @@
       }
     },
     {
-      "$comment": "New content (Jira epic WD-113): Master Tomes - one character per magic discipline who, after a quest, sells that discipline's Master-tier tomes. Light Magic is done: 'The Sunfire's Light', a master in a new workshop behind the sealed doors of Ark's Sun Temple (CapitalCityUpperTemple), gated by an endgame quest to the Sunfire in Thalgard. Elementalism is next. ESL-flagged and ships no meshes. No FOMOD yet because a single .esp has nothing to ask; it gains one when the Apocalypse and Triumvirate compatibility patches (WD-121 / WD-122) join this release.",
-      "name": "Master Tomes",
-      "archiveName": "Master Tomes",
+      "$comment": "Master Tomes: Sunfire's Light. New content (Jira epic WD-113): Magister Adrian Sunwright, a Light Magic master in a new workshop behind the sealed doors of Ark's Sun Temple (CapitalCityUpperTemple), sells that discipline's Master tomes after a quest to the Sunfire in Thalgard. ESL-flagged, ships no meshes, needs no other mod. One mod with The Silent Cloister until 2026-12-27.",
+      "name": "Master Tomes - Sunfire's Light",
+      "archiveName": "Master Tomes - Sunfire's Light",
       "fomod": false,
       "plugins": [
         {
-          "yamlSource": "src/MasterTomes/MasterTomesESP",
-          "dest": "Master Tomes.esp"
+          "yamlSource": "src/SunfiresLight/SunfiresLightESP",
+          "dest": "Master Tomes - Sunfire's Light.esp"
         }
       ],
       "scripts": {
-        "from": "src/MasterTomes/Scripts/compiled",
+        "from": "src/SunfiresLight/Scripts/compiled",
         "to": "Scripts"
       },
       "assets": [
-        { "from": "src/MasterTomes/SEQ", "to": "SEQ" },
-        { "from": "src/MasterTomes/Sound", "to": "Sound" },
-        { "from": "src/MasterTomes/Meshes", "to": "Meshes" },
-        { "from": "src/MasterTomes/README.md", "to": "" }
+        { "from": "src/SunfiresLight/SEQ", "to": "SEQ" },
+        { "from": "src/SunfiresLight/Sound", "to": "Sound" },
+        { "from": "src/SunfiresLight/README.md", "to": "" }
+      ]
+    },
+    {
+      "$comment": "Master Tomes: The Silent Cloister. New content (Jira epic WD-113): Talia Flamedrink of the Sun Temple's alchemy shop sells the Master Elementalism tomes after a quest through the Apothecarii monastery. ESL-flagged; MASTERS 'EAM SE - Enderal Apothecarii Monastery.esp'. Independent of Sunfire's Light.",
+      "name": "Master Tomes - The Silent Cloister",
+      "archiveName": "Master Tomes - The Silent Cloister",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/SilentCloister/SilentCloisterESP",
+          "dest": "Master Tomes - The Silent Cloister.esp"
+        }
+      ],
+      "scripts": {
+        "from": "src/SilentCloister/Scripts/compiled",
+        "to": "Scripts"
+      },
+      "assets": [
+        { "from": "src/SilentCloister/SEQ", "to": "SEQ" },
+        { "from": "src/SilentCloister/Sound", "to": "Sound" },
+        { "from": "src/SilentCloister/Meshes", "to": "Meshes" },
+        { "from": "src/SilentCloister/README.md", "to": "" }
       ]
     },
     {

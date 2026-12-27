@@ -8,7 +8,7 @@
   changes only, and keeps the Windows user and PC name out of them. If anything fails to compile,
   nothing is replaced.
 .EXAMPLE
-  .claude/skills/mod-test-loop/scripts/compile.ps1 -Mod MasterTomes
+  .claude/skills/mod-test-loop/scripts/compile.ps1 -Mod SunfiresLight
 #>
 param([Parameter(Mandatory)][string]$Mod)
 $ErrorActionPreference = 'Stop'

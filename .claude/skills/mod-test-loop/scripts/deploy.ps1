@@ -3,7 +3,7 @@
   Copy a built release from build/staging/<Release>/ into <modlistsRoot>/<Modlist>/mods/<Release>/
   and verify every file landed byte-identical. Fails loudly if a file is locked (game running).
 .EXAMPLE
-  .claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "Master Tomes"
+  .claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "Master Tomes - Sunfire's Light"
 #>
 param(
   [Parameter(Mandatory)][string]$Release,
