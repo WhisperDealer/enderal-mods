@@ -4,7 +4,7 @@ The **Entropy** discipline of **Master Tomes** (see [`README.md`](README.md)). J
 `Master Tomes - The Hollow Man.esp` (ESL, masters Skyrim and FS only), source in `src/HollowMan/`, prefix `_THM_`.
 
 **State, 2026-12-27: built, checked by script and in renders. In game so far (2026-12-27): the stall, the
-way into the shop, and taking the quest work.**
+way into the shop, the whole quest and Isra's walk to the desk work (she got stuck there once; fixed the same day).**
 
 ## Decided by the user
 
@@ -49,6 +49,9 @@ Stages and their triggers are in the header of `_THM_HollowQuest.psc`: 10 on the
 dead, 40 the stone is filled, 50 the dictation, 60 the choice, 70 decided, 100 done. The script shows the objectives,
 so `setstage` alone does not. The Global `_THM_CorvanFate` is 1 when he is kept and 2 when the stone is broken;
 stock and reward are the same. The lines are in `tools/05-hollow-quest.ps1`.
+
+**She has to be talked round** (user, 2026-12-27). The Global `_THM_IsraTrust` is 0 on arrival, when "What is this place?"
+is all there is to ask; 1 opens her shop; 2, set by opening the shop, brings up the question that starts the quest.
 
 **Stock:** 53 Entropy tomes below Master from the start, each at its EditorID's level; the 12 Master tomes after the
 quest. The Mythical Summon Abomination is left a rare find. Apocalypse has 7 more Master Conjuration tomes and

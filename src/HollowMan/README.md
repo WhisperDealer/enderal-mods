@@ -11,6 +11,12 @@ Rockwatch, whose enemies are level 25 to 50.
 
 - Enderal: Forgotten Stories (Special Edition)
 
+## For mod and list authors
+
+Add Master tomes to the leveled list `_THM_Isra_MasterTomes` (`000B05`), and they go on sale with hers when the quest
+ends. Add tomes she should sell from the start to `_THM_Isra_CustomMerchandise` (`000B03`). No line of dialogue names a
+number of spells.
+
 ## Voices
 
 Isra's lines are not voiced yet. Turn subtitles on.

@@ -43,6 +43,9 @@ $SWAP = @{
   '0CF861:Skyrim.esm' = '_00E_BookStack07'   # a toolbox on the shelf by the lamp
 }
 $swapped = 0
+# Taken out after a build had been played: each keeps its FormID slot, so nothing after it is renumbered.
+$RETIRED = @{ '0CF93B:Skyrim.esm' = 'a chair at the mouth of the bed nook, in her way to the desk (2026-12-27)' }
+$burned = 0
 $DOOR = '0CF7C0:Skyrim.esm'
 
 $header = Cell-Header $src
@@ -60,6 +63,7 @@ foreach ($r in $all) {
   $r = $r.TrimEnd("`n") + "`n"
   $srcFk = [regex]::Match($r, '(?m)^  FormKey: (.+)$').Groups[1].Value
   $bm = [regex]::Match($r, '(?m)^  Base: (.+)$'); $name = if ($bm.Success -and $index.ContainsKey($bm.Groups[1].Value)) { $index[$bm.Groups[1].Value] } else { "?/$($bm.Groups[1].Value)" }
+  if ($RETIRED.ContainsKey($srcFk)) { $next++; $burned++; continue }
   if ($FLOATING.ContainsKey($srcFk)) { $floated++; continue }
   if ($SWAP.ContainsKey($srcFk)) {
     $hit = @($index.GetEnumerator() | Where-Object { $_.Value -eq "Containers/$($SWAP[$srcFk])" }); if ($hit.Count -ne 1) { throw "no single base $($SWAP[$srcFk])" }
@@ -79,6 +83,7 @@ foreach ($r in $all) {
   if ($r -match '(?m)^  - 0x400$') { $persist += $r } else { [void]$temp.Append($r) }
 }
 if (-not $persist.Contains((Fk $ID.ShopDoor))) { throw 'the exit door was not found' }
+if ($burned -ne $RETIRED.Count) { throw "retired $burned of $($RETIRED.Count)" }
 if ($swapped -ne $SWAP.Count) { throw "swapped $swapped of $($SWAP.Count)" }
 if ($floated -ne $FLOATING.Count) { throw "dropped $floated of the $($FLOATING.Count) refs named in FLOATING" }
 if ($kept -lt 120 -or $next -gt 0x9FF) { throw "kept $kept refs, up to $($next.ToString('X')): the KEEP list or the source changed" }

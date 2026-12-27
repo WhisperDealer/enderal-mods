@@ -6,10 +6,11 @@ Scriptname _THM_TIF_Barter Extends TopicInfo Hidden
 Function Fragment_0(ObjectReference akSpeakerRef)
 Actor akSpeaker = akSpeakerRef as Actor
 ;BEGIN CODE
+Trust.SetValue(2)
 akSpeaker.ShowBarterMenu()
 ;END CODE
 EndFunction
 ;END FRAGMENT
 
 ;END FRAGMENT CODE - Do not edit anything between this and the begin comment
-
+GlobalVariable Property Trust Auto

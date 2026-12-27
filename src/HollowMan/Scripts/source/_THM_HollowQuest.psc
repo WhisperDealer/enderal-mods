@@ -138,18 +138,23 @@ Function Dictation()
 	running = True
 	IsraRef.BlockActivation(True)
 	IsraRef.EvaluatePackage()
-	; her walk to the desk; every three seconds, if she is seated or no nearer, start her again
+	; Her walk to the desk. Round her table she first gets further away from it, so what is asked every three
+	; seconds is whether she has moved at all, not whether she is nearer.
 	Int ticks = 0
-	Float last = IsraRef.GetDistance(StandMarker)
-	While ticks < 50 && IsraRef.GetDistance(StandMarker) > 48.0
+	Float lastX = IsraRef.X
+	Float lastY = IsraRef.Y
+	Log("she starts at " + IsraRef.X + ", " + IsraRef.Y + ", sit state " + IsraRef.GetSitState())
+	While ticks < 60 && IsraRef.GetDistance(StandMarker) > 48.0
 		If ticks > 0 && ticks % 6 == 0
-			Float now = IsraRef.GetDistance(StandMarker)
-			If IsraRef.GetSitState() != 0 || now > last - 10.0
-				Log("not on her way, sit state " + IsraRef.GetSitState() + ", package " + IsraRef.GetCurrentPackage())
+			Float moved = Math.Abs(IsraRef.X - lastX) + Math.Abs(IsraRef.Y - lastY)
+			Log("at " + IsraRef.X + ", " + IsraRef.Y + ", moved " + moved + ", sit state " + IsraRef.GetSitState() + ", package " + IsraRef.GetCurrentPackage())
+			If moved < 20.0
+				Log("stuck: starting her again")
 				IsraRef.MoveTo(IsraRef)
 				IsraRef.EvaluatePackage()
 			EndIf
-			last = now
+			lastX = IsraRef.X
+			lastY = IsraRef.Y
 		EndIf
 		Utility.Wait(0.5)
 		ticks += 1

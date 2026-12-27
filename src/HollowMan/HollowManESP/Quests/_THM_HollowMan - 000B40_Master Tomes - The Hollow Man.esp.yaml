@@ -132,7 +132,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "Corvan has dictated his twelve master spells to Isra. Now she asks me what should become of him."
+        String: "Corvan has dictated his master spells to Isra. Now she asks me what should become of him."
 - Index: 70
 - Index: 100
   LogEntries:

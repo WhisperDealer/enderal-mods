@@ -1,0 +1,10 @@
+FormKey: 000BBA:Master Tomes - The Hollow Man.esp
+EditorID: _THM_ReportTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I could report you."
+Branch: 000BB1:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

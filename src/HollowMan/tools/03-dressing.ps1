@@ -14,7 +14,7 @@ Write-Text (Path-Of 'Statics' '_THM_HollowStoneStatic' $ID.StoneStatic) "FormKey
 $refs  = Placed $ID.StoneRef '_THM_StoneOnDeskREF' (Fk $ID.StoneStatic) '146, -447, 74.5' '0, 0, 0.6' $true
 $refs += Placed $ID.StoneGlow '_THM_StoneGlowREF' '11E2E4:Skyrim.esm' '150, -446, 96' '' $true $false $ID.StoneRef
 $refs = $refs.Replace("  Base: 11E2E4:Skyrim.esm`n", "  Base: 11E2E4:Skyrim.esm`n  Radius: -1380`n")      # 1500 down to 120
-$refs += Placed $ID.Stand '_THM_IsraDeskMarker' '000034:Skyrim.esm' '232, -455, 0' '0, 0, 4.712389'
+$refs += Placed $ID.Stand '_THM_IsraDeskMarker' '000034:Skyrim.esm' '178, -388, 0' '0, 0, 3.4'
 $refs += Placed $ID.Enchanter '_THM_EnchanterREF' (([regex]::Match((Split-Path -Leaf (Get-ChildItem (Join-Path $ref 'Skyrim\Furniture') -Filter 'CraftingEnchantingWorkbench - *').FullName), '[0-9A-F]{6}_').Value.Substring(0,6)) + ':Skyrim.esm') '262, -190, 0' '0, 0, 1.570796'
 # on the west wall, where Barnabas had his notice
 function Poster-Base([string]$n) { ([regex]::Match((Get-ChildItem (Join-Path $ref 'Skyrim\Statics') -Filter "_00E_Alchemy_IngredientPoster$n - *").Name, ' - ([0-9A-F]{6})_').Groups[1].Value) + ':Skyrim.esm' }

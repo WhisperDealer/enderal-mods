@@ -15,7 +15,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "The sign says closed. It has said closed for six years. Most people take the hint."
+      String: "The sign says closed. Most people take the hint."
   ScriptNotes: ''
   Edits: ''
 Conditions:

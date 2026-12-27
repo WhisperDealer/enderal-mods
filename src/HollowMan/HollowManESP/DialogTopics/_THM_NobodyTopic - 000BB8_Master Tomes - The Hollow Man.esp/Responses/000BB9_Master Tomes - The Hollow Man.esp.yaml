@@ -1,11 +1,21 @@
-FormKey: 000B68:Master Tomes - The Hollow Man.esp
+FormKey: 000BB9:Master Tomes - The Hollow Man.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_TIF_Trust
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Trust
+      Object: 000BB0:Master Tomes - The Hollow Man.esp
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _THM_TIF_Trust
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: _THM_TIF_Trust
+      FragmentName: Fragment_0
 Flags: {}
 PreviousDialog: Null
 FavorLevel: None
-LinkTo:
-- 000B69:Master Tomes - The Hollow Man.esp
-- 000B6B:Master Tomes - The Hollow Man.esp
-- 000B6D:Master Tomes - The Hollow Man.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -17,7 +27,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Kill him. Properly. He'll come apart, and what's left will run for something it knows. Find it, and hold this up to it."
+      String: "They all say that. The Order's men say it best."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -30,7 +40,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "It's a Pyrean crystal, and it's hungry. He knows the master spells. In there, he'll have nothing to do but tell me."
+      String: "But they don't usually wipe their feet. Isra Candlewick. Look, don't touch, and you were never here."
   ScriptNotes: ''
   Edits: ''
 Conditions:

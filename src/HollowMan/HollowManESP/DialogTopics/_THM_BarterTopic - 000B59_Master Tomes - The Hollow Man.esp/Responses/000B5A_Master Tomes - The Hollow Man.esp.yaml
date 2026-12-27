@@ -2,6 +2,10 @@ FormKey: 000B5A:Master Tomes - The Hollow Man.esp
 VirtualMachineAdapter:
   Scripts:
   - Name: _THM_TIF_Barter
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Trust
+      Object: 000BB0:Master Tomes - The Hollow Man.esp
   ScriptFragments:
     MutagenObjectType: ScriptFragments
     FileName: _THM_TIF_Barter
@@ -46,3 +50,17 @@ Conditions:
     MutagenObjectType: GetStageConditionData
     Quest: 000B40:Master Tomes - The Hollow Man.esp
   ComparisonValue: 100
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000BB0:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000B40:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 10

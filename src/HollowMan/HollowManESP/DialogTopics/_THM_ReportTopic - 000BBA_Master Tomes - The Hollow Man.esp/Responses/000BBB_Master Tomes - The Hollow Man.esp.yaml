@@ -1,10 +1,21 @@
-FormKey: 000B66:Master Tomes - The Hollow Man.esp
+FormKey: 000BBB:Master Tomes - The Hollow Man.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_TIF_Trust
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Trust
+      Object: 000BB0:Master Tomes - The Hollow Man.esp
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _THM_TIF_Trust
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: _THM_TIF_Trust
+      FragmentName: Fragment_0
 Flags: {}
 PreviousDialog: Null
 FavorLevel: None
-LinkTo:
-- 000B63:Master Tomes - The Hollow Man.esp
-- 000B67:Master Tomes - The Hollow Man.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -16,7 +27,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Tried it on other people first. Prisoners, beggars, whoever the wild mages dragged up the mountain. I drew the circles. I told myself they were dying anyway."
+      String: "You could. Then you'd have to explain how you knew what you were looking at."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -29,7 +40,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Then one night he drew the circle around his own bed. In the morning there was something in the room with his voice. I was in Ark within the week."
+      String: "Isra Candlewick. Now we both know something about each other."
   ScriptNotes: ''
   Edits: ''
 Conditions:

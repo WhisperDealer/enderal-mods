@@ -1,7 +1,9 @@
-FormKey: 000B56:Master Tomes - The Hollow Man.esp
+FormKey: 000BC1:Master Tomes - The Hollow Man.esp
 Flags: {}
 PreviousDialog: Null
 FavorLevel: None
+LinkTo:
+- 000BC2:Master Tomes - The Hollow Man.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -13,7 +15,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Then you've either come to arrest me or to buy something. You haven't drawn a weapon, so. Fire Cloak's cheaper upstairs."
+      String: "Fortress Rockwatch, up in the Frostcliff Mountains. I used to live there before I ran away."
   ScriptNotes: ''
   Edits: ''
 Conditions:
@@ -22,9 +24,3 @@ Conditions:
     MutagenObjectType: GetIsIDConditionData
     Object: 000B00:Master Tomes - The Hollow Man.esp
   ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
-  CompareOperator: GreaterThanOrEqualTo
-  Data:
-    MutagenObjectType: GetStageConditionData
-    Quest: 02EBA4:Skyrim.esm
-  ComparisonValue: 52

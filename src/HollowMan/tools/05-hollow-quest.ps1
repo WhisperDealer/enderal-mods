@@ -14,6 +14,7 @@
 . (Join-Path $PSScriptRoot 'thm-common.ps1')
 $sky = Join-Path $ref 'Skyrim'; $fsTree = Join-Path $ref 'EnderalFS'
 $Q = Fk $ID.Quest
+foreach ($g in 'DialogTopics', 'DialogBranches') { $old = Join-Path $tree $g; if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force } }   # all of it is written below
 $isIsra = Cond 'GetIsIDConditionData' @("Object: $(Fk $ID.Isra)") '' 1
 function St([string]$op, [int]$v, [bool]$or = $false) { Cond-Stage $Q $op $v $or }
 function Between([int]$from, [int]$to) { (St 'GreaterThanOrEqualTo' $from) + (St 'LessThan' $to) }
@@ -27,28 +28,51 @@ function Line([string]$name, [string]$branch, [string]$prompt, [string[]]$text, 
 }
 function Branch([string]$name) { Write-Branch $ID["${name}Branch"] "_THM_${name}Branch" $ID.Quest $ID["${name}Topic"] }
 
-Branch 'Who'
-Line 'Who' 'Who' 'Who are you?' @("Isra Candlewick. I sell books. The kind they hang you for, so keep your voice down.") $open @('Entropist', 'Order')
-Line 'Entropist' 'Who' "You're an entropist." @("I'm a bookseller with a bad memory for faces. You should try it.")
-Line 'Order' 'Who' 'I serve the Holy Order.' @("Then you've either come to arrest me or to buy something. You haven't drawn a weapon, so. Fire Cloak's cheaper upstairs.") (Cond-Stage $fkMQ06 'GreaterThanOrEqualTo' 52)
+# Until she is talked round, her door and her books are the only things to ask about. Talking to her opens the
+# shop (Trust 1), and having seen the shop opens the quest (Trust 2). A quest already begun counts as trust.
+function Trust([string]$op, [int]$v, [bool]$or = $false) { Cond 'GetGlobalValueConditionData' @("Global: $(Fk $ID.Trust)") $op $v $or }
+$trusted = (Trust 'GreaterThanOrEqualTo' 1 $true) + (St 'GreaterThanOrEqualTo' 10)
+$won = @{ Script = '_THM_TIF_Trust'; When = 'OnBegin'; Props = @(@{ Name = 'Trust'; Object = (Fk $ID.Trust) }) }
+Write-Text (Path-Of 'Globals' '_THM_IsraTrust' $ID.Trust) "MutagenObjectType: GlobalShort`nFormKey: $(Fk $ID.Trust)`nEditorID: _THM_IsraTrust`nData: 0`n"
+
+Branch 'Place'
+Line 'Place' 'Place' 'What is this place?' @("A cupboard with a door on it. I live here. You don't.") ((St 'LessThan' 10) + (Trust 'LessThan' 1)) @('Books')
+Line 'Books' 'Place' 'There are a lot of books in here.' @("I'm a slow reader.") '' @('Subject')
+Line 'Subject' 'Place' 'These are about Entropy.' @('...Shut the door. Who sent you?') '' @('Nobody', 'Report', 'Keeper')
+Line 'Nobody' 'Place' 'Nobody. I want to learn.' @(
+  "They all say that. The Order's men say it best."
+  "But they don't usually wipe their feet. Isra Candlewick. Look, don't touch, and you were never here.") '' @() $won
+Line 'Report' 'Place' 'I could report you.' @(
+  "You could. Then you'd have to explain how you knew what you were looking at."
+  "Isra Candlewick. Now we both know something about each other.") '' @() $won
+Line 'Keeper' 'Place' 'I serve the Holy Order.' @(
+  "Then you've come to arrest me or to buy something, and you haven't drawn a weapon."
+  "Isra Candlewick. Keep your voice down.") (Cond-Stage $fkMQ06 'GreaterThanOrEqualTo' 52) @() $won
 
 Branch 'Barter'
-Line 'Barter' 'Barter' 'What do you have for sale?' @('Nothing you should read by a window.') $open @() @{ Script = '_THM_TIF_Barter'; When = 'OnEnd' }
+Line 'Barter' 'Barter' 'What do you have for sale?' @('Nothing you should read by a window.') ($open + $trusted) @() @{ Script = '_THM_TIF_Barter'; When = 'OnEnd'; Props = $won.Props }
 
+# The user's wording (2026-12-27), up to the two ways to answer her; her replies to those are Claude's.
 Branch 'Ask'
-$askLinks = @('Man', 'Deed', 'Need')
 Line 'Ask' 'Ask' 'Do you have anything stronger?' @(
   "No. I have what I was taught before I ran."
-  "The rest is still in Fortress Rockwatch, up in the Frostcliff Mountains, in the head of the man who taught me. If he still has a head.") (St 'LessThan' 10) $askLinks
-Line 'Man' 'Ask' 'Who was he?' @(
-  "Corvan. The best entropist I ever met, and I'd have followed him off a cliff."
-  "Every spell we cast takes a little of our life with it. He couldn't bear that. So he asked what would happen if there were no life left to take.") '' @('Deed', 'Need')
-Line 'Deed' 'Ask' 'What did he do?' @(
-  "Tried it on other people first. Prisoners, beggars, whoever the wild mages dragged up the mountain. I drew the circles. I told myself they were dying anyway."
-  "Then one night he drew the circle around his own bed. In the morning there was something in the room with his voice. I was in Ark within the week.") '' @('Man', 'Need')
-Line 'Need' 'Ask' 'What do you need from me?' @(
-  "Kill him. Properly. He'll come apart, and what's left will run for something it knows. Find it, and hold this up to it."
-  "It's a Pyrean crystal, and it's hungry. He knows the master spells. In there, he'll have nothing to do but tell me.") '' @('Stone', 'Accept', 'Later')
+  "The rest is in the head of the man who taught me. If he still has a head.") ((St 'LessThan' 10) + (Trust 'GreaterThanOrEqualTo' 2)) @('Man')
+Line 'Man' 'Ask' 'Who was he?' @("Corvan. The best entropist I ever met, and I'd have followed him off a cliff.") '' @('Where')
+Line 'Where' 'Ask' 'Where is he now?' @("Fortress Rockwatch, up in the Frostcliff Mountains. I used to live there before I ran away.") '' @('Why')
+Line 'Why' 'Ask' 'If he was the best entropist you ever met, why run away?' @(
+  "Because he stopped being the man I knew. He started experimenting, and his experiments required test subjects."
+  "Prisoners, beggars, whoever the wild mages dragged up there. I told myself they were dying anyway."
+  "Then one morning there was something in his room with his voice. But it wasn't living anymore."
+  "I was in Ark within the week.") '' @('Stop', 'Learn')
+$toStone = @('Stone', 'Accept', 'Later')
+Line 'Stop' 'Ask' 'Someone should stop him.' @(
+  "Someone should. I've been waiting for it to be someone else."
+  "A blade isn't enough, though. Kill him and he'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
+  "It's a Pyrean crystal. It will keep him where he can't hurt anybody. And he'll tell me what he knows. Something good ought to come out of that place.") '' $toStone
+Line 'Learn' 'Ask' 'Do you think we could learn his secrets?' @(
+  "...You ask that very calmly. Yes. I've thought about little else."
+  "He'd never tell us while he can still walk about. So kill him. He'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
+  "It's a Pyrean crystal, and it's hungry. In there, he'll have nothing to do but talk.") '' $toStone
 Line 'Stone' 'Ask' 'You want to put him in a stone?' @('He put eleven people in stones. I counted.') '' @('Accept', 'Later')
 Line 'Accept' 'Ask' "I'll go to Rockwatch." @(
   "Then take the stone, and don't go up there half asleep. There are wild mages, things he built, and trolls the cold brought in."
@@ -87,11 +111,11 @@ foreach ($rw in @(@('Sword', 'Summon Mystical Sword (Rank V).', '137981'), @('El
 $hello = Write-BarkTopic $ID.Hello '_THM_IsraHello' $ID.Quest 'Misc' 'Hello' 'HELO'
 $prev = 'Null'
 foreach ($h in @(
-  @('HelloFirst', 'The sign says closed. It has said closed for six years. Most people take the hint.', 'SayOnce', (St 'LessThan' 10)),
+  @('HelloFirst', 'The sign says closed. Most people take the hint.', 'SayOnce', (St 'LessThan' 10)),
   @('HelloBefore', "Back again. You didn't tell anyone, did you?", '', (St 'LessThan' 10)),
   @('HelloAway', "Is he dead? No, don't tell me. You'd look worse.", '', (Between 10 40)),
   @('HelloFilled', "You're back. And there's something in your bag that wants out.", '', (St 'EqualTo' 40)),
-  @('HelloChoice', "That's all of it. Twelve spells, and he never stumbled over a word.", '', (St 'EqualTo' 60)),
+  @('HelloChoice', "That's all of it. Every spell he had, and he never stumbled over a word.", '', (St 'EqualTo' 60)),
   @('HelloReward', "I still owe you a book.", '', (St 'EqualTo' 70)),
   @('HelloKept', "He's quiet today. I don't like it when he's quiet.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 1))),
   @('HelloBroken', "I keep listening for him. Silly.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 2))),
@@ -145,7 +169,7 @@ $stages = @(
   @(30, "The thing that was Corvan came apart, and what was left of him fled. Isra said it would run for something it knows. I should look around the room he lived in.", 'Catch what is left of Corvan', 0),
   @(40, "What was left of Corvan had gone to a toy ship beside his bed. It is in the stone now. I should bring it to Isra Candlewick in the Undercity.", 'Bring the stone to Isra Candlewick', 1),
   @(50, "Isra is waking what is in the stone.", 'Listen', 1),
-  @(60, "Corvan has dictated his twelve master spells to Isra. Now she asks me what should become of him.", "Decide Corvan's fate", 1),
+  @(60, "Corvan has dictated his master spells to Isra. Now she asks me what should become of him.", "Decide Corvan's fate", 1),
   @(70, '', '', 1),
   @(100, "Isra has the master spells of Entropy, and she sells them to whoever finds her door. She gave me the first copy.", '', 1))
 $quest = "FormKey: $Q`nEditorID: _THM_HollowMan`nVirtualMachineAdapter:`n  Scripts:`n  - Name: _THM_HollowQuest`n    Properties:`n"

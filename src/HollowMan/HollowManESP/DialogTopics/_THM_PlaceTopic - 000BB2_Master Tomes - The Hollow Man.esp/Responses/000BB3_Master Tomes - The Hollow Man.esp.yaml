@@ -1,10 +1,9 @@
-FormKey: 000B52:Master Tomes - The Hollow Man.esp
+FormKey: 000BB3:Master Tomes - The Hollow Man.esp
 Flags: {}
 PreviousDialog: Null
 FavorLevel: None
 LinkTo:
-- 000B53:Master Tomes - The Hollow Man.esp
-- 000B55:Master Tomes - The Hollow Man.esp
+- 000BB4:Master Tomes - The Hollow Man.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -16,7 +15,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Isra Candlewick. I sell books. The kind they hang you for, so keep your voice down."
+      String: "A cupboard with a door on it. I live here. You don't."
   ScriptNotes: ''
   Edits: ''
 Conditions:
@@ -27,15 +26,13 @@ Conditions:
   ComparisonValue: 1
 - MutagenObjectType: ConditionFloat
   CompareOperator: LessThan
-  Flags:
-  - OR
   Data:
     MutagenObjectType: GetStageConditionData
     Quest: 000B40:Master Tomes - The Hollow Man.esp
-  ComparisonValue: 50
+  ComparisonValue: 10
 - MutagenObjectType: ConditionFloat
-  CompareOperator: GreaterThanOrEqualTo
+  CompareOperator: LessThan
   Data:
-    MutagenObjectType: GetStageConditionData
-    Quest: 000B40:Master Tomes - The Hollow Man.esp
-  ComparisonValue: 100
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000BB0:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1

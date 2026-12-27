@@ -1,7 +1,9 @@
-FormKey: 000B54:Master Tomes - The Hollow Man.esp
+FormKey: 000BB5:Master Tomes - The Hollow Man.esp
 Flags: {}
 PreviousDialog: Null
 FavorLevel: None
+LinkTo:
+- 000BB6:Master Tomes - The Hollow Man.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -13,7 +15,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "I'm a bookseller with a bad memory for faces. You should try it."
+      String: "I'm a slow reader."
   ScriptNotes: ''
   Edits: ''
 Conditions:

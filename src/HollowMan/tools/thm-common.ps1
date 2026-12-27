@@ -36,9 +36,9 @@ $ID = [ordered]@{
   # --- B40-CFF: the quest (05). Append only; a topic is followed by its info
   Quest = 0xB40; Fate = 0xB41   # GLOB _THM_CorvanFate: 1 kept, 2 released
   Hello = 0xB42; HelloFirst = 0xB43; HelloBefore = 0xB44; HelloAway = 0xB45; HelloFilled = 0xB46; HelloChoice = 0xB47; HelloReward = 0xB48; HelloKept = 0xB49; HelloBroken = 0xB4A; HelloSign = 0xB4B
-  WhoBranch = 0xB50; WhoTopic = 0xB51; WhoInfo = 0xB52; EntropistTopic = 0xB53; EntropistInfo = 0xB54; OrderTopic = 0xB55; OrderInfo = 0xB56
+  # B50-B56 burned: "Who are you?" and its two replies, first build (2026-12-27)
   BarterBranch = 0xB58; BarterTopic = 0xB59; BarterInfo = 0xB5A
-  AskBranch = 0xB60; AskTopic = 0xB61; AskInfo = 0xB62; ManTopic = 0xB63; ManInfo = 0xB64; DeedTopic = 0xB65; DeedInfo = 0xB66; NeedTopic = 0xB67; NeedInfo = 0xB68
+  AskBranch = 0xB60; AskTopic = 0xB61; AskInfo = 0xB62; ManTopic = 0xB63; ManInfo = 0xB64;   # B65-B68 burned: "What did he do?", "What do you need from me?"
   StoneTopic = 0xB69; StoneInfo = 0xB6A; AcceptTopic = 0xB6B; AcceptInfo = 0xB6C; LaterTopic = 0xB6D; LaterInfo = 0xB6E
   AdviceBranch = 0xB70; AdviceTopic = 0xB71; AdviceInfo = 0xB72
   HandInBranch = 0xB78; HandInTopic = 0xB79; HandInInfo = 0xB7A; ShipTopic = 0xB7B; ShipInfo = 0xB7C; ReadyTopic = 0xB7D; ReadyInfo = 0xB7E
@@ -47,6 +47,10 @@ $ID = [ordered]@{
   SceneBranch = 0xBA0
   Line1 = 0xBA1; LineInfo1 = 0xBA2; Line2 = 0xBA3; LineInfo2 = 0xBA4; Line3 = 0xBA5; LineInfo3 = 0xBA6
   Line4 = 0xBA7; LineInfo4 = 0xBA8; Line5 = 0xBA9; LineInfo5 = 0xBAA; Line6 = 0xBAB; LineInfo6 = 0xBAC
+  Trust = 0xBB0        # GLOB _THM_IsraTrust: 1 once she has been talked round, 2 once her shop has been opened
+  PlaceBranch = 0xBB1; PlaceTopic = 0xBB2; PlaceInfo = 0xBB3; BooksTopic = 0xBB4; BooksInfo = 0xBB5; SubjectTopic = 0xBB6; SubjectInfo = 0xBB7
+  NobodyTopic = 0xBB8; NobodyInfo = 0xBB9; ReportTopic = 0xBBA; ReportInfo = 0xBBB; KeeperTopic = 0xBBC; KeeperInfo = 0xBBD
+  WhereTopic = 0xBC0; WhereInfo = 0xBC1; WhyTopic = 0xBC2; WhyInfo = 0xBC3; StopTopic = 0xBC4; StopInfo = 0xBC5; LearnTopic = 0xBC6; LearnInfo = 0xBC7
   # --- D00-D7F: items, and what is placed in SureAI's cells
   StoneEmpty = 0xD00; StoneFilled = 0xD01; StoneStatic = 0xD02; ShipAct = 0xD03
   ShipRef = 0xD20      # REFR over SureAI's toy ship 03CFD0 in Fortress Rockwatch, off until he is dead

@@ -4,8 +4,6 @@ PreviousDialog: Null
 FavorLevel: None
 LinkTo:
 - 000B63:Master Tomes - The Hollow Man.esp
-- 000B65:Master Tomes - The Hollow Man.esp
-- 000B67:Master Tomes - The Hollow Man.esp
 Responses:
 - EmotionValue: 50
   ResponseNumber: 1
@@ -30,7 +28,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "The rest is still in Fortress Rockwatch, up in the Frostcliff Mountains, in the head of the man who taught me. If he still has a head."
+      String: "The rest is in the head of the man who taught me. If he still has a head."
   ScriptNotes: ''
   Edits: ''
 Conditions:
@@ -45,3 +43,9 @@ Conditions:
     MutagenObjectType: GetStageConditionData
     Quest: 000B40:Master Tomes - The Hollow Man.esp
   ComparisonValue: 10
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000BB0:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 2
