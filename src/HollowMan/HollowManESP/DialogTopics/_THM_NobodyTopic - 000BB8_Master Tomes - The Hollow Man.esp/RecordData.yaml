@@ -1,0 +1,10 @@
+FormKey: 000BB8:Master Tomes - The Hollow Man.esp
+EditorID: _THM_NobodyTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Nobody. I want to learn."
+Branch: 000BB1:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

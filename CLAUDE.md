@@ -200,8 +200,8 @@ lookup copies are the same files — there is no second copy to drift.
 
 **An empty `build/manifest.json` is legal.** With `"releases": []` the build reports "nothing to
 build" and exits 0 rather than failing, so the repo stays green even with nothing to ship. Today it
-carries nine releases — `Apocalypse - Enderal Patch`, `Relentless Sword - Enderal Conversion`,
-`Biggie Traits - Enderal Conversion`, `Triumvirate - Enderal Conversion`, `Master Tomes - Sunfire's Light`, `Master Tomes - The Silent Cloister`,
+carries ten releases — `Apocalypse - Enderal Patch`, `Relentless Sword - Enderal Conversion`,
+`Biggie Traits - Enderal Conversion`, `Triumvirate - Enderal Conversion`, `Master Tomes - Sunfire's Light`, `Master Tomes - The Silent Cloister`, `Master Tomes - The Hollow Man`,
 `Quest Journal Overhaul - Enderal Conversion`, `Enderal Knotworks` and `Enderal Knotworks - Knotwork Version`. A release may have **`"plugins": []`** and ship only
 `assets` (the QJO conversion does); the build handles that with no special case.
 
@@ -326,6 +326,7 @@ An ordinary ESL-flagged patch takes `0x800–0xFFF`, as `RelentlessSword` does.
 | `RelentlessSword` → **`Relentless Sword - Enderal.esp`** | `0x800–0x827` | `800–806` statics (1st-person models), `809–80F` weapons, `811–81F` forge + temper recipes (**johnskyrim's original offsets, preserved for traceability** — that is why the block has gaps and is not densely packed), `820–825` dismantle recipes (new here), `826` the crafting blueprint MiscItem, `827` its placed reference in Riverville Temple. 44 records, ESL-flagged. Overrides only `FlusshaimTemple 015282:Skyrim.esm` and `_00ETraderCraftingPlansC 148ABE:Skyrim.esm`, both forwarded from the **Forgotten Stories** versions |
 | `SunfiresLight` → **`Master Tomes - Sunfire's Light.esp`** | `0x800–0xD5F` | *Master Tomes: Sunfire's Light*, Light Magic (prefix `_SFL_`, epic WD-113). ESL; masters Skyrim and FS only. `D60–FFF` is unused here and free. **Burned, never reuse:** `8A2–8A4`. Per-ID map: [`formid-allocations.md`](arch-docs/MasterTomes/formid-allocations.md) |
 | `SilentCloister` → **`Master Tomes - The Silent Cloister.esp`** | `0xD60–0xFFF` | *Master Tomes: The Silent Cloister*, Elementalism (prefix `_TSC_`, epic WD-113). ESL; **masters the EAM monastery mod**. Free: `800–D5F` (widen the block check in `verify-tsc.ps1` before using it), `DA7–DAF`, `F55`, `FFE`, `FFF`. **Burned, never reuse:** `D6D`, `DBE`, `DBF`, `DC2`, `DC3`, `D72`, `D76`, `D77`, `DD4`, `DD5`, `DD6`, `DDF`, `DF9`, `E0C`, `E20–E22`, `EB9`, `EBD`, `EC0`, `EEF`. The per-ID map, with what has been seen in game, is in [`formid-allocations.md`](arch-docs/MasterTomes/formid-allocations.md): **record new IDs there.** `src/SilentCloister/tools/tsc-common.ps1` holds the table and `verify-tsc.ps1` fails on an ID outside it. The two were one plugin, `Master Tomes.esp`, until 2026-12-27; both override the `Vyn` WRLD and its persistent cell with refs of their own only |
+| `HollowMan` → **`Master Tomes - The Hollow Man.esp`** | `0x800–0xFFF` | *Master Tomes: The Hollow Man*, Entropy (prefix `_THM_`, epic WD-113). ESL; masters Skyrim and FS only. IDs in `src/HollowMan/tools/thm-common.ps1`; design in [`design-entropy.md`](arch-docs/MasterTomes/design-entropy.md). Works in game, not voiced |
 
 > **`Enderal - Forgotten Stories.esm` survives as a declared master.** It is an *implicit* base
 > master under `GameRelease.EnderalSE`, so there was reason to fear Mutagen would drop it from the

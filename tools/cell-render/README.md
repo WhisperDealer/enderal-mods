@@ -65,3 +65,6 @@ The workflow is in `.claude/skills/cell-render/SKILL.md`.
 - Blender's `--factory-startup --addons io_scene_nifly` registers PyNifly without its entry in
   `preferences.addons`, and PyNifly reads its texture paths from there, so every import fails with
   `KeyError`. `addon_utils.enable('io_scene_nifly', default_set=True)` inside the script fixes it.
+- **The game ignores the transform of a nif's root node; PyNifly applies it.** `ImpWoodbeam01/02/04` have a quarter turn there,
+  so upright posts were drawn (and baked into navmeshes) lying down until 2026-12-27. The renderer now takes it out.
+  If a piece looks turned, compare its box with the record's `ObjectBounds`.

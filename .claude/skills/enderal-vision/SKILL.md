@@ -155,6 +155,12 @@ no fade and no teleport at the start: the user had both removed.
 - **A new sound:** copy a `SoundDescriptors` record, point it at `data\sound\FX\MasterTomes\...wav` (mono), and add a `SoundMarkers` record. The vision effect mutes footsteps only.
 - **Someone seated:** a persistent twin of the monastery's bench or chair, swapped in for the vision (a package cannot name their temporary ref), and the Abbot's sit package.
 - **A body whose NPC has no voice type** (`03FCB5`): override that NPC with a `Voice:` and nothing else, as the ghost takes it from the template.
+- **Take the voice type from the WINNING record.** FS overrides some base NPCs: the jail prisoner `15035C` has `02E9A1` there, not the base's `14CE4F`, and the man
+  was silent in game with every other check passing (The Hollow Man, 2026-12-27). A Traits template follows the winner.
+- **A wounded man sitting on the floor:** `IdleWounded_01 0B8F19` (leaning back, one knee up), `_03 0B8F1B` (upright, head bowed); `_02` lies down. PyNifly imports `.hkx`, so a pose
+  can be looked at in Blender before it is tried in game.
+  `PlayIdle` returning True is not enough: give him a DoNothing package and `Pin()` him (position, restrained, `SetVehicle` a marker) BEFORE the pose, or he stands up again.
+  Check it by the height of `NPC Head [Head]` over his Z (`KeepSitting()` in `_THM_Visions.psc`).
 - **Two bodies on one NPC base have one face.** Give the second ghost another face and voice, and say so to the user.
 - **A small effect mesh of our own** (`eye-glow-nif.py`): PyNifly cannot write the `AttachT` tag that hangs an effect on the head, so the script writes the bytes; load it back with PyNifly to check.
 

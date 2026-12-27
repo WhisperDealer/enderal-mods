@@ -1,0 +1,51 @@
+FormKey: 000B84:Master Tomes - The Hollow Man.esp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_TIF_Keep
+  ScriptFragments:
+    MutagenObjectType: ScriptFragments
+    FileName: _THM_TIF_Keep
+    OnBegin:
+      ExtraBindDataVersion: 1
+      ScriptName: _THM_TIF_Keep
+      FragmentName: Fragment_0
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000B93:Master Tomes - The Hollow Man.esp
+- 000B95:Master Tomes - The Hollow Man.esp
+- 000B97:Master Tomes - The Hollow Man.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "He does. And he'll talk, given time. Everyone does, in the dark."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "You've earned the first copy. Which will it be?"
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000B00:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1

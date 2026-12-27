@@ -1,0 +1,54 @@
+FormKey: 000BC5:Master Tomes - The Hollow Man.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000B69:Master Tomes - The Hollow Man.esp
+- 000B6B:Master Tomes - The Hollow Man.esp
+- 000B6D:Master Tomes - The Hollow Man.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Someone should. I've been waiting for it to be someone else."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 2
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "A blade isn't enough, though. When he falls, he'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
+  ScriptNotes: ''
+  Edits: ''
+- EmotionValue: 50
+  ResponseNumber: 3
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "It's a Pyrean crystal. It will keep him where he can't hurt anybody. And he'll tell me what he knows. Something good ought to come out of that place."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000B00:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1

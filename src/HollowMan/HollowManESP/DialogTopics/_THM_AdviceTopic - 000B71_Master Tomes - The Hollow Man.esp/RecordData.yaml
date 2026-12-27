@@ -1,0 +1,10 @@
+FormKey: 000B71:Master Tomes - The Hollow Man.esp
+EditorID: _THM_AdviceTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Is there anything I should know about Corvan?"
+Branch: 000B70:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

@@ -1,0 +1,16 @@
+FormKey: 000C1C:Master Tomes - The Hollow Man.esp
+EditorID: _THM_VisStepRightSD
+Type: Standard
+Category: 07F80B:Skyrim.esm
+AlternateSoundFor: 086913:Skyrim.esm
+SoundFiles:
+- Data\Sound\FX\FST\Player\StoneSolid\Run\R\FST_Player_StoneSolid_Run_05.wav
+- Data\Sound\FX\FST\Player\StoneSolid\Run\R\FST_Player_StoneSolid_Run_06.wav
+- Data\Sound\FX\FST\Player\StoneSolid\Run\R\FST_Player_StoneSolid_Run_04.wav
+OutputModel: 0ABEF3:Skyrim.esm
+LoopAndRumble:
+  Unknown: 1
+PercentFrequencyVariance: 10
+Priority: 64
+Variance: 6
+StaticAttenuation: 10.13

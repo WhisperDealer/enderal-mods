@@ -1,0 +1,10 @@
+FormKey: 000B69:Master Tomes - The Hollow Man.esp
+EditorID: _THM_StoneTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "You want to put him in a stone?"
+Branch: 000B60:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

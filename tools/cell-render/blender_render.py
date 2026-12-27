@@ -57,10 +57,14 @@ for i, model in enumerate(models):
     kcoll = bpy.data.collections.new(f'K:{i:04d}'); kcoll['model'] = model
     kcoll.use_fake_user = True   # nothing instances it, and an unused datablock is not saved
     keep, kols = [], []
+    # The game ignores the transform of a nif's ROOT node; PyNifly applies it. Six meshes of one Undercity
+    # room have one (ImpWoodbeam01/02/04: a quarter turn, so posts were drawn lying down). Take it out.
+    roots = [o for o in new if o.parent is None and o.type == 'EMPTY']
+    unroot = roots[0].matrix_world.inverted() if len(roots) == 1 else None
     for o in new:
         if o.type != 'MESH':
             continue
-        mw = o.matrix_world.copy()
+        mw = unroot @ o.matrix_world if unroot is not None else o.matrix_world.copy()
         if o.name.lower().startswith('bhk'):
             o.parent = None; o.matrix_world = mw; kols.append(o)
         elif not o.name.lower().startswith(('bsx', 'collision', 'editormarker')):

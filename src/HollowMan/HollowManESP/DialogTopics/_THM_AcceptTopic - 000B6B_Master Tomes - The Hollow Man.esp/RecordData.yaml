@@ -1,0 +1,10 @@
+FormKey: 000B6B:Master Tomes - The Hollow Man.esp
+EditorID: _THM_AcceptTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I'll go to Rockwatch."
+Branch: 000B60:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

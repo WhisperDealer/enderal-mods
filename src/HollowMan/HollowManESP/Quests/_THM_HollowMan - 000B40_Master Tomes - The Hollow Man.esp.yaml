@@ -1,0 +1,214 @@
+FormKey: 000B40:Master Tomes - The Hollow Man.esp
+EditorID: _THM_HollowMan
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_HollowQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BossMarker
+      Object: 000D23:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Capture
+      Object: 056AC6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CorvanBase
+      Object: 000B10:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Fate
+      Object: 000B41:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Fortress
+      Object: 0375C5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IsraRef
+      Object: 000B07:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line1
+      Object: 000BA1:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line2
+      Object: 000BA3:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line3
+      Object: 000BA5:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line4
+      Object: 000BA7:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line5
+      Object: 000BA9:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line6
+      Object: 000BAB:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MasterChanceNone
+      Object: 000B06:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MasterTomes
+      Object: 000B05:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantChest
+      Object: 000B08:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Scream
+      Object: 0EAEC6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ShipRef
+      Object: 000D20:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SignParent
+      Object: 000D40:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StandMarker
+      Object: 000A16:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StoneEmpty
+      Object: 000D00:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StoneFilled
+      Object: 000D01:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: StoneOnDesk
+      Object: 000A14:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Target
+      Object: 000B40:Master Tomes - The Hollow Man.esp
+      Alias: 0
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "The Hollow Man"
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Filter: Side Quests\Ark\
+Stages:
+- Index: 10
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "A bookseller in the Undercity wants me to kill the man who taught her, and to bring back what is left of him in a stone. His name was Corvan, and he is at the top of Fortress Rockwatch in the Frostcliff Mountains. She says he has the master spells of Entropy in his head. She did not say what she will do with him afterwards."
+- Index: 20
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "I am in Fortress Rockwatch. Corvan, or whatever he has become, should be in the highest room."
+- Index: 30
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "The thing that was Corvan came apart, and what was left of him fled. Isra said it would run for something it knows. I should look around the room he lived in."
+- Index: 40
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "What was left of Corvan had gone to a toy ship beside his bed. It is in the stone now. I should bring it to Isra Candlewick in the Undercity."
+- Index: 50
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Isra is waking what is in the stone."
+- Index: 60
+  LogEntries:
+  - Flags: []
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Corvan has dictated his master spells to Isra. Now she asks me what should become of him."
+- Index: 70
+- Index: 100
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+    Entry:
+      TargetLanguage: English
+      Values:
+      - Language: English
+        String: "Isra has the master spells of Entropy, and she sells them to whoever finds her door. She gave me the first copy."
+Objectives:
+- Index: 10
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Travel to Fortress Rockwatch"
+  Targets:
+  - {}
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Defeat the Experimenter"
+  Targets:
+  - {}
+- Index: 30
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Catch what is left of Corvan"
+  Targets:
+  - {}
+- Index: 40
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Bring the stone to Isra Candlewick"
+  Targets:
+  - AliasID: 1
+- Index: 50
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Listen"
+  Targets:
+  - AliasID: 1
+- Index: 60
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Decide Corvan's fate"
+  Targets:
+  - AliasID: 1
+NextAliasID: 2
+Aliases:
+- Name: Target
+  Flags:
+  - Optional
+  - AllowDisabled
+  ForcedReference: 14F854:Skyrim.esm
+  VoiceTypes: Null
+- ID: 1
+  Name: Isra
+  Flags:
+  - AllowDisabled
+  ForcedReference: 000B07:Master Tomes - The Hollow Man.esp
+  VoiceTypes: Null

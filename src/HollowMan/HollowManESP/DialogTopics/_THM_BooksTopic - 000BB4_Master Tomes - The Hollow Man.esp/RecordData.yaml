@@ -1,0 +1,10 @@
+FormKey: 000BB4:Master Tomes - The Hollow Man.esp
+EditorID: _THM_BooksTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "There are a lot of books in here."
+Branch: 000BB1:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

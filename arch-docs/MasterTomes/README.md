@@ -6,6 +6,7 @@ Jira epic **WD-113**. A series of independent mods, one per discipline. Neither 
 |---|---|---|---|
 | Master Tomes: Sunfire's Light | `Master Tomes - Sunfire's Light` | `src/SunfiresLight/` | Enderal SE |
 | Master Tomes: The Silent Cloister | `Master Tomes - The Silent Cloister` | `src/SilentCloister/` | Enderal SE, EAM monastery mod |
+| Master Tomes: The Hollow Man | `Master Tomes - The Hollow Man` | `src/HollowMan/` | Enderal SE |
 
 They were one plugin, `Master Tomes.esp`, until 2026-12-27, and were split before any public
 release. FormIDs were kept, so a note about `A47` or `DB0` in these documents is still right. Both quests start in game as separate
@@ -27,7 +28,8 @@ the old plugin name.
 |---|---|---|---|---|
 | Light Magic | Magister Adrian Sunwright, Sun Temple workshop, Ark | *The Sunfire's Light* | built, seen working in game | [`design.md`](design.md) |
 | Elementalism | Talia Flamedrink, Sun Temple alchemy shop, Ark | *The Silent Cloister* (working title) | designed 2026-12-19, not built; requires the EAM monastery mod | [`design-elementalism.md`](design-elementalism.md) |
-| Entropy, Mentalism, Psionics | — | — | not planned yet | — |
+| Entropy | Isra Candlewick, behind the closed stall in the Undercity's marketplace | *The Hollow Man* | built, works in game 2026-12-27, not voiced | [`design-entropy.md`](design-entropy.md) |
+| Mentalism, Psionics | — | — | not planned yet | — |
 
 Enderal's names for the schools: Destruction is Elementalism, Conjuration is Entropy,
 Restoration is Light Magic, Alteration is Mentalism, Illusion is Psionics (see CLAUDE.md).

@@ -1,0 +1,33 @@
+FormKey: 000BCF:Master Tomes - The Hollow Man.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000B83:Master Tomes - The Hollow Man.esp
+- 000B85:Master Tomes - The Hollow Man.esp
+- 000B87:Master Tomes - The Hollow Man.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "...Don't tell me that and then ask me to decide."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000B00:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000BD2:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1

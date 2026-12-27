@@ -1,0 +1,160 @@
+FormKey: 000C00:Master Tomes - The Hollow Man.esp
+EditorID: _THM_Visions
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_Visions
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BedCover
+      Object: 000D26:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BedLamp
+      Object: 000D33:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BlackHold
+      Object: 0F756E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BoyBase
+      Object: 000C06:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CageCover
+      Object: 000D24:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CageCoverBack
+      Object: 000D25:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CageFlash
+      Object: 000D35:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Capture
+      Object: 056AC6:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Chair
+      Object: 000D2D:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle1
+      Object: 000C30:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle10
+      Object: 000C42:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle2
+      Object: 000C32:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle3
+      Object: 000C34:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle4
+      Object: 000C36:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle5
+      Object: 000C38:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle6
+      Object: 000C3A:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle7
+      Object: 000C3C:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle8
+      Object: 000C3E:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Circle9
+      Object: 000C40:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Cold
+      Object: 10A6A0:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CorvanBase
+      Object: 000C03:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CorvanBed
+      Object: 000D28:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FadeBack
+      Object: 0F756F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GemGlow
+      Object: 000D36:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IsraBase
+      Object: 000C04:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IsraBed
+      Object: 000D2A:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IsraOut
+      Object: 000D2C:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp1
+      Object: 000C46:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp2
+      Object: 000C48:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp3
+      Object: 000C4A:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp4
+      Object: 000C4C:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp5
+      Object: 000C4E:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp6
+      Object: 000C50:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp7
+      Object: 000C52:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp8
+      Object: 000C54:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Lamp9
+      Object: 000C56:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookLamp
+      Object: 000D33:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookPillow
+      Object: 000D2F:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookShip
+      Object: 000D30:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Place
+      Object: 000C02:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PrisonerBase
+      Object: 000C05:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SeenCircle
+      Object: 000BD1:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SeenEleventh
+      Object: 000BD0:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SeenLamp
+      Object: 000BD2:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ViewBed
+      Object: 000D38:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ViewCage
+      Object: 000D37:Master Tomes - The Hollow Man.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ViewShip
+      Object: 000D39:Master Tomes - The Hollow Man.esp
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

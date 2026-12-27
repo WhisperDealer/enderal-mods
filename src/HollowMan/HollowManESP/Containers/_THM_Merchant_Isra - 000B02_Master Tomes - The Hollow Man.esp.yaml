@@ -1,0 +1,28 @@
+FormKey: 000B02:Master Tomes - The Hollow Man.esp
+MajorRecordFlagsRaw: 134217728
+EditorID: _THM_Merchant_Isra
+SkyrimMajorRecordFlags:
+- 0x8000000
+ObjectBounds:
+  First: -48, -25, 0
+  Second: 48, 24, 48
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Chest"
+Model:
+  File: Clutter\Containers\Chest01\Chest01.nif
+  Data: 0x020000000000000000000000
+Items:
+- Item:
+    Item: 00000F:Skyrim.esm
+    Count: 900
+- Item:
+    Item: 000B03:Master Tomes - The Hollow Man.esp
+    Count: 1
+Flags:
+- Respawns
+Weight: 20
+MajorFlags:
+- NavMeshGenerationBoundingBox

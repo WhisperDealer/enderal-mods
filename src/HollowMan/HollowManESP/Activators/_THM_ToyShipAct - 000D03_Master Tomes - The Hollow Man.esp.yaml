@@ -1,0 +1,27 @@
+FormKey: 000D03:Master Tomes - The Hollow Man.esp
+EditorID: _THM_ToyShipAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_ToyShip
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: HollowQuest
+      Object: 000B40:Master Tomes - The Hollow Man.esp
+ObjectBounds:
+  First: -10, -26, 0
+  Second: 10, 25, 26
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Toy Ship"
+Model:
+  File: toystory\toyship.nif
+  Data: 0x020000000000000000000000
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Hold up the stone"
+Flags: []

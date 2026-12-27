@@ -1,0 +1,15 @@
+FormKey: 000D00:Master Tomes - The Hollow Man.esp
+EditorID: _THM_HollowStone
+ObjectBounds:
+  First: -3, -3, -11
+  Second: 3, 3, 11
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Hollow Stone"
+Model:
+  File: Clutter\SoulGem\SoulGemBlack01.nif
+  Data: 0x020000000300000000000000C796A2C264647300F7BB845BFF7791E464647300F7BB845BA83708C164647300262C333B
+Value: 0
+Weight: 1
