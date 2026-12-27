@@ -1,0 +1,196 @@
+FormKey: 00671D:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMbathhouse
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Monastery, Bathhouse
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 0.8
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 0.8
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+LightingTemplate: 0359CC:Skyrim.esm
+WaterHeight: 0
+AcousticSpace: 0C5B6D:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000F0C:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_BathManREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000F0B:Master Tomes.esp
+  Placement:
+    Position: 859.118, 192.678, 3.6
+    Rotation: 0, 0, 3.6652
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000F0E:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_BathWomanREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000F0D:Master Tomes.esp
+  Placement:
+    Position: 905.882, 165.678, 3.6
+    Rotation: 0, 0, 3.6652
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000F10:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_BathSisterREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000F0F:Master Tomes.esp
+  Placement:
+    Position: 781, 3.38, 3.6
+    Rotation: 0, 0, 0.5236
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000F11:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_BathManMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 859.118, 192.678, 3.6
+    Rotation: 0, 0, 3.6652
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F12:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_BathWomanMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 905.882, 165.678, 3.6
+    Rotation: 0, 0, 3.6652
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F13:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_BathSisterMarker
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 781, 3.38, 3.6
+    Rotation: 0, 0, 0.5236
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F14:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_BathPlayerSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 916, 237.2, 10
+    Rotation: 0, 0, 3.6652
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F19:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_BathFireLight
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 0CB92C:Skyrim.esm
+  Placement:
+    Position: 871, 159.26, 29.6
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1A:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_BathSteam
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 0B944B:Skyrim.esm
+  Scale: 0.4
+  Placement:
+    Position: 876, 167.92, 33.6
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1B:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_BathLookDoor
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 816, 64, 58.6
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1C:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_BathCorridor
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 596.46, 63.74, 63.6
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000F1E:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_BathTriggerREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000F1D:Master Tomes.esp
+  Primitive:
+    Bounds: 110, 100, 90
+    Color: '#00CC4C33'
+    Unknown: 0.15
+    Type: Box
+  Placement:
+    Position: 873.5, 163.59, 83.6
+    Rotation: 0, 0, 3.6652
+  MajorFlags:
+  - Persistent

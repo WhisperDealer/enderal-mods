@@ -234,13 +234,84 @@ $ID = [ordered]@{
   SonTopic9 = 0xEDD; SonInfo9 = 0xEDE
   MadEyesArt = 0xEDF; MadEyesFX = 0xEE0     # ARTO and RFCT, the red light in a mad woman's eyes (20)
   MadEyesManArt = 0xEE1; MadEyesManFX = 0xEE2     # the same for a man's
+  # --- EE3-F09: the Myrad Warden's tower, "Warm" (21); refs in Vyn's persistent cell
+  WarQuest = 0xEE3
+  WarMan = 0xEE4
+  WarManRef = 0xEE5
+  WarWoman = 0xEE6
+  WarWomanRef = 0xEE7
+  WarManMarker = 0xEE8
+  WarWomanMarker = 0xEE9
+  WarPlayerSpot = 0xEEA
+  WarVisionRefs = 0xEEB
+  WarManPackage = 0xEEC
+  WarWomanPackage = 0xEED
+  WarFlame = 0xEEE
+  # EEF burned: REFR a second flame, for the first two test rounds
+  WarLight = 0xEF0
+  WarLightBig = 0xEF1
+  WarBelow = 0xEF2
+  WarBranch = 0xEF3
+  WarTopic1 = 0xEF4; WarInfo1 = 0xEF5
+  WarTopic2 = 0xEF6; WarInfo2 = 0xEF7
+  WarTopic3 = 0xEF8; WarInfo3 = 0xEF9
+  WarTopic4 = 0xEFA; WarInfo4 = 0xEFB
+  WarTopic5 = 0xEFC; WarInfo5 = 0xEFD
+  WarTopic6 = 0xEFE; WarInfo6 = 0xEFF
+  WarTopic7 = 0xF00; WarInfo7 = 0xF01
+  WarTopic8 = 0xF02; WarInfo8 = 0xF03
+  WarTopic9 = 0xF04; WarInfo9 = 0xF05
+  WarTopic10 = 0xF06; WarInfo10 = 0xF07
+  WarTopic11 = 0xF08; WarInfo11 = 0xF09
+  # --- F0A-F42: the bathhouse, "Ten Steps" (22)
+  BatQuest = 0xF0A
+  BatMan = 0xF0B
+  BatManRef = 0xF0C
+  BatWoman = 0xF0D
+  BatWomanRef = 0xF0E
+  BatSister = 0xF0F
+  BatSisterRef = 0xF10
+  BatManMarker = 0xF11
+  BatWomanMarker = 0xF12
+  BatSisterMarker = 0xF13
+  BatPlayerSpot = 0xF14
+  BatVisionRefs = 0xF15
+  BatManPackage = 0xF16
+  BatWomanPackage = 0xF17
+  BatSisterPackage = 0xF18
+  BatFireLight = 0xF19
+  BatSteam = 0xF1A
+  BatLookDoor = 0xF1B
+  BatCorridor = 0xF1C
+  BatTrigAct = 0xF1D
+  BatTrigger = 0xF1E
+  BatBranch = 0xF1F
+  BatFistsDesc = 0xF20
+  BatFists = 0xF21
+  BatTray = 0xF22
+  BatTopic1 = 0xF23; BatInfo1 = 0xF24
+  BatTopic2 = 0xF25; BatInfo2 = 0xF26
+  BatTopic3 = 0xF27; BatInfo3 = 0xF28
+  BatTopic4 = 0xF29; BatInfo4 = 0xF2A
+  BatTopic5 = 0xF2B; BatInfo5 = 0xF2C
+  BatTopic6 = 0xF2D; BatInfo6 = 0xF2E
+  BatTopic7 = 0xF2F; BatInfo7 = 0xF30
+  BatTopic8 = 0xF31; BatInfo8 = 0xF32
+  BatTopic9 = 0xF33; BatInfo9 = 0xF34
+  BatTopic10 = 0xF35; BatInfo10 = 0xF36
+  BatTopic11 = 0xF37; BatInfo11 = 0xF38
+  BatTopic12 = 0xF39; BatInfo12 = 0xF3A
+  BatTopic13 = 0xF3B; BatInfo13 = 0xF3C
+  BatTopic14 = 0xF3D; BatInfo14 = 0xF3E
+  BatTopic15 = 0xF3F; BatInfo15 = 0xF40
+  BatTopic16 = 0xF41; BatInfo16 = 0xF42
   # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0, 0xEEF)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {

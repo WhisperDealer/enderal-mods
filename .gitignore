@@ -109,5 +109,8 @@ __pycache__/
 /src/MasterTomes/Voice/source/VT_Male_Novice_02/
 /src/MasterTomes/Voice/source/VT_FS_Male_Generic_08/
 /src/MasterTomes/Voice/source/VT_Female_Generic_Novice_02/
+/src/MasterTomes/Voice/source/VT_Male_MyradWarden/
+/src/MasterTomes/Voice/source/VT_Female_Bandit_01/
+/src/MasterTomes/Voice/source/VT_Female_GossipWoman02/
 # SureAI's Winter Sky with the singer taken out (tools/19a-winter-sky.py): local only until SureAI agrees.
-/src/MasterTomes/Sound/FX/
+/src/MasterTomes/Sound/FX/MasterTomes/TSC_WinterSky.wav

@@ -12,7 +12,7 @@
 [CmdletBinding()] param()
 . (Join-Path $PSScriptRoot 'tsc-common.ps1')
 foreach ($e in @(
-    @('Female', $ID.MadEyesArt, $ID.MadEyesFX, @('_TSC_CellarVision', '_TSC_SongVision')),
+    @('Female', $ID.MadEyesArt, $ID.MadEyesFX, @('_TSC_CellarVision', '_TSC_SongVision', '_TSC_WardenVision')),
     @('Male', $ID.MadEyesManArt, $ID.MadEyesManFX, @('_TSC_KitchenVision')))) {
   $sex, $art, $fx, $scripts = $e
   if (-not (Test-Path (Join-Path $repo "src\MasterTomes\Meshes\MasterTomes\TSC_MadEyes$sex.nif"))) { throw 'run eye-glow-nif.py first' }

@@ -221,6 +221,26 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *Her face:* her body is the cellar novice's NPC (`02E614`), so the ghost borrows SureAI's training novice `1496F2`. EAM's `03FCB5` gains a voice type.
   - *The song:* the user's favourite, "The Song of the Winter Sky". The game has it only sung, so `19a-winter-sky.py` takes the voice out of Lara's recording
     and slows the end. **It is SureAI's music, edited: gitignored, and not to be released before SureAI agrees.** A build without the file is silent there.
+- **Warm** (the Myrad Warden's tower, exterior cell `EAMexstudy 11A53F`; the user's pick and voices, 2026-12-26: Adam for the Warden with a German
+  cue, Ellen, who is German, for his lover). In the storm, after the Myrad was killed, she warms him with her magic (a glow, no flame to see: user); the Red Madness takes her over
+  the winters the monastery left her outside, and he sees it and stays. **State: works in game, start to finish, in a new game too [verified in game 2026-12-26].**
+  Generator `21-warden-vision.ps1` (after 20, and after every run of 07, which writes the Vyn record), quest `_TSC_WardenVision`.
+  - *EAM's:* his diary `0271FB` (he turned down a bed and likes his little tower), the table for two, the burnt couple `020BE9`, and "even the
+    Myrad was killed in the chaos" (`02B323`). *Ours:* the fight over the saddle, that the bed was offered to him alone, and her: a wild mage, never said.
+  - *Trigger:* no record. The quest script listens for the book menu closing in the tower's room (SKSE).
+  - *An exterior:* our refs are persistent, in Vyn's persistent cell `001D40`. The room has no navmesh: the engine
+    carried both ghosts 1,800 units off to the nearest one **[seen in the log 2026-12-26]**, so the script pins them and checks before each line. `SkyrimStormSnow` is forced for the vision.
+  - *Pose* (user): sitting face to face by where the bodies lie, in SureAI's wounded poses: hers `IdleWounded_01` (the Cleansing's), his `IdleWounded_03`. No hug.
+- **Ten Steps** (the locked steam bath, `EAMbathhouse 00671D`; the user's pick and voices, 2026-12-27: Mark, Natural Conversations, with a German cue
+  for him, Ava for her, Zara with the German setting for her sister). A couple hears the madness break out through a shut door. They leave her sister
+  outside, hear the big bath nailed shut and burned, and never dare the ten steps to their clothes. **State: works in game, in a new game too [verified in game 2026-12-27].**
+  Generator `22-bathhouse-vision.ps1` (after 22a), quest `_TSC_BathVision`.
+  - *EAM's:* the bodies `027F66` and `027F68`, their clothes across the corridor, the big bath's door boarded from the corridor side, the oil barrel and
+    burnt bodies in it, and the dead woman `051CF8`, who has nearly the same face. *Ours:* that she is the sister, the conversation, and that the couple froze (never said).
+  - *Trigger:* a box over the room; the script sets the player down behind the couple, facing the door, unable to walk (user,
+    2026-12-27: the closing door had pushed them out of the room). Everything outside is only heard. The sister is an unseen ghost in the
+    corridor, so that her lines have a subtitle; her takes are muffled before conversion.
+  - *Fists on the door:* `22a-door-fists.py` makes them. The wav SureAI's knock `1067E5` names was not found in the archives.
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 
