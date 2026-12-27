@@ -17,7 +17,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "...You ask that very calmly. Yes. I've thought about little else."
+      String: "You ask that very calmly. ...So did I, once."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -30,7 +30,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "He'd never tell us while he can still walk about. So kill him. He'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
+      String: "A blade isn't enough, though. When he falls, he'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
   ScriptNotes: ''
   Edits: ''
 - EmotionValue: 50
@@ -43,7 +43,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "It's a Pyrean crystal, and it's hungry. In there, he'll have nothing to do but talk."
+      String: "It's a Pyrean crystal. It will keep him where he can't hurt anybody. And he'll tell me what he knows. Something good ought to come out of that place."
   ScriptNotes: ''
   Edits: ''
 Conditions:

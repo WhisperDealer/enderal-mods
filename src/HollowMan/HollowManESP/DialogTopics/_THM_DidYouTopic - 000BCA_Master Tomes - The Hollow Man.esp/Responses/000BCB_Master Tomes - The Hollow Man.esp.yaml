@@ -1,0 +1,29 @@
+FormKey: 000BCB:Master Tomes - The Hollow Man.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+LinkTo:
+- 000B7B:Master Tomes - The Hollow Man.esp
+- 000BC8:Master Tomes - The Hollow Man.esp
+- 000BCC:Master Tomes - The Hollow Man.esp
+- 000B7D:Master Tomes - The Hollow Man.esp
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "I've had six years to make up my mind. I still change it."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000B00:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1

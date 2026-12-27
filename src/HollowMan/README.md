@@ -19,7 +19,7 @@ number of spells.
 
 ## Voices
 
-Isra's lines are not voiced yet. Turn subtitles on.
+The voices are AI-generated (Artlist, ElevenLabs).
 
 ## See also
 

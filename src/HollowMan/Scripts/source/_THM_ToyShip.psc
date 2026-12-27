@@ -5,6 +5,12 @@ _THM_HollowQuest Property HollowQuest Auto
 
 Event OnActivate(ObjectReference akActionRef)
 	If akActionRef == Game.GetPlayer()
-		HollowQuest.Catch()
+		; the first time it is touched the vision plays, and catches him at its end. A look-up: a save may hold this ref without the property.
+		_THM_Visions visions = Game.GetFormFromFile(0xC00, "Master Tomes - The Hollow Man.esp") as _THM_Visions
+		If !visions || !visions.IsRunning() || visions.Seen(3)
+			HollowQuest.Catch()
+		ElseIf HollowQuest.GetStage() == 30
+			visions.Begin(3)
+		EndIf
 	EndIf
 EndEvent

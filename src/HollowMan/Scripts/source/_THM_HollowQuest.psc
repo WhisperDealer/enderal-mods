@@ -44,6 +44,10 @@ ObjectReference Function Stand()
 	Return Game.GetFormFromFile(0xA16, "Master Tomes - The Hollow Man.esp") as ObjectReference
 EndFunction
 
+_THM_Visions Function Visions()
+	Return Game.GetFormFromFile(0xC00, "Master Tomes - The Hollow Man.esp") as _THM_Visions
+EndFunction
+
 ; Only ever forward. The objective before is ticked, the new one shown.
 Function Go(Int aiStage, Int aiDone)
 	If GetStage() >= aiStage
@@ -85,6 +89,10 @@ Function Watch(Int aiStage)
 		Target.ForceRefTo(BossMarker)
 		Go(20, 10)
 	EndIf
+	If GetStage() == 30
+		; also for a save in which he died before there were visions
+		Visions().Open()
+	EndIf
 	If GetStage() != 20
 		Return
 	EndIf
@@ -108,7 +116,7 @@ Function Watch(Int aiStage)
 	EndIf
 EndFunction
 
-; From the ship (_THM_ToyShip).
+; From the ship (_THM_ToyShip), or at the end of its vision (_THM_Visions).
 Function Catch()
 	If GetStage() != 30
 		Return
@@ -195,12 +203,12 @@ Function Dictation()
 	corvan.SetRestrained(True)
 	corvan.BlockActivation(True)
 
-	Speak(IsraRef, Line1, 3.0, 1)
-	Speak(corvan, Line2, 5.5, 2)
-	Speak(IsraRef, Line3, 4.5, 3)
-	Speak(corvan, Line4, 5.0, 4)
-	Speak(IsraRef, Line5, 5.5, 5)
-	Speak(corvan, Line6, 4.5, 6)
+	Speak(IsraRef, Line1, 2.7, 1)
+	Speak(corvan, Line2, 5.7, 2)
+	Speak(IsraRef, Line3, 3.8, 3)
+	Speak(corvan, Line4, 4.0, 4)
+	Speak(IsraRef, Line5, 5.3, 5)
+	Speak(corvan, Line6, 3.6, 6)
 	corvan.Disable(False)
 	corvan.Delete()
 

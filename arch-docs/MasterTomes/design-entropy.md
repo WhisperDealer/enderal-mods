@@ -61,12 +61,38 @@ is all there is to ask; 1 opens her shop; 2, set by opening the shop, brings up 
 quest. The Mythical Summon Abomination is left a rare find. Apocalypse has 7 more Master Conjuration tomes and
 Triumvirate 3; patches would hang them on `_THM_Isra_CustomMerchandise` (`B03`).
 
+## The visions in his room
+
+Four, all in the boss room, all after he is dead (user, 2026-12-27). **State, 2026-12-27: built and voiced, checked by script and in renders. In game only The Eleventh has
+played to its end, before it was voiced; the other three are untested.**
+Generator `07-visions.ps1` (after every run of 05), quest `_THM_Visions` (`C00`), triggers `_THM_VisionTrigger.psc` and the ship.
+
+| Vision | Touch | What happens |
+|---|---|---|
+| **The Eleventh** | the cage | The last prisoner, only heard, asks for the lamp to be left on. His voice comes back out of the stone, strong and untired. It is what convinces Corvan. |
+| **The Third Circle** | the bed | Isra says all three circles are closed, the third a beat too late. He sends her out until he calls. Alone, in the light, he sees a gap in the third, and becomes the shade. It shouts for her; she runs, only heard. "Isra. You can come in now." (user's outline) |
+| **The Empty Chair** | the throne | Later, in the frozen room: a wild mage has brought him a throne. "I don't get tired." He thinks Isra is still outside, waiting to be called, and he has lost his boy's name. |
+| **A Lamp** | the toy ship | Years before: Corvan by his dying boy, who is only heard. "It's only my body that's tired" is where the whole theory comes from. |
+
+- **Whether Isra meant to leave the circle open is never settled** (user). "I've had six years to make up my mind. I still change it."
+- **The shade cannot sit:** it has the wisp's skeleton and behaviour. It is a copy of the boss without scripts, spells or factions, and its smoke
+  (`092A96`) is played by our script. Smoke ignores alpha, so the shade is made only at the moment it is to be seen.
+- **Only the ship is needed.** Its vision ends by filling the stone. The cage, the bed and the throne can be passed by, or seen afterwards.
+- **SureAI's:** the Maimed Corpse `01EC0C` in the cage `03CFBD` with a Phasmalist's soul, the filled Grand Soul Gem on the enchanter, the bed under
+  icicles, the ship, the workbench on the way out. **Ours:** everything said, the boy, and that the corpse is the eleventh.
+- The script hides 17 refs of snow, ice and rubble for as long as a vision lasts. The floor under them is level at about 1066, so the marks
+  stand there and not on the navmesh, which runs over the drifts. Afterwards the player is put back by `SetPosition`, on top of the snow.
+- Isra has new answers, each behind a Global set when its vision starts: `_THM_SeenEleventh`, `_THM_SeenCircle`, `_THM_SeenLamp`.
+- **Fading a light with `Disable(True)` holds the script up**: six seconds in The Eleventh (log, 2026-12-27). `DisableNoWait(True)` does not wait.
+- Saves have run `_THM_Visions` since the first build, so it takes no new properties; later things go through `Ours()`.
+- The circles are not drawn on the floor: SureAI has no chalk circle to place.
+
 ## Open
 
-- Voices for Isra and Corvan.
+- The boy's breathing in A Lamp is not recorded. Voices are AI-made and must be disclosed as such on the mod page.
 - MQ14 stage 20 closes travel; no deadline is built, as in the two mods before.
 - EGO overrides the Rockwatch cell and six of its refs, none of which we use. Not tested together.
 
 ## Regenerating
 
-`01`, `02`, `03`, `04`, `05`, then **`06` last** (01, 03 and 04 rewrite the shop). `verify-thm.ps1` after a build.
+`01`, `02`, `03`, `04`, `05`, `07`, then **`06` last** (01, 03 and 04 rewrite the shop; 05 wipes what 07 writes). `verify-thm.ps1` after a build.

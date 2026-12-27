@@ -54,6 +54,433 @@ Music: 0E48AF:Skyrim.esm
 ImageSpace: 0F1CB8:Skyrim.esm
 Persistent:
 - MutagenObjectType: PlacedObject
+  FormKey: 000D27:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisCorvanDesk
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3050, -1085, 1068
+    Rotation: 0, 0, 2.401618
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D28:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisCorvanBed
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3745, -1000, 1068
+    Rotation: 0, 0, 5.053368
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D29:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisIsraCage
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3720, -785, 1068
+    Rotation: 0, 0, 0.305359
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D2A:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisIsraBed
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3900, -945, 1068
+    Rotation: 0, 0, 1.911775
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D2C:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisIsraOut
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -4790, -600, 1068
+    Rotation: 0, 0, 4.849455
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D37:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisViewCage
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3790, -900, 1068
+    Rotation: 0, 0, 1.367751
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D38:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisViewBed
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3640, -880, 1068
+    Rotation: 0, 0, 4.227911
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D39:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisViewShip
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3740, -960, 1068
+    Rotation: 0, 0, 3.365069
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D3E:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisShadeThrone
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3440, -500, 1068
+    Rotation: 0, 0, 1.30243
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D3F:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisShadeShip
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3600, -330, 1068
+    Rotation: 0, 0, 3.192304
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D41:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisMageThrone
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3360, -350, 1068
+    Rotation: 0, 0, 3.63155
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D42:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisMageOut
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -4300, -350, 1068
+    Rotation: 0, 0, 4.712389
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D43:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisViewThrone
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3570, -470, 1068
+    Rotation: 0, 0, 1.387686
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D24:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisCageCover
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C07:Master Tomes - The Hollow Man.esp
+  Scale: 4.4
+  Placement:
+    Position: -3661.93, -601.32, 1152
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D25:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisCageCoverBack
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C07:Master Tomes - The Hollow Man.esp
+  Scale: 4.4
+  Placement:
+    Position: -3661.93, -601.32, 1152
+    Rotation: 0, 0, 3.141593
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D26:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisBedCover
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C08:Master Tomes - The Hollow Man.esp
+  Scale: 4.8
+  Placement:
+    Position: -3718, -1180, 1136
+    Rotation: 1.570796, 0, 0
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D3D:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisThroneCover
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000C0B:Master Tomes - The Hollow Man.esp
+  Scale: 11
+  Placement:
+    Position: -3285, -431, 1230
+    Rotation: 0, 0, 1.570796
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D2D:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisChair
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 036340:Skyrim.esm
+  Placement:
+    Position: -3870, -1150, 1063
+    Rotation: 0, 0, 1.570796
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D31:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisCageLamp
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 02D847:Skyrim.esm
+  Placement:
+    Position: -3705, -692, 1065
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D32:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisCageLampLight
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 0D22D3:Skyrim.esm
+  EnableParent:
+    Reference: 000D31:Master Tomes - The Hollow Man.esp
+  Placement:
+    Position: -3705, -692, 1105
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D33:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisBedLamp
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 02D847:Skyrim.esm
+  Placement:
+    Position: -3598, -1000, 1065
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D34:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisBedLampLight
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 0D22D3:Skyrim.esm
+  EnableParent:
+    Reference: 000D33:Master Tomes - The Hollow Man.esp
+  Placement:
+    Position: -3598, -1000, 1105
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D3A:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisRoomLight
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 0D22D3:Skyrim.esm
+  EnableParent:
+    Reference: 000D33:Master Tomes - The Hollow Man.esp
+  Placement:
+    Position: -3850, -900, 1230
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D35:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisCageFlash
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 11E2E4:Skyrim.esm
+  Radius: -900
+  Placement:
+    Position: -3661.93, -601.32, 1130
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D36:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisGemGlow
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 11E2E4:Skyrim.esm
+  Radius: -1340
+  Placement:
+    Position: -2966, -1177, 1165
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D3B:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisChange
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 11E2E4:Skyrim.esm
+  Radius: -1200
+  Placement:
+    Position: -3745, -1000, 1085
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D46:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisChangeFlash
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 11E2E4:Skyrim.esm
+  Radius: -600
+  Placement:
+    Position: -3745, -1000, 1140
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D3C:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _THM_VisChangeMist
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 077775:Skyrim.esm
+  EnableParent:
+    Reference: 000D3B:Master Tomes - The Hollow Man.esp
+  Scale: 0.6
+  Placement:
+    Position: -3745, -1000, 1070
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000D44:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisSteps
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -4450, -720, 1080
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D45:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisSeat
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3190, -434, 1130
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D2E:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisLookGem
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -2966, -1177, 1141
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D2F:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisLookPillow
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3702, -1205, 1125
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000D30:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_VisLookShip
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: -3636.9, -1059.5, 1140
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
   FormKey: 000D20:Master Tomes - The Hollow Man.esp
   MajorRecordFlagsRaw: 3072
   EditorID: _THM_ToyShipREF

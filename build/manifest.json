@@ -121,6 +121,10 @@
           "to": "SEQ"
         },
         {
+          "from": "src/HollowMan/Sound",
+          "to": "Sound"
+        },
+        {
           "from": "src/HollowMan/README.md",
           "to": ""
         }

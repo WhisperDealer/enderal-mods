@@ -1,0 +1,118 @@
+FormKey: 000C09:Master Tomes - The Hollow Man.esp
+EditorID: _THM_VisShade
+ObjectBounds:
+  First: -26, -30, 0
+  Second: 26, 30, 133
+Configuration:
+  MagickaOffset: 800
+  StaminaOffset: 80
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 50
+  CalcMaxLevel: 100
+  SpeedMultiplier: 100
+  HealthOffset: 1700
+Voice: 01F4A3:Skyrim.esm
+Race: 0F1182:Skyrim.esm
+WornArmor: 092A4F:Skyrim.esm
+AIData:
+  Confidence: Average
+  EnergyLevel: 50
+  Responsibility: NoCrime
+Packages:
+- 000C17:Master Tomes - The Hollow Man.esp
+- 000C18:Master Tomes - The Hollow Man.esp
+- 000C19:Master Tomes - The Hollow Man.esp
+Class: 039D30:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Corvan"
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 32
+  - Key: TwoHanded
+    Value: 5
+  - Key: Archery
+    Value: 5
+  - Key: Block
+    Value: 5
+  - Key: Smithing
+    Value: 5
+  - Key: HeavyArmor
+    Value: 5
+  - Key: LightArmor
+    Value: 32
+  - Key: Pickpocket
+    Value: 5
+  - Key: Lockpicking
+    Value: 5
+  - Key: Sneak
+    Value: 59
+  - Key: Alchemy
+    Value: 5
+  - Key: Speech
+    Value: 5
+  - Key: Alteration
+    Value: 59
+  - Key: Conjuration
+    Value: 5
+  - Key: Destruction
+    Value: 85
+  - Key: Illusion
+    Value: 5
+  - Key: Restoration
+    Value: 59
+  - Key: Enchanting
+    Value: 5
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 763
+  Magicka: 652
+  Stamina: 130
+  GearedUpWeapons: 1
+NAM5: 255
+Height: 1
+Weight: 1
+SoundLevel: Normal
+Sound:
+  MutagenObjectType: NpcInheritSound
+  InheritsSoundsFrom: 03BE3C:Skyrim.esm
+TextureLighting: '#00808080'

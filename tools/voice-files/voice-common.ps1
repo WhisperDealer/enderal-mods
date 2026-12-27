@@ -19,6 +19,7 @@ $utf8 = [Text.UTF8Encoding]::new($false)
 $reuse = @{
   'A6E_4' = 'A6C_1'; 'A5D_1' = 'A5B_1'; 'A5F_1' = 'A5B_1'; 'A61_1' = 'A5B_1'; 'A63_1' = 'A5B_1'   # Adrian
   'DD3_1' = 'DB5_1'; 'DD3_2' = 'DB5_2'; 'DD3_3' = 'DB5_3'; 'DCC_1' = 'DCA_1'; 'DCE_1' = 'DCA_1'   # Talia
+  'B86_3' = 'B84_2'; 'B88_3' = 'B84_2'; 'B96_1' = 'B94_1'; 'B98_1' = 'B94_1'; 'BC7_2' = 'BC5_2'; 'BC7_3' = 'BC5_3'   # Isra
 }
 
 function Read-Utf8([string]$Path) { [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) }

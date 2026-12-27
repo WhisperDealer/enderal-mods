@@ -35,4 +35,4 @@ it until 2026-12-20. Record new IDs here.
 A plugin of its own, so its IDs have nothing to do with those above. The named ones are in `src/HollowMan/tools/thm-common.ps1`,
 and `verify-thm.ps1` fails on one that is not. `800` the shop, `801` its door, `802-8B2` the room's refs in source order (cap `9FF`;
 fixed once a build has been played), `A00-A3F` what 03 adds, `AFF` the navmesh, `B00-B3F` Isra, Corvan and the shop's records,
-`B40-CFF` the quest `B40` and its dialogue, `D00-D7F` items and refs in SureAI's cells. Free: the rest.
+`B40-BFF` the quest `B40` and its dialogue, `C00-CFF` the visions (07; quest `C00`, lines `C20-C67`; burned `C15`, `C44`, `C45`, `D2B`), `D00-D7F` items and refs in SureAI's cells. Free: the rest.

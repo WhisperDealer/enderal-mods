@@ -1,0 +1,10 @@
+FormKey: 000BCC:Master Tomes - The Hollow Man.esp
+EditorID: _THM_LanternTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "The last prisoner asked you to leave the lamp."
+Branch: 000B78:Master Tomes - The Hollow Man.esp
+Quest: 000B40:Master Tomes - The Hollow Man.esp
+SubtypeName: CUST

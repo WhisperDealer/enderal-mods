@@ -1,0 +1,30 @@
+FormKey: 000C08:Master Tomes - The Hollow Man.esp
+EditorID: _THM_VisBedAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _THM_VisionTrigger
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: Which
+      Data: 2
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Visions
+      Object: 000C00:Master Tomes - The Hollow Man.esp
+ObjectBounds:
+  First: -14, 0, -20
+  Second: 14, 16, 20
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Bed"
+Model:
+  File: Clutter\WeaponRack\WRPlaqueShieldTrigger01.nif
+  Data: 0x020000000000000000000000
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Examine"
+Flags: []

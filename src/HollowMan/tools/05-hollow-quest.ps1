@@ -2,7 +2,7 @@
 <#
 .SYNOPSIS
   The quest "The Hollow Man": its record, every line of dialogue, the stone, the toy ship in Fortress Rockwatch,
-  and the SEQ. After 04. Compile the scripts first.
+  and the SEQ. After 04. Compile the scripts first. Then 07: this one wipes its lines and its refs.
 .DESCRIPTION
   One quest holds everything (one Hello topic per quest; see the enderal-dialogue skill). Stages and what moves
   them are in _THM_HollowQuest.psc, which also shows the objectives; the record has no stage fragments.
@@ -23,7 +23,9 @@ $open = (St 'LessThan' 50 $true) + (St 'GreaterThanOrEqualTo' 100)      # not wh
 # ---------------------------------------------------------------- dialogue
 # One player line and her answer. $links are the topics the answer leads to.
 function Line([string]$name, [string]$branch, [string]$prompt, [string[]]$text, [string]$conds = '', [string[]]$links = @(), $fragment = $null, [string]$flags = '') {
-  $dir = Write-PlayerTopic $ID["${name}Topic"] "_THM_${name}Topic" $prompt $ID["${branch}Branch"] $ID.Quest
+  # a voice file's name is proven only for topics of 15 letters or more
+  $edid = "_THM_${name}Topic"; if ($edid.Length -lt 15) { $edid = "_THM_${name}PlayerTopic" }
+  $dir = Write-PlayerTopic $ID["${name}Topic"] $edid $prompt $ID["${branch}Branch"] $ID.Quest
   Write-Info $dir $ID["${name}Info"] (Info-Text $ID["${name}Info"] $text ($isIsra + $conds) 'Null' $flags @($links | ForEach-Object { $ID["${_}Topic"] }) $fragment)
 }
 function Branch([string]$name) { Write-Branch $ID["${name}Branch"] "_THM_${name}Branch" $ID.Quest $ID["${name}Topic"] }
@@ -62,17 +64,17 @@ Line 'Where' 'Ask' 'Where is he now?' @("Fortress Rockwatch, up in the Frostclif
 Line 'Why' 'Ask' 'If he was the best entropist you ever met, why run away?' @(
   "Because he stopped being the man I knew. He started experimenting, and his experiments required test subjects."
   "Prisoners, beggars, whoever the wild mages dragged up there. I told myself they were dying anyway."
-  "Then one morning there was something in his room with his voice. But it wasn't living anymore."
+  "Then one night he called me, and it was his voice. But it wasn't living anymore."
   "I was in Ark within the week.") '' @('Stop', 'Learn')
 $toStone = @('Stone', 'Accept', 'Later')
 Line 'Stop' 'Ask' 'Someone should stop him.' @(
   "Someone should. I've been waiting for it to be someone else."
-  "A blade isn't enough, though. Kill him and he'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
+  "A blade isn't enough, though. When he falls, he'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
   "It's a Pyrean crystal. It will keep him where he can't hurt anybody. And he'll tell me what he knows. Something good ought to come out of that place.") '' $toStone
 Line 'Learn' 'Ask' 'Do you think we could learn his secrets?' @(
-  "...You ask that very calmly. Yes. I've thought about little else."
-  "He'd never tell us while he can still walk about. So kill him. He'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
-  "It's a Pyrean crystal, and it's hungry. In there, he'll have nothing to do but talk.") '' $toStone
+  "You ask that very calmly. ...So did I, once."
+  "A blade isn't enough, though. When he falls, he'll come apart, and what's left will run for something it knows. Find it, and hold this stone up to it."
+  "It's a Pyrean crystal. It will keep him where he can't hurt anybody. And he'll tell me what he knows. Something good ought to come out of that place.") '' $toStone
 Line 'Stone' 'Ask' 'You want to put him in a stone?' @('He put eleven people in stones. I counted.') '' @('Accept', 'Later')
 Line 'Accept' 'Ask' "I'll go to Rockwatch." @(
   "Then take the stone, and don't go up there half asleep. There are wild mages, things he built, and trolls the cold brought in."
@@ -83,10 +85,17 @@ Branch 'Advice'
 Line 'Advice' 'Advice' 'Is there anything I should know about Corvan?' @("He'll come at you with lightning. And he won't tire. That was the point.") (Between 10 30)
 
 Branch 'HandIn'
-Line 'HandIn' 'HandIn' "It's done." @("Give it here. ...It's warm. He was never warm.") (St 'EqualTo' 40) @('Ship', 'Ready')
+$asks = @('Ship', 'Circle', 'Lantern', 'Ready')
+Line 'HandIn' 'HandIn' "It's done." @("Give it here. ...It's warm. He was never warm.") (St 'EqualTo' 40) $asks
 Line 'Ship' 'HandIn' 'What was left of him went to a toy ship by his bed.' @(
   "He kept it? ...It was his boy's. The fever took him, the winter before I came."
-  "Corvan never spoke of it. I dusted round it for three years.") '' @('Ready')
+  "Corvan never spoke of it. I dusted round it for three years.") '' $asks
+# What she says to a player who has seen it (07). Whether she meant to leave the circle open is never settled (user, 2026-12-27).
+Line 'Circle' 'HandIn' 'You told him the third circle was closed.' @('I thought it was.') (Cond-Global (Fk $ID.SeenCircle) 1) (@('DidYou') + $asks)
+Line 'DidYou' 'HandIn' 'Did you?' @("I've had six years to make up my mind. I still change it.") '' $asks
+Line 'Lantern' 'HandIn' 'The last prisoner asked you to leave the lamp.' @(
+  "I did leave it. I went back every night to fill it."
+  "He kept asking me who'd put it out.") (Cond-Global (Fk $ID.SeenEleventh) 1) $asks
 Line 'Ready' 'HandIn' 'What happens now?' @("Now I wake him. Stay, if you like. I'd rather not be alone with him.") '' @() @{ Script = '_THM_TIF_HandIn'; When = 'OnEnd' }
 
 Branch 'Choice'
@@ -94,7 +103,8 @@ $rewards = @('Sword', 'Elemental', 'Death')
 $firstCopy = "You've earned the first copy. Which will it be?"
 Line 'Choice' 'Choice' 'What did he say?' @(
   "Every word I asked for. And then he asked me if I'd leave a lamp on."
-  "What should I do with him?") (St 'EqualTo' 60) @('Keep', 'Break', 'Yours')
+  "What should I do with him?") (St 'EqualTo' 60) @('Promise', 'Keep', 'Break', 'Yours')
+Line 'Promise' 'Choice' 'He promised his boy a lamp, too.' @("...Don't tell me that and then ask me to decide.") (Cond-Global (Fk $ID.SeenLamp) 1) @('Keep', 'Break', 'Yours')
 Line 'Keep' 'Choice' 'Keep him. He may know more.' @("He does. And he'll talk, given time. Everyone does, in the dark.", $firstCopy) '' $rewards @{ Script = '_THM_TIF_Keep'; When = 'OnBegin' }
 Line 'Break' 'Choice' 'Break the stone. Let him go.' @("He didn't do that for any of the others.", "...No. That's rather the reason to, isn't it?", $firstCopy) '' $rewards @{ Script = '_THM_TIF_Break'; When = 'OnBegin' }
 Line 'Yours' 'Choice' "He was your teacher. You decide." @("Coward.", "...Fine. So was I. Let him go, then.", $firstCopy) '' $rewards @{ Script = '_THM_TIF_Break'; When = 'OnBegin' }
@@ -156,13 +166,14 @@ if ($out -match 'NavigationMeshes:') { throw 'the navmesh came along' }
 Write-Text (Join-Path $tree $cellRel) $out
 
 # ---------------------------------------------------------------- quest
+foreach ($g in 'SeenEleventh', 'SeenCircle', 'SeenLamp', 'SeenThrone') { Write-Text (Path-Of 'Globals' "_THM_$g" $ID[$g]) "MutagenObjectType: GlobalShort`nFormKey: $(Fk $ID[$g])`nEditorID: _THM_$g`nData: 0`n" }
 Write-Text (Path-Of 'Globals' '_THM_CorvanFate' $ID.Fate) "MutagenObjectType: GlobalShort`nFormKey: $(Fk $ID.Fate)`nEditorID: _THM_CorvanFate`nData: 0`n"
 $props = @{ IsraRef = Fk $ID.IsraRef; CorvanBase = Fk $ID.Corvan; Fortress = '0375C5:Skyrim.esm'; BossMarker = Fk $ID.BossMarker; ShipRef = Fk $ID.ShipRef; StoneEmpty = Fk $ID.StoneEmpty; StoneFilled = Fk $ID.StoneFilled
   StoneOnDesk = Fk $ID.StoneRef; StandMarker = Fk $ID.Stand; SignParent = Fk $ID.SignParent; MasterChanceNone = Fk $ID.MasterGlobal; Fate = Fk $ID.Fate; MerchantChest = Fk $ID.ChestRef; MasterTomes = Fk $ID.MasterStock
   Target = $Q; Capture = '056AC6:Skyrim.esm'; Scream = '0EAEC6:Skyrim.esm' }
 for ($i = 1; $i -le 6; $i++) { $props["Line$i"] = Fk $ID["Line$i"] }
 $script = Read-Text (Join-Path $repo 'src\HollowMan\Scripts\source\_THM_HollowQuest.psc')
-foreach ($n in 'StoneRef', 'Stand') { if (-not $script.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$n], $ESP))) { throw "the script does not know $n" } }
+foreach ($n in 'StoneRef', 'Stand', 'VisQuest') { if (-not $script.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$n], $ESP))) { throw "the script does not know $n" } }
 $want = @([regex]::Matches($script, '(?m)^\w+ Property (\w+) Auto$') | ForEach-Object { $_.Groups[1].Value } | Sort-Object); $have = @($props.Keys | Sort-Object)
 if (($want -join ' ') -ne ($have -join ' ')) { throw "script properties '$($want -join ' ')' but the quest fills '$($have -join ' ')'" }
 $stages = @(
