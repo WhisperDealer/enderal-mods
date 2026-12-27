@@ -234,13 +234,207 @@ $ID = [ordered]@{
   SonTopic9 = 0xEDD; SonInfo9 = 0xEDE
   MadEyesArt = 0xEDF; MadEyesFX = 0xEE0     # ARTO and RFCT, the red light in a mad woman's eyes (20)
   MadEyesManArt = 0xEE1; MadEyesManFX = 0xEE2     # the same for a man's
+  # --- EE3-F09: the Myrad Warden's tower, "Warm" (21); refs in Vyn's persistent cell
+  WarQuest = 0xEE3
+  WarMan = 0xEE4
+  WarManRef = 0xEE5
+  WarWoman = 0xEE6
+  WarWomanRef = 0xEE7
+  WarManMarker = 0xEE8
+  WarWomanMarker = 0xEE9
+  WarPlayerSpot = 0xEEA
+  WarVisionRefs = 0xEEB
+  WarManPackage = 0xEEC
+  WarWomanPackage = 0xEED
+  WarFlame = 0xEEE
+  # EEF burned: REFR a second flame, for the first two test rounds
+  WarLight = 0xEF0
+  WarLightBig = 0xEF1
+  WarBelow = 0xEF2
+  WarBranch = 0xEF3
+  WarTopic1 = 0xEF4; WarInfo1 = 0xEF5
+  WarTopic2 = 0xEF6; WarInfo2 = 0xEF7
+  WarTopic3 = 0xEF8; WarInfo3 = 0xEF9
+  WarTopic4 = 0xEFA; WarInfo4 = 0xEFB
+  WarTopic5 = 0xEFC; WarInfo5 = 0xEFD
+  WarTopic6 = 0xEFE; WarInfo6 = 0xEFF
+  WarTopic7 = 0xF00; WarInfo7 = 0xF01
+  WarTopic8 = 0xF02; WarInfo8 = 0xF03
+  WarTopic9 = 0xF04; WarInfo9 = 0xF05
+  WarTopic10 = 0xF06; WarInfo10 = 0xF07
+  WarTopic11 = 0xF08; WarInfo11 = 0xF09
+  # --- F0A-F42: the bathhouse, "Ten Steps" (22)
+  BatQuest = 0xF0A
+  BatMan = 0xF0B
+  BatManRef = 0xF0C
+  BatWoman = 0xF0D
+  BatWomanRef = 0xF0E
+  BatSister = 0xF0F
+  BatSisterRef = 0xF10
+  BatManMarker = 0xF11
+  BatWomanMarker = 0xF12
+  BatSisterMarker = 0xF13
+  BatPlayerSpot = 0xF14
+  BatVisionRefs = 0xF15
+  BatManPackage = 0xF16
+  BatWomanPackage = 0xF17
+  BatSisterPackage = 0xF18
+  BatFireLight = 0xF19
+  BatSteam = 0xF1A
+  BatLookDoor = 0xF1B
+  BatCorridor = 0xF1C
+  BatTrigAct = 0xF1D
+  BatTrigger = 0xF1E
+  BatBranch = 0xF1F
+  BatFistsDesc = 0xF20
+  BatFists = 0xF21
+  BatTray = 0xF22
+  BatTopic1 = 0xF23; BatInfo1 = 0xF24
+  BatTopic2 = 0xF25; BatInfo2 = 0xF26
+  BatTopic3 = 0xF27; BatInfo3 = 0xF28
+  BatTopic4 = 0xF29; BatInfo4 = 0xF2A
+  BatTopic5 = 0xF2B; BatInfo5 = 0xF2C
+  BatTopic6 = 0xF2D; BatInfo6 = 0xF2E
+  BatTopic7 = 0xF2F; BatInfo7 = 0xF30
+  BatTopic8 = 0xF31; BatInfo8 = 0xF32
+  BatTopic9 = 0xF33; BatInfo9 = 0xF34
+  BatTopic10 = 0xF35; BatInfo10 = 0xF36
+  BatTopic11 = 0xF37; BatInfo11 = 0xF38
+  BatTopic12 = 0xF39; BatInfo12 = 0xF3A
+  BatTopic13 = 0xF3B; BatInfo13 = 0xF3C
+  BatTopic14 = 0xF3D; BatInfo14 = 0xF3E
+  BatTopic15 = 0xF3F; BatInfo15 = 0xF40
+  BatTopic16 = 0xF41; BatInfo16 = 0xF42
+  # --- F43-F78: the Administration, "Letters Home" (23)
+  LetQuest = 0xF43
+  LetMan = 0xF44
+  LetManRef = 0xF45
+  LetWoman = 0xF46
+  LetWomanRef = 0xF47
+  LetVisionRefs = 0xF48
+  LetManPlace = 0xF49
+  LetWomanPlace = 0xF4A
+  LetChair = 0xF4B
+  LetStove = 0xF4C
+  LetSheet = 0xF4D
+  LetWomanTable = 0xF4E
+  LetWomanBack = 0xF4F
+  LetManDesk = 0xF50
+  LetManKill = 0xF51
+  LetLookPages = 0xF52
+  LetLookPot = 0xF53
+  LetLookStairs = 0xF54
+  # F55 is free: a sound marker of the first test build, never committed
+  LetManWritePackage = 0xF56
+  LetManGoPackage = 0xF57
+  LetManKillPackage = 0xF58
+  LetWomanStirPackage = 0xF59
+  LetWomanTablePackage = 0xF5A
+  LetWomanBackPackage = 0xF5B
+  LetTrigAct = 0xF5C
+  LetTrigger = 0xF5D
+  LetBranch = 0xF5E
+  LetTopic1 = 0xF5F; LetInfo1 = 0xF60
+  LetTopic2 = 0xF61; LetInfo2 = 0xF62
+  LetTopic3 = 0xF63; LetInfo3 = 0xF64
+  LetTopic4 = 0xF65; LetInfo4 = 0xF66
+  LetTopic5 = 0xF67; LetInfo5 = 0xF68
+  LetTopic6 = 0xF69; LetInfo6 = 0xF6A
+  LetTopic7 = 0xF6B; LetInfo7 = 0xF6C
+  LetTopic8 = 0xF6D; LetInfo8 = 0xF6E
+  LetTopic9 = 0xF6F; LetInfo9 = 0xF70
+  LetTopic10 = 0xF71; LetInfo10 = 0xF72
+  LetTopic11 = 0xF73; LetInfo11 = 0xF74
+  LetTopic12 = 0xF75; LetInfo12 = 0xF76
+  LetTopic13 = 0xF77; LetInfo13 = 0xF78
+  # --- F79-FB0: the frozen Pyrean in the Curarium, "Beneath Us" (24)
+  PyrQuest = 0xF79
+  PyrAbbot = 0xF7A
+  PyrAbbotRef = 0xF7B
+  PyrQM = 0xF7C
+  PyrQMRef = 0xF7D
+  PyrMagister = 0xF7E
+  PyrMagisterRef = 0xF7F
+  PyrAdila = 0xF80
+  PyrAdilaRef = 0xF81
+  PyrVisionRefs = 0xF82
+  PyrAdilaPlace = 0xF83
+  PyrAbbotMark = 0xF84
+  PyrQMMark = 0xF85
+  PyrMagisterMark = 0xF86
+  PyrAdilaHide = 0xF87
+  PyrAdilaFar = 0xF88
+  PyrQMStep = 0xF89
+  PyrLookIce = 0xF8A
+  PyrAbbotStand = 0xF8B
+  PyrQMStand = 0xF8C
+  PyrMagisterStand = 0xF8D
+  PyrAdilaWait = 0xF8E
+  PyrAdilaCreep = 0xF8F
+  PyrAdilaRun = 0xF90
+  PyrAct = 0xF91
+  PyrTrigger = 0xF92
+  PyrTriggerLip = 0xF93
+  PyrBranch = 0xF94
+  PyrTopic1 = 0xF95; PyrInfo1 = 0xF96
+  PyrTopic2 = 0xF97; PyrInfo2 = 0xF98
+  PyrTopic3 = 0xF99; PyrInfo3 = 0xF9A
+  PyrTopic4 = 0xF9B; PyrInfo4 = 0xF9C
+  PyrTopic5 = 0xF9D; PyrInfo5 = 0xF9E
+  PyrTopic6 = 0xF9F; PyrInfo6 = 0xFA0
+  PyrTopic7 = 0xFA1; PyrInfo7 = 0xFA2
+  PyrTopic8 = 0xFA3; PyrInfo8 = 0xFA4
+  PyrTopic9 = 0xFA5; PyrInfo9 = 0xFA6
+  PyrTopic10 = 0xFA7; PyrInfo10 = 0xFA8
+  PyrTopic11 = 0xFA9; PyrInfo11 = 0xFAA
+  PyrTopic12 = 0xFAB; PyrInfo12 = 0xFAC
+  PyrTopic13 = 0xFAD; PyrInfo13 = 0xFAE
+  PyrTopic14 = 0xFAF; PyrInfo14 = 0xFB0
+  # --- FB1-FE3: the ruins under the Dock Tower, "The End of the Kalpa" (25)
+  KalQuest = 0xFB1
+  KalAbbot = 0xFB2
+  KalAbbotRef = 0xFB3
+  KalQM = 0xFB4
+  KalQMRef = 0xFB5
+  KalMagister = 0xFB6
+  KalMagisterRef = 0xFB7
+  KalVisionRefs = 0xFB8
+  KalAbbotMark = 0xFB9
+  KalQMMark = 0xFBA
+  KalMagisterMark = 0xFBB
+  KalQMAltar = 0xFBC
+  KalMagisterAltar = 0xFBD
+  KalExit = 0xFBE
+  KalPlayerSpot = 0xFBF
+  KalLookDragon = 0xFC0
+  KalLookToy = 0xFC1
+  KalLookLetter = 0xFC2
+  KalLookDark = 0xFC3
+  KalAbbotPackage = 0xFC4
+  KalQMPackage = 0xFC5
+  KalMagisterPackage = 0xFC6
+  KalBranch = 0xFC7
+  KalTopic1 = 0xFC8; KalInfo1 = 0xFC9
+  KalTopic2 = 0xFCA; KalInfo2 = 0xFCB
+  KalTopic3 = 0xFCC; KalInfo3 = 0xFCD
+  KalTopic4 = 0xFCE; KalInfo4 = 0xFCF
+  KalTopic5 = 0xFD0; KalInfo5 = 0xFD1
+  KalTopic6 = 0xFD2; KalInfo6 = 0xFD3
+  KalTopic7 = 0xFD4; KalInfo7 = 0xFD5
+  KalTopic8 = 0xFD6; KalInfo8 = 0xFD7
+  KalTopic9 = 0xFD8; KalInfo9 = 0xFD9
+  KalTopic10 = 0xFDA; KalInfo10 = 0xFDB
+  KalTopic11 = 0xFDC; KalInfo11 = 0xFDD
+  KalTopic12 = 0xFDE; KalInfo12 = 0xFDF
+  KalTopic13 = 0xFE0; KalInfo13 = 0xFE1
+  KalTopic14 = 0xFE2; KalInfo14 = 0xFE3
   # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0, 0xEEF)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {
@@ -392,8 +586,8 @@ function Cell-Header([string]$cellFile) {
   if ($h -notmatch '(?m)^- IsInteriorCell$') { throw "$cellFile is not an interior cell" }
   $h
 }
-# Whether (x, y) lies on the cell's navmesh, and the mesh height there (the lowest, if floors stack).
-function Navmesh-Height([string]$cellFile, [double]$x, [double]$y) {
+# Whether (x, y) lies on the cell's navmesh, and the mesh height there (if floors stack, the lowest, or the one nearest to $near).
+function Navmesh-Height([string]$cellFile, [double]$x, [double]$y, [double]$near = -1e6) {
   $t = Read-Text $cellFile
   $best = $null
   foreach ($blk in [regex]::Matches($t, '(?s)\n    Vertices:\n(.*?)\n    Triangles:\n(.*?)\n    [A-Z]\w*:')) {
@@ -404,7 +598,7 @@ function Navmesh-Height([string]$cellFile, [double]$x, [double]$y) {
       $l0 = (($b[1] - $c[1]) * ($x - $c[0]) + ($c[0] - $b[0]) * ($y - $c[1])) / $d
       $l1 = (($c[1] - $a[1]) * ($x - $c[0]) + ($a[0] - $c[0]) * ($y - $c[1])) / $d
       $l2 = 1 - $l0 - $l1
-      if ($l0 -ge 0 -and $l1 -ge 0 -and $l2 -ge 0) { $z = $l0 * $a[2] + $l1 * $b[2] + $l2 * $c[2]; if ($null -eq $best -or $z -lt $best) { $best = $z } }
+      if ($l0 -ge 0 -and $l1 -ge 0 -and $l2 -ge 0) { $z = $l0 * $a[2] + $l1 * $b[2] + $l2 * $c[2]; if ($null -eq $best -or [Math]::Abs($z - $near) -lt [Math]::Abs($best - $near)) { $best = $z } }
     }
   }
   $best

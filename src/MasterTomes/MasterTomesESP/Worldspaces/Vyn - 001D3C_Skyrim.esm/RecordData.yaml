@@ -53,6 +53,118 @@ TopCell:
   SkyrimMajorRecordFlags:
   - 0x400
   Persistent:
+  - MutagenObjectType: PlacedNpc
+    FormKey: 000EE5:Master Tomes.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: _TSC_WardenManREF
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 000EE4:Master Tomes.esp
+    Placement:
+      Position: -85600.5, 152012.5, 36864
+      Rotation: 0, 0, 0.7854
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedNpc
+    FormKey: 000EE7:Master Tomes.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: _TSC_WardenWomanREF
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 000EE6:Master Tomes.esp
+    Placement:
+      Position: -85549.5, 152063.5, 36864
+      Rotation: 0, 0, 3.927
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EE8:Master Tomes.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenManMarker
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -85600.5, 152012.5, 36864
+      Rotation: 0, 0, 0.7854
+    MajorFlags:
+    - Persistent
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EE9:Master Tomes.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenWomanMarker
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -85549.5, 152063.5, 36864
+      Rotation: 0, 0, 3.927
+    MajorFlags:
+    - Persistent
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EEA:Master Tomes.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenPlayerSpot
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -85690, 152085, 36866
+      Rotation: 0, 0, 1.9588
+    MajorFlags:
+    - Persistent
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EEE:Master Tomes.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenFlame
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -85575, 152038, 36889
+    MajorFlags:
+    - Persistent
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EF0:Master Tomes.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: _TSC_WardenLight
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0CB92C:Skyrim.esm
+    Placement:
+      Position: -85575, 152038, 36904
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EF1:Master Tomes.esp
+    MajorRecordFlagsRaw: 3072
+    EditorID: _TSC_WardenLightBig
+    SkyrimMajorRecordFlags:
+    - 0x400
+    - InitiallyDisabled
+    Base: 0CB92C:Skyrim.esm
+    Placement:
+      Position: -85575, 152038, 36914
+    MajorFlags:
+    - Persistent
+    - InitiallyDisabled
+  - MutagenObjectType: PlacedObject
+    FormKey: 000EF2:Master Tomes.esp
+    MajorRecordFlagsRaw: 1024
+    EditorID: _TSC_WardenBelow
+    SkyrimMajorRecordFlags:
+    - 0x400
+    Base: 000034:Skyrim.esm
+    Placement:
+      Position: -86300, 151600, 36364
+    MajorFlags:
+    - Persistent
   - MutagenObjectType: PlacedObject
     FormKey: 000A50:Master Tomes.esp
     MajorRecordFlagsRaw: 1024

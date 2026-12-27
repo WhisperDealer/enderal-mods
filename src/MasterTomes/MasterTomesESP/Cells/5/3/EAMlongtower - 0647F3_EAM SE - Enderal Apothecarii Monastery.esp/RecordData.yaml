@@ -1,0 +1,214 @@
+FormKey: 0647F3:EAM SE - Enderal Apothecarii Monastery.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: EAMlongtower
+SkyrimMajorRecordFlags:
+- Compressed
+Name:
+  TargetLanguage: English
+  Value: Dock Tower
+Flags:
+- IsInteriorCell
+- HasWater
+Lighting:
+  AmbientColor: '#00000000'
+  DirectionalColor: '#00000000'
+  FogNearColor: '#00000000'
+  FogPower: 1
+  AmbientColors:
+    DirectionalXPlus: '#00FFFFFF'
+    DirectionalXMinus: '#00FFFFFF'
+    DirectionalYPlus: '#00FFFFFF'
+    DirectionalYMinus: '#00FFFFFF'
+    DirectionalZPlus: '#00FFFFFF'
+    DirectionalZMinus: '#00FFFFFF'
+    Specular: '#00000000'
+    Scale: 1
+  FogFarColor: '#00000000'
+  FogMax: 1
+  Inherits:
+  - AmbientColor
+  - DirectionalColor
+  - FogColor
+  - FogNear
+  - FogFar
+  - ClipDistance
+  - FogPower
+  - FogMax
+  - LightFadeDistances
+LightingTemplate: 0C4953:EAM SE - Enderal Apothecarii Monastery.esp
+WaterHeight: 0
+AcousticSpace: 102774:Skyrim.esm
+Music: 0B366F:Skyrim.esm
+ImageSpace: 12FDEF:Skyrim.esm
+Persistent:
+- MutagenObjectType: PlacedNpc
+  FormKey: 000FB3:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_KalpaAbbotREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FB2:Master Tomes.esp
+  Placement:
+    Position: 4715, -130, -2534.1717
+    Rotation: 0, 0, 0.8098
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000FB5:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_KalpaQMREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FB4:Master Tomes.esp
+  Placement:
+    Position: 4800, -240, -2541.0866
+    Rotation: 0, 0, 5.9751
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000FB7:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_KalpaMagisterREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FB6:Master Tomes.esp
+  Placement:
+    Position: 4745, -195, -2541.0996
+    Rotation: 0, 0, 0.3456
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC0:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaLookDragon
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4790, -90, -2425
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC1:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaLookToy
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4561, -288, -2476
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC2:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaLookLetter
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4589, -275, -2484
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FC3:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaLookDark
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4850, 150, -2420
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FB9:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaAbbotMark
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4715, -130, -2534.1717
+    Rotation: 0, 0, 0.8098
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FBB:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaMagisterMark
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4745, -195, -2541.0996
+    Rotation: 0, 0, 0.3456
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FBA:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaQMMark
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4800, -240, -2541.0866
+    Rotation: 0, 0, 5.9751
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FBC:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaQMAltar
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4705, -255, -2539.2073
+    Rotation: 0, 0, 4.4856
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FBD:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaMagisterAltar
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4662, -205, -2538.3389
+    Rotation: 0, 0, 3.9393
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FBE:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaExit
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4330, -60, -2541.0276
+    Rotation: 0, 0, 4.8922
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000FBF:Master Tomes.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _TSC_KalpaPlayerSpot
+  SkyrimMajorRecordFlags:
+  - 0x400
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 4560, -190, -2536.5725
+    Rotation: 0, 0, 1.2091
+  MajorFlags:
+  - Persistent

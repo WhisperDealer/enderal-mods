@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  The red light in a mad ghost's eyes (visions 14, 18 and 19): an art object and the visual effect that plays it, for a
+  The red light in a mad ghost's eyes (visions 14, 18, 19, 21 and 23): an art object and the visual effect that plays it, for a
   woman and for a man.
   Any order. eye-glow-nif.py writes the meshes.
 
@@ -12,8 +12,8 @@
 [CmdletBinding()] param()
 . (Join-Path $PSScriptRoot 'tsc-common.ps1')
 foreach ($e in @(
-    @('Female', $ID.MadEyesArt, $ID.MadEyesFX, @('_TSC_CellarVision', '_TSC_SongVision')),
-    @('Male', $ID.MadEyesManArt, $ID.MadEyesManFX, @('_TSC_KitchenVision')))) {
+    @('Female', $ID.MadEyesArt, $ID.MadEyesFX, @('_TSC_CellarVision', '_TSC_SongVision', '_TSC_WardenVision')),
+    @('Male', $ID.MadEyesManArt, $ID.MadEyesManFX, @('_TSC_KitchenVision', '_TSC_LettersVision')))) {
   $sex, $art, $fx, $scripts = $e
   if (-not (Test-Path (Join-Path $repo "src\MasterTomes\Meshes\MasterTomes\TSC_MadEyes$sex.nif"))) { throw 'run eye-glow-nif.py first' }
   foreach ($s in $scripts) { if ((Read-Text (Join-Path $repo "src\MasterTomes\Scripts\source\$s.psc")) -notmatch ('0x{0:X6}, "Master Tomes\.esp"' -f $fx)) { throw "$s does not name the effect $('{0:X3}' -f $fx)" } }

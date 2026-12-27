@@ -221,6 +221,47 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *Her face:* her body is the cellar novice's NPC (`02E614`), so the ghost borrows SureAI's training novice `1496F2`. EAM's `03FCB5` gains a voice type.
   - *The song:* the user's favourite, "The Song of the Winter Sky". The game has it only sung, so `19a-winter-sky.py` takes the voice out of Lara's recording
     and slows the end. **It is SureAI's music, edited: gitignored, and not to be released before SureAI agrees.** A build without the file is silent there.
+- **Warm** (the Myrad Warden's tower, exterior cell `EAMexstudy 11A53F`; the user's pick and voices, 2026-12-26: Adam for the Warden with a German
+  cue, Ellen, who is German, for his lover). In the storm, after the Myrad was killed, she warms him with her magic (a glow, no flame to see: user); the Red Madness takes her over
+  the winters the monastery left her outside, and he sees it and stays. **State: works in game, start to finish, in a new game too [verified in game 2026-12-26].**
+  Generator `21-warden-vision.ps1` (after 20, and after every run of 07, which writes the Vyn record), quest `_TSC_WardenVision`.
+  - *EAM's:* his diary `0271FB` (he turned down a bed and likes his little tower), the table for two, the burnt couple `020BE9`, and "even the
+    Myrad was killed in the chaos" (`02B323`). *Ours:* the fight over the saddle, that the bed was offered to him alone, and her: a wild mage, never said.
+  - *Trigger:* no record. The quest script listens for the book menu closing in the tower's room (SKSE).
+  - *An exterior:* our refs are persistent, in Vyn's persistent cell `001D40`. The room has no navmesh: the engine
+    carried both ghosts 1,800 units off to the nearest one **[seen in the log 2026-12-26]**, so the script pins them and checks before each line. `SkyrimStormSnow` is forced for the vision.
+  - *Pose* (user): sitting face to face by where the bodies lie, in SureAI's wounded poses: hers `IdleWounded_01` (the Cleansing's), his `IdleWounded_03`. No hug.
+- **Ten Steps** (the locked steam bath, `EAMbathhouse 00671D`; the user's pick and voices, 2026-12-27: Mark, Natural Conversations, with a German cue
+  for him, Ava for her, Zara with the German setting for her sister). A couple hears the madness break out through a shut door. They leave her sister
+  outside, hear the big bath nailed shut and burned, and never dare the ten steps to their clothes. **State: works in game, in a new game too [verified in game 2026-12-27].**
+  Generator `22-bathhouse-vision.ps1` (after 22a), quest `_TSC_BathVision`.
+  - *EAM's:* the bodies `027F66` and `027F68`, their clothes across the corridor, the big bath's door boarded from the corridor side, the oil barrel and
+    burnt bodies in it, and the dead woman `051CF8`, who has nearly the same face. *Ours:* that she is the sister, the conversation, and that the couple froze (never said).
+  - *Trigger:* a box over the room; the script sets the player down behind the couple, facing the door, unable to walk (user,
+    2026-12-27: the closing door had pushed them out of the room). Everything outside is only heard. The sister is an unseen ghost in the
+    corridor, so that her lines have a subtitle; her takes are muffled before conversion.
+  - *Fists on the door:* `22a-door-fists.py` makes them. The wav SureAI's knock `1067E5` names was not found in the archives.
+- **Letters Home** (upstairs in the Administration, `EAMsmallhouse2 00C194`; the user's pick and voices, 2026-12-27: Otto for him, Ellen, German, for her). Before the
+  outbreak he writes to the families of patients who died, reading aloud, while she cooks. He turns as he reads; one letter is his own; every page is blank. He gets up
+  and kills her where her body lies, tells it to wait, and goes down for more paper to where his own lies (user, 2026-12-27: her waiting while he went down and came back was "dumb"). **State: works in game, approved by the user [2026-12-27].** Generator `23-letters-vision.ps1` (after 22), quest `_TSC_LettersVision`.
+  - *EAM's:* the bodies `03FCD6` (upstairs) and `03FCD4` (downstairs, a Mad Apothecarius), the four blank sheets, the steaming pot, his overturned chair; patients from Duneville and
+    Riverville, and an Apothecarius killed by one who broke loose (`02B328`). *Ours:* the names, the letters, and that he was there when Brandt died.
+  - *Trigger:* a box over the hearth. *Seats:* SureAI's writing chair that can talk (`139DF8`) and an invisible cooking pot, only while it lasts.
+  - *Walking:* the navmesh joins both floors by the stairs, but the three offices have none, so he heads for the hall outside his own.
+- **Beneath Us** (the Curarium, `EAMstudyroom 002FD1`; the user's story and voices, 2026-12-27: Clyde, Declan Sage and Otto). Long before the outbreak the Abbot, the
+  Quartermaster and a Magister (the chapel's) look up at a frozen Pyrean brought up from the ruins; the writing round it records the Red Madness. Adila listens at the entrance, is
+  seen, and runs; the Abbot, still kind, will speak with her. **State: works in game, start to finish [verified in game 2026-12-27].** Generator `24-pyrean-vision.ps1` (after 17), quest `_TSC_PyreanVision`.
+  - *EAM's:* the ice `02250F`, a static: `_00E_MQ07a_Oetzi 0D02C4`, the frozen Pyrean of "The Word of the Dead" (not the artifact itself), and the ruins. *SureAI's:* the one in the
+    Chronicum. *Ours:* that this one is a second, the writing and what it says, and that Adila first heard of the ruins here.
+  - *Trigger:* an invisible, solid activator over the ice and one over the ledge's edge (the player's reach is 150), once the Grotesque Apothecarius `042F56` and the Lost One `04C590` are dead.
+  - *Adila:* Traits from SureAI's `117930` in the Order's novice robe, no lines (her voice is an actor's). That face has the possessed eyes, so the script gives her sane ones.
+  - The heaps of burnt bodies, the two shrouded ones and the two the player killed are hidden while it lasts.
+- **The End of the Kalpa** (the old hall under the Dock Tower, `EAMlongtower 0647F3`; the user's story, 2026-12-27, with the three men and voices of "Beneath Us"). Before the outbreak they look at the
+  throne with the dragon round it: the hall may be older than the Pyreans, who only found it, and its people worshipped dragons. The Magister reads "kalpa" and cannot translate it (it is what Enderal calls the
+  Cycle; nobody in the scene knows). Something moves behind the throne, and the Abbot has the gates closed. **State: works in game, approved by the user [2026-12-27].** Generator `25-kalpa-vision.ps1` (after 24), quest `_TSC_KalpaVision`.
+  - *EAM's:* the Ancient Note `0A6D58`, the throne, the dragon, the toy dragon on the altar, the closed gates and lost miners (`0A6D59`), and the Ancient Lost One, who is what moved. *Ours:* the talk, and the worship.
+  - *Trigger:* no record: the script listens for the book menu closing at the altar, once the Lost One `0895F3` is dead, and ignores the hall's two spell books. A player in the men's way is set down before the altar.
+  - The Dock Tower cell is overridden again, for our refs only; 09 no longer deletes that override.
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 
