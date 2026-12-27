@@ -256,6 +256,12 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *Trigger:* an invisible, solid activator over the ice and one over the ledge's edge (the player's reach is 150), once the Grotesque Apothecarius `042F56` and the Lost One `04C590` are dead.
   - *Adila:* Traits from SureAI's `117930` in the Order's novice robe, no lines (her voice is an actor's). That face has the possessed eyes, so the script gives her sane ones.
   - The heaps of burnt bodies, the two shrouded ones and the two the player killed are hidden while it lasts.
+- **The End of the Kalpa** (the old hall under the Dock Tower, `EAMlongtower 0647F3`; the user's story, 2026-12-27, with the three men and voices of "Beneath Us"). Before the outbreak they look at the
+  throne with the dragon round it: the hall may be older than the Pyreans, who only found it, and its people worshipped dragons. The Magister reads "kalpa" and cannot translate it (it is what Enderal calls the
+  Cycle; nobody in the scene knows). Something moves behind the throne, and the Abbot has the gates closed. **State: works in game, approved by the user [2026-12-27].** Generator `25-kalpa-vision.ps1` (after 24), quest `_TSC_KalpaVision`.
+  - *EAM's:* the Ancient Note `0A6D58`, the throne, the dragon, the toy dragon on the altar, the closed gates and lost miners (`0A6D59`), and the Ancient Lost One, who is what moved. *Ours:* the talk, and the worship.
+  - *Trigger:* no record: the script listens for the book menu closing at the altar, once the Lost One `0895F3` is dead, and ignores the hall's two spell books. A player in the men's way is set down before the altar.
+  - The Dock Tower cell is overridden again, for our refs only; 09 no longer deletes that override.
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 

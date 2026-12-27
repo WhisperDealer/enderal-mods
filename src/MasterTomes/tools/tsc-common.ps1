@@ -390,6 +390,44 @@ $ID = [ordered]@{
   PyrTopic12 = 0xFAB; PyrInfo12 = 0xFAC
   PyrTopic13 = 0xFAD; PyrInfo13 = 0xFAE
   PyrTopic14 = 0xFAF; PyrInfo14 = 0xFB0
+  # --- FB1-FE3: the ruins under the Dock Tower, "The End of the Kalpa" (25)
+  KalQuest = 0xFB1
+  KalAbbot = 0xFB2
+  KalAbbotRef = 0xFB3
+  KalQM = 0xFB4
+  KalQMRef = 0xFB5
+  KalMagister = 0xFB6
+  KalMagisterRef = 0xFB7
+  KalVisionRefs = 0xFB8
+  KalAbbotMark = 0xFB9
+  KalQMMark = 0xFBA
+  KalMagisterMark = 0xFBB
+  KalQMAltar = 0xFBC
+  KalMagisterAltar = 0xFBD
+  KalExit = 0xFBE
+  KalPlayerSpot = 0xFBF
+  KalLookDragon = 0xFC0
+  KalLookToy = 0xFC1
+  KalLookLetter = 0xFC2
+  KalLookDark = 0xFC3
+  KalAbbotPackage = 0xFC4
+  KalQMPackage = 0xFC5
+  KalMagisterPackage = 0xFC6
+  KalBranch = 0xFC7
+  KalTopic1 = 0xFC8; KalInfo1 = 0xFC9
+  KalTopic2 = 0xFCA; KalInfo2 = 0xFCB
+  KalTopic3 = 0xFCC; KalInfo3 = 0xFCD
+  KalTopic4 = 0xFCE; KalInfo4 = 0xFCF
+  KalTopic5 = 0xFD0; KalInfo5 = 0xFD1
+  KalTopic6 = 0xFD2; KalInfo6 = 0xFD3
+  KalTopic7 = 0xFD4; KalInfo7 = 0xFD5
+  KalTopic8 = 0xFD6; KalInfo8 = 0xFD7
+  KalTopic9 = 0xFD8; KalInfo9 = 0xFD9
+  KalTopic10 = 0xFDA; KalInfo10 = 0xFDB
+  KalTopic11 = 0xFDC; KalInfo11 = 0xFDD
+  KalTopic12 = 0xFDE; KalInfo12 = 0xFDF
+  KalTopic13 = 0xFE0; KalInfo13 = 0xFE1
+  KalTopic14 = 0xFE2; KalInfo14 = 0xFE3
   # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round

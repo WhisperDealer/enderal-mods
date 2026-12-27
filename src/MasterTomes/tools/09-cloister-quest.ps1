@@ -871,10 +871,8 @@ Persistent:
 
 "@ -replace "`r`n", "`n")
 
-# -- the Dock Tower: nothing of ours since round 8 (the tablet, then the Ancient Note, are gone; EAM's
-# own note lies on the altar as EAM has it). The old override of its cell is removed.
-$towerOld = Join-Path $tree "Cells\5\3\EAMlongtower - 0647F3_$EAM"
-if (Test-Path -LiteralPath $towerOld) { Remove-Item -LiteralPath $towerOld -Recurse -Force }
+# -- the Dock Tower: nothing of this quest since round 8 (the tablet, then the Ancient Note, are gone; EAM's
+# own note lies on the altar as EAM has it). Its cell belongs to 25, the vision there.
 
 # -- the letter, beside her sister in the Dock Storage
 $dock = Eam-Cell 'EAMdockshop'; $dockText = Read-Text $dock.File

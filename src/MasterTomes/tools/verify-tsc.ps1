@@ -119,9 +119,9 @@ if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -j
 # Exactly these, and each with exactly its one change (09, THE KEY ORDER, and the cells we place
 # refs in). Anything else under an EAM FormKey is an override nobody decided on.
 $eamOverrides = @($files | Where-Object { $_.FullName -match [regex]::Escape("_$EAM") } | ForEach-Object { $rel = $_.FullName.Substring($tree.Length + 1); [regex]::Match($rel, '([0-9A-F]{6})_EAM SE').Groups[1].Value } | Sort-Object)
-# Cells: Warmth Room (002F9F, the Arcanist's vision), kitchen (0022B0, the cook's vision), chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library, bathhouse (00671D), Administration (00C194), Curarium (002FD1).
+# Cells: Warmth Room (002F9F, the Arcanist's vision), kitchen (0022B0, the cook's vision), chapel, dormitory, Ancient Chamber, Dock Storage, Abbot's Room, Library, bathhouse (00671D), Administration (00C194), Curarium (002FD1), Dock Tower (0647F3).
 # Book: Adila's Scribbled Note 0BA76B. NPCs (THE KEY ORDER): the Arcanist 0BE5E0, the Grotesque Apothecarius 042F55, Maren 0A228A. The dead Apothecarius 03FCB5 only gains a voice type (19), and 03FCC6 likewise (23).
-$expectOverrides = @('002F9F', '0022B0', '00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B', '03FCB5', '00671D', '00C194', '03FCC6', '002FD1') | Sort-Object
+$expectOverrides = @('002F9F', '0022B0', '00145F', '00220A', '063AF7', '066ED3', '0022FD', '0074E7', '0BE5E0', '042F55', '0A228A', '0BA76B', '03FCB5', '00671D', '00C194', '03FCC6', '002FD1', '0647F3') | Sort-Object
 if (($eamOverrides -join ' ') -ne ($expectOverrides -join ' ')) { $fail += "EAM records overridden: $($eamOverrides -join ' '); expected $($expectOverrides -join ' ')" }
 # every EAM cell override carries only refs of our own, except the Library's cabinet key, disabled
 foreach ($f in ($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.FullName -match [regex]::Escape("_$EAM") })) {
@@ -168,7 +168,7 @@ if (-not $arcO -or $arcO.Contains("02B32A:$EAM")) { $fail += "the Arcanist 0BE5E
 if (-not $groO -or $groO.Contains("06D586:$EAM") -or $groO -notmatch '(?m)^Items:') { $fail += 'the Grotesque Apothecarius 042F55 still carries the Dock Tower Key, or lost the rest' }
 if (-not $marO -or $marO -notmatch "(?m)^    Item: 043BE5:$([regex]::Escape($EAM))$") { $fail += 'Maren 0A228A does not carry the cabinet key 043BE5' }
 if (-not $marO -or $marO -notmatch "(?m)^    Item: 000D73:$([regex]::Escape($ESP))$") { $fail += 'Maren 0A228A does not carry her Unsent Letter' }
-if (@($files | Where-Object { $_.FullName -like "*EAMlongtower - 0647F3_*" }).Count) { $fail += 'the plugin still overrides the Dock Tower cell (nothing of ours is in it since round 8)' }
+foreach ($r in 'KalAbbotRef', 'KalQMRef', 'KalMagisterRef', 'KalAbbotMark', 'KalQMMark', 'KalMagisterMark', 'KalQMAltar', 'KalMagisterAltar', 'KalExit', 'KalPlayerSpot', 'KalLookDragon', 'KalLookToy', 'KalLookLetter', 'KalLookDark') { if (-not (& $cellOf 'EAMlongtower').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the Dock Tower: run 25" } }
 $libO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -like 'EAMsmallhouse1 - *' })
 if ($libO.Count -ne 1 -or (Read-Text $libO[0].FullName) -notmatch "(?m)^  FormKey: 043BE6:[^\n]*\n  MajorRecordFlagsRaw: 536872960\n(?:  [^\n]*\n|    [^\n]*\n)*?  MajorFlags:\n  - InitiallyDisabled\n") { $fail += 'the Library cabinet key 043BE6 is not overridden as initially disabled' }
 $caveO = @($files | Where-Object { $_.Name -eq 'RecordData.yaml' -and $_.Directory.Name -eq 'MQ11AdilasCave - 04B25D_Skyrim.esm' })

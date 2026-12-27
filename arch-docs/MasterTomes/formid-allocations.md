@@ -18,3 +18,5 @@ it until 2026-12-20. Record new IDs here.
 **`F43–F78` (2026-12-27): the Administration, "Letters Home"** (generator 23). `F43` quest; `F44–F47` two ghosts and their refs; `F48` FormList; `F49/F4A` Globals; `F4B–F4D` chair, invisible pot, sheet; `F4E–F51` marks; `F52–F54` look markers, `F55` free; `F56–F5B` packages; `F5C/F5D` trigger; `F5E` branch; `F5F–F78` thirteen topics, each followed by its info.
 
 **`F79–FB0` (2026-12-27): the Curarium, "Beneath Us"** (generator 24). `F79` quest; `F7A–F81` four ghosts, each followed by its ref; `F82` FormList; `F83` Global; `F84–F89` marks; `F8A` look marker; `F8B–F90` packages; `F91–F93` the invisible activator and its two refs; `F94` branch; `F95–FB0` fourteen topics, each followed by its info.
+
+**`FB1–FE3` (2026-12-27): the hall under the Dock Tower, "The End of the Kalpa"** (generator 25). `FB1` quest; `FB2–FB7` three ghosts, each followed by its ref; `FB8` FormList; `FB9–FBF` marks; `FC0–FC3` look markers; `FC4–FC6` packages; `FC7` branch; `FC8–FE3` fourteen topics, each followed by its info.
