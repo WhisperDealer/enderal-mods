@@ -305,6 +305,48 @@ $ID = [ordered]@{
   BatTopic14 = 0xF3D; BatInfo14 = 0xF3E
   BatTopic15 = 0xF3F; BatInfo15 = 0xF40
   BatTopic16 = 0xF41; BatInfo16 = 0xF42
+  # --- F43-F78: the Administration, "Letters Home" (23)
+  LetQuest = 0xF43
+  LetMan = 0xF44
+  LetManRef = 0xF45
+  LetWoman = 0xF46
+  LetWomanRef = 0xF47
+  LetVisionRefs = 0xF48
+  LetManPlace = 0xF49
+  LetWomanPlace = 0xF4A
+  LetChair = 0xF4B
+  LetStove = 0xF4C
+  LetSheet = 0xF4D
+  LetWomanTable = 0xF4E
+  LetWomanBack = 0xF4F
+  LetManDesk = 0xF50
+  LetManKill = 0xF51
+  LetLookPages = 0xF52
+  LetLookPot = 0xF53
+  LetLookStairs = 0xF54
+  # F55 is free: a sound marker of the first test build, never committed
+  LetManWritePackage = 0xF56
+  LetManGoPackage = 0xF57
+  LetManKillPackage = 0xF58
+  LetWomanStirPackage = 0xF59
+  LetWomanTablePackage = 0xF5A
+  LetWomanBackPackage = 0xF5B
+  LetTrigAct = 0xF5C
+  LetTrigger = 0xF5D
+  LetBranch = 0xF5E
+  LetTopic1 = 0xF5F; LetInfo1 = 0xF60
+  LetTopic2 = 0xF61; LetInfo2 = 0xF62
+  LetTopic3 = 0xF63; LetInfo3 = 0xF64
+  LetTopic4 = 0xF65; LetInfo4 = 0xF66
+  LetTopic5 = 0xF67; LetInfo5 = 0xF68
+  LetTopic6 = 0xF69; LetInfo6 = 0xF6A
+  LetTopic7 = 0xF6B; LetInfo7 = 0xF6C
+  LetTopic8 = 0xF6D; LetInfo8 = 0xF6E
+  LetTopic9 = 0xF6F; LetInfo9 = 0xF70
+  LetTopic10 = 0xF71; LetInfo10 = 0xF72
+  LetTopic11 = 0xF73; LetInfo11 = 0xF74
+  LetTopic12 = 0xF75; LetInfo12 = 0xF76
+  LetTopic13 = 0xF77; LetInfo13 = 0xF78
   # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
@@ -463,8 +505,8 @@ function Cell-Header([string]$cellFile) {
   if ($h -notmatch '(?m)^- IsInteriorCell$') { throw "$cellFile is not an interior cell" }
   $h
 }
-# Whether (x, y) lies on the cell's navmesh, and the mesh height there (the lowest, if floors stack).
-function Navmesh-Height([string]$cellFile, [double]$x, [double]$y) {
+# Whether (x, y) lies on the cell's navmesh, and the mesh height there (if floors stack, the lowest, or the one nearest to $near).
+function Navmesh-Height([string]$cellFile, [double]$x, [double]$y, [double]$near = -1e6) {
   $t = Read-Text $cellFile
   $best = $null
   foreach ($blk in [regex]::Matches($t, '(?s)\n    Vertices:\n(.*?)\n    Triangles:\n(.*?)\n    [A-Z]\w*:')) {
@@ -475,7 +517,7 @@ function Navmesh-Height([string]$cellFile, [double]$x, [double]$y) {
       $l0 = (($b[1] - $c[1]) * ($x - $c[0]) + ($c[0] - $b[0]) * ($y - $c[1])) / $d
       $l1 = (($c[1] - $a[1]) * ($x - $c[0]) + ($a[0] - $c[0]) * ($y - $c[1])) / $d
       $l2 = 1 - $l0 - $l1
-      if ($l0 -ge 0 -and $l1 -ge 0 -and $l2 -ge 0) { $z = $l0 * $a[2] + $l1 * $b[2] + $l2 * $c[2]; if ($null -eq $best -or $z -lt $best) { $best = $z } }
+      if ($l0 -ge 0 -and $l1 -ge 0 -and $l2 -ge 0) { $z = $l0 * $a[2] + $l1 * $b[2] + $l2 * $c[2]; if ($null -eq $best -or [Math]::Abs($z - $near) -lt [Math]::Abs($best - $near)) { $best = $z } }
     }
   }
   $best

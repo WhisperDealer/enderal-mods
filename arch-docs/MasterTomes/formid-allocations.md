@@ -14,3 +14,5 @@ it until 2026-12-20. Record new IDs here.
 **`EE3–F09` (2026-12-26): the Myrad Warden's tower, "Warm"** (generator 21). `EE3` quest; `EE4–EE7` the two ghosts and their refs; `EE8–EEA` marks; `EEB` FormList; `EEC/EED` packages; `EEE` the look marker; `EEF` burned (a flame); `EF0/EF1` lights; `EF2` the screams' marker; `EF3` branch; `EF4–F09` eleven topics, each followed by its info. The names are in `tsc-common.ps1`.
 
 **`F0A–F42` (2026-12-27): the bathhouse, "Ten Steps"** (generator 22). `F0A` quest; `F0B–F10` three ghosts and their refs; `F11–F14` marks; `F15` FormList; `F16–F18` packages; `F19/F1A` light and mist; `F1B/F1C` look and sound markers; `F1D/F1E` trigger; `F1F` branch; `F20–F22` sounds; `F23–F42` sixteen topics, each followed by its info.
+
+**`F43–F78` (2026-12-27): the Administration, "Letters Home"** (generator 23). `F43` quest; `F44–F47` two ghosts and their refs; `F48` FormList; `F49/F4A` Globals; `F4B–F4D` chair, invisible pot, sheet; `F4E–F51` marks; `F52–F54` look markers, `F55` free; `F56–F5B` packages; `F5C/F5D` trigger; `F5E` branch; `F5F–F78` thirteen topics, each followed by its info.

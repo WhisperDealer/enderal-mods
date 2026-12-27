@@ -241,6 +241,13 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
     2026-12-27: the closing door had pushed them out of the room). Everything outside is only heard. The sister is an unseen ghost in the
     corridor, so that her lines have a subtitle; her takes are muffled before conversion.
   - *Fists on the door:* `22a-door-fists.py` makes them. The wav SureAI's knock `1067E5` names was not found in the archives.
+- **Letters Home** (upstairs in the Administration, `EAMsmallhouse2 00C194`; the user's pick and voices, 2026-12-27: Otto for him, Ellen, German, for her). Before the
+  outbreak he writes to the families of patients who died, reading aloud, while she cooks. He turns as he reads; one letter is his own; every page is blank. He gets up
+  and kills her where her body lies, tells it to wait, and goes down for more paper to where his own lies (user, 2026-12-27: her waiting while he went down and came back was "dumb"). **State: works in game, approved by the user [2026-12-27].** Generator `23-letters-vision.ps1` (after 22), quest `_TSC_LettersVision`.
+  - *EAM's:* the bodies `03FCD6` (upstairs) and `03FCD4` (downstairs, a Mad Apothecarius), the four blank sheets, the steaming pot, his overturned chair; patients from Duneville and
+    Riverville, and an Apothecarius killed by one who broke loose (`02B328`). *Ours:* the names, the letters, and that he was there when Brandt died.
+  - *Trigger:* a box over the hearth. *Seats:* SureAI's writing chair that can talk (`139DF8`) and an invisible cooking pot, only while it lasts.
+  - *Walking:* the navmesh joins both floors by the stairs, but the three offices have none, so he heads for the hall outside his own.
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 
