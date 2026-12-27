@@ -8,7 +8,8 @@ Jira epic **WD-113**. A series of independent mods, one per discipline. Neither 
 | Master Tomes: The Silent Cloister | `Master Tomes - The Silent Cloister` | `src/SilentCloister/` | Enderal SE, EAM monastery mod |
 
 They were one plugin, `Master Tomes.esp`, until 2026-12-27, and were split before any public
-release. FormIDs were kept, so a note about `A47` or `DB0` in these documents is still right.
+release. FormIDs were kept, so a note about `A47` or `DB0` in these documents is still right. Both quests start in game as separate
+mods (user, 2026-12-27).
 
 ## Premise
 
