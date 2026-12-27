@@ -32,6 +32,10 @@
   (`src/Apocalypse/tools/18-shrouded-mage-riverville.ps1`) is the worked example. Note also that a
   copied FS vendor NPC gets its whole voiced dialogue for free when FS conditions the lines on a
   *faction* (here `FS_IsVoiceActorWildmage`) rather than on the NPC - check the topic's conditions.
+- **To move a persistent ref between builds, give it a new FormID.** **[seen in game 2026-12-27]** A save that has seen
+  the ref keeps its old position, and a running quest keeps its old script properties. A script then measures to and
+  moves to the old place, while an AI package aimed at the same marker goes to the new one. Look the new ref up with
+  `GetFormFromFile` (The Hollow Man's `Stand()`), or test on a save from before the plugin.
 - **Do not switch a corpse on by script.** **[seen in game 2026-12-26]** A `StartsDead` actor made
   initially disabled, with an enable parent enabled mid-game from another cell, was missing on the
   first visit and naked after a reload. Leave the body in place and gate the way to it (a locked

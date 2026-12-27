@@ -28,7 +28,7 @@ Data:
     Location:
       Target:
         MutagenObjectType: LocationTarget
-        Link: 000A12:Master Tomes - The Hollow Man.esp
+        Link: 000A16:Master Tomes - The Hollow Man.esp
 - Key: 2
   Value:
     MutagenObjectType: PackageDataBool

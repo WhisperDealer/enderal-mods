@@ -34,4 +34,4 @@ Conditions:
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 000B41:Master Tomes - The Hollow Man.esp
-  ComparisonValue: 2
+  ComparisonValue: 1

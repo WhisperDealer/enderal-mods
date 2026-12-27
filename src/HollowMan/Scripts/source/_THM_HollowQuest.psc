@@ -10,7 +10,9 @@ ObjectReference Property ShipRef Auto
 MiscObject Property StoneEmpty Auto
 MiscObject Property StoneFilled Auto
 ObjectReference Property StoneOnDesk Auto
+{Not read: a save keeps what a property held when it was made. See Stone().}
 ObjectReference Property StandMarker Auto
+{Not read. See Stand().}
 ObjectReference Property SignParent Auto
 GlobalVariable Property MasterChanceNone Auto
 GlobalVariable Property Fate Auto
@@ -31,6 +33,15 @@ Int bossMissing = 0
 
 Function Log(String asWhat)
 	Debug.Trace("[HollowMan] stage " + GetStage() + ": " + asWhat)
+EndFunction
+
+; Looked up by ID, so that a save from an earlier build gets today's refs. Where they stand is the plugin's business.
+ObjectReference Function Stone()
+	Return Game.GetFormFromFile(0xA14, "Master Tomes - The Hollow Man.esp") as ObjectReference
+EndFunction
+
+ObjectReference Function Stand()
+	Return Game.GetFormFromFile(0xA16, "Master Tomes - The Hollow Man.esp") as ObjectReference
 EndFunction
 
 ; Only ever forward. The objective before is ticked, the new one shown.
@@ -138,16 +149,17 @@ Function Dictation()
 	running = True
 	IsraRef.BlockActivation(True)
 	IsraRef.EvaluatePackage()
-	; Her walk to the desk. Round her table she first gets further away from it, so what is asked every three
-	; seconds is whether she has moved at all, not whether she is nearer.
+	; To her place behind the long table, a few steps at most. She has stopped in the open on longer walks, so
+	; every three seconds: has she moved? After 12 seconds she is put there.
 	Int ticks = 0
 	Float lastX = IsraRef.X
 	Float lastY = IsraRef.Y
+	Log("her place is " + Stand().X + ", " + Stand().Y + ", the stone's " + Stone().X + ", " + Stone().Y)
 	Log("she starts at " + IsraRef.X + ", " + IsraRef.Y + ", sit state " + IsraRef.GetSitState())
-	While ticks < 60 && IsraRef.GetDistance(StandMarker) > 48.0
+	While ticks < 24 && IsraRef.GetDistance(Stand()) > 48.0
 		If ticks > 0 && ticks % 6 == 0
 			Float moved = Math.Abs(IsraRef.X - lastX) + Math.Abs(IsraRef.Y - lastY)
-			Log("at " + IsraRef.X + ", " + IsraRef.Y + ", moved " + moved + ", sit state " + IsraRef.GetSitState() + ", package " + IsraRef.GetCurrentPackage())
+			Log("at " + IsraRef.X + ", " + IsraRef.Y + ", player " + IsraRef.GetDistance(Game.GetPlayer()) + " away, moved " + moved + ", sit state " + IsraRef.GetSitState() + ", package " + IsraRef.GetCurrentPackage())
 			If moved < 20.0
 				Log("stuck: starting her again")
 				IsraRef.MoveTo(IsraRef)
@@ -159,18 +171,18 @@ Function Dictation()
 		Utility.Wait(0.5)
 		ticks += 1
 	EndWhile
-	Log("she is " + IsraRef.GetDistance(StandMarker) + " from the desk after " + (ticks * 0.5) + " s")
-	If IsraRef.GetDistance(StandMarker) > 80.0
-		IsraRef.MoveTo(StandMarker)
+	Log("she is " + IsraRef.GetDistance(Stand()) + " from her place after " + (ticks * 0.5) + " s")
+	If IsraRef.GetDistance(Stand()) > 80.0
+		IsraRef.MoveTo(Stand())
 	EndIf
-	IsraRef.SetLookAt(StoneOnDesk)
+	IsraRef.SetLookAt(Stone())
 	Utility.Wait(1.0)
-	StoneOnDesk.Enable(True)
-	Capture.Play(StoneOnDesk)
+	Stone().Enable(True)
+	Capture.Play(Stone())
 	Utility.Wait(2.0)
 
 	; made for the scene and deleted after it, so that a load leaves nobody behind
-	Actor corvan = StoneOnDesk.PlaceAtMe(CorvanBase, 1, False, True) as Actor
+	Actor corvan = Stone().PlaceAtMe(CorvanBase, 1, False, True) as Actor
 	corvan.Enable(False)
 	corvan.SetAlpha(0.0)
 	Int wait = 0
@@ -213,8 +225,8 @@ EndFunction
 Function Decide(Int aiFate)
 	Fate.SetValue(aiFate)
 	If aiFate == 2
-		Scream.Play(StoneOnDesk)
-		StoneOnDesk.Disable(True)
+		Scream.Play(Stone())
+		Stone().Disable(True)
 	EndIf
 	Go(70, 60)
 EndFunction

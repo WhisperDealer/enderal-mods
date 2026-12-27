@@ -118,7 +118,8 @@ foreach ($h in @(
   @('HelloChoice', "That's all of it. Every spell he had, and he never stumbled over a word.", '', (St 'EqualTo' 60)),
   @('HelloReward', "I still owe you a book.", '', (St 'EqualTo' 70)),
   @('HelloKept', "He's quiet today. I don't like it when he's quiet.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 1))),
-  @('HelloBroken', "I keep listening for him. Silly.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 2))),
+  @('HelloBroken', "I keep listening for him. Silly.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 1))),
+  @('HelloReleased', "Mind the floor by the table. I'm still finding splinters of him.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 2))),
   @('HelloSign', "The sign's down. I've had two customers. One of them was lost.", 'Random', (St 'GreaterThanOrEqualTo' 100)))) {
   Write-Info $hello $ID[$h[0]] (Info-Text $ID[$h[0]] @($h[1]) ($isIsra + $h[3]) $prev $h[2]); $prev = Fk $ID[$h[0]]
 }
@@ -161,6 +162,7 @@ $props = @{ IsraRef = Fk $ID.IsraRef; CorvanBase = Fk $ID.Corvan; Fortress = '03
   Target = $Q; Capture = '056AC6:Skyrim.esm'; Scream = '0EAEC6:Skyrim.esm' }
 for ($i = 1; $i -le 6; $i++) { $props["Line$i"] = Fk $ID["Line$i"] }
 $script = Read-Text (Join-Path $repo 'src\HollowMan\Scripts\source\_THM_HollowQuest.psc')
+foreach ($n in 'StoneRef', 'Stand') { if (-not $script.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$n], $ESP))) { throw "the script does not know $n" } }
 $want = @([regex]::Matches($script, '(?m)^\w+ Property (\w+) Auto$') | ForEach-Object { $_.Groups[1].Value } | Sort-Object); $have = @($props.Keys | Sort-Object)
 if (($want -join ' ') -ne ($have -join ' ')) { throw "script properties '$($want -join ' ')' but the quest fills '$($have -join ' ')'" }
 $stages = @(

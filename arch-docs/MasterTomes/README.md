@@ -28,7 +28,7 @@ the old plugin name.
 |---|---|---|---|---|
 | Light Magic | Magister Adrian Sunwright, Sun Temple workshop, Ark | *The Sunfire's Light* | built, seen working in game | [`design.md`](design.md) |
 | Elementalism | Talia Flamedrink, Sun Temple alchemy shop, Ark | *The Silent Cloister* (working title) | designed 2026-12-19, not built; requires the EAM monastery mod | [`design-elementalism.md`](design-elementalism.md) |
-| Entropy | Isra Candlewick, behind the closed stall in the Undercity's marketplace | *The Hollow Man* | built 2026-12-27, being tested in game | [`design-entropy.md`](design-entropy.md) |
+| Entropy | Isra Candlewick, behind the closed stall in the Undercity's marketplace | *The Hollow Man* | built, works in game 2026-12-27, not voiced | [`design-entropy.md`](design-entropy.md) |
 | Mentalism, Psionics | — | — | not planned yet | — |
 
 Enderal's names for the schools: Destruction is Elementalism, Conjuration is Entropy,

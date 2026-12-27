@@ -1,5 +1,5 @@
-FormKey: 000B09:Master Tomes - The Hollow Man.esp
-EditorID: _THM_IsraSandbox
+FormKey: 000B0B:Master Tomes - The Hollow Man.esp
+EditorID: _THM_IsraKeepShop
 Flags:
 - PreferredSpeed
 Type: Package
@@ -32,9 +32,9 @@ Data:
     MutagenObjectType: PackageDataLocation
     Location:
       Target:
-        MutagenObjectType: LocationFallback
-        Type: NearSelf
-      Radius: 4096
+        MutagenObjectType: LocationTarget
+        Link: 000A13:Master Tomes - The Hollow Man.esp
+      Radius: 120
 - Key: 14
   Value:
     MutagenObjectType: PackageDataBool

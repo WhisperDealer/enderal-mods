@@ -53,7 +53,7 @@ $header = Sub $header '^FormKey: 0CEB84:Skyrim\.esm$' "FormKey: $(Fk $ID.ShopCel
 $header = Sub $header '^EditorID: UndercityBarracks2Barnabas$' 'EditorID: _THM_IsraShop'
 $header = Sub $header '^Version2: \d+\n' ''
 $header = Sub $header '^Owner: 138246:Skyrim\.esm\n' ''
-$header = Name-Block $header "Undercity, Isra's Books"
+$header = Name-Block $header 'The Hollow Man'
 
 $iP = $src.IndexOf("`nPersistent:`n"); $all = @(Split-Refs $src.Substring($iP + 1))
 $next = $ID.ShopDoor + 1; $persist = ''; $temp = New-Object Text.StringBuilder; $kept = 0; $dropped = @{}; $floated = 0

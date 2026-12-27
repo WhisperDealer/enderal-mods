@@ -60,7 +60,7 @@ VirtualMachineAdapter:
       Object: 000D40:Master Tomes - The Hollow Man.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: StandMarker
-      Object: 000A12:Master Tomes - The Hollow Man.esp
+      Object: 000A16:Master Tomes - The Hollow Man.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: StoneEmpty
       Object: 000D00:Master Tomes - The Hollow Man.esp
@@ -69,7 +69,7 @@ VirtualMachineAdapter:
       Object: 000D01:Master Tomes - The Hollow Man.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: StoneOnDesk
-      Object: 000A10:Master Tomes - The Hollow Man.esp
+      Object: 000A14:Master Tomes - The Hollow Man.esp
     - MutagenObjectType: ScriptObjectProperty
       Name: Target
       Object: 000B40:Master Tomes - The Hollow Man.esp

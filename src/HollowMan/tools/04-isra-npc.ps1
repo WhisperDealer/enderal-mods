@@ -24,7 +24,7 @@ $who = Sub $who '^    Level: 1$' '    Level: 30'
 $who = Sub $who '^(  DispositionBase: 35\n)' "`$1  TemplateFlags:`n  - Traits`nFactions:`n- Faction: $(Fk $ID.VendorFaction)`n  Fluff: 0x000000`n"
 $who = Sub $who '^(Voice: .+\n)' "`$1Template: 14712C:Skyrim.esm`n"
 $who = Sub $who '^  Mood: Fear\n' ''
-$who = Sub $who '^(Class: .+\n)' "Packages:`n- $(Fk $ID.WalkPackage)`n- $(Fk $ID.Sandbox)`n`$1"
+$who = Sub $who '^(Class: .+\n)' "Packages:`n- $(Fk $ID.WalkPackage)`n- $(Fk $ID.CounterPackage)`n`$1"
 $who = Name-Block $who 'Isra Candlewick'
 $who = Sub $who '^DefaultOutfit: .+$' 'DefaultOutfit: 0D93ED:Skyrim.esm'       # 03E_Wildmagieroutfit
 Write-Text (Path-Of 'Npcs' '_THM_IsraCandlewick' $ID.Isra) $who
@@ -43,9 +43,12 @@ $cv = Name-Block $cv 'Corvan'
 Write-Text (Path-Of 'Npcs' '_THM_CorvanVoice' $ID.Corvan) $cv
 
 # ---------------------------------------------------------------- packages
-$pk = Read-Text (Find-Record $sky 'Packages' '14BF14')     # SandboxInCellWandering
-$pk = Sub $pk '^FormKey: .+$' "FormKey: $(Fk $ID.Sandbox)"; $pk = Sub $pk '^EditorID: .+$' 'EditorID: _THM_IsraSandbox'; $pk = Sub $pk '^Version2: \d+\n' ''
-Write-Text (Path-Of 'Packages' '_THM_IsraSandbox' $ID.Sandbox) $pk
+# SandboxInCellWandering, but round her table: she stays within 120 units of the marker behind it.
+$ct = Read-Text (Find-Record $sky 'Packages' '14BF14')
+$ct = Sub $ct '^FormKey: .+$' "FormKey: $(Fk $ID.CounterPackage)"; $ct = Sub $ct '^EditorID: .+$' 'EditorID: _THM_IsraKeepShop'; $ct = Sub $ct '^Version2: \d+\n' ''
+$ct = Sub $ct '^        MutagenObjectType: LocationFallback\n        Type: NearSelf\n      Radius: 4096$' "        MutagenObjectType: LocationTarget`n        Link: $(Fk $ID.Counter)`n      Radius: 120"
+if ($ct -match '(?m)^Conditions:') { throw '14BF14 has conditions now' }
+Write-Text (Path-Of 'Packages' '_THM_IsraKeepShop' $ID.CounterPackage) $ct
 $pk = Read-Text (Find-Record $sky 'Packages' '13C401')     # _00E_DijaamWalkToDesk_Pkg; without its OwnerQuest, as Adrian's
 $pk = Sub $pk '^FormKey: .+$' "FormKey: $(Fk $ID.WalkPackage)"; $pk = Sub $pk '^EditorID: .+$' 'EditorID: _THM_IsraWalkToDesk'
 $pk = [regex]::Replace($pk, '(?m)^Version2: \d+\n', ''); $pk = Sub $pk '^OwnerQuest: .+\n' ''; $pk = Sub $pk '^PreferredSpeed: FastWalk$' 'PreferredSpeed: Walk'
@@ -99,5 +102,5 @@ $ch = Sub $ch '(?s)^Items:\n.*?(?=^[A-Z])' "Items:`n- Item:`n    Item: 00000F:Sk
 Write-Text (Path-Of 'Containers' '_THM_Merchant_Isra' $ID.Chest) $ch
 
 # behind the long table, where Barnabas stood; the chest under the floor
-Merge-Refs $shopFile @('IsraRef', 'ChestRef') ((Placed $ID.IsraRef '_THM_IsraREF' (Fk $ID.Isra) '177, 243, 2' '0, 0, 3.1415927' $false $true) + (Placed $ID.ChestRef '_THM_IsraChestREF' (Fk $ID.Chest) '177, 243, -130' ''))
+Merge-Refs $shopFile @('IsraRef', 'ChestRef', 'Counter') ((Placed $ID.Counter '_THM_IsraCounterMarker' '000034:Skyrim.esm' '177, 243, 0' '0, 0, 3.1415927') + (Placed $ID.IsraRef '_THM_IsraREF' (Fk $ID.Isra) '177, 243, 2' '0, 0, 3.1415927' $false $true) + (Placed $ID.ChestRef '_THM_IsraChestREF' (Fk $ID.Chest) '177, 243, -130' ''))
 "Isra: $($lower.Count) tomes below Master, $($master.Count) Master: $(($master.Edid -replace '^_\d+E_(FS_)?Spell(book|Book)?_?','') -join ', ')"

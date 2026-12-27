@@ -4,7 +4,7 @@ The **Entropy** discipline of **Master Tomes** (see [`README.md`](README.md)). J
 `Master Tomes - The Hollow Man.esp` (ESL, masters Skyrim and FS only), source in `src/HollowMan/`, prefix `_THM_`.
 
 **State, 2026-12-27: built, checked by script and in renders. In game so far (2026-12-27): the stall, the
-way into the shop, the whole quest and Isra's walk to the desk work (she got stuck there once; fixed the same day).**
+way into the shop, and the whole quest work. The dictation plays at the long table. All seen in game.**
 
 ## Decided by the user
 
@@ -50,6 +50,10 @@ dead, 40 the stone is filled, 50 the dictation, 60 the choice, 70 decided, 100 d
 so `setstage` alone does not. The Global `_THM_CorvanFate` is 1 when he is kept and 2 when the stone is broken;
 stock and reward are the same. The lines are in `tools/05-hollow-quest.ps1`.
 
+**She stays at her long table**, where the dictation plays too (user, 2026-12-27). It was at the desk by her bed first. **A save
+keeps the position of a ref it has seen** [seen in game 2026-12-27]: moved in the plugin, the marker stayed at the old desk for the
+script (`GetDistance`, `MoveTo`) while her package went to the new place. So a ref that moves gets a new FormID, looked up by number.
+
 **She has to be talked round** (user, 2026-12-27). The Global `_THM_IsraTrust` is 0 on arrival, when "What is this place?"
 is all there is to ask; 1 opens her shop; 2, set by opening the shop, brings up the question that starts the quest.
 
@@ -59,7 +63,7 @@ Triumvirate 3; patches would hang them on `_THM_Isra_CustomMerchandise` (`B03`).
 
 ## Open
 
-- Everything in game. Voices for Isra and Corvan.
+- Voices for Isra and Corvan.
 - MQ14 stage 20 closes travel; no deadline is built, as in the two mods before.
 - EGO overrides the Rockwatch cell and six of its refs, none of which we use. Not tested together.
 

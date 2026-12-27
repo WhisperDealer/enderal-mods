@@ -25,17 +25,21 @@ $ID = [ordered]@{
   ShopDoor   = 0x801   # REFR the shop's exit, paired with the stall's door 0CC545
   # 802-9FF: the room's refs, in source order (01); A00-A3F: what 03 adds
   Enchanter = 0xA00; Poster2 = 0xA02
-  StoneRef  = 0xA10    # REFR the stone on her desk, off until the hand-in
-  StoneGlow = 0xA11    # REFR its light, enable parent StoneRef
-  Stand     = 0xA12    # REFR where she stands at the desk (stages 50-59)
+  # A10-A12 burned: the stone, its light and her marker at the desk by the bed. A save that has seen a ref keeps its
+  # old position, so a ref that moves gets a new ID; _THM_HollowQuest.psc knows StoneRef and Stand by number
+  StoneRef  = 0xA14    # REFR the stone on her long table, off until the hand-in
+  StoneGlow = 0xA15    # REFR its light, enable parent StoneRef
+  Stand     = 0xA16    # REFR where she stands behind the long table, before the stone (stages 50-99)
+  Counter   = 0xA13    # REFR behind the long table: where she keeps shop
   Navmesh   = 0xAFF
   # --- B00-B3F (04)
   Isra = 0xB00; VendorFaction = 0xB01; Chest = 0xB02; Hook = 0xB03; Stock = 0xB04; MasterStock = 0xB05; MasterGlobal = 0xB06
-  IsraRef = 0xB07; ChestRef = 0xB08; Sandbox = 0xB09; WalkPackage = 0xB0A
+  IsraRef = 0xB07; ChestRef = 0xB08; WalkPackage = 0xB0A; CounterPackage = 0xB0B
+  # B09 burned: PACK _THM_IsraSandbox, the whole room; she kept stopping on long walks (2026-12-27)
   Corvan = 0xB10       # NPC_ never placed: the scene makes him, unseen, to have a voice and a subtitle
   # --- B40-CFF: the quest (05). Append only; a topic is followed by its info
   Quest = 0xB40; Fate = 0xB41   # GLOB _THM_CorvanFate: 1 kept, 2 released
-  Hello = 0xB42; HelloFirst = 0xB43; HelloBefore = 0xB44; HelloAway = 0xB45; HelloFilled = 0xB46; HelloChoice = 0xB47; HelloReward = 0xB48; HelloKept = 0xB49; HelloBroken = 0xB4A; HelloSign = 0xB4B
+  Hello = 0xB42; HelloFirst = 0xB43; HelloBefore = 0xB44; HelloAway = 0xB45; HelloFilled = 0xB46; HelloChoice = 0xB47; HelloReward = 0xB48; HelloKept = 0xB49; HelloBroken = 0xB4A; HelloSign = 0xB4B; HelloReleased = 0xB4C
   # B50-B56 burned: "Who are you?" and its two replies, first build (2026-12-27)
   BarterBranch = 0xB58; BarterTopic = 0xB59; BarterInfo = 0xB5A
   AskBranch = 0xB60; AskTopic = 0xB61; AskInfo = 0xB62; ManTopic = 0xB63; ManInfo = 0xB64;   # B65-B68 burned: "What did he do?", "What do you need from me?"
