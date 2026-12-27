@@ -137,6 +137,7 @@ $cellOf = { param([string]$name) $h = @($files | Where-Object { $_.Name -eq 'Rec
 foreach ($d in @(@('EAMabbotroom', '01130A', '02B32A'), @('EAMabbotroom', '00B516', '02B32A'), @('EAMchapel', '00F97B', '02B330'), @('EAMchapel', '00F97D', '02B330'), @('EAMdockshop', '066EDE', '06D586'))) {
   if ((& $cellOf $d[0]) -notmatch "(?m)^  FormKey: $($d[1]):[^\n]*\n(?:  [^\n]*\n)*?  Lock:\n    Level: 255\n    Unused: [^\n]*\n    Key: $($d[2]):") { $fail += "door $($d[1]) in $($d[0]) is not locked behind key $($d[2])" }
 }
+foreach ($r in 'MarDalRanRef', 'MarMarenRef') { if (-not (& $cellOf 'EAMdormitory').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the dormitory: run 26 after 09" } }
 # 09 writes the Abbot's room, 16 adds the vision to it: a run of 09 alone drops it
 foreach ($r in 'AbbRef', 'AbbQMRef', 'AbbChair', 'AbbQMChair', 'AbbCandle', 'AbbNoteCover') { if (-not (& $cellOf 'EAMabbotroom').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the Abbot's room: run 16 after 09" } }
 foreach ($r in 'ChaAbbotRef', 'ChaMagisterRef', 'ChaMonsterRef', 'ChaAbbotMarker', 'ChaMagStart', 'ChaMagUp', 'ChaMonsterMarker', 'ChaBook') { if (-not (& $cellOf 'EAMchapel').Contains("  FormKey: $(Fk $ID[$r])`n")) { $fail += "$r is missing from the chapel: run 17 after 09" } }

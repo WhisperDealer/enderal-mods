@@ -57,10 +57,44 @@ ObjectReference Function Theirs(Int aiID)
 	Return Game.GetFormFromFile(aiID, "EAM SE - Enderal Apothecarii Monastery.esp") as ObjectReference
 EndFunction
 
+; THE THREE ARE MADE NEW FOR EACH SCENE and deleted after it. Our placed ones stay switched off: loading a save in the middle of
+; the scene left them standing in the cellar, without clothes, and after a load in the dormitory the kill move was refused
+; (user and log, 2026-12-27). What a script makes, the game throws away when a save is loaded.
+Function Tidy()
+	If running
+		Return
+	EndIf
+	If !Man.IsDisabled() || !Woman.IsDisabled() || !Apothecarius.IsDisabled()
+		Mark("left over from before a load")
+		Man.Disable(False)
+		Woman.Disable(False)
+		Apothecarius.Disable(False)
+		BodiesAlpha(1.0)
+	EndIf
+EndFunction
+
+Actor Function MakeNew(Int aiBase, ObjectReference akWhere)
+	Actor ghost = akWhere.PlaceAtMe(Game.GetFormFromFile(aiBase, "Master Tomes.esp"), 1, False, True) as Actor
+	Show(ghost, akWhere)
+	If Math.Abs(ghost.X - akWhere.X) > 60.0 || Math.Abs(ghost.Y - akWhere.Y) > 60.0
+		; as the kitchen's cook
+		Mark("made at " + ghost.X + ", " + ghost.Y + ": put in his place")
+		ghost.SetPosition(akWhere.X, akWhere.Y, akWhere.Z)
+	EndIf
+	Return ghost
+EndFunction
+
+; What the effect does for those in its list. It is given none, because it would switch our placed ones on.
+Function Glow(Actor akGhost)
+	akGhost.SetAlpha(0.5)
+	MemoryFX.Play(akGhost)
+EndFunction
+
 Function Begin()
 	If running || Played
 		Return
 	EndIf
+	Tidy()
 	running = True
 	Debug.Trace("[TscCellar] the player is in the box")
 	RegisterForSingleUpdate(0.1)
@@ -124,6 +158,25 @@ Function Show(Actor akGhost, ObjectReference akWhere)
 	akGhost.EvaluatePackage()
 EndFunction
 
+; Where she stands to strike: afApart from him, on the line between them. The game refused the move at 95 and took it at 60 to 79.
+Float Function StrikeX(Float afApart)
+	Return Man.X + (Woman.X - Man.X) * afApart / Between()
+EndFunction
+
+Float Function StrikeY(Float afApart)
+	Return Man.Y + (Woman.Y - Man.Y) * afApart / Between()
+EndFunction
+
+Float Function Between()
+	Float dx = Woman.X - Man.X
+	Float dy = Woman.Y - Man.Y
+	Float apart = Math.Sqrt(dx * dx + dy * dy)
+	If apart < 1.0
+		Return 1.0
+	EndIf
+	Return apart
+EndFunction
+
 Function SendMan(Int aiPlace)
 	ManPlace.SetValueInt(aiPlace)
 	Man.EvaluatePackage()
@@ -162,9 +215,13 @@ Function Play()
 
 	ManPlace.SetValueInt(0)
 	WomanPlace.SetValueInt(0)
-	Show(Apothecarius, CabinetSpot)
-	Show(Man, ManStart)
-	Show(Woman, WomanStart)
+	Actor placedApothecarius = Apothecarius
+	Actor placedMan = Man
+	Actor placedWoman = Woman
+	Apothecarius = MakeNew(0xE82, CabinetSpot)
+	Man = MakeNew(0xE81, ManStart)
+	Woman = MakeNew(0xE80, WomanStart)
+	Mark("made " + Apothecarius + ", " + Man + ", " + Woman)
 	; her body has the eyes of the possessed; until the madness takes her she has her own
 	Woman.SetEyeTexture(EyesSane)
 	BodiesAlpha(0.0)
@@ -172,7 +229,10 @@ Function Play()
 	Man.SetLookAt(LookAtCabinet)
 	Woman.SetLookAt(LookAtCabinet)
 	Mark("player " + player.X + ", " + player.Y + "; examines the cabinet " + examines)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	Glow(Apothecarius)
+	Glow(Man)
+	Glow(Woman)
 	Mark("effect on")
 	Man.SetLookAt(LookAtCabinet)
 	Woman.SetLookAt(LookAtCabinet)
@@ -202,12 +262,18 @@ Function Play()
 	Speak(Man, Line9, Woman, 4.4, 9)
 	; the dagger comes out as she says it. Place 3 is where she stands already, in a package that keeps
 	; the weapon out: without one the game put it away again.
+	ObjectReference womanMeet = Game.GetFormFromFile(0xE93, "Master Tomes.esp") as ObjectReference
+	Float meetX = WomanMeet.X
+	Float meetY = WomanMeet.Y
+	If Between() > 70.0
+		WomanMeet.SetPosition(StrikeX(62.0), StrikeY(62.0), WomanMeet.Z)
+	EndIf
 	SendWoman(3)
 	Woman.DrawWeapon()
 	Speak(Woman, Line10, Man, 1.9, 10)
 
 	Float waited = 0.0
-	While waited < 1.5 && (!Woman.IsWeaponDrawn() || Woman.GetDistance(Man) > 100.0)
+	While waited < 1.5 && (!Woman.IsWeaponDrawn() || Between() > 75.0)
 		Utility.Wait(0.1)
 		waited += 0.1
 	EndWhile
@@ -216,20 +282,40 @@ Function Play()
 	Man.SetGhost(False)
 	Woman.SetGhost(False)
 	Bool struck = Woman.PlayIdleWithTarget(KillMove, Man)
-	; refused while the dagger is not out (seen in the log of the first test): tried again, and he dies in any case
 	Int again = 0
-	While !struck && again < 5
-		Woman.DrawWeapon()
-		Utility.Wait(0.4)
-		struck = Woman.PlayIdleWithTarget(KillMove, Man)
-		again += 1
-	EndWhile
-	Mark("kill move took " + struck + " after " + again + " more tries, weapon drawn " + Woman.IsWeaponDrawn())
-	; The blade lands half a second into it, and the move is 2.7 seconds long. This one is seen.
-	Utility.Wait(0.5)
+	If !struck
+		; After a save is loaded in the dormitory the game refuses it, and after walking in it does not, from the same places
+		; (three runs refused, two not, in the logs of 2026-12-27; cause not known). So SureAI's other three are asked as well.
+		Mark("refused: " + Between() + " apart, player " + player.GetDistance(Woman) + " away")
+		Woman.SetPosition(StrikeX(62.0), StrikeY(62.0), Woman.Z)
+		Woman.SetAngle(0.0, 0.0, Woman.GetAngleZ() + Woman.GetHeadingAngle(Man))
+		Utility.Wait(0.1)
+		Int[] moves = new Int[4]
+		moves[0] = 0x0F469B
+		moves[1] = 0x0F469A
+		moves[2] = 0x0F469C
+		moves[3] = 0x0F469D
+		While !struck && again < 4
+			struck = Woman.PlayIdleWithTarget(Game.GetFormFromFile(moves[again], "Skyrim.esm") as Idle, Man)
+			again += 1
+		EndWhile
+	EndIf
+	Mark("kill move took " + struck + " after " + again + " more tries, " + Between() + " apart")
+	If struck
+		; The blade lands half a second into it, and the move is 2.7 seconds long. This one is seen.
+		Utility.Wait(0.5)
+	Else
+		; Refused every time: one cut to black for both deaths, and the light comes back on her at the cabinet.
+		BlackHold.Apply()
+		Utility.Wait(0.2)
+		Man.Kill(Woman)
+	EndIf
 	Stab.Play(Man)
 	Gore.Play(Man)
-	Utility.Wait(1.0)
+	Utility.Wait(0.6)
+	If struck
+		Utility.Wait(0.4)
+	EndIf
 	; the Apothecarius turns round at the noise
 	Float spotX = CabinetSpot.X
 	Float spotY = CabinetSpot.Y
@@ -244,7 +330,9 @@ Function Play()
 	Apothecarius.SetLookAt(Woman)
 	Utility.Wait(0.4)
 	BodyFall.Play(Man)
-	Utility.Wait(0.8)
+	If struck
+		Utility.Wait(0.8)
+	EndIf
 	If !Man.IsDead()
 		Mark("the move did not kill him")
 		Man.Kill(Woman)
@@ -260,7 +348,9 @@ Function Play()
 	Woman.SetLookAt(Apothecarius)
 	SendWoman(4)
 	Speak(Apothecarius, Line11, Woman, 1.6, 11)
-	BlackHold.Apply()
+	If struck
+		BlackHold.Apply()
+	EndIf
 	Mark("black, she is " + Woman.GetDistance(Apothecarius) + " from him, weapon drawn " + Woman.IsWeaponDrawn())
 	; he is cut off in the middle of a word
 	Utility.Wait(0.5)
@@ -274,6 +364,7 @@ Function Play()
 	BodyFall.Play(player)
 
 	CabinetSpot.SetPosition(spotX, spotY, CabinetSpot.Z)
+	WomanMeet.SetPosition(meetX, meetY, WomanMeet.Z)
 	CabinetSpot.SetAngle(0.0, 0.0, spotAngle)
 	MemoryFX.Stop(Man)
 	MemoryFX.Stop(Apothecarius)
@@ -311,6 +402,12 @@ Function Play()
 	MemoryFX.Stop(Woman)
 	MadEyes(False)
 	Woman.Disable(False)
+	Man.Delete()
+	Apothecarius.Delete()
+	Woman.Delete()
+	Man = placedMan
+	Apothecarius = placedApothecarius
+	Woman = placedWoman
 	BodiesAlpha(1.0)
 	; the player ends where the vision began, as in SureAI's
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)

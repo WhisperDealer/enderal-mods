@@ -7,7 +7,7 @@ ObjectReference Property MonasteryMarker Auto
 WorldSpace Property Vyn Auto
 MiscObject Property Rubbing Auto
 Book Property Note Auto
-{Maren's journal in the dormitory ("Maren's Note" in the first build). Reading or taking it is stage 22, and her paper and charcoal come with it.}
+{Maren's journal in the dormitory ("Maren's Note" in the first build). Reading or taking it is stage 22.}
 MiscObject Property Paper Auto
 Book Property Letter Auto
 {Maren's unsent letter in the dock storage. Reading or taking it is "finding her" (stage 30).}
@@ -43,6 +43,7 @@ Bool abbotDone = False        ; from the build before stage 25 (killed OR key he
 Bool roomKeyFound = False     ; EAM's Abbot's Room Key held at some point (it lies in Adila's room)
 Bool towerEntered = False     ; in the Dock Tower, the Dock Storage or on the docks, from stage 26 on
 Bool year3Found = False       ; Adila's Year 3 diary (EAM's 02B31F, behind the cabinet) held at some point
+Bool cabinetOpen = False      ; the secret cabinet in the dormitory cellar (EAM's 0148CA) seen unlocked
 Bool chamberReached = False    ; on the Ancient Chamber's floor (below its entrance ledge) from stage 30 on
 
 Float translationStart = 0.0  ; game time (days) at which Talia took the rubbing; 0 = not yet
@@ -61,9 +62,9 @@ Bool running = False
 ;   25  the Abbot is dead: take the Dock Tower Key from his body
 ;   26  the Dock Tower Key held, or a piece of the work held: enter the Dock Tower
 ;   27  in the Dock Tower (or below it): find Maren
-;   28  Maren found (her letter or her key, both on her body): find the secret cabinet in the
-;       dormitory (the marker is on Adila's Year 3 diary behind it)
-;   30  Year 3 taken, or the player is in the Ancient Chamber: find the ancient chamber (no marker)
+;   28  Maren found (her letter or her key, both on her body): find the secret room in the
+;       dormitory (no marker)
+;   30  the cabinet unlocked, or the player is in the Ancient Chamber: find the ancient chamber (no marker)
 ;   32  on the chamber floor, near the wall: scribe a copy of the ancient text (marker on the wall)
 ;   40  letter and rubbing: back to Talia
 ;
@@ -152,7 +153,7 @@ EndFunction
 Function PointAlias6(Actor player, Bool inChapel)
 	; Alias 6 is the one moving target of the quest's middle: objectives 22 "go to Adila's room",
 	; 23 "gain access to the chapel", 24 "confront the Abbot", 25 "take the key from his body",
-	; 26 "enter the Dock Tower", 27 "find Maren", 28 "find the secret cabinet" and 32 "scribe a copy". Only one of them
+	; 26 "enter the Dock Tower", 27 "find Maren" and 32 "scribe a copy". Only one of them
 	; is open at a time. What it should hold is worked out afresh on every check from the stage and
 	; from where the player is, so it is right after a save and load, after leaving a room, and on
 	; a save made by an earlier build. The rule throughout: never point at a place the player
@@ -165,9 +166,7 @@ Function PointAlias6(Actor player, Bool inChapel)
 	;   26       the Dock Tower's door in the grounds (EAM's 064801, the monastery's side, not
 	;            the docks'), once they hold its key
 	;   27       Maren's body while the player is in the Dock Storage; otherwise our marker on it
-	;   28       Adila's Year 3 diary behind the cabinet while the player is in the dormitory;
-	;            otherwise our marker on the same spot
-	;   30       nothing ("find the ancient chamber")
+	;   28, 30   nothing ("find the secret room", "find the ancient chamber")
 	;   32       the wall, while the player is on the chamber's floor; otherwise nothing
 	; Everything is looked up by FormID (no new property: see above). A lookup that finds
 	; nothing means no marker, never an error.
@@ -238,23 +237,8 @@ Function PointAlias6(Actor player, Bool inChapel)
 			want = 11
 			wantRef = Game.GetFormFromFile(0xD7F, "Master Tomes.esp") as ObjectReference
 		EndIf
-	ElseIf stage == 28
-		If !year3Found
-			Cell dorm = Game.GetFormFromFile(0x00220A, eam) as Cell
-			If dorm && here == dorm
-				ObjectReference diary = Game.GetFormFromFile(0x02B320, eam) as ObjectReference
-				If diary && diary.GetParentCell() == dorm && !diary.IsDisabled()
-					want = 13
-					wantRef = diary
-				EndIf
-			EndIf
-			If !wantRef
-				want = 14
-				wantRef = Game.GetFormFromFile(0xDD4, "Master Tomes.esp") as ObjectReference
-			EndIf
-		EndIf
 	ElseIf stage == 32 && player.GetItemCount(Rubbing) == 0 && InChamberFloor(player)
-		; Stage 30, "find the ancient chamber", has no marker at all. Stage 32 shows the wall, and
+		; Stages 28 and 30 have no marker at all. Stage 32 shows the wall, and
 		; only while the player is on the chamber's floor: its navmesh is three unlinked pieces (the
 		; ledge by the door in and a step below it, both above z 6400, and the chamber), EAM's
 		; navmesh info links none of them to a door, and from anywhere else a target here is led to
@@ -334,6 +318,15 @@ Function Progress()
 			year3Found = True
 		EndIf
 	EndIf
+	; --- the cabinet itself (user, 2026-12-27: the quest moves on as it is unlocked, not with the diary behind it). It is a
+	; temporary ref, so it is only looked at from inside the dormitory, once it is loaded.
+	If !cabinetOpen && stage >= 28 && player.GetParentCell() == (Game.GetFormFromFile(0x00220A, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell)
+		ObjectReference cabinet = Game.GetFormFromFile(0x0148CA, "EAM SE - Enderal Apothecarii Monastery.esp") as ObjectReference
+		If cabinet && cabinet.Is3DLoaded() && !cabinet.IsLocked()
+			cabinetOpen = True
+			Debug.Trace("[SilentCloister] the cabinet in the dormitory is unlocked")
+		EndIf
+	EndIf
 	; --- in the Dock Tower, in the Dock Storage, or out on the docks by it. Only from stage 26, so
 	; that a walk along the docks before then does not skip "Enter the Dock Tower".
 	If !towerEntered && stage >= 26
@@ -361,9 +354,9 @@ Function Progress()
 			player.AddItem(Letter, 1, True)
 		EndIf
 	EndIf
-	; --- her paper and charcoal come with the journal, once, and only while there is still a
-	; rubbing to make with them.
-	If noteFound && !paperGiven
+	; --- her paper and charcoal come with her letter, once, and only while there is still a
+	; rubbing to make with them. (Until 2026-12-27 they came with the journal, and gave her work away.)
+	If letterFound && !paperGiven
 		paperGiven = True
 		If !hasRubbing
 			player.AddItem(Paper, 1)
@@ -396,7 +389,7 @@ Function Progress()
 		; From any stage: a player who never saw the journal is not held up.
 		target = 28
 	EndIf
-	If target == 28 && (year3Found || hasRubbing || player.GetParentCell() == (Game.GetFormFromFile(0x063AF7, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell))
+	If target == 28 && (cabinetOpen || year3Found || hasRubbing || player.GetParentCell() == (Game.GetFormFromFile(0x063AF7, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell))
 		target = 30
 	EndIf
 	If !chamberReached && target >= 30 && InChamberFloor(player)
@@ -410,7 +403,7 @@ Function Progress()
 		target = 40
 	EndIf
 	If target > stage
-		Debug.Trace("[SilentCloister] stage " + stage + " -> " + target + ": journal " + noteFound + ", room key " + roomKeyFound + ", chapel key " + chapelKeyFound + ", in chapel " + inChapel + ", abbot dead " + abbotDead + ", tower key " + towerKeyFound + ", in tower " + towerEntered + ", letter " + letterFound + ", Year 3 " + year3Found + ", rubbing " + hasRubbing)
+		Debug.Trace("[SilentCloister] stage " + stage + " -> " + target + ": journal " + noteFound + ", room key " + roomKeyFound + ", chapel key " + chapelKeyFound + ", in chapel " + inChapel + ", abbot dead " + abbotDead + ", tower key " + towerKeyFound + ", in tower " + towerEntered + ", letter " + letterFound + ", cabinet open " + cabinetOpen + ", Year 3 " + year3Found + ", rubbing " + hasRubbing)
 		SetStage(target)
 	EndIf
 	OpenTheWay(GetStage())
@@ -501,7 +494,7 @@ Function ShowStage(Int shown)
 		Return
 	EndIf
 	; from 30 on: the way behind the cabinet is found
-	Settle(28, year3Found)
+	Settle(28, cabinetOpen || year3Found)
 	If shown == 30
 		Show(30)
 		Return
@@ -628,6 +621,9 @@ Event OnUpdate()
 			; Every second in the chapel while the Abbot matters, so that his death shows at once.
 			Cell here = player.GetParentCell()
 			If stage >= 22 && stage < 26 && (here == ChapelCell || (stage == 23 && here == Game.GetFormFromFile(0x0022FD, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell))
+				RegisterForSingleUpdate(1.0)
+			ElseIf stage == 28 && here == (Game.GetFormFromFile(0x00220A, "EAM SE - Enderal Apothecarii Monastery.esp") as Cell)
+				; So that the objective changes as the cabinet opens.
 				RegisterForSingleUpdate(1.0)
 			ElseIf stage == 10 && nearGate
 				; So that the objective changes as the gate opens.

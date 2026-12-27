@@ -103,6 +103,17 @@ no fade and no teleport at the start: the user had both removed.
 - **Never put a script on their placed object through our cell override**: the pot vanished in a new game,
   though old saves showed nothing wrong. Lay an activator of ours over it (`_TSC_KitchenPotAct`: an invisible
   model with collision, a hair larger). **Test every trigger in a new game too.**
+- **Scale a cover about the middle of what it covers, and test it with rays.** A model's origin can be at the floor: 1.04 about it lifted the
+  kitchen's cover, and 35% of the lines of sight met the real pot first (measured 2026-12-27, after the user stirred it).
+- **A paired kill move can be refused, cause not known.** In the cellar it was refused in all three logged runs after a save was loaded IN the dormitory, and taken in
+  both after walking in, from the same places, new actors or not (2026-12-27). `pa_1HMKillMoveShortA 0F469A` was then taken where `ShortB` is refused (seen in game the same day): ask for several. Test both ways in, and always have the blow fall behind one cut to black as the way out.
+- **Loading a save while a scene runs leaves our placed ghosts behind**: standing there before the scene, without clothes (user, the cellar, 2026-12-27). A cleanup registered
+  for the "Loading Menu" did not run: the loaded save had never registered it. `_TSC_CellarVision.psc` now makes its people new for each scene (`MakeNew()`,
+  `PlaceAtMe`) and deletes them after it. Works in game (user, the same day); the other visions still use placed ghosts.
+- **Test each vision by WALKING IN through the door, not only from a save inside the room.** The kitchen's cook then came up at a cleaver in the garden,
+  180,000 units off and already "seated" (three runs of three, 2026-12-27; never from a save inside). `MoveTo`, disable and enable, another package and even a
+  fresh `PlaceActorAtMe` actor all ended there; the stove itself was in its place. **`SetPosition` after he has loaded frees him**: `CheckCook()` in
+  `_TSC_KitchenVision.psc`, verified in game the same day. Why the engine does it is not known.
 - **Check that a sound's file ships.** `_00E_MC_Calia_ItTransformationStartM` names a wav that is in no archive.
 - **The heartbeat means the madness is taking someone.** Leave it out where a person is only curious or afraid (user, the Abbot's room, 2026-12-26).
 - **Measure a sound before playing it.** `_00E_MQ10a_HeartbeatM` is 17 s long and ran on after the vision (user,

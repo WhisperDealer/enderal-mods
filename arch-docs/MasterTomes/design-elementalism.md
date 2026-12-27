@@ -262,6 +262,11 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *EAM's:* the Ancient Note `0A6D58`, the throne, the dragon, the toy dragon on the altar, the closed gates and lost miners (`0A6D59`), and the Ancient Lost One, who is what moved. *Ours:* the talk, and the worship.
   - *Trigger:* no record: the script listens for the book menu closing at the altar, once the Lost One `0895F3` is dead, and ignores the hall's two spell books. A player in the men's way is set down before the altar.
   - The Dock Tower cell is overridden again, for our refs only; 09 no longer deletes that override.
+- **My Sister Might** (Maren's room in the dormitory, `EAMdormitory 00220A`; the user's idea and lines, 2026-12-27: Otto for Dal'Ran, Talia's Lea for Maren). Dal'Ran knocks on the night of the
+  outbreak and takes Maren down to the docks; she leaves the journal for her sister. Nobody is seen. **State: works in game [user, 2026-12-27].** Generator `26-maren-vision.ps1` (after 22, and after every run of 09), quest `_TSC_MarenVision`.
+  - *Trigger:* `_TSC_MarenNote`, on the journal, wakes the quest when it is opened in the dormitory; it plays once the book is closed. Read elsewhere in the dormitory, the voices are set down near the player.
+  - *No FormList is passed to the effect:* it would show the two unseen speakers at half alpha.
+- **The Magister of "Beneath Us" and "The End of the Kalpa" is Dal'Ran** (user, 2026-12-27), with the face, leather and voice type of his body `0A2291`. The chapel's Magister dies there, so he is another man with a voice of his own: Jarnathan, American, with the German cue (user).
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 
@@ -278,7 +283,7 @@ Title *The Silent Cloister*; EditorID prefix `_TSC_`. Generators `08-talia-npc.p
 | — | **Force greet.** Inducted and MQ11b complete: in her shop she walks up and speaks first. "What is it?" leads to "I'll find her." or "I can't promise that now." Afterwards the ordinary topic "You asked for my help." re-opens the same ask |
 | 10 | "I'll find her." Objective: travel to the monastery (marker on EAM's map marker `0415E4`, and on the main gate `032677` itself once it is loaded; alias 0, moved by `CheckGate`). She gives the gate's key |
 | 20 | The **main gate is unlocked** (user, 2026-12-26, **[verified in game 2026-12-26]**; it was "within 6000 units of that marker", which changed the objective in front of a locked gate), or the player is in a room inside the walls: "Search the dormitory for Talia's sister", marker on **Maren's Journal** on a table by a bed on the dormitory's ground floor |
-| 22 | The player **reads or takes the journal**. Maren's paper and charcoal come with it. "Find the key to the chapel": no marker (the journal says where) until the player enters the Abbot's Room, and then the marker is on the Chapel Key itself |
+| 22 | The player **reads or takes the journal**. (Her paper and charcoal come with her note since 2026-12-27.) "Find the key to the chapel": no marker (the journal says where) until the player enters the Abbot's Room, and then the marker is on the Chapel Key itself |
 | 24 | The player **holds the Chapel Key** (EAM `02B330`, from the Abbot's Room), or stands in the chapel anyway. "Deal with the Abbot in the chapel", marker **on the Abbot himself** |
 | 25 | **The Abbot is dead.** "Take the Dock Tower Key from the Abbot's body", marker on the body |
 | 26 | The player **holds the Dock Tower Key** `06D586` (or already holds a piece of the work). Two objectives: "Go down the Dock Tower and find Maren", marker on the tower's door in the grounds until the player is in the tower, in the Dock Storage or out on the docks, then on her letter; and "Recover the missing piece from the Dock Tower", whose marker shows only inside the tower. **The inscription is not asked for yet** |
@@ -306,6 +311,8 @@ only (the coordinator read the gates and chains; the user confirmed the docks do
 the path is one line: dormitory, Library, Abbot's Room, chapel, Dock Tower (the tablet lies
 near the bottom, by the Ancient Lost One), docks and Maren, and then back up to the dormitory
 and down the old way to the wall, leaving by the docks.
+
+**Stage 30** comes as the cabinet panel `0148CA` is unlocked (user, 2026-12-27; it was the Year 3 diary behind it), checked every second in the dormitory.
 
 **No short cuts (user, 2026-12-24).** What leads onward is not there before its turn:
 
@@ -459,7 +466,7 @@ the ground floor of the Dormitory `EAMdormitory`, at 2789, 745, 65: the end of t
 EAM's lute and two sheets of blank paper leave free (the first placement lay under the lute's
 end). The secret panel is two floors below. It has the journal model and handwritten font of
 EAM's own diaries. It tells of her years there, of Adila and the wall, of the Abbot and the two
-keys of the chapel, and her paper and charcoal come with it. Her body is the corpse in the Dock
+keys of the chapel. Her body is the corpse in the Dock
 Storage `EAMdockshop` (ref `0A228B`, at -866, -202, 6), and the **Unsent Letter** lies on the
 floor beside it (ref `D77`, persistent, at -895, -178, 0.5). Reading or taking the letter is
 "finding her", and it is what Talia is given first at the hand-in. Her body carries **Maren's Key**, the key to the old
@@ -629,50 +636,33 @@ Hello after the quest:
 Everything from stage 20 on (journal, letter, Talia's hand-in, journal entries) is a draft of
 2026-12-20 for the user to tweak.
 
-**Maren's Journal** (on a table in the dormitory; under 500 words). What it rests on in EAM's own
-books: Adila's three diaries (a novice who found the hidden room, kept her father's black stone,
-was watched by the Abbot, and left), the Research Orders and the Abbot's Notes (the Order's
-request, the sick brought in alive), the Novice Diary (Magister Dal'Ran). Ours: the year of
-copying the wall together; that Adila left Maren the key; and that the wall's makers had the
-Madness too and Maren takes its unread part for their cure. She is wrong, and does not know it.
-Revised 2026-12-24: the Order's request now comes before Adila leaves (her Year 2 diary), and
-Dal'Ran takes a few others down with him (his own note).
+**Maren's Journal** (on a table in the dormitory; about 300 words). Rewritten 2026-12-27 (user): it no longer says what she and Adila worked on; her note at the docks does. It rests on Adila's three diaries, the Abbot's Notes and the Novice Diary (Magister Dal'Ran, in leather and fur). Ours: the work, the stolen key, the three keys to the Dock Tower and who holds them. It ends BEFORE the outbreak, because she would not have sat down to write after it; the vision "My Sister Might" plays what came next. The Quartermaster's key cannot be found (user): the kitchen vision and the stew say why he is missing.
 
 > My first spring here.
 >
-> Talia said I would hate the cold. I do. I like everything else. The rooms are small, the Magisters are sharp, and the Abbot has an ear for every one of us. One of the older novices is Adila Dal'Varek. Everybody knows what happened to her family, and nobody says it to her face. She shares my table in the library and hardly speaks.
->
-> Autumn.
->
-> The Order has asked us for a cure for the Red Madness, and the Abbot is having the sick brought here alive. We hear them at night.
+> Talia said I would hate the cold. I do. I like everything else. Adila Dal'Varek shares my table in the library. Everybody knows what happened to her family, and nobody says it to her face.
 >
 > My second winter.
 >
-> Adila showed me something tonight and made me swear to keep it. There is an old way down, behind the dormitory, into halls far older than the cloister. At the bottom is a chamber with a wall of writing, and a beast with open jaws beside every line. We have begun to copy it.
+> Adila showed me something tonight and made me swear to keep it. I will not write it down, not even here. We have begun to work on it together.
 >
-> Autumn again.
+> Autumn.
 >
-> Most of a year of rubbings, and I can read one sign in five. The lower halls under the Dock Tower are older still, and something walks down there that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her.
+> We work most nights now. Adila has changed. The Abbot took something of her father's, so she stole a key to his rooms and took it back. She keeps the key in her own room, and laughs when I tell her to get rid of it.
 >
 > First snow.
 >
-> Adila is gone. She left the key to the old way on my bed, and a note for me down in the old halls. I left it there. I will not do what she asks. I carry the key now.
+> Adila is gone. I will finish it without her.
 >
-> Midwinter.
+> Second night of the snow.
 >
-> Today I went to look at the sick, and then at the wall. The people who built those halls carved the same thing: their own kin turning on them, and the sign for red above. They had the Madness too. The lines after it, which I cannot yet read, begin with their sign for mending. I think they wrote down their cure. I have told no one. I must finish the copy.
+> The storm has everyone uneasy. We can hear the sick over the wind, and nobody says aloud what we are all thinking: what if they get out?
 >
-> Third night of the storm.
+> I have been asking how a person might leave. The Myrad cannot fly in this. The pass is snowed in. That leaves the docks, and no boat would last an hour in that sea.
 >
-> The sick have broken loose, and some of our own have turned with them. I can hear them in the yard. The Abbot is not himself. He took the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out.
+> We could not even reach them. The Dock Tower is locked, and there are only three keys. The Abbot has one, but he never leaves the chapel now, and he keeps the door locked. There is a spare key to it in his rooms, not that I would dare. The Quartermaster has another, and he was not at dinner tonight. The cook says he went to look for meat. There was meat in the stew, the first in weeks.
 >
-> The chapel is locked now, its key is in his rooms, and those are locked as well. I told no one that Adila had a key to his rooms. She used it the night she took her father's stone back, and I doubt she took it with her. But nobody here could face him.
->
-> So it is the old way. Magister Dal'Ran is gathering the few of us who are still well, and we go down to the docks tonight. I am leaving my paper and charcoal with this book.
->
-> Talia, if it is you who reads this: the wall must be copied. It may be the only cure there is.
->
-> Maren
+> So that leaves Magister Dal'Ran. He wears furs to his lessons, and we all laugh at him. I will ask him in the morning.
 
 **Note for Talia** (on her sister's body; EditorID `_TSC_UnsentLetter`):
 
@@ -682,9 +672,9 @@ Dal'Ran takes a few others down with him (his own note).
 >
 > You were right about the cold and wrong about everything else. I was happy here.
 >
-> Magister Dal'Ran brought a few of us down by the old way. Not all of us reached the docks. He stopped answering me this morning, and it is very quiet now.
+> Magister Dal'Ran had a key to the Dock Tower, and he brought a few of us down. Not all of us reached the docks. He stopped answering me this morning, and it is very quiet now.
 >
-> You always asked about the signs in my letters. They come from a wall under the cloister. I think the people who carved it had the Red Madness too, and found a cure. I never finished the copy, and you could always read what I could not. The key I carry opens the cabinet in the cellar of the dormitory. The way down is behind it.
+> You always asked about the signs in my letters. They come from a wall under the cloister. I think the people who carved it had the Red Madness too, and found a cure. I never finished the copy, and you could always read what I could not. The old way down starts in a secret room, in the cellar of the dormitory. I carry the key.
 >
 > Do not be angry that I stayed. I wanted to be the one who brought it to you.
 >
@@ -730,11 +720,11 @@ to Talia Flamedrink".
 
 - 10: "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no letter from her sister Maren in three moons. Maren is a novice at the League's monastery in the Frostcliff Mountains. Talia asked me to travel there and find her, and gave me a key to its main gate."
 - 20: "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
-- 22: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran and a few others. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
-- 24: "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
-- 25: "The Abbot is dead. He took the key to the Dock Tower into the chapel with him, so it should be on his body."
-- 26: "The Dock Tower is open to me. Maren went down to the docks, so I should go down the tower and look for her. Her journal says the piece that broke from the wall lies in the lower tower."
-- 28: "I found Maren dead in the dock storage. On her body were a note for her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, but she never finished copying it. I should finish the copy and take it to Talia."
+- 22: "In the dormitory I found Maren's journal. She was working on something in secret with another novice, Adila Dal'Varek. When the storm came she meant to leave by the docks, but only three people have a key to the Dock Tower: the Abbot, who has locked himself in the chapel, the Quartermaster, who is missing, and a Magister Dal'Ran. A spare key to the chapel lies in the Abbot's rooms, and Adila kept a stolen key to those in her own room."
+- 24: "I have the key to the chapel. The Abbot is in there, and he carries a key to the Dock Tower."
+- 25: "The Abbot is dead. His key to the Dock Tower should be on his body."
+- 26: "I have a key to the Dock Tower. If Maren got away, she went down to the docks. I should go down the tower and look for her."
+- 28: "I found Maren dead in the dock storage. On her body were a note for her sister, paper and charcoal, and a key. In secret she had been copying a wall beneath the monastery, which she believed records a cure for the Red Madness, but she never finished it. The way down starts in a secret room in the dormitory. I should find it, finish the copy and take it to Talia."
 - 40: "I have Maren's note and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
 - 42: "I gave Talia the note and the rubbing. She can read the signs, but she needs a day to do it properly."
 - 44: "A day has passed. Talia should have finished reading the inscription."

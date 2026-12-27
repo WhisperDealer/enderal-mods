@@ -133,21 +133,15 @@ foreach ($s in $SPOTS) { $refs += Placed $s[1] "_TSC_Kitchen$($s[0])Marker" '000
 # the pot in front of the furniture's origin, where the soup is
 $rot = [double]::Parse($potRef.Groups[4].Value.Split(',')[2], $inv)
 $refs += Placed $ID.KitSoupMarker '_TSC_KitchenSoupMarker' '000034:Skyrim.esm' "$(F ($px + 45 * [Math]::Sin($rot))), $(F ($py + 45 * [Math]::Cos($rot))), 88" ''
-# a hair larger, nearer and higher than the pot, so that the crosshair meets it first
-$pot = Placed $ID.KitPotTrigger '_TSC_KitchenPotTrigger' (Fk $ID.KitPotAct) "$(F ($px - 1.5 * [Math]::Sin($rot))), $(F ($py - 1.5 * [Math]::Cos($rot))), $(F ([double]::Parse($potRef.Groups[3].Value, $inv) + 0.7))" $potRef.Groups[4].Value
-$refs += Sub $pot '^  Placement:$' "  Scale: 1.04`n  Placement:"
+# Larger than the pot by 15 per cent AROUND THE POT'S OWN MIDDLE, so that the crosshair meets it first from every side. Until
+# 2026-12-27 it was scaled about the furniture's origin near the floor, which lifted it, and a third of the lines of sight met the
+# real pot first: the player stirred it (seen in game). The middle is that of the pot's collision, measured in a cell render.
+$pz = [double]::Parse($potRef.Groups[3].Value, $inv); $grow = 1.15; $mx = 50.0; $my = -53.9; $mz = 62.0
+if ([Math]::Abs($px - 58.15136) -gt 0.01 -or [Math]::Abs($py + 99.625824) -gt 0.01 -or [Math]::Abs($pz - 6.3680243) -gt 0.01) { throw 'the pot moved: measure its middle again' }
+$pot = Placed $ID.KitPotTrigger '_TSC_KitchenPotTrigger' (Fk $ID.KitPotAct) "$(F ($mx - $grow * ($mx - $px))), $(F ($my - $grow * ($my - $py))), $(F ($mz - $grow * ($mz - $pz)))" $potRef.Groups[4].Value
+$refs += Sub $pot '^  Placement:$' "  Scale: $(F $grow)`n  Placement:"
 $inv10 = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Furniture' '10BFE3')
-$shape = [regex]::Match($inv10, '(?m)^ObjectBounds:
-  First: [^
-]+
-  Second: [^
-]+
-').Value; $model = [regex]::Match($inv10, '(?m)^Model:
-  File: [^
-]+
-  Data: [^
-]+
-').Value
+$shape = [regex]::Match($inv10, '(?m)^ObjectBounds:\n  First: [^\n]+\n  Second: [^\n]+\n').Value; $model = [regex]::Match($inv10, '(?m)^Model:\n  File: [^\n]+\n  Data: [^\n]+\n').Value
 if (-not $shape -or -not $model) { throw 'the invisible pot has no bounds or model' }
 Write-Text (Path-Of 'Activators' '_TSC_KitchenPotAct' $ID.KitPotAct) ("FormKey: $(Fk $ID.KitPotAct)`nEditorID: _TSC_KitchenPotAct`nVirtualMachineAdapter:`n  Scripts:`n  - Name: _TSC_KitchenPot`n    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: Vision`n      Object: $(Fk $ID.KitQuest)`n" + $shape + "Name:`n" + (English 'Cooking Pot' '  ') + $model + "MarkerColor: '#00CC4C33'`nActivateTextOverride:`n" + (English 'Examine' '  ') + "Flags: []`n")
 Write-Text (Join-Path $tree "Cells\0\8\EAMkitchen - 0022B0_$EAM\RecordData.yaml") ((Cell-Header $cellFile) + "Persistent:`n" + $refs)
