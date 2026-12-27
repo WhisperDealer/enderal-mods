@@ -109,7 +109,9 @@ no fade and no teleport at the start: the user had both removed.
   both after walking in, from the same places, new actors or not (2026-12-27). `pa_1HMKillMoveShortA 0F469A` was then taken where `ShortB` is refused (seen in game the same day): ask for several. Test both ways in, and always have the blow fall behind one cut to black as the way out.
 - **Loading a save while a scene runs leaves our placed ghosts behind**: standing there before the scene, without clothes (user, the cellar, 2026-12-27). A cleanup registered
   for the "Loading Menu" did not run: the loaded save had never registered it. `_TSC_CellarVision.psc` now makes its people new for each scene (`MakeNew()`,
-  `PlaceAtMe`) and deletes them after it. Works in game (user, the same day); the other visions still use placed ghosts.
+  `PlaceAtMe`) and deletes them after it. Works in game there (user, the same day).
+  The other eleven do the same through `_TSC_VisionGhosts.psc` (`Make`, `Settle`, `Glow`, `Remove`), not yet seen in game. **Start a new vision with it**, and pass no list to the effect:
+  it would switch the placed ghosts on.
 - **Test each vision by WALKING IN through the door, not only from a save inside the room.** The kitchen's cook then came up at a cleaver in the garden,
   180,000 units off and already "seated" (three runs of three, 2026-12-27; never from a save inside). `MoveTo`, disable and enable, another package and even a
   fresh `PlaceActorAtMe` actor all ended there; the stove itself was in its place. **`SetPosition` after he has loaded frees him**: `CheckCook()` in

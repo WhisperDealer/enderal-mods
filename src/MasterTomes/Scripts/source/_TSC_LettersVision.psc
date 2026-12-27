@@ -193,6 +193,11 @@ Function Play()
 	Chair.Enable(False)
 	Stove.Enable(False)
 	Sheet.Enable(False)
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedMan = Man
+	Man = _TSC_VisionGhosts.Make(Man, 0xF44, Chair)
+	Actor placedWoman = Woman
+	Woman = _TSC_VisionGhosts.Make(Woman, 0xF46, Stove)
 	Show(Man, Chair)
 	Show(Woman, Stove)
 	BodyAlpha(0x03FCD6, 0.0)
@@ -203,7 +208,11 @@ Function Play()
 		waited += 0.25
 	EndWhile
 	Mark("he sits " + Man.GetSitState() + ", she stirs " + Woman.GetSitState() + " after " + waited + "; he at " + Man.X + ", " + Man.Y + "; she at " + Woman.X + ", " + Woman.Y)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_TSC_VisionGhosts.Settle(Man, Chair)
+	_TSC_VisionGhosts.Settle(Woman, Stove)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Man)
+	_TSC_VisionGhosts.Glow(Woman)
 	Mark("effect on")
 	Man.SetLookAt(Sheet)
 	Woman.SetLookAt(LookPot)
@@ -285,6 +294,10 @@ Function Play()
 		Man.DrawWeapon()
 		Utility.Wait(0.4)
 		struck = Man.PlayIdleWithTarget(killMove, Woman)
+		If !struck
+			; refused after a load, where this one was taken (the dormitory's cellar, 2026-12-27)
+			struck = Man.PlayIdleWithTarget(Game.GetFormFromFile(0x0F469A, "Skyrim.esm") as Idle, Woman)
+		EndIf
 		again += 1
 	EndWhile
 	Mark("kill move took " + struck + " after " + again + " more tries")
@@ -336,6 +349,10 @@ Function Play()
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)
 	Game.EnablePlayerControls()
 	playerScript.ResumeRandomHeadTracking()
+	_TSC_VisionGhosts.Remove(Man)
+	Man = placedMan
+	_TSC_VisionGhosts.Remove(Woman)
+	Woman = placedWoman
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y + ", " + player.Z)
 EndFunction

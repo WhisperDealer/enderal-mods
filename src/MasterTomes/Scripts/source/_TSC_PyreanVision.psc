@@ -162,6 +162,15 @@ Function Play()
 
 	AdilaPlace.SetValueInt(0)
 	ShowDead(False)
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedAbbot = Abbot
+	Abbot = _TSC_VisionGhosts.Make(Abbot, 0xF7A, AbbotMark)
+	Actor placedQuartermaster = Quartermaster
+	Quartermaster = _TSC_VisionGhosts.Make(Quartermaster, 0xF7C, QMMark)
+	Actor placedMagister = Magister
+	Magister = _TSC_VisionGhosts.Make(Magister, 0xF7E, MagisterMark)
+	Actor placedAdila = Adila
+	Adila = _TSC_VisionGhosts.Make(Adila, 0xF80, AdilaFar)
 	Show(Abbot, AbbotMark)
 	Show(Quartermaster, QMMark)
 	Show(Magister, MagisterMark)
@@ -169,7 +178,15 @@ Function Play()
 	; her face is the one the player meets later, with the eyes of the possessed
 	Adila.SetEyeTexture(EyesSane)
 	Mark("player at " + player.X + ", " + player.Y + ", " + player.Z)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_TSC_VisionGhosts.Settle(Abbot, AbbotMark)
+	_TSC_VisionGhosts.Settle(Quartermaster, QMMark)
+	_TSC_VisionGhosts.Settle(Magister, MagisterMark)
+	_TSC_VisionGhosts.Settle(Adila, AdilaFar)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Abbot)
+	_TSC_VisionGhosts.Glow(Quartermaster)
+	_TSC_VisionGhosts.Glow(Magister)
+	_TSC_VisionGhosts.Glow(Adila)
 	; the effect gives every ghost half alpha, and the corridor can be seen from below: she stays unseen until she comes
 	Adila.SetAlpha(0.0)
 	Mark("effect on")
@@ -245,6 +262,14 @@ Function Play()
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)
 	Game.EnablePlayerControls()
 	playerScript.ResumeRandomHeadTracking()
+	_TSC_VisionGhosts.Remove(Abbot)
+	Abbot = placedAbbot
+	_TSC_VisionGhosts.Remove(Quartermaster)
+	Quartermaster = placedQuartermaster
+	_TSC_VisionGhosts.Remove(Magister)
+	Magister = placedMagister
+	_TSC_VisionGhosts.Remove(Adila)
+	Adila = placedAdila
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y + ", " + player.Z)
 EndFunction

@@ -168,11 +168,24 @@ Function Play()
 	If foe && foe.Is3DLoaded()
 		foe.SetAlpha(0.0)
 	EndIf
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedAbbot = Abbot
+	Abbot = _TSC_VisionGhosts.Make(Abbot, 0xFB2, AbbotMark)
+	Actor placedQuartermaster = Quartermaster
+	Quartermaster = _TSC_VisionGhosts.Make(Quartermaster, 0xFB4, QMMark)
+	Actor placedMagister = Magister
+	Magister = _TSC_VisionGhosts.Make(Magister, 0xFB6, MagisterMark)
 	Show(Abbot, AbbotMark)
 	Show(Quartermaster, QMMark)
 	Show(Magister, MagisterMark)
 	Mark("player at " + player.X + ", " + player.Y + ", " + player.Z)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_TSC_VisionGhosts.Settle(Abbot, AbbotMark)
+	_TSC_VisionGhosts.Settle(Quartermaster, QMMark)
+	_TSC_VisionGhosts.Settle(Magister, MagisterMark)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Abbot)
+	_TSC_VisionGhosts.Glow(Quartermaster)
+	_TSC_VisionGhosts.Glow(Magister)
 	Mark("effect on")
 	Abbot.SetLookAt(LookDragon)
 	Quartermaster.SetLookAt(LookDragon)
@@ -248,6 +261,12 @@ Function Play()
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)
 	Game.EnablePlayerControls()
 	playerScript.ResumeRandomHeadTracking()
+	_TSC_VisionGhosts.Remove(Abbot)
+	Abbot = placedAbbot
+	_TSC_VisionGhosts.Remove(Quartermaster)
+	Quartermaster = placedQuartermaster
+	_TSC_VisionGhosts.Remove(Magister)
+	Magister = placedMagister
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y + ", " + player.Z)
 EndFunction

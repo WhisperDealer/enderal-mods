@@ -239,6 +239,11 @@ Function Play()
 	Debug.Trace("[TscKitchen] touched " + pot + ", trigger " + potCover + ", their pot " + theirPot)
 	; Put each where he belongs before he is seen: once the cook turned up out in the garden instead.
 	ObjectReference waitSpot = Game.GetFormFromFile(0xE0D, "Master Tomes.esp") as ObjectReference
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedCook = Cook
+	Cook = _TSC_VisionGhosts.Make(Cook, 0xDFB, Stove)
+	Actor placedQuartermaster = Quartermaster
+	Quartermaster = _TSC_VisionGhosts.Make(Quartermaster, 0xDFC, waitSpot)
 	Cook.MoveTo(Stove, 0.0, 0.0, 0.0, False)
 	If waitSpot
 		Quartermaster.MoveTo(waitSpot)
@@ -254,7 +259,9 @@ Function Play()
 		corpse.SetAlpha(0.0)
 	EndIf
 	ShowLimbs(False)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Cook)
+	_TSC_VisionGhosts.Glow(Quartermaster)
 	Mark("effect on")
 	Cook.SetLookAt(soup)
 	Quartermaster.SetLookAt(Cook)
@@ -328,6 +335,10 @@ Function Play()
 	Quartermaster.SetGhost(False)
 	Cook.SetGhost(False)
 	Bool struck = Cook.PlayIdleWithTarget(killMove, Quartermaster)
+	If !struck
+		; refused after a load, where this one was taken (the dormitory's cellar, 2026-12-27)
+		struck = Cook.PlayIdleWithTarget(Game.GetFormFromFile(0x0F469A, "Skyrim.esm") as Idle, Quartermaster)
+	EndIf
 	Mark("kill move " + killMove + " took " + struck)
 	; the blade lands half a second into it
 	Utility.Wait(0.5)
@@ -410,6 +421,10 @@ Function Play()
 	If theirPot
 		theirPot.BlockActivation(False)
 	EndIf
+	_TSC_VisionGhosts.Remove(Cook)
+	Cook = placedCook
+	_TSC_VisionGhosts.Remove(Quartermaster)
+	Quartermaster = placedQuartermaster
 	running = False
 	Mark("end")
 EndFunction

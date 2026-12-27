@@ -154,6 +154,13 @@ Function Play()
 	playerScript.StopRandomHeadTracking()
 
 	MagisterPlace.SetValueInt(0)
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedAbbot = Abbot
+	Abbot = _TSC_VisionGhosts.Make(Abbot, 0xE5D, AbbotMarker)
+	Actor placedMagister = Magister
+	Magister = _TSC_VisionGhosts.Make(Magister, 0xE5E, MagisterStart)
+	Actor placedMonster = Monster
+	Monster = _TSC_VisionGhosts.Make(Monster, 0xE5F, MonsterMarker)
 	Show(Abbot, AbbotMarker)
 	Show(Magister, MagisterStart)
 	Abbot.SetLookAt(BookMarker)
@@ -165,7 +172,11 @@ Function Play()
 	Mark("player " + player.X + ", " + player.Y + ", " + player.Z + ", " + player.GetDistance(Abbot) + " from the Abbot")
 	; He was bent over a body. Turned on the spot, not moved, so that he sees who is speaking.
 	player.SetAngle(0.0, 0.0, player.GetAngleZ() + player.GetHeadingAngle(Abbot))
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_TSC_VisionGhosts.Settle(Abbot, AbbotMarker)
+	_TSC_VisionGhosts.Settle(Magister, MagisterStart)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Abbot)
+	_TSC_VisionGhosts.Glow(Magister)
 	Mark("effect on")
 	Abbot.SetLookAt(BookMarker)
 	Magister.SetLookAt(Abbot)
@@ -255,6 +266,12 @@ Function Play()
 	Utility.Wait(1.0)
 	; whatever happened above, nobody is left in the dark
 	BlackHold.Remove()
+	_TSC_VisionGhosts.Remove(Abbot)
+	Abbot = placedAbbot
+	_TSC_VisionGhosts.Remove(Magister)
+	Magister = placedMagister
+	_TSC_VisionGhosts.Remove(Monster)
+	Monster = placedMonster
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y)
 EndFunction

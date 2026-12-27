@@ -119,6 +119,11 @@ Function Play()
 
 	; seated unseen, before the effect begins
 	SwapChairs(True)
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedAbbot = Abbot
+	Abbot = _TSC_VisionGhosts.Make(Abbot, 0xE3D, AbbotChair)
+	Actor placedQuartermaster = Quartermaster
+	Quartermaster = _TSC_VisionGhosts.Make(Quartermaster, 0xE3E, QuartermasterChair)
 	Seat(Abbot, AbbotChair)
 	Seat(Quartermaster, QuartermasterChair)
 	Float waited = 0.0
@@ -127,7 +132,11 @@ Function Play()
 		waited += 0.25
 	EndWhile
 	Mark("seated after " + waited + ": Abbot " + Abbot.GetSitState() + " at " + Abbot.X + ", " + Abbot.Y + ", " + Abbot.Z + "; Quartermaster " + Quartermaster.GetSitState() + " at " + Quartermaster.X + ", " + Quartermaster.Y + ", " + Quartermaster.Z)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_TSC_VisionGhosts.Settle(Abbot, AbbotChair)
+	_TSC_VisionGhosts.Settle(Quartermaster, QuartermasterChair)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Abbot)
+	_TSC_VisionGhosts.Glow(Quartermaster)
 	Mark("effect on")
 	Abbot.SetLookAt(CandleMarker)
 	Quartermaster.SetLookAt(Abbot)
@@ -166,6 +175,10 @@ Function Play()
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)
 	Game.EnablePlayerControls()
 	playerScript.ResumeRandomHeadTracking()
+	_TSC_VisionGhosts.Remove(Abbot)
+	Abbot = placedAbbot
+	_TSC_VisionGhosts.Remove(Quartermaster)
+	Quartermaster = placedQuartermaster
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y)
 EndFunction

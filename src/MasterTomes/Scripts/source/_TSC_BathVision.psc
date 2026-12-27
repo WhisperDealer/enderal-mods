@@ -175,6 +175,13 @@ Function Play()
 	; a save from the first test keeps this marker by the door
 	PlayerSpot.SetPosition(916.0, 237.2, 10.0)
 	PlayerSpot.SetAngle(0.0, 0.0, 210.0)
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedMan = Man
+	Man = _TSC_VisionGhosts.Make(Man, 0xF0B, ManMarker)
+	Actor placedWoman = Woman
+	Woman = _TSC_VisionGhosts.Make(Woman, 0xF0D, WomanMarker)
+	Actor placedSister = Sister
+	Sister = _TSC_VisionGhosts.Make(Sister, 0xF0F, SisterMarker)
 	Show(Man, ManMarker)
 	Pose(Man)
 	Show(Woman, WomanMarker)
@@ -199,7 +206,9 @@ Function Play()
 	BodyAlpha(0x027F68, 0.0)
 	player.MoveTo(PlayerSpot)
 	player.SetAngle(14.0, 0.0, 210.0)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Man)
+	_TSC_VisionGhosts.Glow(Woman)
 	Mark("effect on, player " + player.X + ", " + player.Y + ", " + player.Z)
 	ObjectReference shutDoor = Theirs(0x015536)
 	If shutDoor
@@ -296,6 +305,12 @@ Function Play()
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)
 	Game.EnablePlayerControls()
 	playerScript.ResumeRandomHeadTracking()
+	_TSC_VisionGhosts.Remove(Man)
+	Man = placedMan
+	_TSC_VisionGhosts.Remove(Woman)
+	Woman = placedWoman
+	_TSC_VisionGhosts.Remove(Sister)
+	Sister = placedSister
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y + ", " + player.Z)
 EndFunction

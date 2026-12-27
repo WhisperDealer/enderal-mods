@@ -196,6 +196,11 @@ Function Play()
 		Mark("the player stood on their mark")
 	EndIf
 	ShowBodies(False)
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedMan = Man
+	Man = _TSC_VisionGhosts.Make(Man, 0xEE4, ManMarker)
+	Actor placedWoman = Woman
+	Woman = _TSC_VisionGhosts.Make(Woman, 0xEE6, WomanMarker)
 	Show(Man, ManMarker)
 	Show(Woman, WomanMarker)
 	; a save from an earlier test keeps these where they were then, above their heads
@@ -222,7 +227,9 @@ Function Play()
 		EndIf
 	EndWhile
 	Mark("in place " + (still >= 3) + " after " + looks + " looks; player " + player.X + ", " + player.Y + ", " + player.Z)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Man)
+	_TSC_VisionGhosts.Glow(Woman)
 	Mark("effect on")
 	Man.SetLookAt(Flame)
 	Woman.SetLookAt(Man)
@@ -304,6 +311,10 @@ Function Play()
 	; whatever happened above, nobody is left in the dark
 	BlackHold.Remove()
 	Sound.StopInstance(gale)
+	_TSC_VisionGhosts.Remove(Man)
+	Man = placedMan
+	_TSC_VisionGhosts.Remove(Woman)
+	Woman = placedWoman
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y + ", " + player.Z)
 EndFunction

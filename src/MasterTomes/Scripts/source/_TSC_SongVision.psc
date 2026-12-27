@@ -169,6 +169,11 @@ Function Play()
 	ManHearth.SetPosition(3482.0, 1065.0, ManHearth.Z)
 	ManHearth.SetAngle(0.0, 0.0, ManHearth.GetAngleZ() + ManHearth.GetHeadingAngle(LookAtFire))
 	SwapBench(True)
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedWoman = Woman
+	Woman = _TSC_VisionGhosts.Make(Woman, 0xEB4, Bench)
+	Actor placedMan = Man
+	Man = _TSC_VisionGhosts.Make(Man, 0xEB3, ManWind)
 	Show(Woman, Bench)
 	Show(Man, ManWind)
 	BodyAlpha(0x03FCB6, 0.0)
@@ -180,7 +185,11 @@ Function Play()
 		waited += 0.25
 	EndWhile
 	Mark("seated " + Woman.GetSitState() + " after " + waited + " at " + Woman.X + ", " + Woman.Y + "; player " + player.X + ", " + player.Y)
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_TSC_VisionGhosts.Settle(Woman, Bench)
+	_TSC_VisionGhosts.Settle(Man, ManWind)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Woman)
+	_TSC_VisionGhosts.Glow(Man)
 	Mark("effect on")
 	Man.SetLookAt(Koppophon)
 	Woman.SetLookAt(LookAtDoor)
@@ -276,6 +285,10 @@ Function Play()
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)
 	Game.EnablePlayerControls()
 	playerScript.ResumeRandomHeadTracking()
+	_TSC_VisionGhosts.Remove(Woman)
+	Woman = placedWoman
+	_TSC_VisionGhosts.Remove(Man)
+	Man = placedMan
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y)
 EndFunction

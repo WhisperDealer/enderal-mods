@@ -95,6 +95,11 @@ Function Play()
 	; in her room he is behind the door and she beside the bed; read elsewhere in the dormitory, they are heard near the player
 	Bool inRoom = Math.Abs(player.X - 2735.0) < 130.0 && player.Y < 790.0 && player.Y > 560.0 && Math.Abs(player.Z) < 100.0
 	Mark("player at " + player.X + ", " + player.Y + ", " + player.Z + ", in her room " + inRoom)
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedDalRan = DalRan
+	DalRan = _TSC_VisionGhosts.Make(DalRan, 0xFE5, player)
+	Actor placedMaren = Maren
+	Maren = _TSC_VisionGhosts.Make(Maren, 0xFE7, player)
 	If inRoom
 		Ready(DalRan, 2690.0, 860.0, 1.0)
 		Ready(Maren, 2690.0, 620.0, 2.0)
@@ -142,6 +147,10 @@ Function Play()
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestopStop(None, None, False)
 	Game.EnablePlayerControls()
 	playerScript.ResumeRandomHeadTracking()
+	_TSC_VisionGhosts.Remove(DalRan)
+	DalRan = placedDalRan
+	_TSC_VisionGhosts.Remove(Maren)
+	Maren = placedMaren
 	running = False
 	Mark("end, player at " + player.X + ", " + player.Y + ", " + player.Z)
 EndFunction

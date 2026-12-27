@@ -150,6 +150,9 @@ Function Play()
 
 	Turned.SetValueInt(0)
 	WarmParent.Enable()
+	; made new for the scene (_TSC_VisionGhosts); the placed ones come back at its end
+	Actor placedGhost = Ghost
+	Ghost = _TSC_VisionGhosts.Make(Ghost, 0xDE2, Ghost)
 	Ghost.Enable(False)
 	Ghost.SetAlpha(0.0)
 	Bool loaded = _00E_Func_WaitForRef.WaitForReferenceToLoad(Ghost)
@@ -167,7 +170,8 @@ Function Play()
 	If corpse
 		corpse.SetAlpha(0.0)
 	EndIf
-	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
+	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(None)
+	_TSC_VisionGhosts.Glow(Ghost)
 	Ghost.SetLookAt(WarmParent)
 	Int wind = WindLoop.Play(DoorRef)
 	Utility.Wait(1.5)
@@ -244,6 +248,8 @@ Function Play()
 	If body
 		body.BlockActivation(False)
 	EndIf
+	_TSC_VisionGhosts.Remove(Ghost)
+	Ghost = placedGhost
 	running = False
 	Debug.Trace("[TscVision] end")
 EndFunction
