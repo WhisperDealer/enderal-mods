@@ -124,12 +124,12 @@ $journal10 = "Talia Flamedrink, an Apothecarius in the Sun Temple, has had no le
 # 20 to 50, Maren's journal, her letter and Talia's lines from the hand-in on are drafts of
 # 2026-12-20 for the user to tweak (round 5: the key order, and the cure as Maren's motive).
 $journal20 = "The monastery is dead. Maren was a novice here, so I should search the dormitory for her."
-$journal22 = "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran and a few others. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
+$journal22 = "In the dormitory I found Maren's journal. She was working on something in secret with another novice, Adila Dal'Varek. When the storm came she meant to leave by the docks, but only three people have a key to the Dock Tower: the Abbot, who has locked himself in the chapel, the Quartermaster, who is missing, and a Magister Dal'Ran. A spare key to the chapel lies in the Abbot's rooms, and Adila kept a stolen key to those in her own room."
 $journal23 = "In Adila's room I found a key to the Abbot's rooms. The key to the chapel should be in there."
-$journal26 = "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her."
-$journal27 = "I am in the Dock Tower. Maren came down this way to the docks, or near enough; she should be somewhere below."
-$journal28 = "I found Maren dead in the dock storage. On her body were a note for her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, but she never finished copying it. I should finish the copy and take it to Talia."
-$journal30 = "Behind the cabinet in the dormitory I found the last of Adila's diaries. The way down to the Ancient Chamber is open, and the wall Maren was copying lies at the bottom of it."
+$journal26 = "I have a key to the Dock Tower. If Maren got away, she went down to the docks. I should go down the tower and look for her."
+$journal27 = "I am in the Dock Tower. If Maren came down this way, she should be somewhere below."
+$journal28 = "I found Maren dead in the dock storage. On her body were a note for her sister, paper and charcoal, and a key. In secret she had been copying a wall beneath the monastery, which she believed records a cure for the Red Madness, but she never finished it. The way down starts in a secret room in the dormitory. I should find it, finish the copy and take it to Talia."
+$journal30 = "Maren's key opened a cabinet in the cellar of the dormitory, and there is a secret room behind it. The way down to the wall she was copying must start there."
 $journal40 = "I have Maren's note and a rubbing of the inscription. She believed it holds a cure for the Red Madness. I should bring both to Talia in the Sun Temple."
 $journal42 = "I gave Talia the note and the rubbing. She can read the signs, but she needs a day to do it properly."
 $journal44 = "A day has passed. Talia should have finished reading the inscription."
@@ -141,12 +141,12 @@ $objective20 = "Search the dormitory for Talia's sister"
 $objective22 = "Go to Adila's room"
 $objective23 = "Gain access to the Chapel"
 $objective24 = "Confront the Abbot"
-$journal24 = "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
+$journal24 = "I have the key to the chapel. The Abbot is in there, and he carries a key to the Dock Tower."
 $objective25 = "Take the Dock Tower Key from the Abbot's body"
-$journal25 = "The Abbot is dead. He took the key to the Dock Tower into the chapel with him, so it should be on his body."
+$journal25 = "The Abbot is dead. His key to the Dock Tower should be on his body."
 $objective26 = "Enter the Dock Tower"
 $objective27 = "Find Maren"
-$objective28 = "Find the secret cabinet in the dormitory"
+$objective28 = "Find the secret room in the dormitory"
 $objective30 = "Find the ancient chamber"
 $objective32 = "Scribe a copy of the ancient text"
 $journal32 = "I have found the ancient chamber. The wall Maren was copying is here, and I should scribe a copy of its text for Talia."
@@ -218,8 +218,8 @@ $letterParagraphs = @(
   "Talia,"
   "If anyone comes looking, I hope it is not you. But I know you, so I am keeping this on me."
   "You were right about the cold and wrong about everything else. I was happy here."
-  "Magister Dal'Ran brought a few of us down by the old way. Not all of us reached the docks. He stopped answering me this morning, and it is very quiet now."
-  "You always asked about the signs in my letters. They come from a wall under the cloister. I think the people who carved it had the Red Madness too, and found a cure. I never finished the copy, and you could always read what I could not. The key I carry opens the cabinet in the cellar of the dormitory. The way down is behind it."
+  "Magister Dal'Ran had a key to the Dock Tower, and he brought a few of us down. Not all of us reached the docks. He stopped answering me this morning, and it is very quiet now."
+  "You always asked about the signs in my letters. They come from a wall under the cloister. I think the people who carved it had the Red Madness too, and found a cure. I never finished the copy, and you could always read what I could not. The old way down starts in a secret room, in the cellar of the dormitory. I carry the key."
   "Do not be angry that I stayed. I wanted to be the one who brought it to you."
   "My fingers are too cold to go on. Walk blessed, big sister."
   "Maren"
@@ -234,28 +234,24 @@ $noteName = "Maren's Journal"
 # in alive), the Novice Diary (Magister Dal'Ran). Ours: the year of copying the wall together
 # (user, round 3), and that the wall's makers had the Madness too and Maren takes its unread part
 # for their cure (user, round 5; she is wrong, and must not know it). The chapel's keys are spelt
-# out as this plugin now has them: the Chapel Key 02B330 lies in the Abbot's Room, and the
+# out as this plugin now has them (her work is kept secret here since 2026-12-27, user: the note on her body
+# tells it, and 26 plays what happened next when the journal is closed): the Chapel Key 02B330 lies in the Abbot's Room, and the
 # Abbot's Room Key 02B32A in Adila's room beside her Year 1 diary (user, 2026-12-20; Year 3 has
 # her take the stone back from the Abbot). The key to the old way is on her.
 $noteParagraphs = @(
   "My first spring here."
-  "Talia said I would hate the cold. I do. I like everything else. The rooms are small, the Magisters are sharp, and the Abbot has an ear for every one of us. One of the older novices is Adila Dal'Varek. Everybody knows what happened to her family, and nobody says it to her face. She shares my table in the library and hardly speaks."
-  "Autumn."
-  "The Order has asked us for a cure for the Red Madness, and the Abbot is having the sick brought here alive. We hear them at night."
+  "Talia said I would hate the cold. I do. I like everything else. Adila Dal'Varek shares my table in the library. Everybody knows what happened to her family, and nobody says it to her face."
   "My second winter."
-  "Adila showed me something tonight and made me swear to keep it. There is an old way down, behind the dormitory, into halls far older than the cloister. At the bottom is a chamber with a wall of writing, and a beast with open jaws beside every line. We have begun to copy it."
-  "Autumn again."
-  "Most of a year of rubbings, and I can read one sign in five. The lower halls under the Dock Tower are older still, and something walks down there that we did not care to meet. Adila has changed. She keeps a black stone of her father's and will not let it out of her hand. The Abbot watches her."
+  "Adila showed me something tonight and made me swear to keep it. I will not write it down, not even here. We have begun to work on it together."
+  "Autumn."
+  "We work most nights now. Adila has changed. The Abbot took something of her father's, so she stole a key to his rooms and took it back. She keeps the key in her own room, and laughs when I tell her to get rid of it."
   "First snow."
-  "Adila is gone. She left the key to the old way on my bed, and a note for me down in the old halls. I left it there. I will not do what she asks. I carry the key now."
-  "Midwinter."
-  "Today I went to look at the sick, and then at the wall. The people who built those halls carved the same thing: their own kin turning on them, and the sign for red above. They had the Madness too. The lines after it, which I cannot yet read, begin with their sign for mending. I think they wrote down their cure. I have told no one. I must finish the copy."
-  "Third night of the storm."
-  "The sick have broken loose, and some of our own have turned with them. I can hear them in the yard. The Abbot is not himself. He took the key to the Dock Tower and shut himself in the chapel, and those who went in after him have not come out."
-  "The chapel is locked now, its key is in his rooms, and those are locked as well. I told no one that Adila had a key to his rooms. She used it the night she took her father's stone back, and I doubt she took it with her. But nobody here could face him."
-  "So it is the old way. Magister Dal'Ran is gathering the few of us who are still well, and we go down to the docks tonight. I am leaving my paper and charcoal with this book."
-  "Talia, if it is you who reads this: the wall must be copied. It may be the only cure there is."
-  "Maren"
+  "Adila is gone. I will finish it without her."
+  "Second night of the snow."
+  "The storm has everyone uneasy. We can hear the sick over the wind, and nobody says aloud what we are all thinking: what if they get out?"
+  "I have been asking how a person might leave. The Myrad cannot fly in this. The pass is snowed in. That leaves the docks, and no boat would last an hour in that sea."
+  "We could not even reach them. The Dock Tower is locked, and there are only three keys. The Abbot has one, but he never leaves the chapel now, and he keeps the door locked. There is a spare key to it in his rooms, not that I would dare. The Quartermaster has another, and he was not at dinner tonight. The cook says he went to look for meat. There was meat in the stew, the first in weeks."
+  "So that leaves Magister Dal'Ran. He wears furs to his lessons, and we all laugh at him. I will ask him in the morning."
 )
 # EAM's "Scribbled Note" 0BA76B in the Ancient Chamber, by Adila: now written to Maren (user,
 # 2026-12-24). EAM's three translated runes are kept; they belong to the fountain. It lies on a shrine
@@ -587,9 +583,7 @@ $(English $objective27 '    ')  Targets:
 - Index: 28
   Flags: []
   DisplayText:
-$(English $objective28 '    ')  Targets:
-  - AliasID: 6
-- Index: 30
+$(English $objective28 '    ')- Index: 30
   Flags: []
   DisplayText:
 $(English $objective30 '    ')- Index: 32
@@ -772,7 +766,7 @@ Write-Text (Join-Path $tree ('Books\_TSC_UnsentLetter - {0:X6}_{1}.yaml' -f $ID.
 # SureAI's _00E_LostNoblemansDiary_02.
 foreach ($p in $noteParagraphs) { if ($p -match '["\\$]') { throw "quote, backslash or dollar in the journal: $p" } }
 $words = (($noteParagraphs -join ' ') -split '\s+').Count
-if ($words -lt 350 -or $words -gt 500) { throw "the journal has $words words; it should have 350 to 500" }
+if ($words -lt 250 -or $words -gt 400) { throw "the journal has $words words; it should have 250 to 400" }
 $diary = Read-Text (Find-Record $eamTree 'Books' '01D836')
 if ($diary -notmatch '(?m)^  File: Clutter\\Books\\JournalThirst02\.nif$' -or $diary -match '(?m)^VirtualMachineAdapter:') { throw "EAM's Novice Diary 01D836 changed model or gained a script" }
 $mnote = Sub $diary "^FormKey: 01D836:$([regex]::Escape($EAM))$" "FormKey: $(Fk $ID.Note)"
@@ -970,9 +964,9 @@ $dormSrc = Read-Text (Eam-Cell 'EAMdormitory').File
 if ($locks -ne 1 -or $dormSrc -notmatch "(?m)^  FormKey: 0148CA:$esc\n(?:  [^\n]*\n|    [^\n]*\n)*?    Key: 043BE5:$esc\n") { throw 'key 043BE5 no longer opens exactly the cabinet panel 0148CA' }
 # What the quest script looks up by FormID from stage 26 on, and what each must be.
 $scriptText = Read-Text (Join-Path $PSScriptRoot '..\Scripts\source\_TSC_CloisterQuest.psc')
-foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x043BE5', '0x02B32A', '0x0A228B', '0x02B320', '0x02B31F', '0x00220A') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
+foreach ($lookup in '0x0647F3', '0x066ED3', '0x066ED2', '0x064801', '0x063AF7', '0x043BE5', '0x02B32A', '0x0A228B', '0x02B31F', '0x0148CA', '0x00220A') { if (-not $scriptText.Contains("GetFormFromFile($lookup, ")) { throw "_TSC_CloisterQuest.psc no longer looks up $lookup" } }
 if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID.WallRef, $ESP))) { throw '_TSC_CloisterQuest.psc no longer looks up the wall activator by its FormID' }
-foreach ($mine in 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker', 'Year3Marker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
+foreach ($mine in 'RoomKeyRef', 'ChapelKeyMarker', 'MarenMarker') { if (-not $scriptText.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$mine], $ESP))) { throw "_TSC_CloisterQuest.psc no longer looks up $mine by its FormID" } }
 foreach ($pair in @(@('064801', '06480D', 'EAMlongtower'), @('066ED2', '066EDE', 'EAMdockshop'))) {
   $dm = [regex]::Match($eamVyn, "(?m)^    FormKey: $($pair[0]):$esc\n(?:    [^\n]*\n)*?    TeleportDestination:\n      Door: $($pair[1]):$esc\n")
   if (-not $dm.Success -or $dm.Index -lt $eamVyn.IndexOf("`n  Persistent:`n") -or (Read-Text (Eam-Cell $pair[2]).File) -notmatch "(?m)^  FormKey: $($pair[1]):$esc$") { throw "EAM's outer door $($pair[0]) no longer leads into $($pair[2])" }
@@ -1071,10 +1065,9 @@ $shelf = Ref-Of $dormText '01D7C0'
 if ($shelf.Text -notmatch '(?m)^  Base: 0CE784:Skyrim\.esm$' -or $shelf.Rot -notmatch '^0, -0, 3\.14159') { throw 'the shelf under Year 1 (01D7C0, CommonShelf03, turned half round) changed' }
 if ([Math]::Abs($year1.Z - 311.22) -gt 0.05 -or [Math]::Abs($year1.X - 1642.20) -gt 0.05 -or [Math]::Abs($year1.Y - 304.96) -gt 0.05) { throw "Year 1 moved to ($(F $year1.X), $(F $year1.Y), $(F $year1.Z)); re-measure its top before placing the key on it" }
 $kx = $year1.X; $ky = $year1.Y; $kz = $year1.Z + 1.0 + 0.47 + 0.5
-# THE MARKER ON ADILA'S YEAR 3 DIARY (objective 28, alias 6), behind the cabinet panel 0148CA in the
-# cellar: EAM's temporary ref 02B320, so an XMarker of ours on the spot until the player is in the
-# dormitory. The dormitory has one navmesh, and the diary's spot, the panel and the ground floor are
-# all on one connected piece of it (checked 2026-12-20).
+# Adila's Year 3 diary, behind the cabinet panel 0148CA in the cellar: taking it is stage 30 at the latest; unlocking the
+# panel is what moves the quest on (user, 2026-12-27). Objective 28 has no
+# marker (user, 2026-12-27): the vision in the cellar (18) shows the cabinet, and the player looks for it.
 $year3 = Ref-Of $dormText '02B320'
 if ($year3.Text -notmatch "(?m)^  Base: 02B31F:$esc$") { throw "02B320 is no longer Adila's Year 3 diary" }
 if ([Math]::Sqrt([Math]::Pow($year3.X - $panel.X, 2) + [Math]::Pow($year3.Y - $panel.Y, 2)) -gt 300) { throw 'Year 3 is no longer by the cabinet panel' }
@@ -1111,17 +1104,6 @@ Persistent:
   MajorFlags:
   - Persistent
   - InitiallyDisabled
-- MutagenObjectType: PlacedObject
-  FormKey: $(Fk $ID.Year3Marker)
-  MajorRecordFlagsRaw: 1024
-  EditorID: _TSC_AdilaYear3Marker
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: $($year3.Pos)
-  MajorFlags:
-  - Persistent
 
 "@ -replace "`r`n", "`n")
 
@@ -1159,6 +1141,5 @@ Write-Seq
 "objectives 24 and 25 point at alias 6: marker $(Fk $ID.AbbotMarker) at the Abbot's place ($($abbotAt.Groups[1].Value)) until the script moves it onto him"
 "force greet: package $(Fk $ID.GreetPackage) names topic $(Fk $ID.AskTopic), spent by Global $asked"
 "wall activator $(Fk $ID.WallRef) over 08C8BC at ($($wall.Pos)), scale $WALLSCALE"
-"Year 3 marker $(Fk $ID.Year3Marker) at ($($year3.Pos))"
 "letter $(Fk $ID.Letter) and the cabinet key 043BE5 are in Maren's inventory (0A228A); Maren marker at ($($corpse.Pos))"
 "reward tomes: $(($rewards | ForEach-Object { "$($_.Prompt) $($_.Tome)" }) -join '  ')"

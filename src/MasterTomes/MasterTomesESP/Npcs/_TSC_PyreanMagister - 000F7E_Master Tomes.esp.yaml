@@ -11,9 +11,9 @@ Configuration:
   DispositionBase: 35
   TemplateFlags:
   - Traits
-Voice: 0D8F6D:Skyrim.esm
-Template: 133D3A:Skyrim.esm
-Race: 013741:Skyrim.esm
+Voice: 129564:Skyrim.esm
+Template: 0A2291:EAM SE - Enderal Apothecarii Monastery.esp
+Race: 013744:Skyrim.esm
 AIData:
   Confidence: Average
   EnergyLevel: 50
@@ -23,7 +23,7 @@ Packages:
 Class: 042DC6:Skyrim.esm
 Name:
   TargetLanguage: English
-  Value: Magister
+  Value: Magister Dal'Ran
 PlayerSkills:
   SkillValues:
   - Key: OneHanded
@@ -104,4 +104,4 @@ NAM5: 255
 Height: 1
 Weight: 75
 SoundLevel: Normal
-DefaultOutfit: 0812B5:Skyrim.esm
+DefaultOutfit: 14CF41:Skyrim.esm

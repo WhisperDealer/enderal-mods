@@ -5,7 +5,7 @@
   It starts when the player touches the ice. Run after 17 (its Magister and Abbot are the patterns), and before 11.
 
 .DESCRIPTION
-  The Abbot, the Quartermaster and a Magister stand below the ledge and look up at the body the miners brought out of the ruins.
+  The Abbot, the Quartermaster and Magister Dal'Ran stand below the ledge and look up at the body the miners brought out of the ruins.
   The writing found with it tells of the Red Madness. Adila listens at the entrance, is seen, and runs.
   EAM's: the ice 02250F, which is the frozen Pyrean of "The Word of the Dead" (_00E_MQ07a_Oetzi); the ruins under the monastery.
     four ghosts: the chapel's Abbot and Magister and the kitchen's Quartermaster, same faces and voices; Adila with SureAI's own face
@@ -84,7 +84,16 @@ foreach ($n in @(
     @('_TSC_PyreanQM', $ID.PyrQM, '_TSC_AbbotQMGhost', $ID.AbbQMGhost, $ID.PyrQMStand))) {
   $t = Sub (Read-Text (Path-Of 'Npcs' $n[2] $n[3])) '^FormKey: .+$' "FormKey: $(Fk $n[1])"
   $t = Sub $t '^EditorID: .+$' "EditorID: $($n[0])"
-  Write-Text (Path-Of 'Npcs' $n[0] $n[1]) (Sub $t '^Packages:\n(?:- .+\n)+' "Packages:`n- $(Fk $n[4])`n")
+  $t = Sub $t '^Packages:\n(?:- .+\n)+' "Packages:`n- $(Fk $n[4])`n"
+  if ($n[0] -eq '_TSC_PyreanMagister') {
+    # Magister Dal'Ran (user, 2026-12-27): the face, voice type and leather of his body in the Dock Storage. The chapel's Magister dies there and is somebody else.
+    $body = Read-Text (Find-Record $eamTree 'Npcs' '0A2291')
+    if ($body -notmatch "(?m)^  Value: Magister Dal'Ran$" -or $body -match '(?m)^(Template|WornArmor): ') { throw "0A2291 is not Dal'Ran with a face of his own" }
+    $t = Sub $t '^Template: .+$' "Template: 0A2291:$EAM"
+    foreach ($k in 'Voice', 'Race', 'DefaultOutfit') { $t = Sub $t "^${k}: .+$" ([regex]::Match($body, "(?m)^${k}: .+$").Value) }
+    $t = Sub $t '^  Value: Magister$' "  Value: Magister Dal'Ran"
+  }
+  Write-Text (Path-Of 'Npcs' $n[0] $n[1]) $t
 }
 Assert-NotOverridden '117930' 'Skyrim.esm' @('EGO', 'LevelingRedoneEGO')   # referred to, not copied
 $face = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Npcs' '117930')

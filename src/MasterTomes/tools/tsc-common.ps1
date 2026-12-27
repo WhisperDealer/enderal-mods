@@ -96,7 +96,7 @@ $ID = [ordered]@{
   DeclineTopic   = 0xDCF; DeclineInfo = 0xDD0                    # "I can't promise that now."
   ReaskBranch    = 0xDD1; ReaskTopic = 0xDD2; ReaskInfo = 0xDD3  # "You asked for my help."
   # --- DD4-DDF: markers placed in the monastery, round 7 (09)
-  Year3Marker    = 0xDD4   # REFR XMarker at Adila's Year 3 diary 02B320 behind the cabinet in EAMdormitory
+  # DD4 burned: the marker on Adila's Year 3 diary, until the user had it removed (2026-12-27)
   # --- DD7-DDF: the day she needs for the translation (09)
   HelloReading   = 0xDD7                                         # stage 42: she is still at it
   HelloReady     = 0xDD8                                         # stage 44: the day has passed
@@ -428,13 +428,30 @@ $ID = [ordered]@{
   KalTopic12 = 0xFDE; KalInfo12 = 0xFDF
   KalTopic13 = 0xFE0; KalInfo13 = 0xFE1
   KalTopic14 = 0xFE2; KalInfo14 = 0xFE3
+  # --- FE4-FFD: Maren's room in the dormitory, "My Sister Might" (26)
+  MarQuest = 0xFE4
+  MarDalRan = 0xFE5
+  MarDalRanRef = 0xFE6
+  MarMaren = 0xFE7
+  MarMarenRef = 0xFE8
+  MarBranch = 0xFE9
+  MarTopic1 = 0xFEA; MarInfo1 = 0xFEB
+  MarTopic2 = 0xFEC; MarInfo2 = 0xFED
+  MarTopic3 = 0xFEE; MarInfo3 = 0xFEF
+  MarTopic4 = 0xFF0; MarInfo4 = 0xFF1
+  MarTopic5 = 0xFF2; MarInfo5 = 0xFF3
+  MarTopic6 = 0xFF4; MarInfo6 = 0xFF5
+  MarTopic7 = 0xFF6; MarInfo7 = 0xFF7
+  MarTopic8 = 0xFF8; MarInfo8 = 0xFF9
+  MarTopic9 = 0xFFA; MarInfo9 = 0xFFB
+  MarTopic10 = 0xFFC; MarInfo10 = 0xFFD
   # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round
   # DDF burned: REFR _TSC_MarenGate, the enable parent of Maren's body until 2026-12-26 (the body did not load)
   # DD5, DD6 burned: waypoints on the Ancient Chamber's ledge and step, which the engine could not route to
 }
-$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0, 0xEEF)
+$BURNED = @(0xD6D, 0xDBE, 0xDBF, 0xDC2, 0xDC3, 0xD72, 0xD77, 0xD76, 0xDD4, 0xDD5, 0xDD6, 0xDDF, 0xDF9, 0xE0C, 0xE20, 0xE21, 0xE22, 0xEB9, 0xEBD, 0xEC0, 0xEEF)
 foreach ($n in $BURNED) { if ($ID.Values -contains $n) { throw ('{0:X3} is burned and back in the table' -f $n) } }
 $seen = @{}
 foreach ($k in $ID.Keys) {

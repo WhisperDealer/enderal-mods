@@ -38,6 +38,33 @@ AcousticSpace: 0C5B6B:Skyrim.esm
 Music: 0B366F:Skyrim.esm
 Persistent:
 - MutagenObjectType: PlacedNpc
+  FormKey: 000FE6:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_MarenDalRanREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE5:Master Tomes.esp
+  Placement:
+    Position: 2690, 860, 1
+    Rotation: 0, 0, 3.1415927
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000FE8:Master Tomes.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TSC_MarenMarenREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE7:Master Tomes.esp
+  Placement:
+    Position: 2690, 620, 2
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
   FormKey: 000EB5:Master Tomes.esp
   MajorRecordFlagsRaw: 3072
   EditorID: _TSC_SongManREF
@@ -345,14 +372,3 @@ Persistent:
   MajorFlags:
   - Persistent
   - InitiallyDisabled
-- MutagenObjectType: PlacedObject
-  FormKey: 000DD4:Master Tomes.esp
-  MajorRecordFlagsRaw: 1024
-  EditorID: _TSC_AdilaYear3Marker
-  SkyrimMajorRecordFlags:
-  - 0x400
-  Base: 00003B:Skyrim.esm
-  Placement:
-    Position: 2095.2764, 788.9136, -191.50131
-  MajorFlags:
-  - Persistent

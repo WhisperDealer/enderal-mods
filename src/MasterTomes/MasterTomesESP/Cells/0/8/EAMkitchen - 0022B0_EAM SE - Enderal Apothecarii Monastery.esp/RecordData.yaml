@@ -157,9 +157,9 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   Base: 000E3A:Master Tomes.esp
-  Scale: 1.04
+  Scale: 1.15
   Placement:
-    Position: 58.5737, -101.0651, 7.068
+    Position: 59.3741, -106.4847, -1.9768
     Rotation: 0, -0, 5.9977875
   MajorFlags:
   - Persistent

@@ -102,7 +102,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "In the dormitory I found Maren's journal, with her paper and charcoal. She and another novice, Adila Dal'Varek, were copying a wall of writing in ruins under the cloister, and Maren came to believe it records a cure for the Red Madness. When the sick broke loose the Abbot shut himself in the chapel with the key to the Dock Tower, and Maren went down to the docks by an old way with a Magister Dal'Ran and a few others. The chapel's key lies in the Abbot's rooms, and Maren thought Adila kept a key to those in her own room."
+        String: "In the dormitory I found Maren's journal. She was working on something in secret with another novice, Adila Dal'Varek. When the storm came she meant to leave by the docks, but only three people have a key to the Dock Tower: the Abbot, who has locked himself in the chapel, the Quartermaster, who is missing, and a Magister Dal'Ran. A spare key to the chapel lies in the Abbot's rooms, and Adila kept a stolen key to those in her own room."
 - Index: 23
   LogEntries:
   - Flags: []
@@ -118,7 +118,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have the key to the chapel. The Abbot shut himself in there with the key to the Dock Tower, and those who went in after him did not come out."
+        String: "I have the key to the chapel. The Abbot is in there, and he carries a key to the Dock Tower."
 - Index: 25
   LogEntries:
   - Flags: []
@@ -126,7 +126,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "The Abbot is dead. He took the key to the Dock Tower into the chapel with him, so it should be on his body."
+        String: "The Abbot is dead. His key to the Dock Tower should be on his body."
 - Index: 26
   LogEntries:
   - Flags: []
@@ -134,7 +134,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I have the Dock Tower Key. Maren went down to the docks, so I should go down the tower and look for her."
+        String: "I have a key to the Dock Tower. If Maren got away, she went down to the docks. I should go down the tower and look for her."
 - Index: 27
   LogEntries:
   - Flags: []
@@ -142,7 +142,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I am in the Dock Tower. Maren came down this way to the docks, or near enough; she should be somewhere below."
+        String: "I am in the Dock Tower. If Maren came down this way, she should be somewhere below."
 - Index: 28
   LogEntries:
   - Flags: []
@@ -150,7 +150,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "I found Maren dead in the dock storage. On her body were a note for her sister and the key to the old way, which opens a cabinet in the dormitory. She believed the wall beneath the monastery records a cure for the Red Madness, but she never finished copying it. I should finish the copy and take it to Talia."
+        String: "I found Maren dead in the dock storage. On her body were a note for her sister, paper and charcoal, and a key. In secret she had been copying a wall beneath the monastery, which she believed records a cure for the Red Madness, but she never finished it. The way down starts in a secret room in the dormitory. I should find it, finish the copy and take it to Talia."
 - Index: 30
   LogEntries:
   - Flags: []
@@ -158,7 +158,7 @@ Stages:
       TargetLanguage: English
       Values:
       - Language: English
-        String: "Behind the cabinet in the dormitory I found the last of Adila's diaries. The way down to the Ancient Chamber is open, and the wall Maren was copying lies at the bottom of it."
+        String: "Maren's key opened a cabinet in the cellar of the dormitory, and there is a secret room behind it. The way down to the wall she was copying must start there."
 - Index: 32
   LogEntries:
   - Flags: []
@@ -286,9 +286,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Find the secret cabinet in the dormitory"
-  Targets:
-  - AliasID: 6
+      String: "Find the secret room in the dormitory"
 - Index: 30
   Flags: []
   DisplayText:

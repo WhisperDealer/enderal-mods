@@ -8,7 +8,7 @@ Event OnActivate(ObjectReference akActionRef)
 	If akActionRef != player || Vision.Played
 		Return
 	EndIf
-	Debug.Trace("[TscKitchen] pot touched: " + Self + " in " + GetParentCell() + ", cook dead " + Vision.CookIsDead() + ", in combat " + player.IsInCombat())
+	Debug.Trace("[TscKitchen] pot touched: " + Self + " in " + GetParentCell() + ", cook dead " + Vision.CookIsDead() + ", in combat " + player.IsInCombat() + "; trigger at " + X + ", " + Y + ", " + Z + ", scale " + GetScale())
 	If player.IsInCombat() || !Vision.CookIsDead()
 		Debug.Notification("You can't do this with enemies nearby.")
 	Else
