@@ -242,7 +242,7 @@ Function Restore()
 	Mark("end, player at " + player.X + ", " + player.Y + ", " + player.Z)
 EndFunction
 
-; Made new for each scene and deleted after it, so that a load leaves nobody behind (as _TSC_VisionGhosts).
+; Made new for each scene and deleted after it, so that a load leaves nobody behind (as _TWW_VisionGhosts).
 Actor Function Make(ActorBase akWho, ObjectReference akWhere)
 	Actor made = akWhere.PlaceAtMe(akWho, 1, False, True) as Actor
 	made.MoveTo(akWhere)
@@ -268,7 +268,7 @@ Actor Function MakeUnseen(ActorBase akWho, ObjectReference akWhere)
 	Return made
 EndFunction
 
-; Somebody sitting wounded where there is no navmesh (in the cage). As the Warden's couple (_TSC_WardenVision): pinned first,
+; Somebody sitting wounded where there is no navmesh (in the cage). As the Warden's couple (_TWW_WardenVision): pinned first,
 ; to a marker as his "vehicle", and only then set in the pose. His package is DoNothing: without one he tried to walk
 ; off, and stood up (user, 2026-12-27).
 Function Pin(Actor akWho, ObjectReference akWhere)

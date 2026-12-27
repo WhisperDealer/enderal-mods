@@ -6,10 +6,10 @@ description: Build a vision of the past for Enderal SE without the Creation Kit 
 # A vision of the past
 
 Worked example, verified in game 2026-12-26: the dead Arcanist in the monastery's Warmth Room
-(Master Tomes: The Silent Cloister). Generator `src/SilentCloister/tools/13-visions.ps1`, scripts `_TSC_ArcanistVision.psc`
-(scene) and `_TSC_ArcanistBody.psc` (trigger). **Copy these and change them**; do not start afresh.
+(Master Tomes: The Writing on the Wall). Generator `src/WritingOnTheWall/tools/13-visions.ps1`, scripts `_TWW_ArcanistVision.psc`
+(scene) and `_TWW_ArcanistBody.psc` (trigger). **Copy these and change them**; do not start afresh.
 The living cook's shouts, a dialogue quest at priority 100: `15-mad-cook.ps1`. Second example, same day: a murder with **two ghosts**, a cut to black and a free player, in the kitchen
-(`14-kitchen-vision.ps1`, `_TSC_KitchenVision.psc`, `_TSC_KitchenPot.psc`). For anything new prefer the latest, `19-song-vision.ps1` with `_TSC_SongVision.psc`.
+(`14-kitchen-vision.ps1`, `_TWW_KitchenVision.psc`, `_TWW_KitchenPot.psc`). For anything new prefer the latest, `19-song-vision.ps1` with `_TWW_SongVision.psc`.
 Design notes: `arch-docs/MasterTomes/design-elementalism.md`, "Visions of the monastery's last days".
 
 ## 1. Read the room, then pitch
@@ -101,21 +101,21 @@ no fade and no teleport at the start: the user had both removed.
 - **Kill-scene sounds** (`NPCKillChop`, `NPCKillGore`...) are descriptors only: add a `SoundMarkers` record.
 - **A ghost with somebody else's face has that NPC's voice type**: file the recordings under it.
 - **Never put a script on their placed object through our cell override**: the pot vanished in a new game,
-  though old saves showed nothing wrong. Lay an activator of ours over it (`_TSC_KitchenPotAct`: an invisible
+  though old saves showed nothing wrong. Lay an activator of ours over it (`_TWW_KitchenPotAct`: an invisible
   model with collision, a hair larger). **Test every trigger in a new game too.**
 - **Scale a cover about the middle of what it covers, and test it with rays.** A model's origin can be at the floor: 1.04 about it lifted the
   kitchen's cover, and 35% of the lines of sight met the real pot first (measured 2026-12-27, after the user stirred it).
 - **A paired kill move can be refused, cause not known.** In the cellar it was refused in all three logged runs after a save was loaded IN the dormitory, and taken in
   both after walking in, from the same places, new actors or not (2026-12-27). `pa_1HMKillMoveShortA 0F469A` was then taken where `ShortB` is refused (seen in game the same day): ask for several. Test both ways in, and always have the blow fall behind one cut to black as the way out.
 - **Loading a save while a scene runs leaves our placed ghosts behind**: standing there before the scene, without clothes (user, the cellar, 2026-12-27). A cleanup registered
-  for the "Loading Menu" did not run: the loaded save had never registered it. `_TSC_CellarVision.psc` now makes its people new for each scene (`MakeNew()`,
+  for the "Loading Menu" did not run: the loaded save had never registered it. `_TWW_CellarVision.psc` now makes its people new for each scene (`MakeNew()`,
   `PlaceAtMe`) and deletes them after it. Works in game there (user, the same day).
-  The other eleven do the same through `_TSC_VisionGhosts.psc` (`Make`, `Settle`, `Glow`, `Remove`), not yet seen in game. **Start a new vision with it**, and pass no list to the effect:
+  The other eleven do the same through `_TWW_VisionGhosts.psc` (`Make`, `Settle`, `Glow`, `Remove`), not yet seen in game. **Start a new vision with it**, and pass no list to the effect:
   it would switch the placed ghosts on.
 - **Test each vision by WALKING IN through the door, not only from a save inside the room.** The kitchen's cook then came up at a cleaver in the garden,
   180,000 units off and already "seated" (three runs of three, 2026-12-27; never from a save inside). `MoveTo`, disable and enable, another package and even a
   fresh `PlaceActorAtMe` actor all ended there; the stove itself was in its place. **`SetPosition` after he has loaded frees him**: `CheckCook()` in
-  `_TSC_KitchenVision.psc`, verified in game the same day. Why the engine does it is not known.
+  `_TWW_KitchenVision.psc`, verified in game the same day. Why the engine does it is not known.
 - **Check that a sound's file ships.** `_00E_MC_Calia_ItTransformationStartM` names a wav that is in no archive.
 - **The heartbeat means the madness is taking someone.** Leave it out where a person is only curious or afraid (user, the Abbot's room, 2026-12-26).
 - **Measure a sound before playing it.** `_00E_MQ10a_HeartbeatM` is 17 s long and ran on after the vision (user,
@@ -123,9 +123,9 @@ no fade and no teleport at the start: the user had both removed.
 - **A drawn weapon goes back by itself** unless the package running has the `WeaponDrawn` flag, and then the kill move is refused
   (`PlayIdleWithTarget` returned False behind the black, 2026-12-26). Give her a second package at the same spot with the flag.
 - **Madness shows in the eyes alone** (user, 2026-12-26), with no red shader on the person. **`SetEyeTexture(097C1E)` cannot be seen in a vision:** it brings
-  SureAI's dull pink iris but not the glow, which is in their eye mesh, and the effect tints the picture blue. Play our `_TSC_MadEyesFemaleFX` (`EE0`) as well: a red
+  SureAI's dull pink iris but not the glow, which is in their eye mesh, and the effect tints the picture blue. Play our `_TWW_MadEyesFemaleFX` (`EE0`) as well: a red
   light in each eye (`20-mad-eyes.ps1`; `MadEyes()` in 18 and 19), verified in game. Stop it before the ghost fades or is disabled. A man takes
-  `_TSC_MadEyesMaleFX` (`EE2`, on the kitchen's cook; verified in game). Both meshes come from `eye-glow-nif.py`, and the cook's own face was within 0.1 of the male measurements. Sane eyes: `0242A0`.
+  `_TWW_MadEyesMaleFX` (`EE2`, on the kitchen's cook; verified in game). Both meshes come from `eye-glow-nif.py`, and the cook's own face was within 0.1 of the male measurements. Sane eyes: `0242A0`.
 - **Starting by walking near:** a trigger box wakes the quest script, which polls distance, floor and combat (`18-cellar-vision.ps1`).
 - A man busy at a wall: `_00E_IdleExamineWall 141D7C` (28 s). Knocking: `IdleMT_DoorBang 0ABEF2`. `DRSLocked` is a silent placeholder.
 - **Play no idle on a ghost that must walk next:** after `_00E_IdleExamineWall`, and again after the short `IdleActivatePickUp`, he ignored his walking
@@ -134,7 +134,7 @@ no fade and no teleport at the start: the user had both removed.
 - **A door the script shuts can push the player out of the room** (the bathhouse, 2026-12-27). Move the player well clear of its swing first. There the user
   wanted them set down behind the ghosts and held: the one vision where the player cannot walk.
 - **A room without a navmesh carries its ghosts off:** the engine moved both to the nearest one, 1,800 units away (the Warden's tower, 2026-12-26).
-  `21-warden-vision.ps1` answers with a DoNothing package and `Pin()`/`Hold()` in `_TSC_WardenVision.psc` (held in game the same day). Look for the navmesh before pitching any walking.
+  `21-warden-vision.ps1` answers with a DoNothing package and `Pin()`/`Hold()` in `_TWW_WardenVision.psc` (held in game the same day). Look for the navmesh before pitching any walking.
 - **Put marks on open floor.** A chair 45 units off pushed a ghost off his. A navmesh point is not enough: look for furniture round it.
 - **A walk needs a safety net:** a second after sending him, compare his distance; if he has not moved, `MoveTo(himself)` and `EvaluatePackage()`; as a last
   resort fade him out and in at the goal. The user sees that as a teleport, so it is a sign that something is still wrong.
@@ -170,8 +170,8 @@ no fade and no teleport at the start: the user had both removed.
    the old `.pex`, and the build ships it without complaint (it happened here). `cmp` the deployed one.
 2. Placement: `py -I .claude/skills/enderal-vision/scripts/render-with-ours.py <their cell yaml>
    <our cell yaml> <outdir> "<ghost FormKey>"`.
-3. Add new overrides to the lists in `verify-tsc.ps1`.
+3. Add new overrides to the lists in `verify-tww.ps1`.
 4. Tell the user: `coc <cell>`, **save before touching the trigger** (it plays once), reuse that save for
    every round, restart the game after a deploy, and `enableplayercontrols` if they are left stuck.
 5. Ask about: eyes, idles, walk, fall, the swap to the corpse, loudness, and how long the ending drags.
-   Read the log (`papyrus-log.ps1 -Tag TscVision -ScriptPrefix _TSC_`) before changing anything.
+   Read the log (`papyrus-log.ps1 -Tag TwwVision -ScriptPrefix _TWW_`) before changing anything.

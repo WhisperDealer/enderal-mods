@@ -1,0 +1,9 @@
+FormKey: 000F20:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_DoorFists
+Type: Standard
+Category: 0172A1:Skyrim.esm
+SoundFiles:
+- data\Sound\FX\MasterTomes\TWW_DoorFists.wav
+OutputModel: 10C2ED:Skyrim.esm
+LoopAndRumble: {}
+Priority: 128

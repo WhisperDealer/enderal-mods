@@ -91,7 +91,7 @@ spoken or a line cut short. `faster-whisper` in a venv is far better at this tha
 
 1. Copy approved takes to `src/<Mod>/Voice/source/<VoiceType>/<Line ID>.mp3` or `.wav`, one file per line. The Line ID is the
    info's last three hex digits and the response number.
-2. Run `tools/voice-files/11-voice-files.ps1 -Mod SunfiresLight` (or `SilentCloister`) (about 20 s for 43 lines; only new or replaced
+2. Run `tools/voice-files/11-voice-files.ps1 -Mod SunfiresLight` (or `WritingOnTheWall`) (about 20 s for 43 lines; only new or replaced
    takes are converted, `-Force` redoes all). It trims, levels, makes the lip-sync from the plugin's text and packs the `.fuz`. Reused lines, near-whispers, continuous reads and
    respelled words are the tables at its top. `$reuse` is in
    `voice-common.ps1`. Another mod uses the same scripts with its own `-Mod`; if its line IDs overlap with the tables there, key them by mod first.

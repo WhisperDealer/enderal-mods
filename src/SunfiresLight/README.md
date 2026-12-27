@@ -15,7 +15,7 @@ human actors, and they are not copies of Enderal's voice actors.
 
 ## See also
 
-**Master Tomes: The Silent Cloister** does the same for Elementalism. It is a separate mod; you can use either one alone, or both together.
+**Master Tomes: The Writing on the Wall** does the same for Elementalism. It is a separate mod; you can use either one alone, or both together.
 
 ## Source
 

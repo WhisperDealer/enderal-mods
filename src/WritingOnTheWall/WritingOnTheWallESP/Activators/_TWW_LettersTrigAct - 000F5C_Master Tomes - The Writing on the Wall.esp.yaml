@@ -1,0 +1,14 @@
+FormKey: 000F5C:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_LettersTrigAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TWW_LettersTrigger
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000F43:Master Tomes - The Writing on the Wall.esp
+ObjectBounds:
+  First: -260, -340, -80
+  Second: 260, 340, 80
+MarkerColor: '#00CC4C33'
+Flags: []

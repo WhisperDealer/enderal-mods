@@ -1,0 +1,10 @@
+FormKey: 000D9C:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_Talia_WhoTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Who are you?"
+Branch: 000D9B:Master Tomes - The Writing on the Wall.esp
+Quest: 000D80:Master Tomes - The Writing on the Wall.esp
+SubtypeName: CUST

@@ -1,0 +1,13 @@
+FormKey: 000D63:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_Talia_CustomMerchandise
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000D64:Master Tomes - The Writing on the Wall.esp
+    Count: 1
+- Data:
+    Level: 1
+    Reference: 000D65:Master Tomes - The Writing on the Wall.esp
+    Count: 1

@@ -1,0 +1,9 @@
+FormKey: 000EE1:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_MadEyesMaleArt
+ObjectBounds:
+  First: -5, 5, 0
+  Second: 5, 10, 6
+Model:
+  File: MasterTomes\TWW_MadEyesMale.nif
+Type:
+- MagicCasting

@@ -1,0 +1,14 @@
+FormKey: 000F1D:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_BathTrigAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TWW_BathTrigger
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000F0A:Master Tomes - The Writing on the Wall.esp
+ObjectBounds:
+  First: -110, -100, -90
+  Second: 110, 100, 90
+MarkerColor: '#00CC4C33'
+Flags: []

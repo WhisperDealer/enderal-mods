@@ -1,7 +1,7 @@
-# The Silent Cloister — Elementalism design
+# The Writing on the Wall — Elementalism design
 
 The **Elementalism** discipline of **Master Tomes** (see [`README.md`](README.md)). Jira epic
-**WD-113**. Plugin `Master Tomes - The Silent Cloister.esp` (ESL), source in `src/SilentCloister/`, FormID block `D60–FFF`. (One plugin with Light Magic, `Master Tomes.esp`, until 2026-12-27.)
+**WD-113**. Plugin `Master Tomes - The Writing on the Wall.esp` (ESL), source in `src/WritingOnTheWall/`, FormID block `D60–FFF`. (One plugin with Light Magic, `Master Tomes.esp`, until 2026-12-27; then *The Silent Cloister*, prefix `_TSC_`, until it was renamed later that day.)
 
 Written 2026-12-19. Facts marked **[read]** were read from the serialized trees; **[agent]**
 were reported by a research agent from the same trees and not re-checked by hand. **State:**
@@ -37,7 +37,7 @@ produces Master-tier Elementalism, and from then on sells it.
 | The master is **Talia Flamedrink** | Existing NPC. She is revoiced, and keeps her present lines until the player joins the Order |
 | New dialogue opens **after induction** | Same gate as Adrian: `GetStage MQ06 >= 52` |
 | The quest opens **after MQ11b**, "All the Dead Souls" | She **force-greets** the player in her shop and asks them to find her sister (user, round 3) |
-| **EAM is a hard dependency** | The Silent Cloister masters it; Sunfire's Light does not |
+| **EAM is a hard dependency** | The Writing on the Wall masters it; Sunfire's Light does not |
 | Hooks to use | The word wall as the source; the frost-breathing Lost One as the proof; Adila's trail as the route down (now through Maren's letter: the two novices worked together) |
 | **Dal'Ran gets no new lines, and his note no part** | Round 2 made "Dal'Ran's Note" the turning point; round 3 dropped it. EAM's book is no longer overridden |
 | **The dead Apothecarius with Talia's face is her sister Maren** | Finding her is the quest. Her letter sends the player to the ruins (user, round 3) |
@@ -150,9 +150,9 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   starts on touching his body; voice Otto). An Order mage counts the firewood to prove his mind is
   his own, loses count, stops being afraid, and drinks. EAM's props carry it: the empty poison
   bottle on the table, the firewood, the burnt-out fires (lit again during the vision).
-- **How:** `_TSC_ArcanistBody` on EAM's NPC `0BE5E0` (already overridden by 09) blocks the first
-  activation and starts `_TSC_ArcanistVision` on the quest `_TSC_MonasteryVisions`. A quest of its
-  own, so saves that already run The Silent Cloister are untouched. It plays once, not in combat.
+- **How:** `_TWW_ArcanistBody` on EAM's NPC `0BE5E0` (already overridden by 09) blocks the first
+  activation and starts `_TWW_ArcanistVision` on the quest `_TWW_MonasteryVisions`. A quest of its
+  own, so saves that already run The Writing on the Wall are untouched. It plays once, not in combat.
 - **Round 2 (user, 2026-12-26):** line 2 is now about the Abbot; he looked at the player while
   speaking, because `Say()` turns the speaker's head, so the script sets `SetLookAt` again after each
   line has begun and uses SureAI's `StopRandomHeadTracking`; and he walks to where his corpse lies on
@@ -165,7 +165,7 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   Quartermaster blames the cook for the food shortage and tells him to find more meat; the Red Madness
   takes the cook; cut to black on the Quartermaster's half-finished sentence; the cook is stirring
   again, with a leg and a hand in the pot. **State: works in game, start to finish [verified in game 2026-12-26].**
-  Generator `14-kitchen-vision.ps1` (after 13), quest `_TSC_KitchenVision`.
+  Generator `14-kitchen-vision.ps1` (after 13), quest `_TWW_KitchenVision`.
   - *EAM's:* the living "Mad Cook" `03FCA8`, the pot `003DD6` with the leg `04EB1D` and hand `04EB1F` in
     it, and the Abbot's note that the cook feared for the winter's food. *Ours:* the blame and the
     murder. The Quartermaster is named once in EAM, in the Abbot's note about Adila (`01D7D3`).
@@ -186,7 +186,7 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
 - **The Abbot and the Quartermaster** (the Abbot's room, `EAMabbotroom 0022FD`; the user's idea and voices, 2026-12-26:
   Clyde for the Abbot, Declan Sage again for the Quartermaster). At supper, before the kitchen murder, the Abbot
   talks himself into searching Adila's room. **State: works in game, start to finish [verified in game 2026-12-26].** Generator
-  `16-abbot-vision.ps1` (after 14, and again after every run of 09, which writes that cell), quest `_TSC_AbbotVision`.
+  `16-abbot-vision.ps1` (after 14, and again after every run of 09, which writes that cell), quest `_TWW_AbbotVision`.
   - *EAM's:* the Abbot's note about her (`01D7D3`): no Arcane Fever, the ambrosia accounts in order, "I need to look
     for clues in her room". *Ours:* the conversation, and the Quartermaster speaking up for her.
   - *Trigger:* an invisible activator over the note `01D7D4` in the loft, once the Mad Magister `03FCB2` is dead.
@@ -195,11 +195,11 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
 - **The Abbot's change** (`EAMchapel 00145F`; the user's lines, 2026-12-26: Clyde for the Abbot, Otto again for the
   Magister). A Magister begs him to let them leave; he turns into what the player has just killed, and burns them.
   **State: works in game, start to finish [verified in game 2026-12-26].** Generator `17-chapel-vision.ps1` (after 16, and after every run
-  of 09, which writes that cell), quest `_TSC_ChapelVision`.
+  of 09, which writes that cell), quest `_TWW_ChapelVision`.
 - **The three at the cabinet** (dormitory cellar, `EAMdormitory 00220A`; the user's story and voices, 2026-12-26: Ava for the
   jealous novice, Mark for the one who saw Adila, Otto for the Apothecarius). Survivors try the locked secret cabinet; the
   novice Adila never confided in turns on the one who saw her use it. **State: works in game, start to finish [verified in game 2026-12-26].** Generator
-  `18-cellar-vision.ps1` (after 17, and after every run of 09, which writes that cell), quest `_TSC_CellarVision`.
+  `18-cellar-vision.ps1` (after 17, and after every run of 09, which writes that cell), quest `_TWW_CellarVision`.
   - *EAM's:* the bodies `03FCBD` (a novice on the possessed base, with a dagger), `03FCBC`, `03FCBF`, their three bedrolls and
     the barricade. *Ours:* the conversation, her two years beside Adila, and who killed whom.
   - *Trigger:* a box around the bodies wakes the quest script, which starts within 280 units, out of combat, on the
@@ -216,7 +216,7 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
 - **The last song** (the dormitory's fireside room, `EAMdormitory 00220A`; the user's pick and voices, 2026-12-26: Christopher for the
   Apothecarius, Lily Wolff in her own American accent for the novice). He plays the Koppophon so that she need not hear the yard; when it runs
   down he has his back to her. Likely the first vision on the quest's way. It ends on his unanswered "...Child?" and her red eyes: no killing is shown or heard (user). **State: works in game, start to finish, red eyes included [verified in game 2026-12-26].** Generator
-  `19-song-vision.ps1` (after 18, and after every run of 09), quest `_TSC_SongVision`.
+  `19-song-vision.ps1` (after 18, and after every run of 09), quest `_TWW_SongVision`.
   - *EAM's:* the bodies `03FCB6` and `03FCB7` (possessed), the dead hearth, the Koppophon `037283`. *Ours:* Henrik, her mother, the lit fire.
   - *Her face:* her body is the cellar novice's NPC (`02E614`), so the ghost borrows SureAI's training novice `1496F2`. EAM's `03FCB5` gains a voice type.
   - *The song:* the user's favourite, "The Song of the Winter Sky". The game has it only sung, so `19a-winter-sky.py` takes the voice out of Lara's recording
@@ -224,7 +224,7 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
 - **Warm** (the Myrad Warden's tower, exterior cell `EAMexstudy 11A53F`; the user's pick and voices, 2026-12-26: Adam for the Warden with a German
   cue, Ellen, who is German, for his lover). In the storm, after the Myrad was killed, she warms him with her magic (a glow, no flame to see: user); the Red Madness takes her over
   the winters the monastery left her outside, and he sees it and stays. **State: works in game, start to finish, in a new game too [verified in game 2026-12-26].**
-  Generator `21-warden-vision.ps1` (after 20, and after every run of 07, which writes the Vyn record), quest `_TSC_WardenVision`.
+  Generator `21-warden-vision.ps1` (after 20, and after every run of 07, which writes the Vyn record), quest `_TWW_WardenVision`.
   - *EAM's:* his diary `0271FB` (he turned down a bed and likes his little tower), the table for two, the burnt couple `020BE9`, and "even the
     Myrad was killed in the chaos" (`02B323`). *Ours:* the fight over the saddle, that the bed was offered to him alone, and her: a wild mage, never said.
   - *Trigger:* no record. The quest script listens for the book menu closing in the tower's room (SKSE).
@@ -234,7 +234,7 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
 - **Ten Steps** (the locked steam bath, `EAMbathhouse 00671D`; the user's pick and voices, 2026-12-27: Mark, Natural Conversations, with a German cue
   for him, Ava for her, Zara with the German setting for her sister). A couple hears the madness break out through a shut door. They leave her sister
   outside, hear the big bath nailed shut and burned, and never dare the ten steps to their clothes. **State: works in game, in a new game too [verified in game 2026-12-27].**
-  Generator `22-bathhouse-vision.ps1` (after 22a), quest `_TSC_BathVision`.
+  Generator `22-bathhouse-vision.ps1` (after 22a), quest `_TWW_BathVision`.
   - *EAM's:* the bodies `027F66` and `027F68`, their clothes across the corridor, the big bath's door boarded from the corridor side, the oil barrel and
     burnt bodies in it, and the dead woman `051CF8`, who has nearly the same face. *Ours:* that she is the sister, the conversation, and that the couple froze (never said).
   - *Trigger:* a box over the room; the script sets the player down behind the couple, facing the door, unable to walk (user,
@@ -243,14 +243,14 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - *Fists on the door:* `22a-door-fists.py` makes them. The wav SureAI's knock `1067E5` names was not found in the archives.
 - **Letters Home** (upstairs in the Administration, `EAMsmallhouse2 00C194`; the user's pick and voices, 2026-12-27: Otto for him, Ellen, German, for her). Before the
   outbreak he writes to the families of patients who died, reading aloud, while she cooks. He turns as he reads; one letter is his own; every page is blank. He gets up
-  and kills her where her body lies, tells it to wait, and goes down for more paper to where his own lies (user, 2026-12-27: her waiting while he went down and came back was "dumb"). **State: works in game, approved by the user [2026-12-27].** Generator `23-letters-vision.ps1` (after 22), quest `_TSC_LettersVision`.
+  and kills her where her body lies, tells it to wait, and goes down for more paper to where his own lies (user, 2026-12-27: her waiting while he went down and came back was "dumb"). **State: works in game, approved by the user [2026-12-27].** Generator `23-letters-vision.ps1` (after 22), quest `_TWW_LettersVision`.
   - *EAM's:* the bodies `03FCD6` (upstairs) and `03FCD4` (downstairs, a Mad Apothecarius), the four blank sheets, the steaming pot, his overturned chair; patients from Duneville and
     Riverville, and an Apothecarius killed by one who broke loose (`02B328`). *Ours:* the names, the letters, and that he was there when Brandt died.
   - *Trigger:* a box over the hearth. *Seats:* SureAI's writing chair that can talk (`139DF8`) and an invisible cooking pot, only while it lasts.
   - *Walking:* the navmesh joins both floors by the stairs, but the three offices have none, so he heads for the hall outside his own.
 - **Beneath Us** (the Curarium, `EAMstudyroom 002FD1`; the user's story and voices, 2026-12-27: Clyde, Declan Sage and Otto). Long before the outbreak the Abbot, the
   Quartermaster and a Magister (the chapel's) look up at a frozen Pyrean brought up from the ruins; the writing round it records the Red Madness. Adila listens at the entrance, is
-  seen, and runs; the Abbot, still kind, will speak with her. **State: works in game, start to finish [verified in game 2026-12-27].** Generator `24-pyrean-vision.ps1` (after 17), quest `_TSC_PyreanVision`.
+  seen, and runs; the Abbot, still kind, will speak with her. **State: works in game, start to finish [verified in game 2026-12-27].** Generator `24-pyrean-vision.ps1` (after 17), quest `_TWW_PyreanVision`.
   - *EAM's:* the ice `02250F`, a static: `_00E_MQ07a_Oetzi 0D02C4`, the frozen Pyrean of "The Word of the Dead" (not the artifact itself), and the ruins. *SureAI's:* the one in the
     Chronicum. *Ours:* that this one is a second, the writing and what it says, and that Adila first heard of the ruins here.
   - *Trigger:* an invisible, solid activator over the ice and one over the ledge's edge (the player's reach is 150), once the Grotesque Apothecarius `042F56` and the Lost One `04C590` are dead.
@@ -258,13 +258,13 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   - The heaps of burnt bodies, the two shrouded ones and the two the player killed are hidden while it lasts.
 - **The End of the Kalpa** (the old hall under the Dock Tower, `EAMlongtower 0647F3`; the user's story, 2026-12-27, with the three men and voices of "Beneath Us"). Before the outbreak they look at the
   throne with the dragon round it: the hall may be older than the Pyreans, who only found it, and its people worshipped dragons. The Magister reads "kalpa" and cannot translate it (it is what Enderal calls the
-  Cycle; nobody in the scene knows). Something moves behind the throne, and the Abbot has the gates closed. **State: works in game, approved by the user [2026-12-27].** Generator `25-kalpa-vision.ps1` (after 24), quest `_TSC_KalpaVision`.
+  Cycle; nobody in the scene knows). Something moves behind the throne, and the Abbot has the gates closed. **State: works in game, approved by the user [2026-12-27].** Generator `25-kalpa-vision.ps1` (after 24), quest `_TWW_KalpaVision`.
   - *EAM's:* the Ancient Note `0A6D58`, the throne, the dragon, the toy dragon on the altar, the closed gates and lost miners (`0A6D59`), and the Ancient Lost One, who is what moved. *Ours:* the talk, and the worship.
   - *Trigger:* no record: the script listens for the book menu closing at the altar, once the Lost One `0895F3` is dead, and ignores the hall's two spell books. A player in the men's way is set down before the altar.
   - The Dock Tower cell is overridden again, for our refs only; 09 no longer deletes that override.
 - **My Sister Might** (Maren's room in the dormitory, `EAMdormitory 00220A`; the user's idea and lines, 2026-12-27: Otto for Dal'Ran, Talia's Lea for Maren). Dal'Ran knocks on the night of the
-  outbreak and takes Maren down to the docks; she leaves the journal for her sister. Nobody is seen. **State: works in game [user, 2026-12-27].** Generator `26-maren-vision.ps1` (after 22, and after every run of 09), quest `_TSC_MarenVision`.
-  - *Trigger:* `_TSC_MarenNote`, on the journal, wakes the quest when it is opened in the dormitory; it plays once the book is closed. Read elsewhere in the dormitory, the voices are set down near the player.
+  outbreak and takes Maren down to the docks; she leaves the journal for her sister. Nobody is seen. **State: works in game [user, 2026-12-27].** Generator `26-maren-vision.ps1` (after 22, and after every run of 09), quest `_TWW_MarenVision`.
+  - *Trigger:* `_TWW_MarenNote`, on the journal, wakes the quest when it is opened in the dormitory; it plays once the book is closed. Read elsewhere in the dormitory, the voices are set down near the player.
   - *No FormList is passed to the effect:* it would show the two unseen speakers at half alpha.
 - **The Magister of "Beneath Us" and "The End of the Kalpa" is Dal'Ran** (user, 2026-12-27), with the face, leather and voice type of his body `0A2291`. The chapel's Magister dies there, so he is another man with a voice of his own: Jarnathan, American, with the German cue (user).
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
@@ -274,8 +274,8 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
 
 ### Quest flow
 
-Title *The Silent Cloister*; EditorID prefix `_TSC_`. Generators `08-talia-npc.ps1`,
-`09-cloister-quest.ps1`, `10-talia-voice-script.ps1`; checks in `verify-tsc.ps1`.
+Title *The Writing on the Wall*; EditorID prefix `_TWW_`. Generators `08-talia-npc.ps1`,
+`09-wall-quest.ps1`, `10-talia-voice-script.ps1`; checks in `verify-tww.ps1`.
 
 | Stage | What happens |
 |---|---|
@@ -384,16 +384,16 @@ left open:
 `_00E_Duenenhaim_Guard_Entrance_Forcegreet 03672E` (template `ForceGreet 03C1C4`, no
 `OwnerQuest`), conditioned on a Global; its topic `14C9EC` is the starting topic, without a
 prompt, of a branch flagged `Blocking` (`14CF14`); the infos carry the same Global and
-`IsInDialogueWithPlayer`, and a fragment sets the Global. Ours is `_TSC_TaliaForceGreet`
-(third in her package list), Global `_TSC_TaliaAsked`, set as her opening line begins. The
-package runs only when all of these hold: MQ06 >= 52 or `_TSC_DebugOrderMember`; MQ11b >= 250
-or `_TSC_DebugMQ11bDone`; quest below stage 10; `_TSC_TaliaAsked` = 0; MQ17 not running; she is
+`IsInDialogueWithPlayer`, and a fragment sets the Global. Ours is `_TWW_TaliaForceGreet`
+(third in her package list), Global `_TWW_TaliaAsked`, set as her opening line begins. The
+package runs only when all of these hold: MQ06 >= 52 or `_TWW_DebugOrderMember`; MQ11b >= 250
+or `_TWW_DebugMQ11bDone`; quest below stage 10; `_TWW_TaliaAsked` = 0; MQ17 not running; she is
 in `SuntempleAlchemy` (so not in the bath house) and not asleep; the player is in that cell.
 The trigger area is 800 units around her alchemy table.
 
 Rules that keep the quest from breaking:
 
-- **One function moves the quest, and only forward.** `Progress()` in `_TSC_CloisterQuest`
+- **One function moves the quest, and only forward.** `Progress()` in `_TWW_WallCopyQuest`
   looks at what the player has done and holds. The two books, the wall and the tablet call it
   from their events, and the update calls it every 5 seconds from stage 10 to 39, so a lost
   event costs seconds.
@@ -461,7 +461,7 @@ sells Elementalism tomes by level from the start of the quest line.
 
 Maren, Talia's younger sister, is a novice of the League. She leaves two things. **Maren's
 Journal** (book `D7A`, ref `D7B`, persistent; it was "Maren's Note" in the build of 2026-12-20
-and keeps the EditorID and script `_TSC_MarenNote`) lies on the thin table `01139A` by a bed on
+and keeps the EditorID and script `_TWW_MarenNote`) lies on the thin table `01139A` by a bed on
 the ground floor of the Dormitory `EAMdormitory`, at 2789, 745, 65: the end of the table that
 EAM's lute and two sheets of blank paper leave free (the first placement lay under the lute's
 end). The secret panel is two floors below. It has the journal model and handwritten font of
@@ -484,12 +484,12 @@ left as EAM has it).
   **EAM records overridden, nine:** six cells (the headers of `EAMchapel`, `EAMritual`,
   `EAMlongtower`, `EAMdockshop`, `EAMdormitory`, each with only refs of ours; and `EAMsmallhouse1`,
   the Library, with EAM's one ref `043BE6` re-based), two NPCs (`0BE5E0`, `0A228A`) and one key
-  (`043BE5`), the last four for the key order above. `verify-tsc.ps1` fails on any other, and on
+  (`043BE5`), the last four for the key order above. `verify-tww.ps1` fails on any other, and on
   any change to those four beyond the one intended. The quest names three more EAM records without touching them:
   the chapel cell `00145F`, the Dock Tower Key `06D586` and the chapel's outer door `00A80F`.
 - FormIDs: `D60`–`DD3` in use, of which `D6D`, `DBE`, `DBF`, `DC2`, `DC3` are burned (records
   of the first version). `D7A`/`D7B` are Maren's Journal and its ref, `D7C` the marker at the Abbot's place. The table is in
-  `src/SilentCloister/tools/tsc-common.ps1`.
+  `src/WritingOnTheWall/tools/tww-common.ps1`.
 
 ## To verify before building
 
@@ -504,7 +504,7 @@ left as EAM has it).
 ## Script (as built, 2026-12-19)
 
 Talia's lines. "P:" is the player's prompt. The text is the user's; the generators hold it
-verbatim and `src/SilentCloister/VOICE-SCRIPT.md` is generated from the built records.
+verbatim and `src/WritingOnTheWall/VOICE-SCRIPT.md` is generated from the built records.
 
 ### Before induction (MQ06 below stage 52)
 
@@ -664,7 +664,7 @@ Everything from stage 20 on (journal, letter, Talia's hand-in, journal entries) 
 >
 > So that leaves Magister Dal'Ran. He wears furs to his lessons, and we all laugh at him. I will ask him in the morning.
 
-**Note for Talia** (on her sister's body; EditorID `_TSC_UnsentLetter`):
+**Note for Talia** (on her sister's body; EditorID `_TWW_UnsentLetter`):
 
 > Talia,
 >

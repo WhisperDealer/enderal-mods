@@ -1,0 +1,10 @@
+FormKey: 000DB4:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_WallCopy_WantTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "What is it?"
+Branch: 000DB1:Master Tomes - The Writing on the Wall.esp
+Quest: 000DB0:Master Tomes - The Writing on the Wall.esp
+SubtypeName: CUST

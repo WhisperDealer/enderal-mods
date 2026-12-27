@@ -1,0 +1,24 @@
+FormKey: 000FE3:Master Tomes - The Writing on the Wall.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "We have seen enough. Come, both of you. And have the gates closed behind us."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000FB2:Master Tomes - The Writing on the Wall.esp
+  ComparisonValue: 1

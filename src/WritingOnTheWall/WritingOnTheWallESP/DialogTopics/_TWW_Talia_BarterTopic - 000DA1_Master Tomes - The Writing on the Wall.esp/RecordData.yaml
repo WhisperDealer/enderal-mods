@@ -1,0 +1,10 @@
+FormKey: 000DA1:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_Talia_BarterTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "What do you have for sale?"
+Branch: 000DA0:Master Tomes - The Writing on the Wall.esp
+Quest: 000D80:Master Tomes - The Writing on the Wall.esp
+SubtypeName: CUST

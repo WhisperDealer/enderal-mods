@@ -1,0 +1,10 @@
+FormKey: 000DC0:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_WallCopy_LetterTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Maren is dead. The Red Madness broke out during the storm. She wrote you this."
+Branch: 000DBB:Master Tomes - The Writing on the Wall.esp
+Quest: 000DB0:Master Tomes - The Writing on the Wall.esp
+SubtypeName: CUST

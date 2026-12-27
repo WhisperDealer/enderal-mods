@@ -1,0 +1,109 @@
+FormKey: 000FB1:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_KalpaVision
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TWW_KalpaVision
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Abbot
+      Object: 000FB3:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AbbotMark
+      Object: 000FB9:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ExitMark
+      Object: 000FBE:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line1
+      Object: 000FC8:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line10
+      Object: 000FDA:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line11
+      Object: 000FDC:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line12
+      Object: 000FDE:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line13
+      Object: 000FE0:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line14
+      Object: 000FE2:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line2
+      Object: 000FCA:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line3
+      Object: 000FCC:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line4
+      Object: 000FCE:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line5
+      Object: 000FD0:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line6
+      Object: 000FD2:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line7
+      Object: 000FD4:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line8
+      Object: 000FD6:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Line9
+      Object: 000FD8:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookDark
+      Object: 000FC3:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookDragon
+      Object: 000FC0:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookLetter
+      Object: 000FC2:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LookToy
+      Object: 000FC1:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Magister
+      Object: 000FB7:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MagisterAltar
+      Object: 000FBD:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MagisterMark
+      Object: 000FBB:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PlayerSpot
+      Object: 000FBF:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: QMAltar
+      Object: 000FBC:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: QMMark
+      Object: 000FBA:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Quartermaster
+      Object: 000FB5:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: VisionRefs
+      Object: 000FB8:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Whisper
+      Object: 0824AD:Skyrim.esm
+Flags:
+- StartGameEnabled
+- 0x10
+Priority: 50
+Type: Misc
+Filter: Generic\
+Stages:
+- Index: 5
+  Flags:
+  - StartUpStage
+  LogEntries:
+  - Flags: []
+NextAliasID: 0

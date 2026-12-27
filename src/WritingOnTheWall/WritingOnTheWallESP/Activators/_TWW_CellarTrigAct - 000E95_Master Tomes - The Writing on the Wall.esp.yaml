@@ -1,0 +1,14 @@
+FormKey: 000E95:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_CellarTrigAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TWW_CellarTrigger
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Vision
+      Object: 000E7F:Master Tomes - The Writing on the Wall.esp
+ObjectBounds:
+  First: -350, -300, -120
+  Second: 350, 300, 120
+MarkerColor: '#00CC4C33'
+Flags: []

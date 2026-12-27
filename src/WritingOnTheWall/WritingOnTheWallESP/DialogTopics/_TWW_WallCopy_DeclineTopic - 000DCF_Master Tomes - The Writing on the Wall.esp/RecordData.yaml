@@ -1,0 +1,10 @@
+FormKey: 000DCF:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_WallCopy_DeclineTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I can't promise that now."
+Branch: 000DB1:Master Tomes - The Writing on the Wall.esp
+Quest: 000DB0:Master Tomes - The Writing on the Wall.esp
+SubtypeName: CUST

@@ -1,0 +1,10 @@
+FormKey: 000DC4:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_WallCopy_PiecesTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "She thought the wall she was copying holds a cure for the Red Madness. I finished the copy."
+Branch: 000DBB:Master Tomes - The Writing on the Wall.esp
+Quest: 000DB0:Master Tomes - The Writing on the Wall.esp
+SubtypeName: CUST

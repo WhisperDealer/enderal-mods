@@ -23,7 +23,7 @@ The voices are AI-generated (Artlist, ElevenLabs).
 
 ## See also
 
-**Master Tomes: Sunfire's Light** (Light Magic) and **Master Tomes: The Silent Cloister** (Elementalism) are
+**Master Tomes: Sunfire's Light** (Light Magic) and **Master Tomes: The Writing on the Wall** (Elementalism) are
 separate mods. Use any of them, in any combination.
 
 ## Source

@@ -1,0 +1,10 @@
+FormKey: 000DDD:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_WallCopy_SorryTopic
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "I'm sorry. Was it all for nothing?"
+Branch: 000DDA:Master Tomes - The Writing on the Wall.esp
+Quest: 000DB0:Master Tomes - The Writing on the Wall.esp
+SubtypeName: CUST

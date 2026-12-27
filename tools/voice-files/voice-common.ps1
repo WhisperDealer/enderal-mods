@@ -1,7 +1,7 @@
 #requires -Version 5.1
 # Shared by 11-voice-files.ps1 and 12-verify-voice.ps1: the plugin's lines, their file names, and
 # the record of what each take was made from (Voice/<VoiceType>.takes.tsv: Line ID, SHA-256 of the
-# take, text). Dot-source it, with $Mod set to the folder under src/ (SunfiresLight, SilentCloister).
+# take, text). Dot-source it, with $Mod set to the folder under src/ (SunfiresLight, WritingOnTheWall).
 # The tables here and in 11 are keyed by line ID; the two mods' IDs do not overlap.
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest

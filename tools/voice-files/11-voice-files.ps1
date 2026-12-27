@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  For one mod (-Mod SunfiresLight or SilentCloister): turn the approved voice takes in Voice/source/<VoiceType>/<Line ID>.mp3|wav into the game's .fuz
+  For one mod (-Mod SunfiresLight or WritingOnTheWall): turn the approved voice takes in Voice/source/<VoiceType>/<Line ID>.mp3|wav into the game's .fuz
   files under Sound/Voice/<plugin>/<VoiceType>/. Re-run after adding or replacing a take.
 
 .DESCRIPTION

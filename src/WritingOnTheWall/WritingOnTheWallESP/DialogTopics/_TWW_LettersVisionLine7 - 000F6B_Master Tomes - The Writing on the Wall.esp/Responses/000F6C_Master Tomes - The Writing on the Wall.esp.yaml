@@ -1,0 +1,24 @@
+FormKey: 000F6C:Master Tomes - The Writing on the Wall.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "\"To the parents of Apothecarius Brandt. A patient broke his restraints. Your daughter was... warm. She was so warm, all over my hands.\""
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000F44:Master Tomes - The Writing on the Wall.esp
+  ComparisonValue: 1

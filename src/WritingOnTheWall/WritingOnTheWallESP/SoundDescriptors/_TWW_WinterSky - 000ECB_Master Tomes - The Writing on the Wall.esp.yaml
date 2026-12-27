@@ -1,0 +1,9 @@
+FormKey: 000ECB:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_WinterSky
+Type: Standard
+Category: 000E9E:Skyrim.esm
+SoundFiles:
+- data\sound\FX\MasterTomes\TWW_WinterSky.wav
+OutputModel: 0E324B:Skyrim.esm
+LoopAndRumble: {}
+Priority: 128

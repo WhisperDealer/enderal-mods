@@ -14,7 +14,7 @@ lists every record and why it has that shape. Copy it.
 is settled. Voice files are looked up by plugin, voice type and line, so sharing SureAI's voice type is
 fine (Adrian keeps `VT_Male_Magister`). Give them a new VoiceType, and take them out of the
 `IsVoiceActor*` faction, when they must not say SureAI's lines in the old voice (Talia,
-`_TSC_VT_Talia`): every line they keep then needs a recording.
+`_TWW_VT_Talia`): every line they keep then needs a recording.
 
 A new `NPC_` needs FaceGen named after its own FormID, and a plugin without assets gets the
 dark-face bug. Copy an existing NPC **verbatim** and change:

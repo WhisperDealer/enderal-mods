@@ -1,0 +1,24 @@
+FormKey: 000FB0:Master Tomes - The Writing on the Wall.esp
+Flags: {}
+PreviousDialog: Null
+FavorLevel: None
+Responses:
+- EmotionValue: 50
+  ResponseNumber: 1
+  Unknown2: 0x000000
+  Flags:
+  - UseEmotionAnimation
+  Unknown3: 0x000000
+  Text:
+    TargetLanguage: English
+    Values:
+    - Language: English
+      String: "Let her go. She is only curious. I was no better at her age. I will speak with her."
+  ScriptNotes: ''
+  Edits: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000F7A:Master Tomes - The Writing on the Wall.esp
+  ComparisonValue: 1

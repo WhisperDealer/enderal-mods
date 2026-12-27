@@ -1,0 +1,33 @@
+FormKey: 000D74:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_InscriptionAct
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _TWW_Inscription
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: WallCopyQuest
+      Object: 000DB0:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Paper
+      Object: 000D70:Master Tomes - The Writing on the Wall.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Rubbing
+      Object: 000D71:Master Tomes - The Writing on the Wall.esp
+ObjectBounds:
+  First: -553, -322, -128
+  Second: 553, 572, 624
+Name:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Ancient Inscription"
+Model:
+  File: Dungeons\Nordic\Chambers\WordWallHighHrothgarBroken.nif
+  Data: 0x020000000000000000000000
+MarkerColor: '#00CC4C33'
+ActivateTextOverride:
+  TargetLanguage: English
+  Values:
+  - Language: English
+    String: "Take a rubbing"
+Flags: []

@@ -635,7 +635,7 @@ Write-Text $shopPath ($shop.Insert($si + 1, $markers.TrimEnd("`n") + "`n"))
 
 # ---------------------------------------------------------------- SEQ: every StartGameEnabled quest
 # The SEQ file is shared by the whole plugin, so it lists EVERY StartGameEnabled quest in the tree,
-# not just this script's two. Same scan as Write-Seq in The Silent Cloister's tsc-common.ps1.
+# not just this script's two. Same scan as Write-Seq in The Writing on the Wall's tww-common.ps1.
 $masters = ([regex]::Matches((Read-Text (Join-Path $tree 'RecordData.yaml')), '(?m)^  - Master: ')).Count
 if ($masters -ne 2) { throw "expected 2 masters in the header (Skyrim, FS), found $masters" }
 $seqIds = @(Get-ChildItem -LiteralPath (Join-Path $tree 'Quests') -Filter '*.yaml' |
