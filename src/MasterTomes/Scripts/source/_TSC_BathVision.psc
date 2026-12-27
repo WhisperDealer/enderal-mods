@@ -11,6 +11,7 @@ ObjectReference Property ManMarker Auto
 ObjectReference Property WomanMarker Auto
 ObjectReference Property SisterMarker Auto
 ObjectReference Property PlayerSpot Auto
+{Behind the two of them, at the window, facing the door.}
 ObjectReference Property FireLight Auto
 ObjectReference Property Mist Auto
 ObjectReference Property LookDoor Auto
@@ -55,12 +56,6 @@ ObjectReference Function Theirs(Int aiID)
 	Return Game.GetFormFromFile(aiID, "EAM SE - Enderal Apothecarii Monastery.esp") as ObjectReference
 EndFunction
 
-; How far the player is into the room, from the line of the door (816, 64), towards the window.
-Float Function DepthInside()
-	Actor player = Game.GetPlayer()
-	Return (player.X - 816.0) * 0.5 + (player.Y - 64.0) * 0.866
-EndFunction
-
 Function Begin()
 	If running || Played
 		Return
@@ -70,7 +65,7 @@ Function Begin()
 	RegisterForSingleUpdate(0.1)
 EndFunction
 
-; The box only wakes this. The door has to be shut behind the player, so they must be clear of it.
+; The box only wakes this.
 Event OnUpdate()
 	If !running || Played
 		Return
@@ -79,7 +74,7 @@ Event OnUpdate()
 	If player.GetParentCell() != ManMarker.GetParentCell() || player.GetDistance(ManMarker) > 450.0
 		running = False
 		Debug.Trace("[TscBath] the player left")
-	ElseIf DepthInside() < 42.0 || player.GetDistance(ManMarker) > 230.0 || player.IsInCombat() || Utility.IsInMenuMode()
+	ElseIf player.IsInCombat() || Utility.IsInMenuMode()
 		RegisterForSingleUpdate(0.3)
 	Else
 		Play()
@@ -172,21 +167,14 @@ Function Play()
 	Actor player = Game.GetPlayer()
 	_00E_PlayerFunctions playerScript = player as _00E_PlayerFunctions
 	_FS_TheriantrophistControlQuest.TransformBackIfTransformed()
-	; as in SureAI's visions, the player may walk about and look, and nothing else
-	Game.DisablePlayerControls(False, True, True, False, True, True, True, False)
+	; here the player may only look (user): the door, as it shut, had pushed them out of the room in the first test
+	Game.DisablePlayerControls(True, True, True, False, True, True, True, False)
 	Game.ForceFirstPerson()
 	playerScript.StopRandomHeadTracking()
 
-	If player.GetDistance(ManMarker) < 70.0 || player.GetDistance(WomanMarker) < 70.0
-		player.MoveTo(PlayerSpot)
-		Mark("the player stood on their mark")
-	EndIf
-	ObjectReference shutDoor = Theirs(0x015536)
-	If shutDoor
-		shutDoor.SetOpen(False)
-	EndIf
-	BodyAlpha(0x027F66, 0.0)
-	BodyAlpha(0x027F68, 0.0)
+	; a save from the first test keeps this marker by the door
+	PlayerSpot.SetPosition(916.0, 237.2, 10.0)
+	PlayerSpot.SetAngle(0.0, 0.0, 210.0)
 	Show(Man, ManMarker)
 	Pose(Man)
 	Show(Woman, WomanMarker)
@@ -205,9 +193,18 @@ Function Play()
 			still = 0
 		EndIf
 	EndWhile
-	Mark("in place " + (still >= 3) + " after " + looks + " looks; player " + player.X + ", " + player.Y + ", " + player.Z)
+	Mark("in place " + (still >= 3) + " after " + looks + " looks")
+	; the flash of the effect covers the step to the window. The effect notes where the player is, and its end puts them back there.
+	BodyAlpha(0x027F66, 0.0)
+	BodyAlpha(0x027F68, 0.0)
+	player.MoveTo(PlayerSpot)
+	player.SetAngle(14.0, 0.0, 210.0)
 	_00E_PlayerFunctions.GetVisionControl().VisionEffectNoTimestop(VisionRefs)
-	Mark("effect on")
+	Mark("effect on, player " + player.X + ", " + player.Y + ", " + player.Z)
+	ObjectReference shutDoor = Theirs(0x015536)
+	If shutDoor
+		shutDoor.SetOpen(False)
+	EndIf
 	Man.SetLookAt(Woman)
 	Woman.SetLookAt(Man)
 	Int warmth = Heard(SteamLoop, FireLight, 0.5)

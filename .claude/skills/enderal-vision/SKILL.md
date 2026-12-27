@@ -118,6 +118,8 @@ no fade and no teleport at the start: the user had both removed.
 - **Play no idle on a ghost that must walk next:** after `_00E_IdleExamineWall`, and again after the short `IdleActivatePickUp`, he ignored his walking
   package for the rest of the scene (2026-12-26). Log his distance to the goal and `GetCurrentPackage()` a second after sending him.
 - `MoveTo` each ghost to its mark before `Enable`: one turned up outdoors.
+- **A door the script shuts can push the player out of the room** (the bathhouse, 2026-12-27). Move the player well clear of its swing first. There the user
+  wanted them set down behind the ghosts and held: the one vision where the player cannot walk.
 - **A room without a navmesh carries its ghosts off:** the engine moved both to the nearest one, 1,800 units away (the Warden's tower, 2026-12-26).
   `21-warden-vision.ps1` answers with a DoNothing package and `Pin()`/`Hold()` in `_TSC_WardenVision.psc` (held in game the same day). Look for the navmesh before pitching any walking.
 - **Put marks on open floor.** A chair 45 units off pushed a ghost off his. A navmesh point is not enough: look for furniture round it.

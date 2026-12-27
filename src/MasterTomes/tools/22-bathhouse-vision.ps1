@@ -11,7 +11,8 @@
     three ghosts with the faces of those three bodies. The sister stays unseen behind the door, for her voice and subtitle
     the poses and the pinning of the Warden's tower (21)
     fists on the door: our own wav (22a), because the wav SureAI's knock names is in no archive
-    a trigger box over the room. It only wakes the quest script, which waits until the player is clear of the door.
+    a trigger box over the room. It only wakes the quest script, which sets the player down behind the couple, facing
+    the door, and lets them only look (user, 2026-12-27).
 #>
 [CmdletBinding()] param()
 . (Join-Path $PSScriptRoot 'tsc-common.ps1')
@@ -104,7 +105,7 @@ $refs = (Placed $ID.BatManRef '_TSC_BathManREF' (Fk $ID.BatMan) $manPos $rot $tr
   (Placed $ID.BatManMarker '_TSC_BathManMarker' '000034:Skyrim.esm' $manPos $rot) +
   (Placed $ID.BatWomanMarker '_TSC_BathWomanMarker' '000034:Skyrim.esm' $womanPos $rot) +
   (Placed $ID.BatSisterMarker '_TSC_BathSisterMarker' '000034:Skyrim.esm' (At -70 0 0) "0, 0, $(F ($h - [Math]::PI))") +
-  (Placed $ID.BatPlayerSpot '_TSC_BathPlayerSpot' '000034:Skyrim.esm' (At 46 58 6) "0, 0, $(F ($h - [Math]::PI))") +
+  (Placed $ID.BatPlayerSpot '_TSC_BathPlayerSpot' '000034:Skyrim.esm' (At 200 0 6.4) $rot) +
   (Placed $ID.BatFireLight '_TSC_BathFireLight' '0CB92C:Skyrim.esm' (At 110 0 26) '' $true) +
   (Sub (Placed $ID.BatSteam '_TSC_BathSteam' '0B944B:Skyrim.esm' (At 120 0 30) '' $true) '^  Placement:$' "  Scale: 0.4`n  Placement:") +
   (Placed $ID.BatLookDoor '_TSC_BathLookDoor' '000034:Skyrim.esm' (At 0 0 55) '') +

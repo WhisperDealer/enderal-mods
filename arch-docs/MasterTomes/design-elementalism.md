@@ -237,7 +237,8 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   Generator `22-bathhouse-vision.ps1` (after 22a), quest `_TSC_BathVision`.
   - *EAM's:* the bodies `027F66` and `027F68`, their clothes across the corridor, the big bath's door boarded from the corridor side, the oil barrel and
     burnt bodies in it, and the dead woman `051CF8`, who has nearly the same face. *Ours:* that she is the sister, the conversation, and that the couple froze (never said).
-  - *Trigger:* a box over the room; the script shuts the door behind the player. Everything outside is only heard. The sister is an unseen ghost in the
+  - *Trigger:* a box over the room; the script sets the player down behind the couple, facing the door, unable to walk (user,
+    2026-12-27: the closing door had pushed them out of the room). Everything outside is only heard. The sister is an unseen ghost in the
     corridor, so that her lines have a subtitle; her takes are muffled before conversion.
   - *Fists on the door:* `22a-door-fists.py` makes them. The wav SureAI's knock `1067E5` names was not found in the archives.
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
