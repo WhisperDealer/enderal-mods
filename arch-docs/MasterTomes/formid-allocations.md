@@ -16,3 +16,5 @@ it until 2026-12-20. Record new IDs here.
 **`F0A–F42` (2026-12-27): the bathhouse, "Ten Steps"** (generator 22). `F0A` quest; `F0B–F10` three ghosts and their refs; `F11–F14` marks; `F15` FormList; `F16–F18` packages; `F19/F1A` light and mist; `F1B/F1C` look and sound markers; `F1D/F1E` trigger; `F1F` branch; `F20–F22` sounds; `F23–F42` sixteen topics, each followed by its info.
 
 **`F43–F78` (2026-12-27): the Administration, "Letters Home"** (generator 23). `F43` quest; `F44–F47` two ghosts and their refs; `F48` FormList; `F49/F4A` Globals; `F4B–F4D` chair, invisible pot, sheet; `F4E–F51` marks; `F52–F54` look markers, `F55` free; `F56–F5B` packages; `F5C/F5D` trigger; `F5E` branch; `F5F–F78` thirteen topics, each followed by its info.
+
+**`F79–FB0` (2026-12-27): the Curarium, "Beneath Us"** (generator 24). `F79` quest; `F7A–F81` four ghosts, each followed by its ref; `F82` FormList; `F83` Global; `F84–F89` marks; `F8A` look marker; `F8B–F90` packages; `F91–F93` the invisible activator and its two refs; `F94` branch; `F95–FB0` fourteen topics, each followed by its info.

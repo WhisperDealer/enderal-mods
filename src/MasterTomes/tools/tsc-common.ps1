@@ -347,6 +347,49 @@ $ID = [ordered]@{
   LetTopic11 = 0xF73; LetInfo11 = 0xF74
   LetTopic12 = 0xF75; LetInfo12 = 0xF76
   LetTopic13 = 0xF77; LetInfo13 = 0xF78
+  # --- F79-FB0: the frozen Pyrean in the Curarium, "Beneath Us" (24)
+  PyrQuest = 0xF79
+  PyrAbbot = 0xF7A
+  PyrAbbotRef = 0xF7B
+  PyrQM = 0xF7C
+  PyrQMRef = 0xF7D
+  PyrMagister = 0xF7E
+  PyrMagisterRef = 0xF7F
+  PyrAdila = 0xF80
+  PyrAdilaRef = 0xF81
+  PyrVisionRefs = 0xF82
+  PyrAdilaPlace = 0xF83
+  PyrAbbotMark = 0xF84
+  PyrQMMark = 0xF85
+  PyrMagisterMark = 0xF86
+  PyrAdilaHide = 0xF87
+  PyrAdilaFar = 0xF88
+  PyrQMStep = 0xF89
+  PyrLookIce = 0xF8A
+  PyrAbbotStand = 0xF8B
+  PyrQMStand = 0xF8C
+  PyrMagisterStand = 0xF8D
+  PyrAdilaWait = 0xF8E
+  PyrAdilaCreep = 0xF8F
+  PyrAdilaRun = 0xF90
+  PyrAct = 0xF91
+  PyrTrigger = 0xF92
+  PyrTriggerLip = 0xF93
+  PyrBranch = 0xF94
+  PyrTopic1 = 0xF95; PyrInfo1 = 0xF96
+  PyrTopic2 = 0xF97; PyrInfo2 = 0xF98
+  PyrTopic3 = 0xF99; PyrInfo3 = 0xF9A
+  PyrTopic4 = 0xF9B; PyrInfo4 = 0xF9C
+  PyrTopic5 = 0xF9D; PyrInfo5 = 0xF9E
+  PyrTopic6 = 0xF9F; PyrInfo6 = 0xFA0
+  PyrTopic7 = 0xFA1; PyrInfo7 = 0xFA2
+  PyrTopic8 = 0xFA3; PyrInfo8 = 0xFA4
+  PyrTopic9 = 0xFA5; PyrInfo9 = 0xFA6
+  PyrTopic10 = 0xFA7; PyrInfo10 = 0xFA8
+  PyrTopic11 = 0xFA9; PyrInfo11 = 0xFAA
+  PyrTopic12 = 0xFAB; PyrInfo12 = 0xFAC
+  PyrTopic13 = 0xFAD; PyrInfo13 = 0xFAE
+  PyrTopic14 = 0xFAF; PyrInfo14 = 0xFB0
   # EB9, EBD, EC0 burned: the novice's Global, package and marker behind him, for the one test round in which she got up
   # E0C burned: the place the player was moved to, until the user had that removed
   # E20-E22 burned: activators over EAM's bloody cleavers, the trigger for one test round

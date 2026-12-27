@@ -248,6 +248,14 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
     Riverville, and an Apothecarius killed by one who broke loose (`02B328`). *Ours:* the names, the letters, and that he was there when Brandt died.
   - *Trigger:* a box over the hearth. *Seats:* SureAI's writing chair that can talk (`139DF8`) and an invisible cooking pot, only while it lasts.
   - *Walking:* the navmesh joins both floors by the stairs, but the three offices have none, so he heads for the hall outside his own.
+- **Beneath Us** (the Curarium, `EAMstudyroom 002FD1`; the user's story and voices, 2026-12-27: Clyde, Declan Sage and Otto). Long before the outbreak the Abbot, the
+  Quartermaster and a Magister (the chapel's) look up at a frozen Pyrean brought up from the ruins; the writing round it records the Red Madness. Adila listens at the entrance, is
+  seen, and runs; the Abbot, still kind, will speak with her. **State: works in game, start to finish [verified in game 2026-12-27].** Generator `24-pyrean-vision.ps1` (after 17), quest `_TSC_PyreanVision`.
+  - *EAM's:* the ice `02250F`, a static: `_00E_MQ07a_Oetzi 0D02C4`, the frozen Pyrean of "The Word of the Dead" (not the artifact itself), and the ruins. *SureAI's:* the one in the
+    Chronicum. *Ours:* that this one is a second, the writing and what it says, and that Adila first heard of the ruins here.
+  - *Trigger:* an invisible, solid activator over the ice and one over the ledge's edge (the player's reach is 150), once the Grotesque Apothecarius `042F56` and the Lost One `04C590` are dead.
+  - *Adila:* Traits from SureAI's `117930` in the Order's novice robe, no lines (her voice is an actor's). That face has the possessed eyes, so the script gives her sane ones.
+  - The heaps of burnt bodies, the two shrouded ones and the two the player killed are hidden while it lasts.
 - **The Arcanist's vision** was changed the same day to match the kitchen's: the player walks freely and is
   put back beside the body at the end (verified in game).
 
