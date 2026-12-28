@@ -557,7 +557,9 @@ The rules, one line each:
 - **Keep a ported spell's `HalfCostPerk`**: 14 of Enderal's talents key off it.
 - **A ported spell's MANA COST is computed by the engine unless `ManualCostCalc` is set**, and long
   durations make it uncastable. Set the flag and rescale onto Enderal's per-tier band; **310 is the
-  whole-game ceiling**.
+  whole-game ceiling**. **The flag also stops the engine deriving the CHARGE TIME**: write
+  `ChargeTime` (the longest `SpellmakingCastingTime` of its effects) with it, or the spell casts
+  instantly. Detail: [`porting-skyrim-mods.md`](arch-docs/enderal/porting-skyrim-mods.md).
 - **Enderal taxes healing MAGIC with Arcane Fever**: a taxed heal carries both `11A4B6` and
   `0493DF` (2.1.4.4). Healing potions (`_NNE_Genesungstrank`) cost no Fever.
 - **Recipes:** there is no Skyforge; gate on `GetActorValue Smithing` plus a blueprint `MiscItem`,

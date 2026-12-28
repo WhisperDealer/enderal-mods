@@ -219,9 +219,12 @@ it** (`_00e_epupdatefunctions.psc` — the alternatives are +9 Health and +11 St
 never picks anything else ends a playthrough near **400–500**. A 700-mana spell cannot be cast by any
 character the game can produce.
 
-**The fix**: set `ManualCostCalc` and author the number. Freezing is behaviourally a no-op — the
-value the engine was computing is already sitting in the record — so the flag and the rescale are one
-edit. Do **not** reach for magnitudes or durations; those are the author's balance and they do work
+**The fix**: set `ManualCostCalc`, author the number, **and write `ChargeTime`**. For the cost,
+freezing is a no-op — the value the engine was computing is already sitting in the record — so the
+flag and the rescale are one edit. For the charge time it is not: the flag also stops the engine
+deriving that from the effects, and a blank `ChargeTime` then casts **instantly**. Set it to the
+longest `SpellmakingCastingTime` among the spell's effects. Both ports shipped without this once, and
+a 5-second Forbidden Sun became spammable. Do **not** reach for magnitudes or durations; those are the author's balance and they do work
 unchanged. Use a per-tier ratio so ordering inside each tier survives, and floor at Enderal's p25 for
 the tier (14 / 27 / 34 / 49 / 68) so a cheap high-tier utility does not fall to single digits.
 `src/Apocalypse/tools/14-magicka-costs.ps1` and `src/Triumvirate/tools/18-magicka-costs.ps1` are the
