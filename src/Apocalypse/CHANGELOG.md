@@ -3,6 +3,20 @@
 Paste each version block into the Nexus **Changelogs** tab. User-facing changes only; repo tooling
 and documentation are not listed.
 
+## 2.0.1
+
+- Fixed: **33 spells had lost their charge time**, so most of them could be cast as fast as you could
+  press the button. Forbidden Sun was the worst case. It is meant to charge for five seconds and was
+  firing instantly. The cause was this mod's own mana cost fix, which also stopped the game from
+  working out how long these spells take to charge. All 33 are back to the charge times Enai gave them:
+  - 5 seconds: Forbidden Sun
+  - 3 seconds: Static Dome, Twister, Conjure Bear Totem, Conjure Entropic Assassin, Esara's Memory,
+    Wind Running and Conjure Nether Lich
+  - 2.5 seconds: Apocalypse, Cyclonic Rift, Volcano and Flamestrike
+  - About 1.5 seconds: Frozen Orb, Howling Blast and Sleet Storm
+  - Half a second: the other 18
+- Damage and mana costs are unchanged.
+
 ## 2.0.0
 
 - **Updated for Enderal SE 2.1.4.4.** This version requires 2.1.4.4 or later.

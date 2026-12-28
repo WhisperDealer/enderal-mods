@@ -6,13 +6,15 @@ $ErrorActionPreference = 'Stop'
 # after any regeneration - a hand edit and an upstream change look identical in a diff, so the
 # verifier is what proves the tree still says what we decided it should (CLAUDE.md guardrail 12).
 #
-# Two assertions, both absolute rather than diff-based:
+# Three assertions, both absolute rather than diff-based:
 #
 #   1. Every spell this mod's tomes teach carries ManualCostCalc. Without it the engine derives the
 #      cost from effect magnitude and duration at runtime and the authored BaseCost is dead text -
 #      the original bug, and one that is invisible in the YAML because the stale CK value still
 #      sits there looking authoritative.
 #   2. Every such spell's BaseCost sits inside the band Enderal uses for that tier.
+#   3. Its ChargeTime is at least the longest casting time among this mod's own effects on it. The
+#      flag stops the engine deriving that too, so a blank ChargeTime casts instantly.
 #
 # The bands are Enderal's own tome-taught spells with authored costs, measured from
 # reference/base/{Skyrim,EnderalFS}/Spells joined through reference/base/*/Books. They are
@@ -48,16 +50,33 @@ $rxManual   = '(?m)^- ManualCostCalc(?=\r?$)'
 
 function Read-Text { param([string]$p) return [IO.File]::ReadAllText($p) }
 
+$inv = [Globalization.CultureInfo]::InvariantCulture
+$castTimeOf = @{}
+foreach ($path in [IO.Directory]::GetFiles((Join-Path $mine 'MagicEffects'), '*.yaml')) {
+  $t  = Read-Text $path
+  $ct = [regex]::Match($t, '(?m)^SpellmakingCastingTime: ([\d.]+)(?=\r?$)')
+  if ($ct.Success) { $castTimeOf[[regex]::Match($t, $rxFormKey).Groups[1].Value.Trim()] = [double]::Parse($ct.Groups[1].Value, $inv) }
+}
+if ($castTimeOf.Count -lt 50) { throw "only $($castTimeOf.Count) effects with a casting time - the MagicEffects parse is wrong" }
+
 $spells = @{}
 foreach ($f in Get-ChildItem (Join-Path $mine 'Spells\*.yaml')) {
   $t  = Read-Text $f.FullName
   $fk = [regex]::Match($t, $rxFormKey)
   if (-not $fk.Success) { continue }
   $hc = [regex]::Match($t, $rxHalfCost)
+  $ch = [regex]::Match($t, '(?m)^ChargeTime: ([\d.]+)(?=\r?$)')
+  $longest = 0.0
+  foreach ($e in [regex]::Matches($t, '(?m)^- BaseEffect: (.+?)(?=\r?$)')) {
+    $k = $e.Groups[1].Value.Trim()
+    if ($castTimeOf.ContainsKey($k) -and $castTimeOf[$k] -gt $longest) { $longest = $castTimeOf[$k] }
+  }
   $spells[$fk.Groups[1].Value.Trim()] = [pscustomobject]@{
     EditorID = [regex]::Match($t, $rxEditor).Groups[1].Value.Trim()
     Cost     = [int][regex]::Match($t, $rxBaseCost).Groups[1].Value
     Manual   = [bool]([regex]::IsMatch($t, $rxManual))
+    Charge   = $(if ($ch.Success) { [double]::Parse($ch.Groups[1].Value, $inv) } else { 0.0 })
+    Longest  = $longest
     Tier     = $(if ($hc.Success) { $tierOf[$hc.Groups[1].Value.Trim()] } else { $null })
   }
 }
@@ -75,6 +94,7 @@ if ($taught.Count -lt 50) { throw "only $($taught.Count) tome-taught spells foun
 $fail = @()
 foreach ($s in $taught) {
   if (-not $s.Manual) { $fail += "  $($s.EditorID): no ManualCostCalc - the engine will recompute this cost" }
+  if ($s.Charge -lt $s.Longest) { $fail += "  $($s.EditorID): ChargeTime $($s.Charge) s, but its effects cast in $($s.Longest) s" }
   if (-not $s.Tier)   { $fail += "  $($s.EditorID): no HalfCostPerk, so no tier to check against"; continue }
   $lo, $hi = $band[$s.Tier]
   if ($s.Cost -lt $lo -or $s.Cost -gt $hi) {
@@ -98,4 +118,4 @@ if ($fail.Count) {
   exit 1
 }
 ''
-'OK - every tome-taught spell has an authored cost inside Enderal''s band for its tier.'
+'OK - every tome-taught spell has an authored cost inside Enderal''s band for its tier, and its charge time.'

@@ -111,9 +111,9 @@ magic effects' display strings in `reference/base/Skyrim/MagicEffects/`, and cor
 > character the game can produce — which is exactly what Apocalypse's mod page reported.
 >
 > **The fix is to set `ManualCostCalc` and author the number**, matching the host's archetype
-> (guardrail 3), not to edit magnitudes or durations. Freezing is behaviourally a no-op — the value
+> (guardrail 3), not to edit magnitudes or durations. For the cost, freezing is a no-op — the value
 > the engine was computing is the value already sitting in the record — so the flag and the rescale
-> are one edit. Use a per-tier ratio so the author's ordering inside each tier survives, and floor at
+> are one edit. **For the charge time it is not; see the next block.** Use a per-tier ratio so the author's ordering inside each tier survives, and floor at
 > Enderal's p25 for the tier so a cheap high-tier utility does not fall to single digits.
 > `src/Apocalypse/tools/14-magicka-costs.ps1` and `src/Triumvirate/tools/18-magicka-costs.ps1` are
 > the worked examples; each has a `verify-magicka-costs.ps1` beside it that re-asserts the flag and
@@ -134,6 +134,21 @@ magic effects' display strings in `reference/base/Skyrim/MagicEffects/`, and cor
 > spell**: Apocalypse's Enslave the Weak ships a `LesserPower` with no `BaseCost` line at all.
 > And **`ManualCostCalc` also stops the Creation Kit inflating a cost on save**, which is what made
 > Apocalypse's Arcane-Fever'd self-heals dangerous to open in the CK; they are now safe.
+
+> **`ManualCostCalc` ALSO switches off the derived CHARGE TIME. Write `ChargeTime` with it.**
+>
+> An auto-calculated spell takes its charge time from its effects: the longest
+> `SpellmakingCastingTime` among them. With the flag set, the engine reads the `SPEL` record's own
+> `ChargeTime`, and a blank one means **0: the spell casts instantly**. Authors leave it blank
+> because it works for them. Bethesda's own `FireStorm 07A82B` stores none, has 3.0 s on its
+> effects and carries no flag. UESP's `SPEL` format notes and the CK wiki's Spell page both say
+> auto-calc covers the charge time as well as the cost.
+>
+> Our cost fix of 2026-09-01 set the flag alone. That made **33 Apocalypse and 24 Triumvirate
+> spells** lose their charge, and it shipped until a player reported Forbidden Sun (5 s, 100 damage
+> over a 30 area) as spammable (found 2026-12-28). A blank field is invisible in the YAML, so the
+> `verify-magicka-costs.ps1` scripts now check it. The restored charge
+> times work in game in both mods (Basenderal, 2026-12-28).
 
 The consequence is good news for ported spell mods: a Skyrim spell's `MagicSkill` and skill scaling
 work unchanged in Enderal, and so does the magicka-cost *formula* — but not the numbers it produces,

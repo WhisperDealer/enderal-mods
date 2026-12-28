@@ -3,6 +3,17 @@
 Paste each version block into the Nexus **Changelogs** tab. User-facing changes only; repo tooling
 and documentation are not listed.
 
+## 2.0.1
+
+- Fixed: **24 spells had lost their charge time** and were casting instantly. The cause was this
+  mod's own mana cost fix, which also stopped the game from working out how long these spells take
+  to charge. All 24 are back to the charge times Enai gave them:
+  - 3.5 seconds: Mass Immortality and Storm of Vengeance
+  - 3 seconds: Shield of Awe, Nightfall, Aura of Vigor, Aura of Thorns and
+    Call the Glacier Hound
+  - Half a second: the other 17
+- Damage and mana costs are unchanged.
+
 ## 2.0.0
 
 - All Shadow spells sold by Sister Envy

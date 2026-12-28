@@ -51,6 +51,13 @@ $ErrorActionPreference = 'Stop'
 # Strength of Earth's Flourish and Wild Healing's proc. NPC-suffixed variants are left alone: an
 # enemy's magicka budget is not this fix's business.
 #
+# CHARGE TIME. ManualCostCalc switches off more than the cost: an auto-calculated spell also takes
+# its charge time from its effects (the longest SpellmakingCastingTime), and with the flag set the
+# engine reads the SPELL's own ChargeTime instead. Enai left that field blank on some spells
+# (Bethesda's own FireStorm does the same), so setting the flag alone made them cast instantly -
+# which shipped from 2026-09-01 until a player reported Forbidden Sun, a 5 s spell. So the flag
+# and the ChargeTime are always written together.
+#
 # Idempotent: values are always recomputed from Enai's untouched tree, never from our own output.
 
 $repo = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))
@@ -86,6 +93,7 @@ $rxEditor   = '(?m)^EditorID: (.+?)(?=\r?$)'
 $rxFormKey  = '(?m)^FormKey: (.+?)(?=\r?$)'
 $rxBaseCost = '(?m)^BaseCost: (\d+)(?=\r?$)'
 $rxHalfCost = '(?m)^HalfCostPerk: (.+?)(?=\r?$)'
+$rxCharge   = '(?m)^ChargeTime: ([\d.]+)(?=\r?$)'
 
 function Read-Text { param([string]$p) return [IO.File]::ReadAllText($p) }
 
@@ -192,7 +200,37 @@ foreach ($k in @($spells.Keys)) {
 "$($lockstep.Count) lockstep variants of a taught spell:"
 foreach ($l in ($lockstep | Sort-Object)) { "    $l" }
 
+# SpellmakingCastingTime of every effect a target could use: this mod's own, plus Enderal's.
+$rxCastTime = '(?m)^SpellmakingCastingTime: ([\d.]+)(?=\r?$)'
+$inv = [Globalization.CultureInfo]::InvariantCulture
+$castTimeOf = @{}
+foreach ($d in @((Join-Path $repo 'reference\base\Skyrim\MagicEffects'),
+                 (Join-Path $repo 'reference\base\EnderalFS\MagicEffects'),
+                 (Join-Path $mine 'MagicEffects'))) {
+  if (-not (Test-Path $d)) { throw "magic effects not found: $d" }
+  foreach ($path in [IO.Directory]::GetFiles($d, '*.yaml')) {
+    $t  = Read-Text $path
+    $ct = [regex]::Match($t, $rxCastTime)
+    $castTimeOf[[regex]::Match($t, $rxFormKey).Groups[1].Value.Trim()] =
+      $(if ($ct.Success) { [double]::Parse($ct.Groups[1].Value, $inv) } else { 0.0 })
+  }
+}
+# What the engine derived for this spell before the flag was set.
+function Get-DerivedChargeTime {
+  param([string]$Text, [string]$Label)
+  $max = 0.0
+  $fx = [regex]::Matches($Text, '(?m)^- BaseEffect: (.+?)(?=\r?$)')
+  if ($fx.Count -eq 0) { throw "$Label : no effects - cannot derive a charge time" }
+  foreach ($e in $fx) {
+    $k = $e.Groups[1].Value.Trim()
+    if (-not $castTimeOf.ContainsKey($k)) { throw "$Label : effect $k not found - cannot derive a charge time" }
+    if ($castTimeOf[$k] -gt $max) { $max = $castTimeOf[$k] }
+  }
+  return $max
+}
+
 # ------------------------------------------------------------ rewrite
+$charged = @()
 $rows = @()
 foreach ($fk in $targets.Keys) {
   $s    = $spells[$fk]
@@ -224,6 +262,26 @@ foreach ($fk in $targets.Keys) {
     if ($upd -notmatch '(?m)^- ManualCostCalc(?=\r?$)') { throw "$($s.EditorID) : failed to add ManualCostCalc" }
   }
 
+  # The charge time the flag just stopped the engine deriving. Left alone if Enai himself set the
+  # flag, because then the ChargeTime in the record is the one he typed.
+  $enai = Read-Text (Join-Path (Join-Path $orig 'Spells') $s.Name)
+  if ($enai -notmatch '(?m)^- ManualCostCalc(?=\r?$)') {
+    $want = Get-DerivedChargeTime -Text $upd -Label $s.EditorID
+    $wantText = $want.ToString($inv)
+    $om = [regex]::Match($enai, $rxCharge)
+    $stored = $(if ($om.Success) { [double]::Parse($om.Groups[1].Value, $inv) } else { 0.0 })
+    if ($upd -match $rxCharge) {
+      $upd = [regex]::Replace($upd, $rxCharge, "ChargeTime: $wantText", 1)
+    } elseif ($want -gt 0) {
+      # Mutagen emits ChargeTime immediately before CastType.
+      $upd = [regex]::Replace($upd, '(?m)^(CastType: .+?)(\r?\n)', "ChargeTime: $wantText`${2}`${1}`${2}", 1)
+    }
+    $cm = [regex]::Match($upd, $rxCharge)
+    $got = $(if ($cm.Success) { [double]::Parse($cm.Groups[1].Value, $inv) } else { 0.0 })
+    if ($got -ne $want) { throw "$($s.EditorID) : ChargeTime is $got after the rewrite, expected $want" }
+    if ($stored -ne $want) { $charged += "{0,4} s (record said {1})  {2}" -f $wantText, $stored.ToString($inv), $s.EditorID }
+  }
+
   if ($upd -ne $ours) { [IO.File]::WriteAllText($s.Path, $upd, $enc) }
   $rows += [pscustomobject]@{ Tier = $tier; Old = $old; New = $new; Floored = $floored; EditorID = $s.EditorID }
 }
@@ -243,6 +301,10 @@ foreach ($t in $order) {
     $t, $g.Count, $ratio[$t], $o[0], $o[-1], $o[[int]($o.Count/2)], $n[0], $n[-1], $n[[int]($n.Count/2)], $note
 }
 
+''
+"$($charged.Count) spells whose blank or stale ChargeTime now carries what the engine used to derive:"
+foreach ($l in ($charged | Sort-Object -Descending)) { "    $l" }
+''
 $ceiling = ($rows.New | Measure-Object -Maximum).Maximum
 if ($ceiling -gt 310) { throw "ceiling $ceiling exceeds Enderal's own most expensive spell (310)" }
 ''
