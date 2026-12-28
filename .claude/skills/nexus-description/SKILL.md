@@ -55,7 +55,8 @@ What the user has rejected:
 Also:
 
 - No title at the top: Nexus prints the mod's name.
-- Do not point to a mod whose page is not published.
+- Do not point to a mod whose page is not published, unless the user is publishing them together: the Master
+  Tomes pages (1232, 1234, 1235) link to each other in a short list, "The other masters", before the credit line.
 - **AI-generated voices are always disclosed** in the text, along with the fact that they do not copy
   Enderal's actors.
 - Use the names players see, not EditorIDs (see the German names in `CLAUDE.md`).
