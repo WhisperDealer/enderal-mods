@@ -224,8 +224,8 @@ $ID = [ordered]@{
   SonTrigAct          = 0xEC8   # ACTI and REFR, the box the player walks into
   SonTrigger          = 0xEC9
   SonBranch           = 0xECA   # DLBR
-  SonSongDesc         = 0xECB   # SNDR and SOUN, the Winter Sky without its singer
-  SonSong             = 0xECC
+  # 0xECB is burned: our descriptor of the Winter Sky, until 2026-12-28
+  SonSong             = 0xECC   # SOUN, SureAI's Song of the Last Sunset
   SonTopic1 = 0xECD; SonInfo1 = 0xECE
   SonTopic2 = 0xECF; SonInfo2 = 0xED0
   SonTopic3 = 0xED1; SonInfo3 = 0xED2

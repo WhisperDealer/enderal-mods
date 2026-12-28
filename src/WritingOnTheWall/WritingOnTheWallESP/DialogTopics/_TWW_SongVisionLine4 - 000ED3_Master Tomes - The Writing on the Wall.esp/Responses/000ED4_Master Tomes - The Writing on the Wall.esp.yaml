@@ -13,7 +13,7 @@ Responses:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "My mother used to sing this one. The Winter Sky."
+      String: "My mother used to sing this one."
   ScriptNotes: ''
   Edits: ''
 Conditions:
