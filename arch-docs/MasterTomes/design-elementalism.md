@@ -219,8 +219,9 @@ first one works in game, start to finish [verified in game 2026-12-26].** Genera
   `19-song-vision.ps1` (after 18, and after every run of 09), quest `_TWW_SongVision`.
   - *EAM's:* the bodies `03FCB6` and `03FCB7` (possessed), the dead hearth, the Koppophon `037283`. *Ours:* Henrik, her mother, the lit fire.
   - *Her face:* her body is the cellar novice's NPC (`02E614`), so the ghost borrows SureAI's training novice `1496F2`. EAM's `03FCB5` gains a voice type.
-  - *The song:* the user's favourite, "The Song of the Winter Sky". The game has it only sung, so `19a-winter-sky.py` takes the voice out of Lara's recording
-    and slows the end. **It is SureAI's music, edited: gitignored, and not to be released before SureAI agrees.** A build without the file is silent there.
+  - *The song:* SureAI's instrumental "Song of the Last Sunset" (`1495AB`; user, 2026-12-28), played from the game's own archive, so the mod ships
+    no music. The scene is timed to its natural end: her eyes turn at 48 s, he asks at 52.8 s. It replaced an edited "Song of the Winter Sky",
+    which could not be released without SureAI's consent; her line 4 lost "The Winter Sky." with it. **This version works in game [verified in game 2026-12-28].**
 - **Warm** (the Myrad Warden's tower, exterior cell `EAMexstudy 11A53F`; the user's pick and voices, 2026-12-26: Adam for the Warden with a German
   cue, Ellen, who is German, for his lover). In the storm, after the Myrad was killed, she warms him with her magic (a glow, no flame to see: user); the Red Madness takes her over
   the winters the monastery left her outside, and he sees it and stays. **State: works in game, start to finish, in a new game too [verified in game 2026-12-26].**

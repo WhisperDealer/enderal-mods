@@ -12,20 +12,19 @@
     a voice type on EAM's NPC 03FCB5: it has none, and a ghost takes its template's (as 09 does for the Arcanist)
     a persistent twin of the bench she sits on, a fire over the dead hearth, his two places swapped by a Global
     nine topics that are never offered to the player
-    the song: a descriptor and marker for Sound/FX/MasterTomes/TWW_WinterSky.wav, which 19a makes (gitignored)
+    the song: a marker for SureAI's own descriptor of "Song of the Last Sunset", played from the game's archive
     a trigger box over the room. It only wakes the quest script, which waits until the player is close enough.
 #>
 [CmdletBinding()] param()
 . (Join-Path $PSScriptRoot 'tww-common.ps1')
 $esc = [regex]::Escape($EAM)
 foreach ($s in '_TWW_SongVision', '_TWW_SongTrigger') { if (-not (Test-Path (Join-Path $repo "src\WritingOnTheWall\Scripts\compiled\$s.pex"))) { throw "compile $s.psc first" } }
-if (-not (Test-Path (Join-Path $repo 'src\WritingOnTheWall\Sound\FX\MasterTomes\TWW_WinterSky.wav'))) { Write-Warning 'the song is not there: run 19a-winter-sky.py, or the scene plays without music' }
 
 $LINES = @(
   @('Man', "There. Now we needn't listen to them."),
   @('Woman', "That's Henrik out there. He lent me his gloves yesterday."),
   @('Man', "That is the Red Madness, child. It isn't Henrik. Listen to the music."),
-  @('Woman', 'My mother used to sing this one. The Winter Sky.'),
+  @('Woman', 'My mother used to sing this one.'),
   @('Man', "When the pass clears in spring, I'll take you home to her myself."),
   @('Woman', "She'll have planted the beans by then. She always plants them too early."),
   @('Man', "Then you'll be there in time to scold her."),
@@ -100,13 +99,9 @@ foreach ($n in @(
 }
 Write-Text (Path-Of 'FormLists' '_TWW_SongVisionRefs' $ID.SonVisionRefs) "FormKey: $(Fk $ID.SonVisionRefs)`nEditorID: _TWW_SongVisionRefs`nItems:`n- $(Fk $ID.SonManRef)`n- $(Fk $ID.SonWomanRef)`n"
 
-# ---------------------------------------------------------------- the song: SureAI's bard instrumental with our file
-$snd = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'SoundDescriptors' '1495AB')
-$snd = Sub $snd '^FormKey: .+$' "FormKey: $(Fk $ID.SonSongDesc)"
-$snd = Sub $snd '^EditorID: _00E_BardInstrumentalLastSunset$' 'EditorID: _TWW_WinterSky'
-$snd = Sub $snd '^- data\\sound\\.+\.wav$' '- data\sound\FX\MasterTomes\TWW_WinterSky.wav'
-Write-Text (Path-Of 'SoundDescriptors' '_TWW_WinterSky' $ID.SonSongDesc) $snd
-Write-Text (Path-Of 'SoundMarkers' '_TWW_WinterSkyM' $ID.SonSong) "FormKey: $(Fk $ID.SonSong)`nEditorID: _TWW_WinterSkyM`nSoundDescriptor: $(Fk $ID.SonSongDesc)`n"
+# ---------------------------------------------------------------- the song: SureAI's bard instrumental, which has no marker of its own. We ship no music.
+if ((Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'SoundDescriptors' '1495AB')) -notmatch '(?m)^EditorID: _00E_BardInstrumentalLastSunset$') { throw '1495AB is not the Song of the Last Sunset' }
+Write-Text (Path-Of 'SoundMarkers' '_TWW_LastSunsetM' $ID.SonSong) "FormKey: $(Fk $ID.SonSong)`nEditorID: _TWW_LastSunsetM`nSoundDescriptor: 1495AB:Skyrim.esm`n"
 
 # ---------------------------------------------------------------- the trigger: the shape of defaultActivateSelfTRIG 048AC0
 Write-Text (Path-Of 'Activators' '_TWW_SongTrigAct' $ID.SonTrigAct) "FormKey: $(Fk $ID.SonTrigAct)`nEditorID: _TWW_SongTrigAct`nVirtualMachineAdapter:`n  Scripts:`n  - Name: _TWW_SongTrigger`n    Properties:`n    - MutagenObjectType: ScriptObjectProperty`n      Name: Vision`n      Object: $(Fk $ID.SonQuest)`nObjectBounds:`n  First: -330, -390, -120`n  Second: 330, 390, 120`nMarkerColor: '#00CC4C33'`nFlags: []`n"

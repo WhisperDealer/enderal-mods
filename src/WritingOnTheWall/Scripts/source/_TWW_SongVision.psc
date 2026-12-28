@@ -34,8 +34,10 @@ Sound Property Embers Auto
 
 Bool Property Played = False Auto Hidden
 
-Float Property SONG_RUNS_DOWN = 36.0 AutoReadOnly
-{When the Koppophon begins to slow in TWW_WinterSky.wav (19a). It stands still five seconds later.}
+Float Property SONG_LAST_BARS = 48.0 AutoReadOnly
+{Into SureAI's "Song of the Last Sunset", when her eyes turn.}
+Float Property SONG_IS_OVER = 52.8 AutoReadOnly
+{Its last chord fades from 51.5 seconds and is gone by 52.75. The recording itself runs to 55.}
 
 Bool running = False
 ; Add no property here once this has shipped to a save: look new things up with GetFormFromFile.
@@ -214,6 +216,7 @@ Function Play()
 	Man.EvaluatePackage()
 	Utility.Wait(1.2)
 	SeeHimOff(far, False)
+	Utility.Wait(3.0)
 	Sound.SetInstanceVolume(tune, 0.45)
 	Speak(Man, Line1, LookAtFire, 3.2, 1)
 	SeeHimOff(far, False)
@@ -225,23 +228,29 @@ Function Play()
 	Man.SetLookAt(LookAtFire)
 	Woman.SetLookAt(Koppophon)
 	Sound.SetInstanceVolume(tune, 0.8)
-	Utility.Wait(2.2)
+	Utility.Wait(5.0)
 	Sound.SetInstanceVolume(tune, 0.45)
-	Speak(Woman, Line4, Koppophon, 3.8, 4)
+	Speak(Woman, Line4, Koppophon, 2.4, 4)
 	Speak(Man, Line5, LookAtFire, 4.3, 5)
+	Sound.SetInstanceVolume(tune, 0.8)
+	Utility.Wait(2.0)
+	Sound.SetInstanceVolume(tune, 0.45)
 	Speak(Woman, Line6, LookAtFire, 5.7, 6)
 	Speak(Man, Line7, LookAtFire, 3.0, 7)
 	Sound.SetInstanceVolume(tune, 0.8)
 
-	; The Koppophon slows. She stays where she is, and nothing but her eyes shows what has happened to her.
-	While Utility.GetCurrentRealTime() - began < SONG_RUNS_DOWN
+	Mark("the last line over the music, " + (Utility.GetCurrentRealTime() - began) + " s into the song")
+	; The song comes to its end. She stays where she is, and nothing but her eyes shows what has happened to her.
+	While Utility.GetCurrentRealTime() - began < SONG_LAST_BARS
 		Utility.Wait(0.1)
 	EndWhile
-	Mark("it runs down")
+	Mark("the last bars")
 	MadEyes(True)
 	Woman.SetLookAt(Man)
-	; it is heard for about four and a half seconds more, and he asks as soon as it is still (user)
-	Utility.Wait(4.6)
+	; he asks as soon as it is still (user)
+	While Utility.GetCurrentRealTime() - began < SONG_IS_OVER
+		Utility.Wait(0.1)
+	EndWhile
 	Mark("silence, she is " + Woman.GetDistance(Man) + " from him, sit state " + Woman.GetSitState())
 	Speak(Man, Line8, LookAtFire, 2.3, 8)
 	Sound.StopInstance(tune)

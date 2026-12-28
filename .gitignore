@@ -118,5 +118,3 @@ __pycache__/
 /src/WritingOnTheWall/Voice/source/VT_Female_Apothecarius01/
 /src/WritingOnTheWall/Voice/source/VT_Male_Merchant_Eloquent/
 /src/WritingOnTheWall/Voice/source/VT_Female_Generic_Novice/
-# SureAI's Winter Sky with the singer taken out (tools/19a-winter-sky.py): local only until SureAI agrees.
-/src/WritingOnTheWall/Sound/FX/MasterTomes/TWW_WinterSky.wav

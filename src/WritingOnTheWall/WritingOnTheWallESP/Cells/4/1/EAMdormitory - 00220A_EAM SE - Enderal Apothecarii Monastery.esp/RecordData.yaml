@@ -38,33 +38,6 @@ AcousticSpace: 0C5B6B:Skyrim.esm
 Music: 0B366F:Skyrim.esm
 Persistent:
 - MutagenObjectType: PlacedNpc
-  FormKey: 000FE6:Master Tomes - The Writing on the Wall.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: _TWW_MarenDalRanREF
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 000FE5:Master Tomes - The Writing on the Wall.esp
-  Placement:
-    Position: 2690, 860, 1
-    Rotation: 0, 0, 3.1415927
-  MajorFlags:
-  - Persistent
-  - InitiallyDisabled
-- MutagenObjectType: PlacedNpc
-  FormKey: 000FE8:Master Tomes - The Writing on the Wall.esp
-  MajorRecordFlagsRaw: 3072
-  EditorID: _TWW_MarenMarenREF
-  SkyrimMajorRecordFlags:
-  - 0x400
-  - InitiallyDisabled
-  Base: 000FE7:Master Tomes - The Writing on the Wall.esp
-  Placement:
-    Position: 2690, 620, 2
-  MajorFlags:
-  - Persistent
-  - InitiallyDisabled
-- MutagenObjectType: PlacedNpc
   FormKey: 000EB5:Master Tomes - The Writing on the Wall.esp
   MajorRecordFlagsRaw: 3072
   EditorID: _TWW_SongManREF
@@ -218,6 +191,33 @@ Persistent:
     Position: 3650, 890, -180
   MajorFlags:
   - Persistent
+- MutagenObjectType: PlacedNpc
+  FormKey: 000FE6:Master Tomes - The Writing on the Wall.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TWW_MarenDalRanREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE5:Master Tomes - The Writing on the Wall.esp
+  Placement:
+    Position: 2690, 860, 1
+    Rotation: 0, 0, 3.1415927
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
+- MutagenObjectType: PlacedNpc
+  FormKey: 000FE8:Master Tomes - The Writing on the Wall.esp
+  MajorRecordFlagsRaw: 3072
+  EditorID: _TWW_MarenMarenREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  - InitiallyDisabled
+  Base: 000FE7:Master Tomes - The Writing on the Wall.esp
+  Placement:
+    Position: 2690, 620, 2
+  MajorFlags:
+  - Persistent
+  - InitiallyDisabled
 - MutagenObjectType: PlacedNpc
   FormKey: 000E83:Master Tomes - The Writing on the Wall.esp
   MajorRecordFlagsRaw: 3072

@@ -156,7 +156,8 @@ no fade and no teleport at the start: the user had both removed.
 - **No dead air:** the line after the music comes about half a second after it is still. Two seconds was "a bit of a gap" (user).
 - **Which songs there are:** `E - Sounds.bsa` `sound\fx\enderal\bards\` (instrumentals), and sung ones as voice files in `L - Voices.bsa` (`barddialog_*`, topic `BardDialogueShared`).
   The songs' names are in the `BardDialogue_Song*` topics. A Koppophon is Enderal's gramophone.
-- **An instrumental of a sung one:** `19a-winter-sky.py` (Demucs in a venv, on this PC). The result is SureAI's music, edited: gitignored, and it needs their consent before a release.
+- **Use a song from the game's archive, unedited:** a `SoundMarkers` record pointing at SureAI's own descriptor, so the mod ships no music (19). A script can fade or stop it, not slow it: time the scene to its natural end.
+- **An instrumental of a sung one** (Demucs, `19a-winter-sky.py` in commit 5f19799e) is SureAI's music, edited: it needs their consent before a release. The last song used one until 2026-12-28.
 - **A new sound:** copy a `SoundDescriptors` record, point it at `data\sound\FX\MasterTomes\...wav` (mono), and add a `SoundMarkers` record. The vision effect mutes footsteps only.
 - **Someone seated:** a persistent twin of the monastery's bench or chair, swapped in for the vision (a package cannot name their temporary ref), and the Abbot's sit package.
 - **A body whose NPC has no voice type** (`03FCB5`): override that NPC with a `Voice:` and nothing else, as the ghost takes it from the template.
