@@ -17,7 +17,7 @@ produces a null-pointer CTD during data load. The plugin itself must be rebuilt 
 
 That single fact drives the whole architecture. Do not "simplify" this back into a patch.
 
-## Pinned to Apocalypse 10.3.0
+## Pinned to Apocalypse 10.4.1
 
 `reference/mods/Apocalypse/esp/` must be **Enai's** plugin, serialized — not a previous release of
 ours. Check `RecordData.yaml`'s `Author:` before running anything: `Enai Siaion` is upstream,
@@ -26,7 +26,8 @@ pipeline against that would layer our edits on top of themselves.
 
 ## Regenerating against a new upstream version
 
-**Wipe `src/Apocalypse/ApocalypseESP/` first, then run 01 → 14 in order.** Step 5 merges Enai's
+**Wipe `src/Apocalypse/ApocalypseESP/` first, then run every numbered script in order, 01 → 18, leaving 13
+for last.** Step 5 merges Enai's
 records in under an "our edit wins" rule, so anything already in the tree survives untouched — which
 means a regeneration *over the top* of the existing tree does almost nothing.
 
@@ -85,7 +86,7 @@ The reasoning behind steps 10–12 is in
 
 | Script | Checks |
 |---|---|
-| `verify-plugin-census.ps1 <orig.esp> <built.esp>` | record counts by signature, FormID set, masters, `HEDR`. Against 10.3.0 expect `COBJ 0` (all 67 dropped), `LVLI 29`, `CONT 9` (all Apocalypse's own), `WRLD 1`, `HEDR 1.7`, masters Skyrim/Update/FS |
+| `verify-plugin-census.ps1 <orig.esp> <built.esp>` | record counts by signature, FormID set, masters, `HEDR`. Against 10.4.1 expect `COBJ 0` (all 67 dropped), `LVLI 29`, `CONT 9` (all Apocalypse's own), `WRLD 1`, `HEDR 1.7`, masters Skyrim/Update/FS |
 | `verify-vendor-reachability.ps1` | that the tomes can actually be **bought**: each hook is `UseAll` with no `ChanceNone` and no `Global`, is still carried by its merchant's chest in base Enderal **and in every `reference/mods/` override of that chest**; our own Shrouded Mage is wired faction → placed chest → container → NPC in the same cell; 116 tomes are stocked exactly once (47 Master loot-only), no hook is shared with Triumvirate, all priced; and **Entropy/Psionics are sold only by the four Shrouded Mages, who sell nothing else**. Also asserts 0 container overrides |
 | `verify-missing-refs.ps1 [-Baseline N]` | **absolute** audit: everything the tree points at that Enderal does not have, with each surviving reference resolved to its Enderal group and EditorID. Currently **264**. `-Baseline` fails when the count rises |
 | `verify-dangling-diff.ps1` | unresolved references **relative to Enai's original** — a different question. Expect **0 new** |
@@ -153,6 +154,13 @@ is `1C1E70`). This is not an ESL block — the merged plugin has ~3,890 records 
   another strength, gated on player level (`_01E_`/`_10E_`/`_18E_`/`_28E_`/`_38E_`/`_48E_` = levels
   1/10/18/28/38/48). Apocalypse spells have one version each, and Enderal leaves its own 13
   single-strength tomes unsuffixed for exactly that reason. `Spell Tome: <name>` is correct.
+- **10.4.1 was a clean bump (2026-12-28).** No records added or removed, 215 changed, no script
+  needed editing. Re-running the pipeline on 10.3.0 first reproduced the committed tree exactly, which
+  is the check to repeat next time: it proves any later diff is upstream's. Three `HalfCostPerk`
+  changes (Spell Twine, Conjure Dremora Mentor, Mystic Wind) moved those spells to another tier, so
+  step 14 re-priced them. Eleven scripts in Enai's BSA changed with no property added or removed, and
+  none shares a name with an Enderal script. The old serialized tree is kept at
+  `reference/Apocalypse-10.3.0/` (gitignored).
 - **10.3.0 moved Enai's injected keywords.** The five `MAG_*` keywords at `A00105`/`A00106`/`A00108`/
   `A00170`/`A00666` in `Update.esm`'s space are gone, replaced by seven `Futhark_InjectedKeyword_*`
   at `DEAD03`–`DEAD11`, and ~15 magic effects and one perk repoint to them. Nothing in Enderal or in

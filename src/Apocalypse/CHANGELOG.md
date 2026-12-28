@@ -3,8 +3,23 @@
 Paste each version block into the Nexus **Changelogs** tab. User-facing changes only; repo tooling
 and documentation are not listed.
 
-## 2.0.1
+## 2.1.0
 
+- Updated for **Apocalypse 10.4.1**. You must install that version; this release will not match 10.3.0.
+- Enai's own changes for 10.4.0 and 10.4.1 come with it. The ones you are most likely to notice:
+  - Circle of Death now kills below 40% Health, as its description always said, instead of 30%.
+  - King's Heart no longer makes merchants charge you more.
+  - Blood for Blood no longer fails against killers with more than 500 Health.
+  - Empathic Agony deals 40% to the undead and constructs, as described, instead of 75%.
+  - Mirror Entity can no longer be cast on illusions.
+  - Transcendence is no longer treated as a hostile spell.
+  - 24 Psionics scrolls had the wrong cast type. The Enslave the Weak, Magicka Void and Welling Blood
+    scrolls now match their spells.
+  - Script fixes for Wind Running, Conjure Battlemage, Necrowitch, Sleeping Dogs, Harrowing Dirge and
+    others. These are in Enai's own files, so they arrive when you update his mod.
+- Enai moved three spells to a different skill tier, so their mana costs moved with them: Mystic Wind
+  68 to 40, Spell Twine 49 to 55, Conjure Entropic Mentor 120 to 190.
+- His Ordinator and Vokrii patches are for Skyrim's perk trees and are not part of this conversion.
 - Fixed: **33 spells had lost their charge time**, so most of them could be cast as fast as you could
   press the button. Forbidden Sun was the worst case. It is meant to charge for five seconds and was
   firing instantly. The cause was this mod's own mana cost fix, which also stopped the game from
@@ -15,7 +30,7 @@ and documentation are not listed.
   - 2.5 seconds: Apocalypse, Cyclonic Rift, Volcano and Flamestrike
   - About 1.5 seconds: Frozen Orb, Howling Blast and Sleet Storm
   - Half a second: the other 18
-- Damage and mana costs are unchanged.
+- The charge time fix changes no damage or mana costs.
 
 ## 2.0.0
 

@@ -23,4 +23,4 @@ Effects:
     Data:
       MutagenObjectType: GetActorValuePercentConditionData
       ActorValue: Health
-    ComparisonValue: 0.3
+    ComparisonValue: 0.4

@@ -15,6 +15,7 @@ Model:
 Value: 60
 Weight: 0.5
 BaseCost: 219
+CastType: 3
 TargetType: TargetActor
 Range: 750
 Effects:

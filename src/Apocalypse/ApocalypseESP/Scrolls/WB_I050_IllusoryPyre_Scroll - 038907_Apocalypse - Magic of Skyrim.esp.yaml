@@ -18,6 +18,7 @@ BaseCost: 140
 Flags:
 - AreaEffectIgnoresLOS
 ChargeTime: 0.5
+CastType: 3
 TargetType: TargetActor
 Range: 50
 Effects:

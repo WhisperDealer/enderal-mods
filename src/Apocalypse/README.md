@@ -1,10 +1,10 @@
 # Apocalypse — Enderal conversion
 
 Enai Siaion's **Apocalypse — Magic of Skyrim** (373 spells, 175 of them tome-taught), converted for
-Enderal SE. Pinned to upstream **10.3.0** — a different upstream version moves the records this tree
+Enderal SE. Pinned to upstream **10.4.1** — a different upstream version moves the records this tree
 overrides by ID.
 
-**Status: released, at 1.3.0.** Form version is down to 1.70, the Elder Scrolls proper nouns are
+**Current version: 2.1.0** (2.0.0 is the last one on Nexus as of 2026-12-28). Form version is down to 1.70, the Elder Scrolls proper nouns are
 renamed, distribution is rebuilt onto Enderal's own merchants through SureAI's `CustomMerchandise`
 hooks, the self-heals pay Arcane Fever, and mana costs are authored against Enderal's own bands
 rather than left to the engine's duration-driven formula (`tools/14-magicka-costs.ps1`).

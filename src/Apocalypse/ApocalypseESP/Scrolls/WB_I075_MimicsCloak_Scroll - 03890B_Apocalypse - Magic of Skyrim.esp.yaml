@@ -15,6 +15,7 @@ Model:
 Value: 125
 Weight: 0.5
 BaseCost: 435
+CastType: 3
 Effects:
 - BaseEffect: 1274CE:Apocalypse - Magic of Skyrim.esp
   Data:

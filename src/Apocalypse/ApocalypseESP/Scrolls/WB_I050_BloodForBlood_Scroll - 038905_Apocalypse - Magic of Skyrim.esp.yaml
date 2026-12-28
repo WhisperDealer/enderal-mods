@@ -16,6 +16,7 @@ Value: 60
 Weight: 0.5
 BaseCost: 170
 ChargeTime: 0.5
+CastType: 3
 TargetType: TargetActor
 Range: 10
 Effects:

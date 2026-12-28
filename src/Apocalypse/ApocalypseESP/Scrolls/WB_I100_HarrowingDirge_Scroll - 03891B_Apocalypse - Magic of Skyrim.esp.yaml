@@ -17,6 +17,7 @@ Weight: 0.5
 BaseCost: 643
 Flags:
 - AreaEffectIgnoresLOS
+CastType: 3
 TargetType: Aimed
 Effects:
 - BaseEffect: 0C74E9:Apocalypse - Magic of Skyrim.esp

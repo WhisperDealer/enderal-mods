@@ -16,6 +16,7 @@ Value: 250
 Weight: 0.5
 BaseCost: 1345
 ChargeTime: 3.5
+CastType: 3
 Effects:
 - BaseEffect: 14515E:Apocalypse - Magic of Skyrim.esp
   Data:
