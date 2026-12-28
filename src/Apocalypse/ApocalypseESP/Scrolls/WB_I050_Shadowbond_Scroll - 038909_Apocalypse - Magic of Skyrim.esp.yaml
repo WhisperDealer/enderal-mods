@@ -19,6 +19,7 @@ Flags:
 - IgnoreResistance
 - NoAbsorbOrReflect
 ChargeTime: 0.5
+CastType: 3
 TargetType: TargetActor
 Range: 750
 Effects:

@@ -16,6 +16,7 @@ Value: 125
 Weight: 0.5
 BaseCost: 468
 ChargeTime: 1
+CastType: 3
 TargetType: Aimed
 Effects:
 - BaseEffect: 0378AB:Apocalypse - Magic of Skyrim.esp

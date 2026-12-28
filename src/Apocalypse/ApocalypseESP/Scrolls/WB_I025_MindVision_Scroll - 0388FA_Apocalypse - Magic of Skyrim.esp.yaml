@@ -18,6 +18,7 @@ BaseCost: 90
 Flags:
 - NoAbsorbOrReflect
 ChargeTime: 1
+CastType: 3
 TargetType: TargetActor
 Range: 7000
 Effects:

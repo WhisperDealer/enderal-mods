@@ -9,9 +9,9 @@ Model:
 BookText:
   TargetLanguage: English
   Value: >-
-    <font face'$HandwrittenFont'><font size='40'><p align='center'>
+    <font face='$HandwrittenFont'><font size='40'><p align='center'>
 
-    IceShiv
+    Ice Shiv
 Keywords:
 - 0937A2:Skyrim.esm
 - 0937A5:Skyrim.esm

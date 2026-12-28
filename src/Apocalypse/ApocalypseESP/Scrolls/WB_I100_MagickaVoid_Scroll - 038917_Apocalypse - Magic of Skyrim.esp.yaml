@@ -18,9 +18,10 @@ BaseCost: 725
 Flags:
 - AreaEffectIgnoresLOS
 ChargeTime: 5
+CastType: 3
 TargetType: Aimed
 Effects:
 - BaseEffect: 00B5B6:Apocalypse - Magic of Skyrim.esp
   Data:
-    Magnitude: 0.1
+    Magnitude: 1
     Area: 30

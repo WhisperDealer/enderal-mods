@@ -16,6 +16,7 @@ Value: 30
 Weight: 0.5
 BaseCost: 100
 ChargeTime: 0.5
+CastType: 3
 TargetType: Aimed
 Effects:
 - BaseEffect: 00BB1E:Apocalypse - Magic of Skyrim.esp

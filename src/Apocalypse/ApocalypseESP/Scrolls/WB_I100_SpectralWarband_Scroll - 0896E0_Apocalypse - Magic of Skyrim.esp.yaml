@@ -17,6 +17,7 @@ Weight: 0.5
 BaseCost: 1256
 Flags:
 - AreaEffectIgnoresLOS
+CastType: 3
 Effects:
 - BaseEffect: 085576:Apocalypse - Magic of Skyrim.esp
   Data:

@@ -47,7 +47,7 @@ Effects:
   EntryPoint: ModBuyPrices
   PerkConditionTabCount: 2
   Modification: Multiply
-  Value: 1.15
+  Value: 0.87
 - MutagenObjectType: PerkEntryPointModifyValue
   Priority: 52
   EntryPoint: ModDetectionSneakSkill

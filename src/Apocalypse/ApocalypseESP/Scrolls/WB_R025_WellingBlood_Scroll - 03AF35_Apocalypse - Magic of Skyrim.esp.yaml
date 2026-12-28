@@ -21,4 +21,4 @@ TargetType: Aimed
 Effects:
 - BaseEffect: 01FCD2:Apocalypse - Magic of Skyrim.esp
   Data:
-    Duration: 6
+    Duration: 8
