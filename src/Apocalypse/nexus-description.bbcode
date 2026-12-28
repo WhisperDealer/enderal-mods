@@ -2,7 +2,7 @@
 
 [i]Enai Siaion's Apocalypse, rebuilt so Enderal will actually load it — and so it stops sounding like Tamriel.[/i]
 
-Apocalypse adds 373 spells. In Enderal, out of the box, you get [b]none of them[/b] — and not for the reason anyone expects. The mod does not load at all. Not "loads but distributes nothing": the engine skips the plugin outright, silently, with no warning and nothing in any log. Every spell, every scroll, every record is simply not in your game.
+Apocalypse adds 373 spells. In Enderal, out of the box, you will not find [b]any of them[/b]. Apocalypse hands out its tomes and scrolls through Skyrim's shop and loot lists, and Enderal has none of those lists. On Enderal versions before 2.1.4.4 the plugin did not even load: the engine skipped it silently, with nothing in any log.
 
 This conversion fixes that, gives the spells a way into Enderal's economy, removes the parts that cannot work here, and renames the Daedra and Dwemer for a world that has never heard of them.
 [line]
@@ -20,9 +20,9 @@ This conversion fixes that, gives the spells a way into Enderal's economy, remov
 
 [b]Up to Enderal SE 2.1.4.4, Enderal ran Skyrim SE 1.5.97, and that engine refuses to load any plugin whose header form version is 1.71.[/b] It does not warn you. It does not log it. The plugin is just absent. Apocalypse is 1.71.
 
-You can watch it happen: with Apocalypse installed and enabled, open the console and type [font=Courier New]help wither 4[/font]. Apocalypse defines a spell called Wither. You will get nothing back. Change four bytes in the plugin header — 1.71 to 1.70, every other byte identical — and the spell is there.
+You could watch it happen on those versions: with Apocalypse installed and enabled, open the console and type [font=Courier New]help wither 4[/font]. Apocalypse defines a spell called Wither. You got nothing back. Change four bytes in the plugin header — 1.71 to 1.70, every other byte identical — and the spell was there.
 
-A patch loaded on top cannot fix this, because a patch has to declare Apocalypse as a master, and the engine has already skipped it. The patch then binds to a master that does not exist and the game crashes during load, about nine seconds in, at the main menu. So the plugin itself has to be rebuilt at form version 1.70 — which is what this is. (Enderal 2.1.4.4 moved to a newer engine that very probably reads 1.71, but nobody has proved that in game yet. A 1.70 plugin loads on both, so this stays at 1.70.)
+A patch loaded on top could not fix this, because a patch has to declare Apocalypse as a master, and the engine had already skipped it. The patch then bound to a master that did not exist and the game crashed during load, about nine seconds in, at the main menu. So the plugin itself had to be rebuilt at form version 1.70 — which is what this is. (Enderal 2.1.4.4 moved to a newer engine that very probably reads 1.71, but nobody has proved that in game yet. A 1.70 plugin loads on both, so this stays at 1.70.)
 
 Once you are rebuilding the plugin anyway, the rest gets fixed properly rather than worked around:
 [list=1]
@@ -93,9 +93,9 @@ Every tome and scroll is rescaled onto Enderal's economy:
 [code]
   Tier            Tomes  was         now
   ------------------------------------------------
-  Novice           45- 73  (med   62)    30- 55  (med  45)
+  Novice           45- 73  (med   60)    30- 55  (med  45)
   Apprentice       80-185  (med  101)    75-170  (med  95)
-  Adept           297-460  (med  360)   150-230  (med 180)
+  Adept           297-460  (med  355)   150-230  (med 180)
   Expert          608-892  (med  716)   235-350  (med 280)
   Master         1063-1800 (med 1407)   300-505  (med 395)
 
@@ -108,22 +108,24 @@ It is a [b]per-tier ratio[/b], not a flat price, so Enai's own ordering inside e
 
 Apocalypse never writes a mana cost. It leaves every spell's cost to be calculated by the engine, and that calculation charges for a spell's [b]duration[/b] as much as its power: a 180-second summon is billed twenty-four times its effect's base cost. [b]Enderal does the opposite[/b] — 271 of the 274 spells its own tomes teach have a cost typed by hand, and the most expensive spell in the entire game costs [b]310[/b].
 
-Left alone, Apocalypse's master tier ran at a median of 689 and a maximum of 1607. Enderal's mana pool cannot pay that. You gain [b]+8 maximum mana per level[/b], and only when you spend that level's attribute point on it — so a mage who never takes a single point of health finishes the game somewhere near 400–500. Conjure Battlemage at 1201 was not expensive; it was uncastable by any character the game can produce. That is the report that prompted this.
+Left alone, Apocalypse's master tier ran at a median of 719 and a maximum of 1607. Enderal's mana pool cannot pay that. You gain [b]+8 maximum mana per level[/b], and only when you spend that level's attribute point on it — so a mage who never takes a single point of health finishes the game somewhere near 400–500. Conjure Battlemage at 1201 was not expensive; it was uncastable by any character the game can produce. That is the report that prompted this.
 
 Every spell now carries a written cost on Enderal's scale:
 
 [code]
   Tier          Spells  was              now
   ------------------------------------------------------
-  Novice            3-103  (med   50)      14- 80  (med  40)
+  Novice            3-103  (med   48)      14- 80  (med  40)
   Apprentice        8-185  (med   80)      27-130  (med  55)
-  Adept            23-300  (med  170)      34-135  (med  75)
-  Expert           25-750  (med  361)      49-225  (med 110)
-  Master           58-1607 (med  689)      68-305  (med 130)
+  Adept            23-300  (med  167)      34-135  (med  75)
+  Expert           25-750  (med  366)      49-225  (med 110)
+  Master           88-1607 (med  719)      68-305  (med 135)
 
   Enderal's own, for comparison:  med 21 / 40 / 55 / 65 / 80, ceiling 310[/code]
 
 As with the gold prices this is a [b]per-tier ratio[/b], so Enai's ordering inside each tier is preserved exactly. [b]Nothing else about the spells changed[/b] — no damage, duration, magnitude, cooldown or effect was touched, and Enderal keeps all five of Skyrim's magic skills under new names, so everything still scales off your Elementalism, Entropy, Light Magic, Mentalism and Psionics as Enai intended.
+
+[b]Charge times are Enai's as well.[/b] Before version 2.1.0, the mana cost change had a side effect: 33 spells lost their charge time, and most could be cast as fast as you could press the button. They charge properly again. Forbidden Sun takes its full five seconds.
 
 
 [i]Merchant stock only refreshes every two in-game days, so on an existing save give it 48 hours before judging what a shop carries.[/i]
@@ -366,9 +368,9 @@ Only the two figures Enderal actually establishes as arcanists keep a spell name
 [line]
 [size=4]What is NOT changed[/size]
 [list]
-[*][b]No spell balance changes, with two deliberate exceptions.[/b] Damage, duration and cooldowns are all Enai's, untouched. Enderal keeps all five of Skyrim's magic skills and only renames them, so Apocalypse's spells scale off your Elementalism, Entropy, Light Magic, Mentalism and Psionics without any conversion at all. The exceptions are Arcane Fever on the 19 self-heals and the mana costs (both above) — neither is a rebalance of Enai's design. Arcane Fever adds a cost that only exists in Enderal, without which those spells bypass the game's central survival mechanic; the mana costs were never Enai's numbers in the first place, but the Creation Kit's arithmetic against a mana pool five times the size of Enderal's.[/*]
+[*][b]No spell balance changes, with two deliberate exceptions.[/b] Damage, duration, charge times and cooldowns are all Enai's, untouched. Enderal keeps all five of Skyrim's magic skills and only renames them, so Apocalypse's spells scale off your Elementalism, Entropy, Light Magic, Mentalism and Psionics without any conversion at all. The exceptions are Arcane Fever on the 19 self-heals and the mana costs (both above) — neither is a rebalance of Enai's design. Arcane Fever adds a cost that only exists in Enderal, without which those spells bypass the game's central survival mechanic; the mana costs were never Enai's numbers in the first place, but the Creation Kit's arithmetic against a mana pool five times the size of Enderal's.[/*]
 [*][b]No new spells and no removed records.[/b] 163 of Apocalypse's 175 tomes and 133 of its 144 scrolls are in circulation, up from 160 and 130. The twelve still held back are the renamed summons awaiting in-game testing (above); the records are all present either way.[/*]
-[*][b]No Enderal records rewritten.[/b] The nine leveled lists are appended to, never edited.[/*]
+[*][b]No Enderal records rewritten.[/b] The fifteen leveled lists are appended to, and every existing entry is kept.[/*]
 [/list]
 For reference, in case you have wondered which Enderal skill governs an Apocalypse spell:
 
@@ -408,7 +410,7 @@ That is verified against the plugins rather than assumed, but it is a record-lev
 [list]
 [*][b]The 67 staves are unobtainable.[/b] Deliberate — see above. If you want them, the console still works.[/*]
 [*][b]Banish Living has no visual effect[/b], and a couple of spells that would have spoken a line stay silent. Both are Apocalypse pointing at vanilla Skyrim records Enderal does not have. They are cosmetic, and inventing replacements would have meant guessing at Enai's intent, so they were left alone and written down instead.[/*]
-[*][b]Scroll inventory previews and one summoned sword's first-person model are missing[/b] — Apocalypse points all 144 scrolls at a vanilla display model Enderal lacks. That reference is left exactly as Enai wrote it, so all 144 behave identically instead of a handful being quietly different.[/*]
+[*][b]Scrolls have no special inventory preview, and one summoned sword's first-person model is missing.[/b] Apocalypse points all 144 scrolls at a vanilla display model Enderal lacks. That reference is removed, which leaves them set up like Enderal's own scrolls.[/*]
 [*][b]The Nightmare ground sigil may show the wrong particle effect.[/b] Its addon node index collided with one of Enderal's own effects, which would have replaced an Enderal visual with Apocalypse's. The conflict is resolved in Enderal's favour — protecting the base game — which leaves Apocalypse's mesh looking for a node that has moved. Fixing it properly needs an edited mesh, and this release ships no assets.[/*]
 [*][b]Milbert Foxhand can die in [i]Divide and Conquer[/i].[/b] If you let Sila kill him, the three Novice Mentalism tomes are no longer for sale anywhere; they still drop as loot.[/*]
 [*][b]Spell tome tiering is by rank name, not by playtested power.[/b] Which merchant sells a spell follows its Apocalypse rank, not a measurement against Enderal's difficulty curve. Feedback welcome.[/*]
