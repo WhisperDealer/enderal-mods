@@ -17,7 +17,8 @@ Do one mod at a time.
   The best lines on the page are ones a character already says.
 - **The facts:** the mod's README, its design doc in `arch-docs/`, its generators. Check every claim
   (what is sold, what gates the quest, where the door is, what it conflicts with). The old
-  description is not a source.
+  description is not a source, and design docs go stale: for what a mod changes in another, diff the
+  records themselves.
 - **The images:** the ones the user uploaded. The Media tab of the edit page lists them; read their
   URLs with JavaScript (`staticdelivery.nexusmods.com/mods/3685/images/<mod id>/...`) and look at
   every one before deciding where it goes. The captions are the user's own and often say where a
@@ -36,11 +37,16 @@ What the user wants:
 - **One closing list, "Good to know"**: requirements, saves, compatibility, language, AI voices.
   One line each. Then one line of credit and the source link.
 
+- **Details some players want and others don't** (where hidden things are, what changed from the mod
+  it builds on) go in a list in `[spoiler]`, with its bold title **outside** the tag: a closed one
+  shows only "Spoiler: Show". Even there, do not give away how the quest turns out.
+- **Give a character's full name** the first time, in the short description too.
+
 What the user has rejected:
 
 - **No `[line]` dividers.** Headings, images and space separate the sections.
 - **No spoilers.** That includes useful warnings: nothing about how the main story ends, what stops
-  being possible late in the game, or how the quest turns out. The player may learn the setup, the
+  being possible late in the game, or how the quest turns out, and no section on the story's big discovery. The player may learn the setup, the
   danger and the reward. If a cut warning protects the player from losing the quest, say so to the
   user once and leave it out.
 - **No bland template**: a section per feature, bold on every other phrase, "What he sells" / "How to
