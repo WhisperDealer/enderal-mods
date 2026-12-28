@@ -75,6 +75,7 @@
       "assets": [
         { "from": "src/SunfiresLight/SEQ", "to": "SEQ" },
         { "from": "src/SunfiresLight/Sound", "to": "Sound" },
+        { "from": "src/SunfiresLight/interface", "to": "interface" },
         { "from": "src/SunfiresLight/README.md", "to": "" }
       ]
     },
@@ -97,6 +98,7 @@
         { "from": "src/WritingOnTheWall/SEQ", "to": "SEQ" },
         { "from": "src/WritingOnTheWall/Sound", "to": "Sound" },
         { "from": "src/WritingOnTheWall/Meshes", "to": "Meshes" },
+        { "from": "src/WritingOnTheWall/interface", "to": "interface" },
         { "from": "src/WritingOnTheWall/README.md", "to": "" }
       ]
     },
@@ -124,6 +126,7 @@
           "from": "src/HollowMan/Sound",
           "to": "Sound"
         },
+        { "from": "src/HollowMan/interface", "to": "interface" },
         {
           "from": "src/HollowMan/README.md",
           "to": ""

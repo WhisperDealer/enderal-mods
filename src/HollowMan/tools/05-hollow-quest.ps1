@@ -174,8 +174,8 @@ foreach ($n in 'StoneRef', 'Stand', 'VisQuest') { if (-not $script.Contains(('Ge
 $want = @([regex]::Matches($script, '(?m)^\w+ Property (\w+) Auto$') | ForEach-Object { $_.Groups[1].Value } | Sort-Object); $have = @($props.Keys | Sort-Object)
 if (($want -join ' ') -ne ($have -join ' ')) { throw "script properties '$($want -join ' ')' but the quest fills '$($have -join ' ')'" }
 $stages = @(
-  @(10, "A bookseller in the Undercity wants me to kill the man who taught her, and to bring back what is left of him in a stone. His name was Corvan, and he is at the top of Fortress Rockwatch in the Frostcliff Mountains. She says he has the master spells of Entropy in his head. She did not say what she will do with him afterwards.", 'Travel to Fortress Rockwatch', 0),
-  @(20, "I am in Fortress Rockwatch. Corvan, or whatever he has become, should be in the highest room.", 'Defeat the Experimenter', 0),
+  @(10, "A bookseller in the Undercity wants me to kill the man who taught her, and to bring back what is left of him in a stone. His name was Corvan, and he is at the top of Fortress Rockwatch in the Frostcliff Mountains. She says he has the master spells of Entropy in his head. She did not say what she will do with him afterwards.", 'Travel to Fortress Rockwatch (****)', 0),
+  @(20, "I am in Fortress Rockwatch. Corvan, or whatever he has become, should be in the highest room.", 'Defeat the Experimenter (****)', 0),
   @(30, "The thing that was Corvan came apart, and what was left of him fled. Isra said it would run for something it knows. I should look around the room he lived in.", 'Catch what is left of Corvan', 0),
   @(40, "What was left of Corvan had gone to a toy ship beside his bed. It is in the stone now. I should bring it to Isra Candlewick in the Undercity.", 'Bring the stone to Isra Candlewick', 1),
   @(50, "Isra is waking what is in the stone.", 'Listen', 1),

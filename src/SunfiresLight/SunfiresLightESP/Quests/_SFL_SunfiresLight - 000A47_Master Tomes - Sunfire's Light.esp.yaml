@@ -89,7 +89,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Fill the lantern at a crystal of the Sunfire, east of Thalgard"
+      String: "Fill the lantern at a crystal of the Sunfire, east of Thalgard (****)"
   Targets:
   - {}
 - Index: 20

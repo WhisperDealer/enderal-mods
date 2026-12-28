@@ -110,7 +110,7 @@ foreach ($s in '_SFL_QF_SunfiresLight', '_SFL_TIF_SunfireAccept', '_SFL_TIF_Sunf
 # ---------------------------------------------------------------- text
 $questName = "The Sunfire's Light"
 $journal10 = "Magister Adrian Sunwright studies the Sunfire, the Pyrean device that has burned east of Thalgard since the Keeper Dal'Marak woke it. He believes its light is the key to Light Magic no Magister has yet written down, and I agreed to bring him a sample from the crystals that grow around it. He warned me that the place breeds Arcane Fever and that something lives among the crystals. There is no hurry."
-$objective10 = "Fill the lantern at a crystal of the Sunfire, east of Thalgard"
+$objective10 = "Fill the lantern at a crystal of the Sunfire, east of Thalgard (****)"
 $journal20 = "I held Magister Sunwright's lantern to one of the crystals at the Sunfire, and it filled with a light that does not flicker. I should bring it back to him in the Sun Temple."
 $objective20 = "Bring the lantern to Magister Sunwright"
 $journal28 = "Magister Sunwright turned the Sunfire's light on the model in his workshop, and the model lit up. I should ask him whether that is what he hoped for."

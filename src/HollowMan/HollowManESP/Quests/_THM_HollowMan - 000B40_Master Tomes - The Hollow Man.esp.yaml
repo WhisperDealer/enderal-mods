@@ -150,7 +150,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Travel to Fortress Rockwatch"
+      String: "Travel to Fortress Rockwatch (****)"
   Targets:
   - {}
 - Index: 20
@@ -159,7 +159,7 @@ Objectives:
     TargetLanguage: English
     Values:
     - Language: English
-      String: "Defeat the Experimenter"
+      String: "Defeat the Experimenter (****)"
   Targets:
   - {}
 - Index: 30

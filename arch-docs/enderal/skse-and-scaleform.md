@@ -94,6 +94,11 @@
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
   small beside its emblem is drawn at a `scale` below 1 (the side piece at 0.8), its bracket centred
   on the stock one, rather than crushing its tail to fit.
+- **A new quest of ours needs two things to look right in QJO** (worked in game 2026-12-28, the three Master Tomes quests).
+  Difficulty: end the FIRST objective's text (and the fights') in SureAI's `(*)` to `(****)`; with no mark the
+  banner is a blank shield. Knotwork: ship `interface/quests/<plugin name>.json` in the quest's own mod,
+  `{"<plugin>.esp": {"<quest EditorID>": {"category": "side", "type": "EnderalQuest"}}}`: the DLL reads every
+  `.json` in that folder, and a quest none of them lists draws the stock Skyrim piece of its type.
 - **The stock journal can tell quests apart without a DLL.** Every `TitleList` entry the engine hands
   `quest_journal.swf` carries the quest's `formID` as a number, so a script edit in
   `QuestsPage.onQuestHighlight()` can choose per quest (`src/EnderalKnotworks/`, worked in
