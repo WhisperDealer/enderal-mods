@@ -147,8 +147,8 @@ magic effects' display strings in `reference/base/Skyrim/MagicEffects/`, and cor
 > Our cost fix of 2026-09-01 set the flag alone. That made **33 Apocalypse and 24 Triumvirate
 > spells** lose their charge, and it shipped until a player reported Forbidden Sun (5 s, 100 damage
 > over a 30 area) as spammable (found 2026-12-28). A blank field is invisible in the YAML, so the
-> `verify-magicka-costs.ps1` scripts now check it. The evidence is from records and documentation;
-> the restored charge times have **not yet been seen in game**.
+> `verify-magicka-costs.ps1` scripts now check it. The restored charge
+> times work in game in both mods (Basenderal, 2026-12-28).
 
 The consequence is good news for ported spell mods: a Skyrim spell's `MagicSkill` and skill scaling
 work unchanged in Enderal, and so does the magicka-cost *formula* — but not the numbers it produces,
