@@ -6,7 +6,7 @@ Actor Property Quartermaster Auto
 FormList Property VisionRefs Auto
 {Both ghosts, for VisionControl.}
 ObjectReference Property Stove Auto
-{Our invisible cooking pot, laid over the monastery's: the cook stirs at it.}
+{Our marker in the place of the monastery's pot: the cook is pinned to it. (Until 2026-12-28 an invisible cooking pot he used.)}
 ObjectReference Property TurnMarker Auto
 ObjectReference Property StalkMarker Auto
 GlobalVariable Property CookPlace Auto
@@ -40,7 +40,7 @@ Bool running = False
 ObjectReference pot
 ObjectReference leg
 ObjectReference hand
-Bool byHand = False           ; he does without the furniture (CheckCook)
+Bool atPot = False            ; pinned there (StandAtPot)
 ; Add no property here once this has shipped to a save: look new things up with GetFormFromFile.
 
 ObjectReference Function Theirs(Int aiID)
@@ -74,6 +74,7 @@ EndFunction
 
 ; Say() turns the speaker's head to the player, so the look is set again once the line has begun.
 Function Speak(Actor akWho, Topic akLine, ObjectReference akLook, Float afSeconds, Int aiNumber)
+	HoldAtPot()
 	Mark("line " + aiNumber + ", loaded " + akWho.Is3DLoaded() + ", at " + akWho.X + ", " + akWho.Y + ", package " + akWho.GetCurrentPackage())
 	akWho.SetLookAt(akLook)
 	akWho.Say(akLine)
@@ -124,9 +125,7 @@ Function MadEyes(Bool abOn)
 EndFunction
 
 Function SendCook(Int aiPlace)
-	If byHand
-		Debug.SendAnimationEvent(Cook, "IdleForceDefaultState")
-	EndIf
+	LeavePot()
 	CookPlace.SetValueInt(aiPlace)
 	Cook.EvaluatePackage()
 EndFunction
@@ -136,49 +135,41 @@ Function SendQuartermaster(Int aiPlace)
 	Quartermaster.EvaluatePackage()
 EndFunction
 
-; Until he sits at the pot (the game's word for using furniture; 2 is taking his place), at most
-; afMost seconds.
-Function WaitForStirring(Float afMost)
-	Float waited = 0.0
-	While !byHand && waited < afMost && Cook.GetSitState() < 2
-		Utility.Wait(0.25)
-		waited += 0.25
-	EndWhile
-	Mark("stirring: sit state " + Cook.GetSitState() + " after " + waited + ", cook " + Cook.X + ", " + Cook.Y + ", package " + Cook.GetCurrentPackage())
+; He uses no furniture. Told to use a pot, he came up seated in the garden, 180,000 units off, whenever the player had walked in
+; (2026-12-27 and 28), and brought back from there he was left with the game's default package, a sandbox that sends a man to
+; furniture. So his package does nothing, he is pinned to our marker in the pot's place, and the stirring is played on him.
+Function StandAtPot()
+	Cook.SetVehicle(None)
+	Cook.SetPosition(Stove.X, Stove.Y, Stove.Z)
+	Cook.SetAngle(0.0, 0.0, Stove.GetAngleZ())
+	Cook.SetRestrained(True)
+	Cook.SetVehicle(Stove)
+	atPot = True
+	Debug.SendAnimationEvent(Cook, "IdleCookingPotEnterInstant")
+	Utility.Wait(0.2)
+	Where("at the pot")
 EndFunction
 
-; He must stand at our pot. In a new game he came up at the bloody cleaver in the garden, 180,000 units off, and so did a second
-; actor placed at the pot (2026-12-27, cause not known). So he is looked at as soon as he is there, and if he is not at the pot
-; he does without the furniture: from the Quartermaster's marker to the pot, with no package, and the stirring played on him.
-Bool Function CookIsAtPot()
-	Return Cook.GetDistance(Stove) < 200.0 && Math.Abs(Cook.X - Stove.X) < 200.0 && Math.Abs(Cook.Y - Stove.Y) < 200.0
+Function LeavePot()
+	If !atPot
+		Return
+	EndIf
+	atPot = False
+	Cook.SetVehicle(None)
+	Cook.SetRestrained(False)
+	Debug.SendAnimationEvent(Cook, "IdleForceDefaultState")
+EndFunction
+
+; Before each line: put back if anything has carried him off.
+Function HoldAtPot()
+	If atPot && Cook.GetDistance(Stove) > 15.0
+		Where("carried off")
+		StandAtPot()
+	EndIf
 EndFunction
 
 Function Where(String asWhen)
 	Mark(asWhen + ": cook " + Cook.X + ", " + Cook.Y + ", " + Cook.Z + ", sit state " + Cook.GetSitState() + ", loaded " + Cook.Is3DLoaded() + ", package " + Cook.GetCurrentPackage())
-EndFunction
-
-Function CheckCook()
-	If !byHand && CookIsAtPot()
-		Return
-	EndIf
-	If !byHand
-		Where("not at the pot")
-		Mark("the stove: loaded " + Stove.Is3DLoaded() + ", its mesh at " + NetImmerse.GetNodeWorldPositionX(Stove, "", False) + ", " + NetImmerse.GetNodeWorldPositionY(Stove, "", False) + ", " + NetImmerse.GetNodeWorldPositionZ(Stove, "", False))
-		byHand = True
-	EndIf
-	; no package has this number
-	CookPlace.SetValueInt(9)
-	Cook.Disable(False)
-	Cook.MoveTo(Game.GetFormFromFile(0xE0D, "Master Tomes - The Writing on the Wall.esp") as ObjectReference)
-	Show(Cook)
-	Where("on the Quartermaster's marker")
-	Cook.EvaluatePackage()
-	Cook.SetPosition(Stove.X, Stove.Y - 30.0, 0.0)
-	Cook.SetAngle(0.0, 0.0, Stove.GetAngleZ())
-	Utility.Wait(0.2)
-	Debug.SendAnimationEvent(Cook, "IdleCookingPotEnterInstant")
-	Where("by hand at the pot")
 EndFunction
 
 ; The clean way to put a marker somewhere, turned towards akTo.
@@ -241,6 +232,9 @@ Function Play()
 	ObjectReference waitSpot = Game.GetFormFromFile(0xE0D, "Master Tomes - The Writing on the Wall.esp") as ObjectReference
 	; made new for the scene (_TWW_VisionGhosts); the placed ones come back at its end
 	Actor placedCook = Cook
+	; his height is the navmesh's there; the pot's own origin is 6 units above the floor
+	Stove.SetPosition(Stove.X, Stove.Y, placedCook.Z)
+	atPot = False
 	Cook = _TWW_VisionGhosts.Make(Cook, 0xDFB, Stove)
 	Actor placedQuartermaster = Quartermaster
 	Quartermaster = _TWW_VisionGhosts.Make(Quartermaster, 0xDFC, waitSpot)
@@ -252,9 +246,8 @@ Function Play()
 	Show(Quartermaster)
 	Debug.Trace("[TwwKitchen] player " + player.X + ", " + player.Y + " in " + player.GetParentCell() + "; stove " + Stove.X + ", " + Stove.Y + " in " + Stove.GetParentCell() + "; cook " + Cook.X + ", " + Cook.Y + " in " + Cook.GetParentCell() + "; quartermaster " + Quartermaster.X + ", " + Quartermaster.Y)
 	Cook.EvaluatePackage()
-	CheckCook()
+	StandAtPot()
 	Cook.SetLookAt(soup)
-	WaitForStirring(3.0)
 	If corpse
 		corpse.SetAlpha(0.0)
 	EndIf
@@ -297,8 +290,16 @@ Function Play()
 	Utility.Wait(0.5)
 	Speak(Cook, Line5, soup, 1.1, 5)
 	Cook.EquipItem(Cleaver, True, True)
+	Float wasX = Cook.X
+	Float wasY = Cook.Y
 	SendCook(1)
 	Utility.Wait(1.2)
+	If Math.Abs(Cook.X - wasX) < 20.0 && Math.Abs(Cook.Y - wasY) < 20.0
+		; an idle can leave a man deaf to his package: moved to where he stands, he hears it again
+		Where("has not set off")
+		Cook.MoveTo(Cook)
+		Cook.EvaluatePackage()
+	EndIf
 	Heartbeat.Play(player)
 	Utility.Wait(1.3)
 	Cook.ClearLookAt()
@@ -361,15 +362,15 @@ Function Play()
 	Cook.SheatheWeapon()
 	Cook.UnequipItem(Cleaver, False, True)
 	Cook.ClearLookAt()
-	; switched off and on again he is at his pot at once; only moved there, he took over 3 seconds
+	; switched off and on again, so that nothing is left of the kill move
 	CookPlace.SetValueInt(0)
 	MadEyes(False)
 	Cook.Disable(False)
 	Cook.MoveTo(Stove, 0.0, 0.0, 0.0, False)
 	Show(Cook)
-	CheckCook()
-	MadEyes(True)
 	Cook.EvaluatePackage()
+	StandAtPot()
+	MadEyes(True)
 	ShowLimbs(True)
 	Utility.Wait(0.3)
 	PlayOurs(0xE24, player)
@@ -381,7 +382,7 @@ Function Play()
 	PlayOurs(0xE26, player)
 	PlayOurs(0xE25, player)
 	Utility.Wait(1.0)
-	WaitForStirring(3.0)
+	HoldAtPot()
 	Cook.SetAlpha(0.5)
 	MemoryFX.Play(Cook)
 	Cook.SetLookAt(soup)
@@ -403,6 +404,7 @@ Function Play()
 	Utility.Wait(0.7)
 	; gone before the player is put back: he touched the pot from where the cook stands
 	MemoryFX.Stop(Cook)
+	LeavePot()
 	Cook.Disable(False)
 	Stove.DisableNoWait()
 	; As in SureAI's visions, the player ends where he was when it began. That is what the effect does

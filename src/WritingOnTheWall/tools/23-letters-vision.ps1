@@ -78,8 +78,10 @@ foreach ($p in @(
   $cut = $t.IndexOf("`nConditions:`n"); if ($cut -lt 0) { throw 'the travel package has no conditions' }
   Write-Text (Path-Of 'Packages' $p[0] $p[1]) ($t.Substring(0, $cut + 1) + "Conditions:`n" + (Cond-Global (Fk $p[3]) $p[4]))
 }
-# at the pot and in the chair: SureAI's furniture package, as 14 wrote it for the cook
-$use = Read-Text (Path-Of 'Packages' '_TWW_KitchenCookStir' $ID.KitStirPackage)
+# at the pot and in the chair: SureAI's furniture package, with a Global to condition it on
+$use = Sub (Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Packages' '141D7B')) '^Version2: \d+\n' ''
+if ($use -match '(?m)^Conditions:') { throw 'the furniture package has conditions' }
+$use = $use.TrimEnd("`n") + "`nConditions:`n" + (Cond-Global (Fk $ID.LetManPlace) 0)
 foreach ($p in @(@('_TWW_LettersManWrite', $ID.LetManWritePackage, $ID.LetChair, $ID.LetManPlace), @('_TWW_LettersWomanStir', $ID.LetWomanStirPackage, $ID.LetStove, $ID.LetWomanPlace))) {
   $t = Sub $use '^FormKey: .+$' "FormKey: $(Fk $p[1])"
   $t = Sub $t '^EditorID: .+$' "EditorID: $($p[0])"

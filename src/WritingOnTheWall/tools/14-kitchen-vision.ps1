@@ -11,8 +11,8 @@
       EAM's Mad Cook takes his face from (VT_Male_Brigand01), the Quartermaster's a grey-haired
       citizen of Ark (VT_Male_Nobleman01). Neither template is ours, so the recordings go under
       those voice types' folders.
-    packages swapped by two Globals; the stirring is the game's own, at an invisible cooking pot
-      laid over EAM's
+    packages swapped by two Globals; at the pot the cook's does nothing, and the script pins him to a
+      marker there and plays the stirring on him (told to use a pot, he came up in the garden)
     eight topics that are never offered to the player
   The trigger is an activator with the invisible pot's model over EAM's cooking pot 003DD6, on the front of
   the hearth (03194A in the big fireplace is an ordinary one). A script on EAM's OWN ref worked in old
@@ -87,13 +87,17 @@ foreach ($p in @(
   $cut = $t.IndexOf("`nConditions:`n"); if ($cut -lt 0) { throw 'the travel package has no conditions' }
   Write-Text (Path-Of 'Packages' $p[0] $p[1]) ($t.Substring(0, $cut + 1) + "Conditions:`n" + (Cond-Global (Fk $p[3]) $p[4]))
 }
-# at the pot: SureAI's furniture package, the one Adrian stands at his bench with
-$stir = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Packages' '141D7B')
+# at the pot: SureAI's DoNothing, as in the Warden's tower (21). He must have a package: without one he gets the game's
+# default, a sandbox that sends a man to furniture (2026-12-28).
+$stir = Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Packages' '13C405')
+if ($stir -notmatch '(?m)^PackageTemplate: 0654E2:Skyrim\.esm$') { throw '13C405 is no longer a DoNothing package' }
+$stir = Sub $stir '^Conditions:\n(?:(?:- |  )[^\n]*\n)+' ''
+# no chatter and nothing that interrupts him, as in SureAI's UseFurnitureNoIdleChatter
+$stir = Sub $stir '^Unknown: 120\nInteruptFlags:\n(?:- [^\n]+\n)+' ''
+$stir = Sub $stir '^Type: Package$' "Flags:`n- IgnoreCombat`n- NoCombatAlert`nType: Package"
 $stir = Sub $stir '^FormKey: .+$' "FormKey: $(Fk $ID.KitStirPackage)"
-$stir = Sub $stir '^EditorID: UseFurnitureNoIdleChatter$' 'EditorID: _TWW_KitchenCookStir'
+$stir = Sub $stir '^EditorID: .+$' 'EditorID: _TWW_KitchenCookStir'
 $stir = Sub $stir '^Version2: \d+\n' ''
-$stir = Sub $stir '^      Reference: .+$' "      Reference: $(Fk $ID.KitStove)"
-if ($stir -match '(?m)^Conditions:') { throw 'the furniture package has conditions' }
 Write-Text (Path-Of 'Packages' '_TWW_KitchenCookStir' $ID.KitStirPackage) ($stir.TrimEnd("`n") + "`nConditions:`n" + (Cond-Global (Fk $ID.KitCookPlace) 0))
 
 # ---------------------------------------------------------------- the ghosts: the Arcanist's, with another face
@@ -128,7 +132,7 @@ foreach ($n in @(
 if ((Read-Text (Find-Record (Join-Path $ref 'Skyrim') 'Furniture' '10BFE3')) -notmatch '(?m)^EditorID: CraftingCookingPotInvisible$') { throw '10BFE3 is not the invisible pot' }
 $refs = (Placed $ID.KitCookRef '_TWW_KitchenCookREF' (Fk $ID.KitCookGhost) "$(F $px), $(F ($py - 30)), $(F $cookZ)" $potRef.Groups[4].Value $true $true) +
   (Placed $ID.KitQMRef '_TWW_KitchenQMREF' (Fk $ID.KitQMGhost) $at.Wait[0] $at.Wait[1] $true $true) +
-  (Placed $ID.KitStove '_TWW_KitchenStove' '10BFE3:Skyrim.esm' "$($potRef.Groups[1].Value), $($potRef.Groups[2].Value), $($potRef.Groups[3].Value)" $potRef.Groups[4].Value $true)
+  (Placed $ID.KitStove '_TWW_KitchenStove' '000034:Skyrim.esm' "$($potRef.Groups[1].Value), $($potRef.Groups[2].Value), $($potRef.Groups[3].Value)" $potRef.Groups[4].Value $true)
 foreach ($s in $SPOTS) { $refs += Placed $s[1] "_TWW_Kitchen$($s[0])Marker" '000034:Skyrim.esm' $at[$s[0]][0] $at[$s[0]][1] }
 # the pot in front of the furniture's origin, where the soup is
 $rot = [double]::Parse($potRef.Groups[4].Value.Split(',')[2], $inv)

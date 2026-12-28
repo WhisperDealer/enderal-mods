@@ -28,7 +28,7 @@ it until 2026-12-20. Record new IDs here.
 
 **`FB1–FE3` (2026-12-27): the hall under the Dock Tower, "The End of the Kalpa"** (generator 25). `FB1` quest; `FB2–FB7` three ghosts, each followed by its ref; `FB8` FormList; `FB9–FBF` marks; `FC0–FC3` look markers; `FC4–FC6` packages; `FC7` branch; `FC8–FE3` fourteen topics, each followed by its info.
 
-**`FE4–FFD` (2026-12-27): Maren's room, "My Sister Might"** (generator 26). `FE4` quest; `FE5–FE8` two unseen ghosts, each followed by its ref; `FE9` branch; `FEA–FFD` ten topics, each followed by its info. Free after this: `DA7–DAF`, `F55`, `FFE`, `FFF`.
+**`FE4–FFD` (2026-12-27): Maren's room, "My Sister Might"** (generator 26). `FE4` quest; `FE5–FE8` two unseen ghosts, each followed by its ref; `FE9` branch; `FEA–FFD` ten topics, each followed by its info. `DA7` (2026-12-28) is the quest `_TWW_LoadGuard` (generator 27). Free after this: `DA8–DAF`, `F55`, `FFE`, `FFF`.
 
 ## `Master Tomes - The Hollow Man.esp` (2026-12-27)
 

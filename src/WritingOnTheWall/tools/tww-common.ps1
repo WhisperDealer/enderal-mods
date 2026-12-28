@@ -79,6 +79,7 @@ $ID = [ordered]@{
   BarterBranch   = 0xDA0; BarterTopic = 0xDA1; BarterInfo = 0xDA2
   MonasteryBranch = 0xDA3; MonasteryTopic = 0xDA4; MonasteryInfo = 0xDA5
   OrderDebug     = 0xDA6   # GLOB _TWW_DebugOrderMember, the test switch for the induction (08)
+  LoadGuard      = 0xDA7   # QUST _TWW_LoadGuard, the triggers after a load (27)
   # DA7-DAF free
   # --- DB0-DCF: the quest (09)
   Quest          = 0xDB0   # QUST _TWW_WritingOnTheWall
@@ -132,7 +133,7 @@ $ID = [ordered]@{
   KitCookPlace   = 0xE00; KitQMPlace = 0xE01                     # GLOB which package each follows
   KitStirPackage = 0xE02; KitStalkPackage = 0xE03; KitPotPackage = 0xE04; KitLeavePackage = 0xE05; KitTurnPackage = 0xE06; KitWaitPackage = 0xE07
   KitPotMarker   = 0xE08; KitLeaveMarker = 0xE09; KitTurnMarker = 0xE0A; KitStalkMarker = 0xE0B; KitWaitMarker = 0xE0D
-  KitStove       = 0xE0E   # REFR invisible cooking pot over EAM's 003DD6, initially disabled
+  KitStove       = 0xE0E   # REFR XMarker in the place of EAM's pot 003DD6, initially disabled: the cook is pinned to it (an invisible pot until 2026-12-28)
   KitBranch      = 0xE0F   # DLBR
   KitTopic1 = 0xE10; KitInfo1 = 0xE11
   KitTopic2 = 0xE12; KitInfo2 = 0xE13

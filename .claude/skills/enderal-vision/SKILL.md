@@ -114,8 +114,13 @@ no fade and no teleport at the start: the user had both removed.
   it would switch the placed ghosts on.
 - **Test each vision by WALKING IN through the door, not only from a save inside the room.** The kitchen's cook then came up at a cleaver in the garden,
   180,000 units off and already "seated" (three runs of three, 2026-12-27; never from a save inside). `MoveTo`, disable and enable, another package and even a
-  fresh `PlaceActorAtMe` actor all ended there; the stove itself was in its place. **`SetPosition` after he has loaded frees him**: `CheckCook()` in
-  `_TWW_KitchenVision.psc`, verified in game the same day. Why the engine does it is not known.
+  fresh `PlaceActorAtMe` actor all ended there; the stove itself was in its place. Why the engine does it is not known.
+  `SetPosition` brought him back but left him counted as seated, and with no package of ours: he then runs `_DefaultMasterPackage 03EAB9`, a sandbox that uses
+  furniture, and the scene broke again (user, 2026-12-28). Since then he uses no furniture: a DoNothing package, `StandAtPot()` pins him to a marker and plays
+  `IdleCookingPotEnterInstant` (`_TWW_KitchenVision.psc`; works in game, start to finish, 2026-12-28). **Never leave a ghost without a package.**
+- **A trigger the script switches off can stay off after a reload.** Loading an earlier save in the same session did not bring the kitchen's back, and the player used the
+  real pot (user, 2026-12-28; restarting the game cured it). `_TWW_LoadGuard` (`27-load-guard.ps1`), an alias on the player, switches the triggers of unplayed visions on after every
+  load (works in game, the same day). Add a new vision's trigger there if its script disables it, and **test every vision a second time after a reload without restarting**.
 - **Check that a sound's file ships.** `_00E_MC_Calia_ItTransformationStartM` names a wav that is in no archive.
 - **The heartbeat means the madness is taking someone.** Leave it out where a person is only curious or afraid (user, the Abbot's room, 2026-12-26).
 - **Measure a sound before playing it.** `_00E_MQ10a_HeartbeatM` is 17 s long and ran on after the vision (user,

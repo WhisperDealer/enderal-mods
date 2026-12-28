@@ -1,0 +1,34 @@
+FormKey: 000DA7:Master Tomes - The Writing on the Wall.esp
+EditorID: _TWW_LoadGuard
+VirtualMachineAdapter:
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000DA7:Master Tomes - The Writing on the Wall.esp
+      Alias: 0
+    Scripts:
+    - Name: _TWW_LoadGuard
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: AbbotRoom
+        Object: 000E3C:Master Tomes - The Writing on the Wall.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Curarium
+        Object: 000F79:Master Tomes - The Writing on the Wall.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Kitchen
+        Object: 000DFA:Master Tomes - The Writing on the Wall.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: PotCover
+        Object: 000E3B:Master Tomes - The Writing on the Wall.esp
+Flags:
+- StartGameEnabled
+- 0x10
+- RunOnce
+NextAliasID: 1
+Aliases:
+- Name: PlayerAlias
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

@@ -72,7 +72,7 @@ Persistent:
   SkyrimMajorRecordFlags:
   - 0x400
   - InitiallyDisabled
-  Base: 10BFE3:Skyrim.esm
+  Base: 000034:Skyrim.esm
   Placement:
     Position: 58.15136, -99.625824, 6.3680243
     Rotation: 0, -0, 5.9977875
