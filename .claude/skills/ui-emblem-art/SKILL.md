@@ -45,7 +45,7 @@ generate_image(
 ```
 
 - **Cost:** 640 credits per batch of four (2K). The user has said not to worry about credits this
-  month (2026-12); still report the batch cost and roughly what's left after each batch. If a
+  month (2026-12), but Artlist now returns `approval_required` over 200: ask, then `approve_generation`. Still report the batch cost and roughly what's left after each batch. If a
   result says `confirmation_required`, stop and ask.
 - **Several references, each with a stated job.** `input` takes an array. Number them in the prompt:
   finished sister pieces first as the LAYOUT ("copy their layout, not their emblems"), the old piece
@@ -58,6 +58,11 @@ generate_image(
   from our own art, upload it, and ask for an edit of the missing part only. The model still
   redraws details (it changed the Rhalâta eye): compare the emblem with the original and paste the
   original blobs back.
+- **To redraw one stretch of a finished piece** (the right sides of the Companions and Guilds headers,
+  2026-12-29): blank only that stretch, paste the neighbour that must match (the Holy Order header's knot
+  and bracket) beyond it, upload that as image 1 and a sister piece as image 2, and ask for ONLY the gap to
+  be filled, saying what turns into what. All eight results were usable. Then join at a column where the
+  original and the result agree, keeping every original pixel left of it.
 - **Style reference:** QJO's is asset `ba5544c5-b5a2-4452-8aff-ec8bb3011291` (stock endpieces,
   black ink on white). For another UI, render its own pieces:
   `py -I tools/ui-art/ui_art.py frames <swf> <sprite> ref.png --frames 1,2,3,5,13 --sheet --zoom 8 --scale 1 --no-labels`,

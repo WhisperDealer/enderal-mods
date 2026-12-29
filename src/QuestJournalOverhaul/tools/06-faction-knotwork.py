@@ -16,10 +16,10 @@ triangular iris under a fan of spines, a fringe of rays below, hooked dripping w
 budding eyeballs to its left, as on the walls of the faction's last-mission temple, and the knot's ribbons turning
 into bare branches on its right, one continuous branch behind the emblem (reworked 2026-12-22, on Calia's centre); the Enderal logo for side quests; for misc an open
 book, loose knotwork strands running into its page edges from the right and its pages blowing away to the left (2026-12-22; the logo cut
-through the orb until then); for Guilds a hanging swallowtail banner
+through the orb until then); for Guilds a hanging swallowtail banner on a ribbon that starts as knotwork at the bracket (2026-12-29)
 with a ring and dot, the orbit glyph of FS's MysticRune.png; for Bounty a coin purse stabbed through by a dagger, the cords tying its neck and crossing over purse and blade (reworked 2026-12-22, on Calia's centre); for Completed an hourglass between two streams of sand, for Failed the same one
 shattered, its left stream snapped off short; for the Companions header two ravens face to face
-around a heart, their wings spread to both sides; for Blood and Dust, 2026-12-23, the barred gate of the Dust Pit,
+around a heart, their wings spread to both sides, the right one growing out of knotwork (2026-12-29); for Blood and Dust, 2026-12-23, the barred gate of the Dust Pit,
 cords laced through its bars and dust rolling out under it): ink on
 white, a tapering tail at the left, the emblem, then Celtic knotwork ending in the square bracket
 that every stock endpiece ends in.
