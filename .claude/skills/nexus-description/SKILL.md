@@ -29,7 +29,8 @@ Do one mod at a time.
 What the user wants:
 
 - **Open on a character's own line**, large, italic and centred, with the name under it and their
-  picture below. Not a tagline, and not "This mod adds...".
+  picture below. Not a tagline, and not "This mod adds...". Only for a mod with characters of its own:
+  on a UI mod's page (Quest Journal Overhaul) the user had the quote removed; open on the main image.
 - **One image per section**, under a short centred heading, then two or three short paragraphs. Each
   picture shows what its section talks about.
 - **Tell it in the world's terms first.** Mechanics come after, in plain words.

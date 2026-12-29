@@ -18,9 +18,10 @@ quests/categories/mapping.json  <- the TYPE fallback for quests with no "categor
 quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   Section, from SureAI's own journal Filter folder (the field that names a questline), because
   quest TYPE cannot separate them (Calia and the Rhalata arena are both DarkBrotherhood):
-    companion = Filter "Characters\..." (Jespar, Calia, Tharael), EXCEPT Dijaam's CQ_D_01
-                "From Dust to Gold", which is a guild quest (user's call 2026-12-20)
-    guild     = Filter "Side Quests\Golden Sickle\", CQ_D_01, and the Rhalata arena line (type
+    companion = Filter "Characters\..." (Jespar, Calia), EXCEPT Dijaam's CQ_D_01 "From Dust to
+                Gold" and Tharael's FS_CQT01 "Brothers", which are guild quests (user's calls,
+                2026-12-20 and 2026-12-29)
+    guild     = Filter "Side Quests\Golden Sickle\", CQ_D_01, FS_CQT01, and the Rhalata arena line (type
                 DarkBrotherhood in the Rhalata folder; user's call). NOT FS_NQR_SQ_01 (Rhalata
                 folder, SideQuest).
     bounty    = the "Wanted in ...!" quests (type CivilWar in the Bounty folder). NOT NQ18 "Find
@@ -50,7 +51,7 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   Faction knotworks (user, 2026-12-21) override the section's emblem, by frame LABEL (06 adds them):
     GoldenSickle = Filter "Side Quests\Golden Sickle\" and Dijaam's CQ_D_01 (a Golden Sickle story)
     Rhalata      = the arena line (FS_NQR01-05) and Tharael's "Brothers" FS_CQT01 (the Rhalata's
-                   companion; it stays in COMPANIONS). NOT FS_NQR_SQ_01, which is a side quest.
+                   companion; in GUILDS since 2026-12-29). NOT FS_NQR_SQ_01, which is a side quest.
   So every quest in GUILDS now draws its faction's piece; the Guilds header keeps the shield.
   The Enderal logo (user, 2026-12-21; frames 06 adds): every SIDE QUESTS quest (NQ31, and every
   uncategorised quest of a type the menu files there: SideQuest, None, Misc) draws "Enderal", the whole
@@ -113,6 +114,8 @@ def translations():
 
 def category(edid, ty, fl):
     if edid == "CQ_D_01":  # Dijaam, "From Dust to Gold": a Golden Sickle story, not a companion
+        return "guild"
+    if edid == "FS_CQT01":  # Tharael, "Brothers": a Rhalata story (user, 2026-12-29)
         return "guild"
     if fl.startswith("Characters\\"):
         return "companion"
@@ -198,7 +201,7 @@ def knotwork():
         if entry:
             out[plugin][edid] = entry
     # exact totals for Enderal SE 2.1.4.4: a change means the game data or the rules moved
-    expected = {"companion": 13, "guild": 15, "bounty": 3, "side": 1, "misc": 4, "plain": 0, "main": 32, "enderal": 44}
+    expected = {"companion": 12, "guild": 16, "bounty": 3, "side": 1, "misc": 4, "plain": 0, "main": 32, "enderal": 44}
     if counts != expected:
         die(f"category/knotwork counts {counts}, expected {expected}")
     want = {
