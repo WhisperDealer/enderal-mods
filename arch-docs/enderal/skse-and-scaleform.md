@@ -171,6 +171,9 @@
 - **A Scaleform section with no linkage ID can still be cloned:** `duplicateMovieClip` on an existing
   header in the movie's constructor gives a working copy (QJO's Companions and Guilds headers).
   Keep the movie's original last header as the last section, since its height code measures from it.
+- **An empty QJO section shows no header** (2026-12-29, worked in game): `PopulateQuestCategory` hides it and
+  gives the next header the same `_y`, so the chain of "previous" headers still holds; the list height drops
+  50 px when its last section is empty, or the wheel scrolls past the end.
 - **Enderal finishes quests with objectives still open** — optional ones (MQ03's "reach level 6") and
   alternative branches (NQ_G_01's three hand-ins). Any UI rule of the form "completed but last
   objective not completed ⇒ failed" misfiles them; QJO had exactly that. Only an explicitly FAILED

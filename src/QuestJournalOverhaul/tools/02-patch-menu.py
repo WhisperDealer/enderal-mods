@@ -524,6 +524,22 @@ def patch(t):
         "         else if((details.code == 81 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_X) && this.MiscQuestsScreen._visible == false && this.aMiscQuestClipsContainer.length > 0)\n",
         "ignore the Misc Objectives key while the list is empty")
 
+    # --- Empty sections are hidden (user, 2026-12-29): a section with no quest in it shows no header, and
+    # the next one takes its place. A hidden header still gets the _y it would have had, adding nothing
+    # below it, so the chain of "previous" headers holds through any run of empty sections.
+    t = replace_once(
+        t,
+        "         questHeader._y = previousCategoryHeader._y + 50 + 40 * previousQuestsList.length;\n      }\n",
+        "         questHeader._y = previousCategoryHeader._y + (previousQuestsList.length <= 0 ? 0 : 50 + 40 * previousQuestsList.length);\n      }\n"
+        "      questHeader._visible = questsList.length > 0;\n",
+        "PopulateQuestCategory: hide an empty section")
+    # The list's height is measured from its last header; when that one is hidden, take its 50 px step back,
+    # or the wheel scrolls past the end. (Failed is only the last header when it has quests.)
+    for header, lst in (("SideQuestHeader", "aSideQuests"), ("CompletedQuestHeader", "aCompletedQuests")):
+        old = "this.%s._height + this.%s.length * 40" % (header, lst)
+        t = replace_once(t, old, old + " - (this.%s.length <= 0 ? 50 : 0)" % lst,
+                         "list height without an empty last section: " + header)
+
     # --- Tabs (decided 2026-12-20): QJO's menu is a separate menu from the journal, and it had no way
     # back to General Stats or System. LT/RT, the stock journal's tab buttons (user, 2026-12-29; it was LB/RB
     # until then), hand over to the journal at the neighbouring tab: RT -> General Stats (1), LT -> System (2), the same
