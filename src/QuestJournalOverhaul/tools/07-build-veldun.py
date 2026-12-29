@@ -138,13 +138,7 @@ def bottom_bar(t):
     # three values Vel'dun's build left on the stack; they do nothing
     t = replace_once(t, "      arguments[0]; //unpopped\n      1; //unpopped\n      this.DateText; //unpopped\n", "",
                      "Vel'dun JournalBottomBar stray pushes")
-    t = apply_edits(t, j01.BB_EDITS, "Vel'dun JournalBottomBar")
-    # the DLL sends the quest page whole 140ths and this page the exact percentage: round it the same way,
-    # or the two bars can differ by one of the meter's steps
-    return apply_edits(t, [("QJO_SetXP: whole 140ths",
-                            "      this.QJO_XP = aPercent;\n      this.LevelMeter_mc.SetPercent(aPercent);\n",
-                            "      this.QJO_XP = Math.round(aPercent * 1.4) / 1.4;\n"
-                            "      this.LevelMeter_mc.SetPercent(this.QJO_XP);\n")], "Vel'dun JournalBottomBar")
+    return apply_edits(t, j01.BB_EDITS, "Vel'dun JournalBottomBar")
 
 
 def recolour_text(root, char, old):

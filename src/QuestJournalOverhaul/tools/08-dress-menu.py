@@ -98,7 +98,7 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
             icon._xscale = 9000 / this._xscale;
             icon._yscale = 9000 / this._yscale;
             x += (icon._currentframe != 28 ? 26 : 42) * 0.9 + 4;
-            at = this.QJO_ToLocal(this,x,681);
+            at = this.QJO_ToLocal(this,x,682.4);
             tag._x = at.x;
             tag._y = at.y;
             tag._xscale = 10000 / this._xscale;
@@ -109,6 +109,8 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
       }
    }
 '''
+# The button labels sit 1.4 below their icons' y (2 px at 1080p; user, 2026-12-29): that centres them on the key
+# caps and puts them on the baseline of "Level" and the date (measured on ScreenShot174: they were 2 px high).
 # The scrolling list's mask: QJO's own rectangle (QuestsScrollMask_mc, as it lands on the stage) less the
 # frame's cut top-left corner, which a scrolled section header drew over (user, 2026-12-23). QJO's clip stays:
 # its scrolling is reckoned from it.
