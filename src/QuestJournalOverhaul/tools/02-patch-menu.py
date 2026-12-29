@@ -88,31 +88,31 @@ FIELD_TEXTS.append(('letterSpacing="1.000000" kerning="1">$LEVEL<', 'letterSpaci
 # the journal's starts empty. Start it empty too, so "1" draws the same on all three pages.
 FIELD_TEXTS.append(('<font face="$EverywhereBoldFont" size="24" color="#ffffff" letterSpacing="0.000000" kerning="1"><b>10</b></font>', '', 1))
 
-# The LB/RB hint uses QJO's key-icon sprite (242) on frames 274/275, which no QJO button uses (QJO's own
+# The LT/RT hint uses QJO's key-icon sprite (242) on frames 280/281, which no QJO button uses (QJO's own
 # take 16, 28, 35, 50, 273, 276, 278, 279), so recolouring those two frames touches nothing else. The
-# hint looked heavier on the Quests page than the journal's 360_LB/RB (user, 2026-12-21), and the art
+# hint (LB/RB then) looked heavier on the Quests page than the journal's (user, 2026-12-21), and the art
 # says why: both rings are placed at alpha 154, but the journal's ring shape (152) also carries alpha 153
 # in its own fills, QJO's (92) is opaque, so QJO's border drew at 60% where the journal's draws at 36%.
 # Its glyph is a lighter grey (204 against the journal's 187). Both frames keep their drop shadow: the
-# journal's glyph shape (162) has one built in.
+# journal's glyph shapes have one built in.
 GLYPH = (235, 237, 240, 256)  # 187/189/191 over 204, x256
-FRAME_COLORS = [("242", 274, 1, 92, (256, 256, 256, 154), (256, 256, 256, 92)),  # 154 * 153/255
-                ("242", 274, 3, 224, (256, 256, 256, 256), GLYPH),
-                ("242", 275, 3, 225, (256, 256, 256, 256), GLYPH)]
+FRAME_COLORS = [("242", 280, 1, 92, (256, 256, 256, 154), (256, 256, 256, 92)),  # 154 * 153/255
+                ("242", 280, 3, 226, (256, 256, 256, 256), GLYPH),
+                ("242", 281, 3, 227, (256, 256, 256, 256), GLYPH)]
 # "Level" (86) and the level number (87) carry no CSMSettings; the journal's (619, 620) do, gridFit 2
 # and 1. Without them the number drew 20 px tall on the Quests page against 22 px on General Stats and
 # System (measured off the user's screenshots, 2026-12-21). Give QJO's fields the journal's settings.
 CSM_SETTINGS = [(86, 2), (87, 1)]
 # The letters were still smaller than the journal's (user, 2026-12-21): QJO draws its glyph at 0.93,
-# the journal's sit unscaled in their shapes. Fit QJO's glyph (224 is 218 x 256 twips, 225 246 x 256)
-# to the journal's letter box, measured off its shapes rendered 1 px per twip: LB (162) 223 x 263 at
-# (151, 136), RB (154) 272 x 283 at (137, 134); and put the shadow at the journal's offset (14,8 / 15,9).
-LB_FIT, RB_FIT = (round(223 / 218, 4), round(263 / 256, 4)), (round(272 / 246, 4), round(283 / 256, 4))
+# the journal's sit unscaled in their shapes. Fit QJO's glyph (226 is 203 x 256 twips, 227 225 x 256)
+# to the journal's letter box, read off its shapes' edges in twips: LT (627) 202 x 283 at (171, 135),
+# RT (625) 249 x 283 at (150, 136); and put the shadow at the journal's offset (15, 9).
+LT_FIT, RT_FIT = (round(202 / 203, 4), round(283 / 256, 4)), (round(249 / 225, 4), round(283 / 256, 4))
 QJO_SCALE = (0.9293, 0.9326)
-FRAME_MATRICES = [("242", 274, 3, 224, QJO_SCALE + (159, 149), LB_FIT + (151, 136)),
-                  ("242", 274, 2, 224, QJO_SCALE + (175, 161), LB_FIT + (165, 144)),
-                  ("242", 275, 3, 225, QJO_SCALE + (146, 149), RB_FIT + (137, 134)),
-                  ("242", 275, 2, 225, QJO_SCALE + (162, 161), RB_FIT + (152, 143))]
+FRAME_MATRICES = [("242", 280, 3, 226, QJO_SCALE + (166, 149), LT_FIT + (171, 135)),
+                  ("242", 280, 2, 226, QJO_SCALE + (182, 161), LT_FIT + (186, 144)),
+                  ("242", 281, 3, 227, QJO_SCALE + (156, 149), RT_FIT + (150, 136)),
+                  ("242", 281, 2, 227, QJO_SCALE + (172, 161), RT_FIT + (165, 145))]
 
 # Quest rows (questSelector, sprite 10) all end at one right edge (user, ScreenShot88-89, 2026-12-21).
 # QJO drew a TRACKED quest's row 430 twips right of an untracked one ("active", frame 7) and slid a
@@ -144,7 +144,7 @@ FRAME_OFFSETS_ROWS = [("10", f, d, ROW_PLACES.get((f, d)), xy,
 # titles keep their colours (a gold tint over the whole row was turned down the same day). The plain
 # frames state x1 outright, so going back to one is sure to clear the hover's colour.
 # QJO dropped the hover frame when the cursor left the list; QJO_MarkRow gives it to the row of
-# iCurrentQuestIndex instead (-1 is the journal's fresh state, which shows row 0).
+# iCurrentQuestIndex instead (-1 is an empty list).
 PLAIN = (256, 256, 256, 256)
 # A quest neither tracked nor current has no bar at all (user, 2026-12-23): transparent, not removed, so the
 # row keeps its bounds.
@@ -525,20 +525,41 @@ def patch(t):
         "ignore the Misc Objectives key while the list is empty")
 
     # --- Tabs (decided 2026-12-20): QJO's menu is a separate menu from the journal, and it had no way
-    # back to General Stats or System. LB/RB (unused by QJO; LT/RT keep scrolling the objectives) hand
-    # over to the journal at the neighbouring tab: RB -> General Stats (1), LB -> System (2), the same
+    # back to General Stats or System. LT/RT, the stock journal's tab buttons (user, 2026-12-29; it was LB/RB
+    # until then), hand over to the journal at the neighbouring tab: RT -> General Stats (1), LT -> System (2), the same
     # order the journal's own tab row cycles in. The DLL's SwitchJournalTab saves this menu's state,
     # closes it and opens the journal on that page.
     t = replace_once(
         t,
         "         else if(details.navEquivalent == gfx.ui.NavigationCode.UP)\n",
-        "         else if((details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_L1 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_R1) && this.MiscQuestsScreen._visible == false)\n"
+        "         else if((details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_L2 || details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_R2) && this.MiscQuestsScreen._visible == false)\n"
         "         {\n"
-        '            gfx.io.GameDelegate.call("SwitchJournalTab",[details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L1 ? 1 : 2]);\n'
+        '            gfx.io.GameDelegate.call("SwitchJournalTab",[details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L2 ? 1 : 2]);\n'
         "            _loc3_ = true;\n"
         "         }\n"
         "         else if(details.navEquivalent == gfx.ui.NavigationCode.UP)\n",
-        "LB/RB hand over to the journal's other tabs")
+        "LT/RT hand over to the journal's other tabs")
+    # QJO scrolled a long quest's objectives with LT/RT; LB/RB do that now
+    for old, new in (("L2", "L1"), ("R2", "R1")):
+        t = replace_once(
+            t,
+            "         else if(details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_%s)\n" % old,
+            "         else if(details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_%s)\n" % new,
+            "LB/RB scroll the objectives")
+
+    # --- With no quest remembered (the first open after starting the game, or the remembered quest is gone), QJO
+    # shows the first quest but left the index at -1, so the first tap down "moved" to the quest already shown
+    # (user, 2026-12-29). Start on row 0. That tap also cleared the row's "new" marker, so clear it here.
+    t = replace_once(
+        t,
+        "         this.currentQuest = this.aQuestClipsContainer[0].quest;\n         this.iCurrentQuestIndex = -1;\n",
+        "         this.currentQuest = this.aQuestClipsContainer[0].quest;\n         this.iCurrentQuestIndex = 0;\n"
+        "         if(this.aQuestClipsContainer[0].viewed == 0)\n         {\n"
+        "            this.aQuestClipsContainer[0].viewed = 1;\n"
+        "            this.aQuestClipsContainer[0].newQuestIndicator._visible = false;\n"
+        "            this.aViewedQuests.push(this.currentQuest.title);\n"
+        "         }\n",
+        "a fresh page starts on the first quest")
 
     # --- The header: QJO's own "QUESTS" title and quest-marker icon, unnamed in the SWF, are named PageTitle and
     # PageIcon by INSTANCE_NAMES so 07 and 08 can hide them. Those two replace this onLoad with one that
@@ -559,8 +580,8 @@ def patch(t):
         "      this.QuestsList_mc._y += %d;\n" % LIST_DROP +
         "   }\n"
         "   function QJO_ShowHints()\n   {\n"
-        "      this.QJO_HintLB._visible = this.bGamepad == true;\n"
-        "      this.QJO_HintRB._visible = this.bGamepad == true;\n"
+        "      this.QJO_HintLT._visible = this.bGamepad == true;\n"
+        "      this.QJO_HintRT._visible = this.bGamepad == true;\n"
         "   }\n",
         "onLoad and the shared header methods")
 
@@ -583,7 +604,7 @@ def patch(t):
         "   function SetGamepad(gamepad)\n   {\n      this.bGamepad = gamepad;\n",
         "   function SetGamepad(gamepad)\n   {\n      this.bGamepad = gamepad;\n"
         "      this.QJO_ShowHints();\n",
-        "SetGamepad: the LB/RB hint shows for a gamepad only")
+        "SetGamepad: the LT/RT hint shows for a gamepad only")
 
     # --- The quest list sits LIST_DROP px lower (user, 2026-12-21): its top edge lay on the scroll mask's
     # edge, so the MAIN QUESTS box lost its top border (it drew at 15 against Companions' 120). QJO
@@ -666,9 +687,12 @@ def main():
                               "PopulateQuestCategory(this.GuildQuestHeader,this.aGuildQuests,this.CompanionQuestHeader",
                               "PopulateQuestCategory(this.SideQuestHeader,this.aSideQuests,this.GuildQuestHeader",
                               "PopulateQuestCategory(this.CompletedQuestHeader,this.aCompletedQuests,this.SideQuestHeader",
-                              'GameDelegate.call("SwitchJournalTab",',
+                              'GameDelegate.call("SwitchJournalTab",[details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L2 ? 1 : 2]',
+                              "         else if(details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_L1)",
+                              "         else if(details.navEquivalent == gfx.ui.NavigationCode.GAMEPAD_R1)",
                               "function QJO_SelectTab(aiTab)",
                               "this.QuestsList_mc[_loc4_] != this.CompanionQuestHeader && this.QuestsList_mc[_loc4_] != this.GuildQuestHeader",
+                              "this.iCurrentQuestIndex = 0;", "this.aViewedQuests.push(this.currentQuest.title);",
                               "function QJO_ShowHints()", "this.QJO_ShowHints();",
                               'qjoCategory == "misc" && this.QJO_TakeMisc(_loc2_))',
                               "this.QJO_aMisc.reverse();", "this.SetMiscObjectives({objectives:this.QJO_aMisc});", "this.QJO_SyncMiscActive(objective);",

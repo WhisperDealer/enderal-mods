@@ -186,7 +186,8 @@
   stage; it also sets FS_NQR04 to 85, so use a throwaway save).
 - **QJO's menu and the journal are two menus; hand over between them, do not merge.** (Decided
   2026-12-20; verified in game 2026-12-21.) QJO's `questjournal.swf` is its own modal `QuestMenu`
-  with no tab row, so once there you could not reach General Stats or System. LB/RB in its
+  with no tab row, so once there you could not reach General Stats or System. LT/RT (LB/RB until
+  2026-12-29; those now scroll the objectives, which QJO did with LT/RT) in its
   `handleInput` call the DLL's `SwitchJournalTab(n)`, which saves the menu's state, hides it silently
   and opens the journal (`ThisFunctionMightOpenIt`). The journal-open handler then invokes
   `QJO_OpenTab(n)`. The engine's `RestoreSavedSettings` also picks a tab, in an unknown order, so both

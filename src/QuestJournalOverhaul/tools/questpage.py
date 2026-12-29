@@ -199,10 +199,10 @@ def next_id(root):
 
 
 def add_hints(root, key):
-    """Place the LB/RB hints, copies of the key icon `key`, here: 02 clones one at runtime, which an imported
+    """Place the LT/RT hints, copies of the key icon `key`, here: 02 clones one at runtime, which an imported
     icon may not survive (it blanked the page in Ruffle)."""
     subs = _sprite(root, PAGE).find("subTags")
-    for depth, name in ((112, "QJO_HintLB"), (113, "QJO_HintRB")):
+    for depth, name in ((112, "QJO_HintLT"), (113, "QJO_HintRT")):
         if any(x.get("depth") == str(depth) for x in subs):
             die(f"sprite {PAGE} depth {depth} is taken")
         hint = ET.fromstring(ET.tostring(key))

@@ -21,7 +21,8 @@ and a key to hide completed and failed quests. The controls are the same as the 
   page sits inside Enderal's own journal frame, with its tabs, so all three pages look like Enderal's.
 - **General Stats and System.** The level bar shows Enderal's experience (it moves a little to the right, to
   make room for the quest page's buttons), the date no longer reads "4E", Enderal's two tavern games have a
-  stats category of their own, and LB/RB switch tabs on every page.
+  stats category of their own, and LT/RT switch tabs on every page, as in the
+  stock journal (LB/RB scroll a long quest's objectives, which the original does with LT/RT).
 - **Enderal's quests.** Quests are sorted into Main Quests, Companions (Jespar, Calia,
   Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena) and Side Quests (the "Wanted"
   bounty quests among them), each with its own knotwork in place of Skyrim's faction emblems. The main

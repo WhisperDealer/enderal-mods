@@ -186,12 +186,12 @@ ON_LOAD = r'''   function onLoad()
       this.MiscQuestsOverlayBackground_mc._yscale = 150;
       this.QJO_BuildFrame();
       this.QJO_BuildTabs(this,0);
-      var hints = [this.QJO_HintLB,this.QJO_HintRB];
+      var hints = [this.QJO_HintLT,this.QJO_HintRT];
       var i = 0;
       var at;
       while(i < 2)
       {
-         hints[i].gotoAndStop(274 + i);
+         hints[i].gotoAndStop(280 + i);
          at = this.QJO_ToLocal(this,i != 0 ? 1075 : 180,55);
          hints[i]._x = at.x;
          hints[i]._y = at.y;
