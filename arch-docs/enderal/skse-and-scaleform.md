@@ -84,7 +84,8 @@
   bounty quests sit in Side Quests and keep the purse), then `Hourglass` (26) and `HourglassBroken` (27, the
   same hourglass shattered, generated as an edit of it) on the Completed and Failed headers, which
   drew the stock 14 and 15 (a tick and a cross), and `Fellowship` (28, two ravens face to face
-  around a heart; clasped forearms until 2026-12-22), which replaced the skull on the Companions header (no companion quest drew it), and `DustPit` (29,
+  around a heart; clasped forearms until 2026-12-22; since 2026-12-29 its right wing, like the
+  Guilds ribbon, grows out of knotwork at the bracket), which replaced the skull on the Companions header (no companion quest drew it), and `DustPit` (29,
   2026-12-23, the barred gate of the Dust Pit) on Blood and Dust (`FS_NQR01`) alone, which only names the
   Rhalâta at its end. `HolyOrderQuest` (30) and `EnderalQuest` (31), 2026-12-23, are compact versions of the
   main and side emblems for the quests themselves; the wide 19 and 22 are on the headers only.
