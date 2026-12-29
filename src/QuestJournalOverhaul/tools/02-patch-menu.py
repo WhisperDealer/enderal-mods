@@ -540,6 +540,14 @@ def patch(t):
         t = replace_once(t, old, old + " - (this.%s.length <= 0 ? 50 : 0)" % lst,
                          "list height without an empty last section: " + header)
 
+    # --- The level bar (user, 2026-12-29: it filled differently here than on General Stats and System). Its clip
+    # runs from frame 1 (full) to 140 (empty). QJO's 140 - xpProgress asked for frame 0 on a full bar, which is
+    # what a level-up still waiting to fire gives, and this clip has no stop() to hold it. Use the journal
+    # meter's own formula (Components.Meter), so both pages land on the same frame.
+    t = replace_once(t, "LevelProgressBar.gotoAndStop(140 - xpProgress);",
+                     "LevelProgressBar.gotoAndStop(Math.floor(140 - xpProgress * 139 / 140));",
+                     "level bar: the journal meter's frame")
+
     # --- Tabs (decided 2026-12-20): QJO's menu is a separate menu from the journal, and it had no way
     # back to General Stats or System. LT/RT, the stock journal's tab buttons (user, 2026-12-29; it was LB/RB
     # until then), hand over to the journal at the neighbouring tab: RT -> General Stats (1), LT -> System (2), the same
