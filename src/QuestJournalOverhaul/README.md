@@ -23,8 +23,8 @@ and a key to hide completed and failed quests. The controls are the same as the 
   make room for the quest page's buttons), the date no longer reads "4E", Enderal's two tavern games have a
   stats category of their own, and LT/RT switch tabs on every page, as in the
   stock journal (LB/RB scroll a long quest's objectives, which the original does with LT/RT).
-- **Enderal's quests.** Quests are sorted into Main Quests, Companions (Jespar, Calia,
-  Tharael), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena) and Side Quests (the "Wanted"
+- **Enderal's quests.** Quests are sorted into Main Quests, Companions (Jespar and
+  Calia), Guilds (the Golden Sickle, Dijaam, the Rhalâta arena, Tharael) and Side Quests (the "Wanted"
   bounty quests among them), each with its own knotwork in place of Skyrim's faction emblems. The main
   questline carries a new Holy Order knotwork (the order's eye and sword, with sun-flames), the
   Golden Sickle's quests a sickle and wheat bound by the knotwork, spilling a few gold coins, "Blood and Dust" the barred gate of the Dust Pit with dust rolling out under it, the Rhalâta's (from the second quest on,
