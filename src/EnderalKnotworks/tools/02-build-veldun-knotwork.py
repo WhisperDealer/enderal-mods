@@ -14,7 +14,8 @@ journal shows that frame. So this needs no journal edit:
 The pieces: the LEFT end only, in Vel'dun's parchment, ending just before the title. The space runs from
 the description's left edge (page x 5776) to the title (8400), less a small gap. Every piece is drawn at
 the SCALE that fits the longest one there, about the stock bracket's middle (the title's own centre
-line), so they share one stroke weight and one bracket size.
+line), so they share one stroke weight and one bracket size. The bracket itself is then redrawn as
+Vel'dun's slanted end (slant.py; Nithog, 2026-12-29), its tip where Vel'dun's own pieces end.
 
 Source: <modsDir>/Vel'dun UI Enderal - Quest Journal Knotwork/Interface/jelidity/knotwork.swf (the patch
         folder "Vel'dun Vanilla Quest System Journal Knotwork patch" of Vel'dun UI Enderal 1.7)
@@ -33,10 +34,11 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from knotworks import (HERE, IDS, LABELS, MOD, REPO, _values, art, die, ffdec, frames_of, knot, pin_source,  # noqa: E402
                        quest_table, tools, write_ini)
+import slant  # noqa: E402  (after knotworks, which puts QJO's tools on the path)
 
 COLOUR = "#d1c7ae"
-RIGHT = -2980          # twips from the sprite's origin (page x 11183): 197 before the title
-WIDTH = 2420           # so the longest piece starts at page x 5783, in line with the description
+RIGHT = -2882          # twips from the sprite's origin: where the tips of Vel'dun's own pieces end
+WIDTH = 2420           # of a piece with its bracket; slant.py adds 47 and the longest then starts 51 further right
 LONGEST = 2303         # twips: the Dust Pit's and the book's
 SCALE = WIDTH / LONGEST  # 1.05
 
@@ -52,11 +54,13 @@ def left(label):
     path, tail, *scale = art(label)
     mask, k, top = knot.fitted(path, tail, *scale)
     h, w = mask.shape
+    if w * k * SCALE > WIDTH + 10:
+        die(f"{label} is {w * k * SCALE:.0f} twips long: raise LONGEST")
+    mask, top = slant.slanted(label, mask, top, knot.BRACKET_PX)
+    h, w = mask.shape
     middle = sum(knot.BRACKET) / 2
     y = middle + (knot.BRACKET[0] - top * k - middle) * SCALE
     k *= SCALE
-    if w * k > WIDTH + 10:
-        die(f"{label} is {w * k:.0f} twips long: raise LONGEST")
     return mask, tuple(round(v) for v in (RIGHT - w * k, y, RIGHT, y + h * k))
 
 
