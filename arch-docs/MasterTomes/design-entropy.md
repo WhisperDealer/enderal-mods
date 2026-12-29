@@ -57,7 +57,7 @@ script (`GetDistance`, `MoveTo`) while her package went to the new place. So a r
 **She has to be talked round** (user, 2026-12-27). The Global `_THM_IsraTrust` is 0 on arrival, when "What is this place?"
 is all there is to ask; 1 opens her shop; 2, set by opening the shop, brings up the question that starts the quest.
 
-**Stock:** 53 Entropy tomes below Master from the start, each at its EditorID's level; the 12 Master tomes after the
+**Stock:** 51 Entropy tomes below Master from the start (not Summon Cuthbert, the reward of "Cuthbert's Legacy", nor Summon Panda, found only in the Sun Temple's secret chest), each at its EditorID's level; the 12 Master tomes after the
 quest. The Mythical Summon Abomination is left a rare find. Apocalypse has 7 more Master Conjuration tomes and
 Triumvirate 3; patches would hang them on `_THM_Isra_CustomMerchandise` (`B03`).
 
