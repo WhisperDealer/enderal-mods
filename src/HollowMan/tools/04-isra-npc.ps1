@@ -74,16 +74,21 @@ foreach ($d in $sky, $fsTree) { foreach ($g in 'Spells', 'Books') { foreach ($f 
 $tier = @{}
 foreach ($f in [IO.Directory]::GetFiles((Join-Path $sky 'Perks'), 'Conjuration*')) { $m = [regex]::Match([IO.Path]::GetFileName($f), '^Conjuration(Novice00|Apprentice25|Adept50|Expert75|Master100) - ([0-9A-F]{6})_Skyrim'); if ($m.Success) { $tier["$($m.Groups[2].Value):Skyrim.esm"] = $m.Groups[1].Value } }
 if ($tier.Count -ne 5) { throw "expected 5 Conjuration tier perks, found $($tier.Count)" }
+# One-of-a-kind finds she must not undercut: the piglet is the reward of "Cuthbert's Legacy" (FS_NQ07), the panda lies only in the
+# Sun Temple storage's secret chest (02E3B3). Nothing else in the game has either.
+$uniqueTomes = @('01C910:Enderal - Forgotten Stories.esm', '02E3B2:Enderal - Forgotten Stories.esm'); $rewardsLeftOut = @()
 $tomes = @()
 foreach ($k in $books.Keys) {
   $m = [regex]::Match((Read-Text $books[$k].File), '(?m)^\s*Spell: ([0-9A-F]{6}:.+)$'); if (-not $m.Success -or -not $spells.ContainsKey($m.Groups[1].Value)) { continue }
   $h = [regex]::Match((Read-Text $spells[$m.Groups[1].Value]), '(?m)^\s*HalfCostPerk: ([0-9A-F]{6}:.+)$'); if (-not $h.Success -or -not $tier.ContainsKey($h.Groups[1].Value)) { continue }
   $lv = [regex]::Match($books[$k].Edid, '^_(\d+)E_'); if (-not $lv.Success) { "  no level prefix, left out: $($books[$k].Edid)"; continue }
   if ($books[$k].Edid -match 'Mystical') { "  Mythical, left out: $($books[$k].Edid)"; continue }
+  if ($uniqueTomes -contains $k) { "  one of a kind, left out: $($books[$k].Edid)"; $rewardsLeftOut += $k; continue }
   $tomes += [pscustomobject]@{ Key = $k; Edid = $books[$k].Edid; Level = [int]$lv.Groups[1].Value; Tier = $tier[$h.Groups[1].Value] }
 }
 $master = @($tomes | Where-Object { $_.Tier -eq 'Master100' } | Sort-Object Level, Edid); $lower = @($tomes | Where-Object { $_.Tier -ne 'Master100' } | Sort-Object Level, Edid)
 if ($master.Count -ne 12) { throw "expected 12 Master tomes, found $($master.Count): $($master.Edid -join ', ')" }
+if ($rewardsLeftOut.Count -ne $uniqueTomes.Count) { throw "left out $($rewardsLeftOut.Count) one-of-a-kind tomes, expected $($uniqueTomes.Count)" }
 if ($lower.Count -lt 45) { throw "only $($lower.Count) tomes below Master" }
 $t = "FormKey: $(Fk $ID.Stock)`nEditorID: _THM_Isra_EntropyTomes`nFlags:`n- CalculateFromAllLevelsLessThanOrEqualPlayer`n- UseAll`nEntries:`n"
 foreach ($o in $lower) { $t += "- Data:`n    Level: $($o.Level)`n    Reference: $($o.Key)`n    Count: 1`n" }
