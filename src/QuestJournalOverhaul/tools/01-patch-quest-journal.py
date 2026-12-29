@@ -16,7 +16,6 @@ all of that, so this script transplants QJO's edits into Enderal's movie instead
                  opens QJO's "QuestMenu" instead; no close sound when leaving from that tab
                - QJO_OpenTab / RestoreSavedSettings: QJO's menu hands back to General Stats or
                  System through _root.QJO_PendingTab (the DLL's SwitchJournalTab)
-               - LB/RB switch tabs too, as they do in QJO's menu
 
 The pages keep Enderal's own look (user, 2026-12-23; until then General Stats and System wore QJO's black
 page). Only the level bar moves, and the stats list has a row more, for Tavern Games.
@@ -33,7 +32,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from questpage import FRAME_COLOR, FRAME_STOCK, METER_BAR, METER_X  # noqa: E402
-from swfpatch import HERE, MOD, _frame_placement, _sprite, apply_edits, as2_functions, die, move, patch_swf, tools, translation_table  # noqa: E402
+from swfpatch import HERE, MOD, _sprite, apply_edits, as2_functions, die, move, patch_swf, tools, translation_table  # noqa: E402
 import tavern  # noqa: E402
 
 OUT_SWF = MOD / "interface" / "quest_journal.swf"
@@ -179,18 +178,6 @@ QJ_EDITS = [
      "   }\n"
      "   function SwitchPageToFront(aiTab, abForceFade)\n"),
 
-    # LB/RB switch tabs on every page, as they do in QJO's menu (where LT/RT scroll the objectives).
-    # The journal keeps LT/RT; on a remote device it already uses LB/RB.
-    ("handleInput: LB/RB also switch tabs",
-     "            case _loc5_:\n            case _loc6_:\n"
-     "               this.ShiftTab(details.navEquivalent != _loc5_ ? 1 : -1);\n",
-     "            case _loc5_:\n            case _loc6_:\n"
-     "               this.ShiftTab(details.navEquivalent != _loc5_ ? 1 : -1);\n"
-     "               break;\n"
-     "            case gfx.ui.NavigationCode.GAMEPAD_L1:\n"
-     "            case gfx.ui.NavigationCode.GAMEPAD_R1:\n"
-     "               this.ShiftTab(details.navEquivalent != gfx.ui.NavigationCode.GAMEPAD_L1 ? 1 : -1);\n"),
-
     ("QJO_OpenQuestMenu",
      "   function SwitchPageToFront(aiTab, abForceFade)\n",
      "   function QJO_OpenQuestMenu()\n   {\n"
@@ -217,7 +204,7 @@ MUST_HAVE = {
     "QuestsPage.as": ["function QJO_LoadQuests()", "function QJO_EndPage()", "function QJO_ShowOnMap(",
                       'skse.OpenMenu("QuestMenu")', 'GameDelegate.call("RequestObjectivesData",[])'],
     "Quest_Journal.as": ['skse.OpenMenu("QuestMenu")', "this.iCurrentTab != 0", "function QJO_OpenTab(aiTab)",
-                         "this.iCurrentTab = _root.QJO_PendingTab;", "case gfx.ui.NavigationCode.GAMEPAD_R1:",
+                         "this.iCurrentTab = _root.QJO_PendingTab;", 
                          "function QJO_OpenQuestMenu()", "this.QJO_OpenQuestMenu();"],
     "JournalBottomBar.as": ["function QJO_NoEra(aDate)", 'lastIndexOf(", 4E ")',
                             "this.DateText.SetText(this.QJO_NoEra(String(arguments[0])));",
@@ -380,17 +367,6 @@ def add_category_row(root):
     m.set("scaleY", "3.4")
 
 
-def journal_tags(root):
-    # the tab hint shows LB/RB, which switch tabs on QJO's page too (there LT/RT scroll the objectives);
-    # LT/RT still work here
-    exports = {n.text: i.text for t in root.iter("item") if t.get("type") == "ExportAssetsTag"
-               for i, n in zip(t.find("tags"), t.find("names"))}
-    for frame, pad in ((2, "360_"), (4, "PS3_")):
-        for depth, old, new in ((1, "LT", "LB"), (8, "RT", "RB")):
-            _frame_placement(root, "631", frame, depth, exports[pad + old]).set("characterId", exports[pad + new])
-    add_category_row(root)
-
-
 def main():
     cfg = tools("gameDataDir")
     stock = pathlib.Path(cfg["gameDataDir"]) / "interface" / "quest_journal.swf"
@@ -406,7 +382,7 @@ def main():
               # the level bar moves right of its stock place (x 600): QJO's page needs the room for its four buttons
               frame_offsets=[("622", 1, 25, 621, (12000, -1110), (METER_X * 20, -1110)),
                              ("621", 1, 1, 618, *METER_BAR)],
-              frame_colors=[("635", 1, 1, 630, FRAME_STOCK, FRAME_COLOR)], tag_fn=journal_tags)
+              frame_colors=[("635", 1, 1, 630, FRAME_STOCK, FRAME_COLOR)], tag_fn=add_category_row)
 
 
 if __name__ == "__main__":

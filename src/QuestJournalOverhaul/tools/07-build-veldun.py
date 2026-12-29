@@ -2,7 +2,7 @@ r"""The conversion dressed for Vel'dun UI Enderal (Nexus Enderal SE 1098, versio
 win over both mods.
 
   quest_journal.swf  Vel'dun's OWN journal, its look untouched, with the hooks QJO's DLL calls: the Quests
-                     tab opens QJO's page, LB/RB switch tabs, the XP bar shows Enderal's experience, no
+                     tab opens QJO's page, LT/RT switch tabs, the XP bar shows Enderal's experience, no
                      "4E" in the date, and the Tavern Games stats (all as in 01, on Vel'dun's scripts)
   questjournal.swf   QJO's quest page (02's output) inside Vel'dun's frame: its tabs, XP bar, date and key
                      icons where Vel'dun's journal has them, its parchment for QJO's greys
@@ -107,11 +107,6 @@ def quest_journal(t):
          "         return undefined;\n      }\n"),
         ("CloseMenu: silent when handing over", "      if(abForceClose != true)\n",
          "      if(abForceClose != true && this.iCurrentTab != 0)\n"),
-        # LB/RB, which switch tabs on QJO's page too; LT/RT still work here
-        ("the tab hints show LB", "         this.previousTabButton.gotoAndStop(280);\n",
-         "         this.previousTabButton.gotoAndStop(274);\n"),
-        ("the tab hints show RB", "         this.nextTabButton.gotoAndStop(281);\n",
-         "         this.nextTabButton.gotoAndStop(275);\n"),
     ], "Vel'dun Quest_Journal")
     # Vel'dun's two trigger branches are one block repeated
     a = t.find("         else if(details.navEquivalent === _loc3_)\n")
@@ -119,9 +114,9 @@ def quest_journal(t):
     if a < 0 or b < a or t.count("details.navEquivalent === _loc3_") != 1:
         die("Vel'dun handleInput: the tab branches are not where they were")
     return (t[:a]
-            + "         else if(details.navEquivalent === _loc3_ || details.navEquivalent === gfx.ui.NavigationCode.GAMEPAD_L1)\n"
+            + "         else if(details.navEquivalent === _loc3_)\n"
               "         {\n            this.QJO_ShiftTab(-1);\n         }\n"
-              "         else if(details.navEquivalent === _loc5_ || details.navEquivalent === gfx.ui.NavigationCode.GAMEPAD_R1)\n"
+              "         else if(details.navEquivalent === _loc5_)\n"
               "         {\n            this.QJO_ShiftTab(1);\n         }\n" + t[b:])
 
 
@@ -192,7 +187,7 @@ def build_journal(cfg):
         "JournalBottomBar": j01.MUST_HAVE["JournalBottomBar.as"],
         "Quest_Journal": as2_functions(SHIFT_TAB) + [
             "function QJO_OpenTab(aiTab)", "this.iCurrentTab = _root.QJO_PendingTab;", "this.QJO_ShiftTab(-1);",
-            "this.QJO_ShiftTab(1);", "this.iCurrentTab != 0", "gotoAndStop(274)", "gotoAndStop(275)"]}.items()}
+            "this.QJO_ShiftTab(1);", "this.iCurrentTab != 0"]}.items()}
     patch_swf(cfg, src, OUT / "quest_journal.swf", PIN,
               {f"{PKG}/QuestsPage.as": quests_page, f"{PKG}/Quest_Journal.as": quest_journal,
                f"{PKG}/StatsPage.as": stats_page, f"{PKG}/JournalBottomBar.as": bottom_bar},
@@ -401,12 +396,12 @@ ON_LOAD = r'''   function onLoad()
       this.MiscQuestsOverlayBackground_mc._xscale = 150;
       this.QJO_BuildFrame();
       this.QJO_BuildTabs(this,0);
-      var hints = [this.QJO_HintLB,this.QJO_HintRB];
+      var hints = [this.QJO_HintLT,this.QJO_HintRT];
       var i = 0;
       var at;
       while(i < 2)
       {
-         hints[i].gotoAndStop(274 + i);
+         hints[i].gotoAndStop(280 + i);
          at = this.QJO_ToLocal(this,i != 0 ? 1075 : 179.9,55);
          hints[i]._x = at.x;
          hints[i]._y = at.y;
