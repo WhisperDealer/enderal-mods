@@ -23,6 +23,7 @@ all of it. **You edit the YAML, not the binary plugin.**
 |---|---|---|
 | [`src/Apocalypse/`](src/Apocalypse/) | `Apocalypse - Magic of Skyrim.esp` | Enai Siaion's spell pack converted for Enderal — form version lowered so Enderal's 1.5.97 engine will load it, Elder Scrolls proper nouns renamed, and its distribution rebuilt onto Enderal's own vendor and loot lists. A **replacement plugin**, installed over the original |
 | [`src/RelentlessSword/`](src/RelentlessSword/) | `Relentless Sword - Enderal.esp` | johnskyrim's *Relentless Sword SE*, rebuilt for Enderal — clean masters (his plugin masters the three DLC stubs), shadowsteel-tier stats, and Enderal's own blueprint + Handicraft gating instead of a Skyforge recipe that could never appear. A **standalone conversion**: plugin only, install his mod for the assets and disable his ESP |
+| [`src/DijaamDialogueFix/`](src/DijaamDialogueFix/) | `Enderal - Dijaam Dialogue Fix.esp` | Base-game bugfix: Dijaam's "Come, take a seat." at the Fat Leoran's bar, instead of German text and noise. One override, no assets |
 
 Run **`/mod-new-plugin`** to add another. `build/manifest.json` drives the build, and an empty
 `"releases": []` is legal — the build reports "nothing to build" and exits 0.
