@@ -285,6 +285,14 @@ the standard way to attach a script to the player:
 
 ---
 
+### Reusing a recorded line: `ResponseData` **[verified in game 2026-12-30]**
+
+To make one line speak another's text and voice, drop its `Responses:` and set `ResponseData: <the other INFO>`. The
+engine takes the subtitle **and** the voice file from that INFO, so nothing has to be copied or shipped. The target may
+be an ordinary line (tested with a scene line, `SCEN`), not only the "shared info" (`IDAT`) topics the vanilla data
+uses; same speaker and voice type in the test. The line keeps its own conditions and flags. Worked example:
+`src/DijaamDialogueFix/`.
+
 ## 6. Globals, gating and persistence
 
 **[community]** `GlobalVariable.SetValue` from Papyrus persists in the save. The standard daily-gate

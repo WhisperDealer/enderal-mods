@@ -168,6 +168,18 @@
         { "from": "src/EnderalKnotworks/knotwork/SKSE", "to": "SKSE" },
         { "from": "src/EnderalKnotworks/knotwork/README.md", "to": "" }
       ]
+    },
+    {
+      "$comment": "Base-game bugfix (Dijaam's 'From Dust to Gold', CQ_D_01): the line played when you talk to Dijaam at the bar before sitting down (INFO 139D04) has German text and a voice file of pure noise. One override borrows the recorded line 139D39 through ResponseData, so the archive carries no SureAI audio. ESL-flagged, masters Skyrim.esm only.",
+      "name": "Dijaam Dialogue Fix",
+      "archiveName": "Dijaam Dialogue Fix",
+      "fomod": false,
+      "plugins": [
+        {
+          "yamlSource": "src/DijaamDialogueFix/DijaamDialogueFixESP",
+          "dest": "Enderal - Dijaam Dialogue Fix.esp"
+        }
+      ]
     }
   ]
 }

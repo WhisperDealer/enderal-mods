@@ -1,0 +1,35 @@
+FormKey: 139D04:Skyrim.esm
+Flags:
+  Flags:
+  - Goodbye
+PreviousDialog: Null
+FavorLevel: None
+ResponseData: 139D39:Skyrim.esm
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsInDialogueWithPlayerConditionData
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsCurrentFurnitureRefConditionData
+    Target: 139DF0:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsInFurnitureStateConditionData
+    RunOnType: QuestAlias
+    RunOnTypeIndex: 0
+    FurnitureAnimType: Sit
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsInFurnitureStateConditionData
+    RunOnType: Reference
+    Reference: 000014:Skyrim.esm
+    RunOnTypeIndex: 0
+    FurnitureAnimType: Sit
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsAliasRefConditionData
+  ComparisonValue: 1
