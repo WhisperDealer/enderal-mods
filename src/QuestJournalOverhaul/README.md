@@ -65,6 +65,9 @@ another mod also ships `interface/quest_journal.swf` (a SkyUI copy, for example)
 
 Requires nothing beyond Enderal SE 2.1.4.4 itself, which ships SKSE.
 
+To choose each quest's knotwork yourself, install the **Knotwork version** instead. It needs Jelidity's Knotwork
+and reads the choices from an INI file.
+
 ## Licence
 
 Quest Journal Overhaul is licensed under the **GNU General Public License v3.0** (`LICENSE`), and so is this

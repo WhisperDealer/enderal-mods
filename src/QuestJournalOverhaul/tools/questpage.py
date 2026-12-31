@@ -3,13 +3,14 @@
 QJO's quest page and the journal (General Stats, System) are two menus that hand over to each other, so the
 page must carry the journal's tabs, level bar and date in the very same places, or they jump on a tab switch.
 """
+import importlib.util
 import pathlib
 import re
 import tempfile
 import xml.etree.ElementTree as ET
 
-from emblems import MAIN_QUEST_KNOTWORK, SIDE_QUEST_KNOTWORK
-from swfpatch import MOD, _frame_placement, _sprite, die, ffdec, move, replace_once
+from emblems import KNOTWORK_FIRST_ID, KNOTWORK_LABELS, MAIN_QUEST_KNOTWORK, SIDE_QUEST_KNOTWORK
+from swfpatch import HERE, MOD, _frame_placement, _sprite, die, ffdec, move, replace_once
 
 # "Level N" and its bar in the bottom bar, on all three pages of the Enderal look (stock: 600). They sit
 # clear of the date, and the bar is METER_NUDGE nearer the number than stock, so it reads as the level's and
@@ -219,3 +220,222 @@ def scale_page(root, scale, origin):
     for k, v in (("hasScale", "true"), ("scaleX", str(scale)), ("scaleY", str(scale)), ("nScaleBits", "18"),
                  ("translateX", str(round(origin[0] * 20))), ("translateY", str(round(origin[1] * 20))), ("nTranslateBits", "16")):
         m.set(k, v)
+
+
+# ---------------------------------------------------------------------------------------------
+# Pages where Jelidity's Knotwork (Nexus SSE 128235) chooses the title's piece (user, 2026-12-31), so that a
+# player changes a quest's in an INI. Knotwork.dll writes the INI's ID over the quest's TYPE, so the journal entry
+# the engine makes carries it, and the ID is a frame number in jelidity/knotwork.swf. That movie gets a clip of its
+# own (QJO_KnotJel, QJO_BackJel) at each place QJO's endpieces have one, and QJO_SetKnot shows one of the two:
+#   own_ids    37-45 come from QJO's endpieces (the Enderal look: Jelidity's file has blanks there)
+#   otherwise  every ID comes from the movie (Vel'dun's, with Enderal Knotworks' pieces in it)
+# A quest no INI lists arrives as type 8 (or 0, 6): then a "type" from another mod's quests/*.json still counts, as
+# in the ordinary version. enderal.json ships without types here, so it never overrules the INI.
+# ---------------------------------------------------------------------------------------------
+KNOT_DEPTHS = [(20, 22, "QJO_KnotJel"), (60, 59, "QJO_BackJel")]  # beside TitleKnotwork_mc and BackgroundKnotwork_mc
+KNOT_FRAMES = 61
+BRACKET_END = -2348                 # the right end of the bracket in QJO's own pieces, in twips
+BACK_SCALE = 7.693283
+
+KNOT_METHODS = r'''   function QJO_InitKnot()
+   {
+      this.QJO_KnotJel.stop();
+      this.QJO_BackJel.stop();
+      this.QJO_BackJel._alpha = 10;
+      var mask = this.createEmptyMovieClip("QJO_TitleMask_mc",this.getNextHighestDepth());
+      mask.beginFill(0,100);
+      mask.moveTo(-600,-60);
+      mask.lineTo(MASK_RIGHT,-60);
+      mask.lineTo(MASK_RIGHT,120);
+      mask.lineTo(-600,120);
+      mask.lineTo(-600,-60);
+      mask.endFill();
+      mask._y = this.QJO_KnotJel._y;
+      this.QJO_KnotJel.setMask(mask);
+      this.QJO_TitleMask = mask;
+      if(this.QJO_iKnot == undefined)
+      {
+         this.QJO_SetKnot(FIRST_ID);
+      }
+      else
+      {
+         this.QJO_PlaceTitle();
+      }
+   }
+   function QJO_ShowKnot(quest)
+   {
+      var id = quest.qjoKnot;
+      if(!(id >= 1 && id <= FRAME_COUNT) || id == 6)
+      {
+         id = 8;
+      }
+      var other = String(quest.type);
+      if(id != 8 || other == "8" || other == "undefined" || other == "NaN")
+      {
+         this.QJO_SetKnot(id);
+         return undefined;
+      }
+      var labels = [LABELS];
+      var i = 0;
+      while(i < labels.length)
+      {
+         if(other == labels[i])
+         {
+            this.QJO_SetKnot(FIRST_ID + i);
+            return undefined;
+         }
+         i += 1;
+      }
+      this.QJO_SetKnot(id,other);
+   }
+   function QJO_SetKnot(aiID, asOwnFrame)
+   {
+      var ownFrames = [OWN_FRAMES];
+      var own = asOwnFrame;
+      if(own == undefined)
+      {
+         own = ownFrames[aiID - FIRST_ID];
+      }
+      this.QJO_iKnot = aiID;
+      this.QJO_bOwnKnot = own != undefined;
+      this.TitleKnotwork._visible = this.QJO_bOwnKnot;
+      this.BackgroundKnotwork._visible = this.QJO_bOwnKnot;
+      this.QJO_KnotJel._visible = !this.QJO_bOwnKnot;
+      this.QJO_BackJel._visible = !this.QJO_bOwnKnot;
+      if(this.QJO_bOwnKnot)
+      {
+         this.TitleKnotwork.gotoAndStop(own);
+         this.BackgroundKnotwork.gotoAndStop(own);
+      }
+      else
+      {
+         this.QJO_KnotJel.gotoAndStop(aiID);
+         this.QJO_BackJel.gotoAndStop(aiID);
+      }
+      this.QJO_PlaceTitle();
+   }
+   function QJO_PlaceTitle()
+   {
+      var gap = TITLE_GAP;
+      var knot = this.TitleKnotwork;
+      var xs = [KNOT_XS];
+      if(!this.QJO_bOwnKnot)
+      {
+         gap = JEL_GAP;
+         knot = this.QJO_KnotJel;
+         xs = [JEL_XS];
+      }
+      var x = xs[knot._currentframe - 1];
+      if(x == undefined)
+      {
+         return undefined;
+      }
+      knot._x = x;
+      this.QJO_TitleMask._x = x;
+      this.QuestTitle._x = x - gap;
+      this.QuestTitle.textField._width = FIELD_END - this.QuestTitle._x;
+   }
+'''
+
+
+def _edge_box(shape):
+    spec = importlib.util.spec_from_file_location("qjo_knotwork", HERE / "06-faction-knotwork.py")
+    knot = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(knot)
+    return knot.edge_box(shape)
+
+
+def jel_boxes(cfg, swf):
+    """The drawn (left, right) of each frame's left-hand piece in a jelidity/knotwork.swf, in twips. From the edges: the
+    shapes' own bounds are a template's in most frames."""
+    with tempfile.TemporaryDirectory(prefix="qjo-jel-") as tmp:
+        ffdec(cfg, "-swf2xml", str(swf), str(pathlib.Path(tmp) / "k.xml"))
+        root = ET.parse(pathlib.Path(tmp) / "k.xml").getroot()
+    names = {t.find("names").find("item").text: t.find("tags").find("item").text for t in root.find("tags")
+             if t.get("type") == "ExportAssetsTag"}
+    shapes = {t.get("shapeId"): t for t in root.find("tags") if t.get("type", "").startswith("DefineShape")}
+    out, char = [], None
+    for x in _sprite(root, names["Knotwork"]).find("subTags"):
+        if x.get("type", "").startswith("PlaceObject"):
+            m = x.find("matrix")
+            if m is not None and (m.get("translateX") != "0" or m.get("hasScale") == "true"):
+                die(f"{swf}: a piece is placed off the origin")
+            char = x.get("characterId")
+        elif x.get("type") == "ShowFrameTag":
+            left, _, right, _ = _edge_box(shapes[char])
+            out.append((left, right if right < 0 else BRACKET_END))  # a two-ended piece: both ends in one shape
+    if len(out) != KNOT_FRAMES:
+        die(f"{swf}: {len(out)} frames, expected {KNOT_FRAMES}")
+    return out
+
+
+def knot_methods(cfg, text_left, field_end, swf, bracket_end, own_ids):
+    """The methods above for one look. `swf`: the movie its positions are measured from; `bracket_end`: where that
+    movie's brackets end (Vel'dun's stop short of QJO's, so its titles start further left)."""
+    boxes = jel_boxes(cfg, swf)
+    ours = [boxes[KNOTWORK_FIRST_ID - 1 + n] for n in range(len(KNOTWORK_LABELS))]
+    if not own_ids and any(abs(r - bracket_end) > 25 for _, r in ours):
+        die(f"{swf}: our pieces end at {[r for _, r in ours]}, expected {bracket_end}")
+    text_x = TEXT_START - text_left * 20
+    with tempfile.TemporaryDirectory(prefix="qjo-knots-") as tmp:
+        tmp = pathlib.Path(tmp)
+        own_xs = knot_xs(cfg, tmp, text_x)
+        labels = [x.get("name") for x in _sprite(ET.parse(tmp / "knots.xml").getroot(), "17").find("subTags")
+                  if x.get("type") == "FrameLabelTag"]
+    gap = (KNOT_X - TITLE_X) / 20
+    out = KNOT_METHODS
+    for k, v in (
+            ("MASK_RIGHT", round((bracket_end + 40) * KNOT_SCALE / 20, 2)),
+            ("FRAME_COUNT", KNOT_FRAMES),
+            ("OWN_FRAMES", ",".join(str(labels.index(x) + 1) for x in KNOTWORK_LABELS) if own_ids else ""),
+            ("LABELS", ",".join(f'"{x}"' for x in KNOTWORK_LABELS)),
+            ("FIRST_ID", KNOTWORK_FIRST_ID),
+            ("TITLE_GAP", gap),
+            ("JEL_GAP", round(gap + (BRACKET_END - bracket_end) * KNOT_SCALE / 20, 2)),
+            ("KNOT_XS", ",".join(map(str, own_xs))),
+            ("JEL_XS", ",".join(str(round((text_x - KNOT_SCALE * left) / 20, 2)) for left, _ in boxes)),
+            ("FIELD_END", round(field_end + 3, 2))):
+        out = out.replace(k, str(v))
+    return out
+
+
+def knot_script(t):
+    """Choose the piece by Knotwork's ID: run on title_script's output. The look's onLoad calls QJO_InitKnot, not
+    QJO_PlaceTitle, and masks QJO_BackJel as it masks BackgroundKnotwork."""
+    made = "location:this.QuestsList[_loc3_].location};\n"
+    t = replace_once(t, made, made + "            _loc2_.qjoKnot = Number(this.QuestsList[_loc3_].type);\n", "keep Knotwork's ID")
+    t = replace_once(t, "      this.TitleKnotwork.gotoAndStop(quest.type);\n      this.QJO_PlaceTitle();\n",
+                     "      this.QJO_ShowKnot(quest);\n", "the title's piece")
+    t = replace_once(t, "      this.BackgroundKnotwork.gotoAndStop(quest.type);\n", "", "the background's piece")
+    piece = MAIN_QUEST_KNOTWORK[1]
+    t = replace_once(t, f'            this.TitleKnotwork.gotoAndStop("{piece}");\n            this.QJO_PlaceTitle();\n',
+                     f"            this.QJO_SetKnot({KNOTWORK_FIRST_ID});\n", "the empty journal's piece")
+    t = replace_once(t, f'            this.BackgroundKnotwork.gotoAndStop("{piece}");\n', "", "the empty journal's background")
+    start = "      this.QJO_PlaceTitle();\n      this.MenuHeader_mc."
+    return replace_once(t, start, start.replace("QJO_PlaceTitle", "QJO_InitKnot"), "onLoad")
+
+
+def add_knot_clips(root, bracket_end):
+    """Import jelidity/knotwork.swf and place it beside QJO's own two endpieces. Run after those are in their final place."""
+    top, subs = root.find("tags"), _sprite(root, PAGE).find("subTags")
+    char = str(next_id(root))
+    own = [t for t in top if t.get("type", "").startswith("ImportAssets") and "knotwork_endpieces" in t.get("url")]
+    if len(own) != 1:
+        die("the endpieces' import is not where it was")
+    tag = ET.fromstring(ET.tostring(own[0]))
+    tag.set("url", own[0].get("url").replace("resources", "jelidity").replace("knotwork_endpieces", "knotwork"))
+    tag.find("tags").find("item").text = char
+    tag.find("names").find("item").text = "Knotwork"
+    top.insert(list(top).index(own[0]) + 1, tag)
+    for depth, new, name in KNOT_DEPTHS:
+        if any(x.get("depth") == str(new) for x in subs):
+            die(f"sprite {PAGE} depth {new} is taken")
+        old = _frame_placement(root, PAGE, 1, depth, 50)
+        p = ET.fromstring(ET.tostring(old))
+        for k, v in (("characterId", char), ("depth", str(new)), ("name", name)):
+            p.set(k, v)
+        if name == "QJO_BackJel":
+            if abs(float(p.find("matrix").get("scaleX")) - BACK_SCALE) > 0.001:
+                die("the background knotwork's scale changed")
+            move(p, dx=(BRACKET_END - bracket_end) * BACK_SCALE / 20)
+        subs.insert(list(subs).index(old) + 1, p)

@@ -95,11 +95,14 @@
   (`character_swaps` in `swfpatch`); check which sprite a clip is before sending it to a new label. A piece whose bracket is
   small beside its emblem is drawn at a `scale` below 1 (the side piece at 0.8), its bracket centred
   on the stock one, rather than crushing its tail to fit.
-- **A new quest of ours needs two things to look right in QJO** (worked in game 2026-12-28, the three Master Tomes quests).
+- **A new quest of ours needs three things to look right in QJO and beside the compass** (worked in game, 2026-12-28 and 2026-12-31).
   Difficulty: end the FIRST objective's text (and the fights') in SureAI's `(*)` to `(****)`; with no mark the
   banner is a blank shield. Knotwork: ship `interface/quests/<plugin name>.json` in the quest's own mod,
   `{"<plugin>.esp": {"<quest EditorID>": {"category": "side", "type": "EnderalQuest"}}}`: the DLL reads every
   `.json` in that folder, and a quest none of them lists draws the stock Skyrim piece of its type.
+  Knotwork again, for the compass's quest list and for journals without QJO, which cannot read that JSON: ship
+  `SKSE/Plugins/Knotwork/<mod name>.ini`, `[<plugin>.esp]` then `0x<FormID> = 38` (the Enderal logo). The INIs add up, and
+  without `Knotwork.dll` the file does nothing. IDs from 37 are ours: with Knotwork but none of our knotwork files, 38 is an empty banner.
 - **The stock journal can tell quests apart without a DLL.** Every `TitleList` entry the engine hands
   `quest_journal.swf` carries the quest's `formID` as a number, so a script edit in
   `QuestsPage.onQuestHighlight()` can choose per quest (`src/EnderalKnotworks/`, worked in
@@ -119,6 +122,12 @@
   gives types above 11 no section. Enderal's stock journal does not import the movie, and Knotwork's own journal
   is SkyUI's, not Enderal's. `src/EnderalKnotworks/tools/02` builds the Vel'dun patch this way,
   and `03` a `knotwork.swf` with none of Jelidity's art (their page asks before generative AI is used on their files).
+- **QJO's page can take its piece from Knotwork too** (worked in game 2026-12-31, both looks; `tools/questpage.py`). The
+  journal entry's `type` is Knotwork's ID, and the ID is the frame number, so the page places `jelidity/knotwork.swf`
+  beside its own endpieces and shows one of the two. Three things follow. The type no longer says which section a quest
+  belongs to, so `enderal.json` gives every quest a `category`. QJO's DLL writes a JSON `"type"` over the ID, so that
+  version's `enderal.json` has none, and the page keeps the ID from `SetQuests` (`qjoKnot`). Jelidity's pieces draw
+  both ends of the title (the right one is masked off), and Vel'dun's brackets end 537 twips short of QJO's.
 - **Vel'dun's compass quest list has its own copy of Knotwork's movie.** Its `QuestItemList.swf` (Compass Navigation
   Overhaul) imports `jelidity\knotwork.swf` relative to itself, so it reads the one under
   `Interface/InfinityUI/HUDMenu/HUDMovieBaseInstance/`, not the journal's. Same frames and canvas, with a 30-twip

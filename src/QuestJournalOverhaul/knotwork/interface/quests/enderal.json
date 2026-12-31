@@ -1,0 +1,339 @@
+{
+  "Enderal - Forgotten Stories.esm": {
+    "AffinityControl": {
+      "category": "side"
+    },
+    "FS_NQ05": {
+      "category": "side"
+    },
+    "FS_NQ07": {
+      "category": "side"
+    },
+    "FS_NQ08": {
+      "category": "side"
+    },
+    "FS_NQ09": {
+      "category": "side"
+    },
+    "FS_NQ10": {
+      "category": "side"
+    },
+    "FS_NQ11": {
+      "category": "side"
+    },
+    "FS_NQR_SQ_01": {
+      "category": "side"
+    },
+    "NQ_Bounty03": {
+      "category": "side"
+    },
+    "SympathyControl": {
+      "category": "side"
+    },
+    "_00E_FS_Theriantrophist_StorageSystem": {
+      "category": "side"
+    }
+  },
+  "Skyrim.esm": {
+    "CQC01": {
+      "category": "companion"
+    },
+    "CQC02": {
+      "category": "companion"
+    },
+    "CQC03": {
+      "category": "companion"
+    },
+    "CQC04": {
+      "category": "companion"
+    },
+    "CQC05": {
+      "category": "companion"
+    },
+    "CQC06": {
+      "category": "companion"
+    },
+    "CQJ01": {
+      "category": "companion"
+    },
+    "CQJ02": {
+      "category": "companion"
+    },
+    "CQJ03": {
+      "category": "companion"
+    },
+    "CQJ04": {
+      "category": "companion"
+    },
+    "CQJ05": {
+      "category": "companion"
+    },
+    "CQJ06": {
+      "category": "companion"
+    },
+    "CQ_D_01": {
+      "category": "guild"
+    },
+    "FS_CQT01": {
+      "category": "guild"
+    },
+    "FS_MQ18c": {
+      "category": "main"
+    },
+    "FS_NQ01": {
+      "category": "side"
+    },
+    "FS_NQ02": {
+      "category": "side"
+    },
+    "FS_NQ03": {
+      "category": "side"
+    },
+    "FS_NQ04": {
+      "category": "side"
+    },
+    "FS_NQ06": {
+      "category": "side"
+    },
+    "FS_NQR01": {
+      "category": "guild"
+    },
+    "FS_NQR02": {
+      "category": "guild"
+    },
+    "FS_NQR03": {
+      "category": "guild"
+    },
+    "FS_NQR04": {
+      "category": "guild"
+    },
+    "FS_NQR05": {
+      "category": "guild"
+    },
+    "MQ01": {
+      "category": "main"
+    },
+    "MQ02": {
+      "category": "main"
+    },
+    "MQ03": {
+      "category": "main"
+    },
+    "MQ04": {
+      "category": "main"
+    },
+    "MQ05": {
+      "category": "main"
+    },
+    "MQ05Prologue": {
+      "category": "main"
+    },
+    "MQ06": {
+      "category": "main"
+    },
+    "MQ07": {
+      "category": "main"
+    },
+    "MQ07A": {
+      "category": "main"
+    },
+    "MQ07b": {
+      "category": "main"
+    },
+    "MQ08Prologue": {
+      "category": "main"
+    },
+    "MQ09": {
+      "category": "side"
+    },
+    "MQ09a": {
+      "category": "main"
+    },
+    "MQ10b": {
+      "category": "main"
+    },
+    "MQ11a": {
+      "category": "main"
+    },
+    "MQ11b": {
+      "category": "main"
+    },
+    "MQ11c": {
+      "category": "main"
+    },
+    "MQ12a": {
+      "category": "main"
+    },
+    "MQ12b": {
+      "category": "main"
+    },
+    "MQ12c": {
+      "category": "main"
+    },
+    "MQ13a": {
+      "category": "main"
+    },
+    "MQ13b": {
+      "category": "main"
+    },
+    "MQ13c": {
+      "category": "main"
+    },
+    "MQ14": {
+      "category": "main"
+    },
+    "MQ15": {
+      "category": "main"
+    },
+    "MQ16": {
+      "category": "main"
+    },
+    "MQ17": {
+      "category": "main"
+    },
+    "MQ18a": {
+      "category": "main"
+    },
+    "MQ18b": {
+      "category": "main"
+    },
+    "MQP01": {
+      "category": "main"
+    },
+    "MQP02": {
+      "category": "main"
+    },
+    "MQP03": {
+      "category": "main"
+    },
+    "NQ01": {
+      "category": "side"
+    },
+    "NQ02": {
+      "category": "misc"
+    },
+    "NQ03": {
+      "category": "side"
+    },
+    "NQ05_RevengeIsSweet": {
+      "category": "side"
+    },
+    "NQ06_Freda": {
+      "category": "side"
+    },
+    "NQ07": {
+      "category": "side"
+    },
+    "NQ09": {
+      "category": "side"
+    },
+    "NQ10_Elfride": {
+      "category": "side"
+    },
+    "NQ11": {
+      "category": "side"
+    },
+    "NQ12": {
+      "category": "side"
+    },
+    "NQ13": {
+      "category": "side"
+    },
+    "NQ14": {
+      "category": "side"
+    },
+    "NQ15": {
+      "category": "side"
+    },
+    "NQ16": {
+      "category": "side"
+    },
+    "NQ17": {
+      "category": "side"
+    },
+    "NQ18": {
+      "category": "side"
+    },
+    "NQ19": {
+      "category": "side"
+    },
+    "NQ21": {
+      "category": "side"
+    },
+    "NQ22": {
+      "category": "side"
+    },
+    "NQ23": {
+      "category": "side"
+    },
+    "NQ24": {
+      "category": "side"
+    },
+    "NQ25": {
+      "category": "misc"
+    },
+    "NQ26": {
+      "category": "side"
+    },
+    "NQ29": {
+      "category": "misc"
+    },
+    "NQ30": {
+      "category": "side"
+    },
+    "NQ31": {
+      "category": "side"
+    },
+    "NQ32": {
+      "category": "side"
+    },
+    "NQ33": {
+      "category": "side"
+    },
+    "NQ34": {
+      "category": "side"
+    },
+    "NQ36": {
+      "category": "misc"
+    },
+    "NQ40": {
+      "category": "side"
+    },
+    "NQ41": {
+      "category": "side"
+    },
+    "NQ_Bounty01": {
+      "category": "side"
+    },
+    "NQ_Bounty02": {
+      "category": "side"
+    },
+    "NQ_G_00": {
+      "category": "guild"
+    },
+    "NQ_G_01": {
+      "category": "guild"
+    },
+    "NQ_G_02": {
+      "category": "guild"
+    },
+    "NQ_G_03": {
+      "category": "guild"
+    },
+    "NQ_G_04": {
+      "category": "guild"
+    },
+    "NQ_G_05": {
+      "category": "guild"
+    },
+    "NQ_G_06": {
+      "category": "guild"
+    },
+    "NQ_G_07Dijaam": {
+      "category": "guild"
+    },
+    "NQ_G_07Mael": {
+      "category": "guild"
+    }
+  }
+}

@@ -76,6 +76,12 @@ EMBLEMS = {
     "companion": COMPANION_KNOTWORK,
     "guild": GUILD_KNOTWORK,
 }
+# Jelidity's Knotwork IDs of the quests' own pieces, from 37 on, in the order Enderal Knotworks' INI uses
+# (knotworks.py there checks it). Used by the pages that let Knotwork choose the piece (questpage.py).
+KNOTWORK_FIRST_ID = 37
+KNOTWORK_LABELS = ["HolyOrderQuest", "EnderalQuest", "GoldenSickle", "Rhalata", "Calia", "Jespar", "Bounty", "EnderalMisc",
+                   "DustPit"]
+
 PLAIN_FRAME = 8  # the plain side-quest knotwork
 
 # Side and misc knotworks (user, 2026-12-21), frames 06 adds after the questline ones. SIDE_KNOTWORK: the
