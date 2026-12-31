@@ -119,6 +119,11 @@
   gives types above 11 no section. Enderal's stock journal does not import the movie, and Knotwork's own journal
   is SkyUI's, not Enderal's. `src/EnderalKnotworks/tools/02` builds the Vel'dun patch this way,
   and `03` a `knotwork.swf` with none of Jelidity's art (their page asks before generative AI is used on their files).
+- **Vel'dun's compass quest list has its own copy of Knotwork's movie.** Its `QuestItemList.swf` (Compass Navigation
+  Overhaul) imports `jelidity\knotwork.swf` relative to itself, so it reads the one under
+  `Interface/InfinityUI/HUDMenu/HUDMovieBaseInstance/`, not the journal's. Same frames and canvas, with a 30-twip
+  black outline beneath each piece. New IDs put only on the journal's copy show there as the placeholder banner.
+  `src/EnderalKnotworks/tools/02` writes both (2026-12-31).
 - **Vel'dun UI loads its art at runtime.** Its journal's frame, tabs and XP bar are `loadMovie` calls on
   `deardiary_dm/quest_journal/*.swf`, so another menu can wear the same look without containing any of it
   (`src/QuestJournalOverhaul/tools/07-build-veldun.py`; worked in game 2026-12-23). The page divider is part of
