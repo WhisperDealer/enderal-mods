@@ -8,7 +8,9 @@ description: Build, repair and verify a navmesh (NAVM) for an Enderal SE interio
 Tool: `tools/navmesh-gen/`. Its README has the algorithm and its calibration. This file is the
 workflow. It builds on the `cell-render` skill, which renders the cell with its collision.
 
-**Not yet proven in game.** The 2026-12-20 test only had Adrian walk from the enchanter to the
+**For a room NPCs must live in, make the mesh in the Creation Kit** (guide:
+`C:/dev/tools/mcp-creationkit/skills/creation-kit/SKILL.md`). The baker below has never been seen working in
+game, though it was only tried before the block labels were fixed. The 2026-12-20 test only had Adrian walk from the enchanter to the
 miniature's table, a few steps. On 2026-12-30, wandering, he walked into both. The mesh was right
 in the Creation Kit, but the plugin had no NAVI record registering it.
 
@@ -111,7 +113,7 @@ idles, so a loft with nothing on it may go untested.
 - **Register every navmesh in a NAVI record.** Write `NavigationMeshInfoMaps/Null.yaml` with
   `FormKey: 000000:Skyrim.esm` (Spriggit fails without the line) and one entry for each of our own
   meshes. `src/SunfiresLight/tools/06-navmesh.ps1` does it. All 6,895 navmeshes of Enderal, EAM SE
-  and Apocalypse have an entry. The in-game effect is still to be confirmed (2026-12-30).
+  and Apocalypse have an entry. On its own it did not make Adrian use the mesh (2026-12-30).
 
 ## The older lattice builder (the closet still uses it)
 

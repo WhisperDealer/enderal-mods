@@ -427,7 +427,7 @@ way a piece faces, what overlaps, where the navmesh breaks) in seconds; it says 
 lighting or scripts. See `tools/cell-render/README.md` and the `cell-render` skill; the
 `cell-visual-reviewer` agent reviews a room for placement defects, and the `navmesh-engineer`
 agent builds and repairs navmeshes. After `01-workshop-cell.ps1` the
-workshop regenerates in the order **01, 03, 02, 06, 07** (then 09 if Talia's records matter).
+workshop regenerates in the order **01, 03, 02, 06, 07, 08** (then 09 if Talia's records matter).
 **For a navmesh, use
 `tools/navmesh-gen/`**: it builds one from the room's real collision (stairs, lofts, doorways) and
 writes it into the YAML, and its debug view shows why two parts of a room do not join.
