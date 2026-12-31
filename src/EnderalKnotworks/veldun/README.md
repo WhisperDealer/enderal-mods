@@ -11,6 +11,8 @@ quest draws which piece is a list in an INI file that you can edit.
    Knotwork.
 3. Install this patch, and let it win over both.
 
+- The quest list beside the compass (**Compass Navigation Overhaul** in Vel'dun's skin) shows the same pieces, outlined
+  in black like Vel'dun's own.
 - Enderal Knotworks itself is not needed with this patch, and must not win over Vel'dun's
   `interface/quest_journal.swf`.
 - **Knotwork for Enderal** is not needed. If you have it, this patch's choices win.

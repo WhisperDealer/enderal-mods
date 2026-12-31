@@ -21,22 +21,32 @@ Six of the nine are Nithog's own redrawings of that result (2026-12-31), in nith
 listed in REDRAWN: those are placed as drawn, not traced. All six share one canvas, 1310 x 520 at 2 twips
 to the unit, which is the space above. Jespar, Bounty and DustPit are still traced.
 
+The compass quest list (Compass Navigation Overhaul in Vel'dun's skin) draws from a SECOND knotwork.swf, under
+InfinityUI, with the same frames on the same canvas and a black outline beneath each. Untouched, it shows its
+placeholder (a banner) for all of our IDs, so our pieces go on that one too, outlined the same way.
+
 Source: nithog/*.svg (gitignored: Nithog's art, like the SWF; keep a copy)
         <modsDir>/Vel'dun UI Enderal - Quest Journal Knotwork/Interface/jelidity/knotwork.swf (the patch
         folder "Vel'dun Vanilla Quest System Journal Knotwork patch" of Vel'dun UI Enderal 1.7)
+        <modlistsRoot>/Zenderal/mods/Vel'dun UI Enderal Default/Interface/<HUD path>/jelidity/knotwork.swf (the
+        compass copy: Basenderal's install of Vel'dun has no compass files)
 Output: src/EnderalKnotworks/veldun/interface/jelidity/knotwork.swf (gitignored: Nithog's file with our
         pieces on it. On our Nexus page with Nithog's permission; never commit it or release it from here)
+        src/EnderalKnotworks/veldun/interface/<HUD path>/jelidity/knotwork.swf (the same, for the compass)
         src/EnderalKnotworks/veldun/SKSE/Plugins/Knotwork/enderal-knotworks.ini (ours, committed)
 Run:    py -I src/EnderalKnotworks/tools/02-build-veldun-knotwork.py
-Needs the svgelements package (as well as potracer), tools.json keys ffdec and modsDir, and reference/base/.
+Needs the svgelements package (as well as potracer), tools.json keys ffdec, modsDir and modlistsRoot, and reference/base/.
 """
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
+import numpy as np
 import svgelements
+from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from knotworks import (HERE, IDS, LABELS, MOD, REPO, _values, art, die, ffdec, frames_of, knot, pin_source,  # noqa: E402
@@ -60,6 +70,11 @@ SPRITE = "182"         # exported as "Knotwork"
 PLACEHOLDER = "553"    # the shape on every unused frame
 PIN = HERE / "knotwork.veldun.sha256"
 SWF = MOD / "veldun" / "interface" / "jelidity" / "knotwork.swf"
+HUD = pathlib.PurePath("InfinityUI/HUDMenu/HUDMovieBaseInstance/jelidity/knotwork.swf")
+HUD_PIN = HERE / "knotwork.veldun-hud.sha256"
+HUD_SWF = MOD / "veldun" / "interface" / HUD
+OUTLINE = 30           # twips, measured on Vel'dun's compass pieces
+ZOOM = 8               # of the render the outline is traced from: 2.5 twips to the pixel
 INI = MOD / "veldun" / "SKSE" / "Plugins" / "Knotwork" / "enderal-knotworks.ini"
 
 
@@ -163,7 +178,39 @@ def add_pieces(xml_in, xml_out, boxes):
     return ids
 
 
-def verify(old_xml, new_xml, ids, boxes):
+def outlined(png, svg_text, box):
+    """(SVG text, box) of a piece with the compass copy's black outline beneath it. png is the finished
+    journal frame at ZOOM; its ink spans box, which is what places it."""
+    px = 20 / ZOOM
+    ink = np.array(Image.open(png).convert("RGBA"))[..., 3] > 127
+    rows, cols = np.where(ink.any(1))[0], np.where(ink.any(0))[0]
+    ink = ink[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1]
+    w, h = box[2] - box[0], box[3] - box[1]
+    if abs(ink.shape[1] * px - w) > 20 or abs(ink.shape[0] * px - h) > 20:
+        die(f"{png}: ink of {ink.shape[1] * px:.0f} x {ink.shape[0] * px:.0f} twips, expected {w} x {h}")
+    n = round(OUTLINE / px)
+    fat = np.zeros((ink.shape[0] + 2 * n, ink.shape[1] + 2 * n), bool)
+    for dy in range(-n, n + 1):
+        for dx in range(-n, n + 1):
+            if dx * dx + dy * dy <= n * n:
+                fat[n + dy:n + dy + ink.shape[0], n + dx:n + dx + ink.shape[1]] |= ink
+    W, H = w + 2 * OUTLINE, h + 2 * OUTLINE
+
+    def placed(text, x, y, wide, high):
+        vw, vh = map(float, re.search(r'viewBox="0 0 (\S+) (\S+)"', text).groups())
+        out = ""
+        for e in ET.fromstring(text):
+            shape = svgelements.Path(e.get("d")) * svgelements.Matrix(wide / vw, 0, 0, high / vh, x, y)
+            shape.reify()
+            out += f'<path fill="{e.get("fill")}" fill-rule="{e.get("fill-rule")}" d="{path_data(shape)}"/>'
+        return out
+    black = knot.svg(fat)[0].replace(f'fill="{COLOUR}"', 'fill="#000000"')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+            + placed(black, 0, 0, W, H) + placed(svg_text, OUTLINE, OUTLINE, w, h) + "</svg>",
+            (box[0] - OUTLINE, box[1] - OUTLINE, box[2] + OUTLINE, box[3] + OUTLINE))
+
+
+def verify(old_xml, new_xml, ids, boxes, colours):
     """Only the nine frames' characters and the nine new shapes differ from Vel'dun's movie."""
     old, sp_old = parts(ET.parse(old_xml).getroot())
     new, sp_new = parts(ET.parse(new_xml).getroot())
@@ -180,50 +227,63 @@ def verify(old_xml, new_xml, ids, boxes):
     names = [name for name, _ in frames_of(sp_new)]
     if any(names[n - 1] != str(n) for n in IDS.values()):
         die("a label does not sit on the frame of its own number")
-    rgb = tuple(str(int(COLOUR[i:i + 2], 16)) for i in (1, 3, 5))
+    rgb = {tuple(str(int(c[i:i + 2], 16)) for i in (1, 3, 5)) for c in colours}
     for sid, box in zip(ids, boxes):
         s = shapes[str(sid)]
-        if {(c.get("red"), c.get("green"), c.get("blue")) for c in s.iter("color")} != {rgb}:
-            die(f"shape {sid}: not {COLOUR} only")
+        if {(c.get("red"), c.get("green"), c.get("blue")) for c in s.iter("color")} != rgb:
+            die(f"shape {sid}: not {colours} only")
         got = knot.edge_box(s)
         if max(abs(a - b) for a, b in zip(got, box)) > 25:  # a curve's anchors can sit inside its box
             die(f"shape {sid}: edges span {got}, target box {box}")
 
 
-def main():
-    cfg = tools("modsDir")
-    src = pathlib.Path(cfg["modsDir"]) / "Vel'dun UI Enderal - Quest Journal Knotwork" / "Interface" / "jelidity" / "knotwork.swf"
+def build(cfg, src, pin, out, pieces, colours, tmp):
+    """src with pieces, [(SVG text, box)] in LABELS' order, on their frames, checked and written to out."""
     if not src.is_file():
         die(f"no {src}")
-    pin_source(src, PIN)
+    pin_source(src, pin)
+    tmp.mkdir()
+    svgs, boxes = [], [box for _, box in pieces]
+    for label, (text, _) in zip(LABELS, pieces):
+        svgs.append(tmp / f"{label}.svg")
+        svgs[-1].write_text(text, encoding="utf-8")
+    ffdec(cfg, "-swf2xml", str(src), str(tmp / "a.xml"))
+    ids = add_pieces(tmp / "a.xml", tmp / "b.xml", boxes)
+    ffdec(cfg, "-xml2swf", str(tmp / "b.xml"), str(tmp / "b.swf"))
+    ffdec(cfg, "-replace", str(tmp / "b.swf"), str(tmp / "c.swf"),
+          *[a for sid, p in zip(ids, svgs) for a in (str(sid), str(p))])
+    ffdec(cfg, "-swf2xml", str(tmp / "c.swf"), str(tmp / "check.xml"))
+    verify(tmp / "a.xml", tmp / "check.xml", ids, boxes, colours)
+    if (tmp / "c.swf").read_bytes()[:3] != src.read_bytes()[:3]:
+        die("the compression changed")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(tmp / "c.swf", out)
+    print(f"OK  {out.relative_to(REPO)} ({out.stat().st_size} bytes)")
+
+
+def main():
+    cfg = tools("modsDir", "modlistsRoot")
     knot.GREY = COLOUR
     table = quest_table()
+    pieces = []
+    for label in LABELS:
+        if label in REDRAWN:
+            pieces.append(redrawn(REPO / "nithog" / f"{REDRAWN[label]}.svg"))
+        else:
+            mask, box = left(label)
+            pieces.append((knot.svg(mask)[0], box))
+        print(f"    {IDS[label]} {label}: {sum(map(len, table[label]))} quests, box {pieces[-1][1]}")
     with tempfile.TemporaryDirectory(prefix="ekn-") as tmp:
         tmp = pathlib.Path(tmp)
-        boxes, svgs = [], []
-        for label in LABELS:
-            if label in REDRAWN:
-                text, box = redrawn(REPO / "nithog" / f"{REDRAWN[label]}.svg")
-            else:
-                mask, box = left(label)
-                text = knot.svg(mask)[0]
-            (tmp / f"{label}.svg").write_text(text, encoding="utf-8")
-            svgs.append(tmp / f"{label}.svg")
-            boxes.append(box)
-            print(f"    {IDS[label]} {label}: {sum(map(len, table[label]))} quests, box {box}")
-        ffdec(cfg, "-swf2xml", str(src), str(tmp / "a.xml"))
-        ids = add_pieces(tmp / "a.xml", tmp / "b.xml", boxes)
-        ffdec(cfg, "-xml2swf", str(tmp / "b.xml"), str(tmp / "b.swf"))
-        ffdec(cfg, "-replace", str(tmp / "b.swf"), str(tmp / "c.swf"),
-              *[a for sid, p in zip(ids, svgs) for a in (str(sid), str(p))])
-        ffdec(cfg, "-swf2xml", str(tmp / "c.swf"), str(tmp / "check.xml"))
-        verify(tmp / "a.xml", tmp / "check.xml", ids, boxes)
-        if (tmp / "c.swf").read_bytes()[:3] != src.read_bytes()[:3]:
-            die("the compression changed")
-        SWF.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(tmp / "c.swf", SWF)
-        count = write_ini(INI, table)
-    print(f"OK  {SWF.relative_to(REPO)} ({SWF.stat().st_size} bytes), {INI.name}: {count} quests")
+        build(cfg, pathlib.Path(cfg["modsDir"]) / "Vel'dun UI Enderal - Quest Journal Knotwork" / "Interface" / "jelidity"
+              / "knotwork.swf", PIN, SWF, pieces, {COLOUR}, tmp / "journal")
+        ffdec(cfg, "-zoom", str(ZOOM), "-format", "sprite:png", "-selectid", SPRITE, "-export", "sprite",
+              str(tmp / "png"), str(SWF))
+        pngs = {int(p.stem): p for p in (tmp / "png").rglob("*.png")}
+        build(cfg, pathlib.Path(cfg["modlistsRoot"]) / "Zenderal" / "mods" / "Vel'dun UI Enderal Default" / "Interface" / HUD,
+              HUD_PIN, HUD_SWF, [outlined(pngs[IDS[label]], *piece) for label, piece in zip(LABELS, pieces)],
+              {COLOUR, "#000000"}, tmp / "compass")
+    print(f"OK  {INI.name}: {write_ini(INI, table)} quests")
 
 
 if __name__ == "__main__":
