@@ -76,6 +76,7 @@
         { "from": "src/SunfiresLight/SEQ", "to": "SEQ" },
         { "from": "src/SunfiresLight/Sound", "to": "Sound" },
         { "from": "src/SunfiresLight/interface", "to": "interface" },
+        { "from": "src/SunfiresLight/SKSE", "to": "SKSE" },
         { "from": "src/SunfiresLight/README.md", "to": "" }
       ]
     },
@@ -99,6 +100,7 @@
         { "from": "src/WritingOnTheWall/Sound", "to": "Sound" },
         { "from": "src/WritingOnTheWall/Meshes", "to": "Meshes" },
         { "from": "src/WritingOnTheWall/interface", "to": "interface" },
+        { "from": "src/WritingOnTheWall/SKSE", "to": "SKSE" },
         { "from": "src/WritingOnTheWall/README.md", "to": "" }
       ]
     },
@@ -127,6 +129,7 @@
           "to": "Sound"
         },
         { "from": "src/HollowMan/interface", "to": "interface" },
+        { "from": "src/HollowMan/SKSE", "to": "SKSE" },
         {
           "from": "src/HollowMan/README.md",
           "to": ""
