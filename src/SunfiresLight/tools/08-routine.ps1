@@ -54,6 +54,7 @@ $sl = Read-Text (Join-Path $ref 'Packages\SuntempleTaliaSleep0x8 - 047E7F_Skyrim
 $sl = Sub $sl '^FormKey: .*$' "FormKey: $(Fk 0xA10)"
 $sl = Sub $sl '^EditorID: .*$' 'EditorID: _SFL_SunwrightSleep22x10'
 if ($sl -match '(?m)^Version2: ') { $sl = Sub $sl '^Version2: \d+\n' '' }
+$sl = Sub $sl '^- AllowIdleChatter\n' ''      # he talked in his sleep
 $sl = Sub $sl '^ScheduleDayOfWeek: Any$' "ScheduleDayOfWeek: Any`nScheduleHour: $BED"
 $sl = Sub $sl '^ScheduleDurationInMinutes: 480$' "ScheduleDurationInMinutes: $((24 - $BED + $WAKE) * 60)"
 $sl = Sub $sl '^        MutagenObjectType: LocationKeyword\n        Link: 05D5E7:Skyrim\.esm\n      Radius: 500$' "        MutagenObjectType: LocationTarget`n        Link: $(Fk 0xA15)`n      Radius: 256"
