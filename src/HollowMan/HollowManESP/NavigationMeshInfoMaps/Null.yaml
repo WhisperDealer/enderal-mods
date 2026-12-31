@@ -1,0 +1,19 @@
+FormKey: 000000:Skyrim.esm
+Version2: 1
+NavMeshVersion: 12
+MapInfos:
+- NavigationMesh: 000AFF:Master Tomes - The Hollow Man.esp
+  Point: 124.93975, -94.288707, -15.497291
+  LinkedDoors:
+  - Unknown: -460622861
+    Door: 000801:Master Tomes - The Hollow Man.esp
+  Unknown2: -1511415748
+  Parent:
+    MutagenObjectType: NavigationMapInfoCellParent
+    ParentCell: 000800:Master Tomes - The Hollow Man.esp
+PreferredPathing:
+  NavmeshSets:
+  - Navmeshes:
+    - 07BC48:Skyrim.esm
+  NavmeshTree:
+  - NavMesh: 07BC48:Skyrim.esm

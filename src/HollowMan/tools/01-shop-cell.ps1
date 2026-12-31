@@ -44,7 +44,18 @@ $SWAP = @{
 }
 $swapped = 0
 # Taken out after a build had been played: each keeps its FormID slot, so nothing after it is renumbered.
-$RETIRED = @{ '0CF93B:Skyrim.esm' = 'a chair at the mouth of the bed nook, in her way to the desk (2026-12-27)' }
+$RETIRED = @{
+  '0CF93B:Skyrim.esm' = 'a chair at the mouth of the bed nook, in her way to the desk (2026-12-27)'
+  # 2026-12-31: the gap between desk and bed was 46 units and she is 44 wide, so she could not get into bed
+  '0CF847:Skyrim.esm' = 'the small desk'   # was 853
+  '0CF8FF:Skyrim.esm' = 'a candle on that desk'   # was 87B
+  '0CF900:Skyrim.esm' = 'a candle on that desk'   # was 87C
+  '0CF901:Skyrim.esm' = 'a candle on that desk'   # was 87D
+  '0CF902:Skyrim.esm' = 'a candle on that desk'   # was 87E
+  '0CF903:Skyrim.esm' = 'a candle on that desk'   # was 87F
+  '0CF904:Skyrim.esm' = 'a candle on that desk'   # was 880
+  '0CF905:Skyrim.esm' = 'the book on that desk'   # was 881
+}
 $burned = 0
 $DOOR = '0CF7C0:Skyrim.esm'
 

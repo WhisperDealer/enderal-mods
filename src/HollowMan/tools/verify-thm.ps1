@@ -47,7 +47,7 @@ foreach ($mst in $roots.Keys) {
 $holders = @{ 'Skyrim.esm' = @('Skyrim.esm', 'Update.esm', 'Enderal - Forgotten Stories.esm'); 'Update.esm' = @('Update.esm'); 'Enderal - Forgotten Stories.esm' = @('Enderal - Forgotten Stories.esm') }
 $unresolved = @()
 foreach ($k in $used.Keys) {
-  if ($k -eq $fkPlayer) { continue }
+  if ($k -eq $fkPlayer -or $k -eq '000000:Skyrim.esm') { continue }      # the second is NAVI, whose FormID is 0 (06)
   $hex = $k.Substring(0, 6); $mst = $k.Substring(7)
   if ($mst -eq $ESP) { if (-not $defined.ContainsKey($k)) { $fail += "$k is used in $($used[$k]) and defined nowhere in the tree" }; continue }
   if ($names[$mst].Contains($hex)) { continue }
@@ -97,7 +97,7 @@ if (($seqIds -join ' ') -ne ($sge -join ' ')) { $fail += "SEQ lists $($seqIds -j
 
 # ---------------------------------------------------------------- overrides, and the late generators' work
 $over = @($defined.Keys | Where-Object { -not $_.EndsWith(":$ESP") } | Sort-Object)
-$expect = @('0375C5', '0813CC', '0CC03C', '0CC03D', '0CC52D', '0CC545', '0EEDA4', '0EEDA5' | ForEach-Object { "${_}:Skyrim.esm" })
+$expect = @('000000', '0375C5', '0813CC', '0CC03C', '0CC03D', '0CC52D', '0CC545', '0EEDA4', '0EEDA5' | ForEach-Object { "${_}:Skyrim.esm" })
 if (($over -join ' ') -ne ($expect -join ' ')) { $fail += "overrides: $($over -join ' ')" }
 $shopText = Read-Text $shopFile
 if ($shopText -notmatch 'NavigationMeshes:' -or $shopText -notmatch 'NavigationDoorLink:') { $fail += 'the shop has no navmesh: run 06 last' }

@@ -24,7 +24,7 @@ $who = Sub $who '^    Level: 1$' '    Level: 30'
 $who = Sub $who '^(  DispositionBase: 35\n)' "`$1  TemplateFlags:`n  - Traits`nFactions:`n- Faction: $(Fk $ID.VendorFaction)`n  Fluff: 0x000000`n"
 $who = Sub $who '^(Voice: .+\n)' "`$1Template: 14712C:Skyrim.esm`n"
 $who = Sub $who '^  Mood: Fear\n' ''
-$who = Sub $who '^(Class: .+\n)' "Packages:`n- $(Fk $ID.WalkPackage)`n- $(Fk $ID.CounterPackage)`n`$1"
+$who = Sub $who '^(Class: .+\n)' "Packages:`n- $(Fk $ID.WalkPackage)`n- $(Fk $ID.SleepPackage)`n- $(Fk $ID.SitPackage)`n- $(Fk $ID.CounterPackage)`n`$1"
 $who = Name-Block $who 'Isra Candlewick'
 $who = Sub $who '^DefaultOutfit: .+$' 'DefaultOutfit: 0D93ED:Skyrim.esm'       # 03E_Wildmagieroutfit
 Write-Text (Path-Of 'Npcs' '_THM_IsraCandlewick' $ID.Isra) $who
@@ -56,6 +56,27 @@ $pk = Sub $pk '^        Link: 13C3FE:Skyrim\.esm$' "        Link: $(Fk $ID.Stand
 if ($pk -match '(?m)^Conditions:') { throw '13C401 has conditions now' }
 $pk = $pk.TrimEnd("`n") + "`nConditions:`n" + (Cond-Stage (Fk $ID.Quest) 'GreaterThanOrEqualTo' 50) + (Cond-Stage (Fk $ID.Quest) 'LessThan' 100)
 Write-Text (Path-Of 'Packages' '_THM_IsraWalkToDesk' $ID.WalkPackage) $pk
+
+# Her day: in her chair at the long table from 8 to 22, in bed from 22 to 8. The quest's walk comes first in her
+# list, and _THM_IsraKeepShop last, for when the chair is taken. Both are SureAI's own, with other targets and hours.
+$WAKE = 8; $BED = 22
+$st = Read-Text (Find-Record $sky 'Packages' '07DBED')     # _00E_Bauernkueste_Kath_Sit1
+$st = Sub $st '^FormKey: .+$' "FormKey: $(Fk $ID.SitPackage)"; $st = Sub $st '^EditorID: .+$' 'EditorID: _THM_IsraSitAtDesk8x14'; $st = Sub $st '^Version2: \d+\n' ''
+$st = Sub $st '^PreferredSpeed: Run$' 'PreferredSpeed: Walk'
+$st = Sub $st '^ScheduleHour: 20$' "ScheduleHour: $WAKE"; $st = Sub $st '^ScheduleDurationInMinutes: 240$' "ScheduleDurationInMinutes: $(($BED - $WAKE) * 60)"
+$st = Sub $st '^      Reference: 07E97F:Skyrim\.esm$' "      Reference: $(Fk $ID.Chair)"
+if ($st -match '(?m)^Conditions:') { throw '07DBED has conditions now' }
+Write-Text (Path-Of 'Packages' '_THM_IsraSitAtDesk8x14' $ID.SitPackage) $st
+$sl = Read-Text (Find-Record $sky 'Packages' '047E7F')     # SuntempleTaliaSleep0x8, as Adrian's: the doors stay unlocked
+$sl = Sub $sl '^FormKey: .+$' "FormKey: $(Fk $ID.SleepPackage)"; $sl = Sub $sl '^EditorID: .+$' 'EditorID: _THM_IsraSleep22x10'; $sl = [regex]::Replace($sl, '(?m)^Version2: \d+\n', '')
+$sl = Sub $sl '^PreferredSpeed: Run$' 'PreferredSpeed: Walk'
+$sl = Sub $sl '^- AllowIdleChatter\n' ''                   # Adrian talks in his sleep
+$sl = Sub $sl '^ScheduleDayOfWeek: Any$' "ScheduleDayOfWeek: Any`nScheduleHour: $BED"
+$sl = Sub $sl '^ScheduleDurationInMinutes: 480$' "ScheduleDurationInMinutes: $((24 - $BED + $WAKE) * 60)"
+$sl = Sub $sl '^        MutagenObjectType: LocationKeyword\n        Link: 05D5E7:Skyrim\.esm\n      Radius: 500$' "        MutagenObjectType: LocationTarget`n        Link: $(Fk $ID.BedMarker)`n      Radius: 256"
+if ($sl -match '(?m)^Conditions:') { throw '047E7F has conditions now' }
+if ($sl -notmatch '(?m)^- Key: 15\n  Value:\n    MutagenObjectType: PackageDataBool\n-') { throw 'the sleep package now locks doors' }
+Write-Text (Path-Of 'Packages' '_THM_IsraSleep22x10' $ID.SleepPackage) $sl
 
 # ---------------------------------------------------------------- shop
 $fa = Read-Text (Find-Record $sky 'Factions' '0F76C8')
@@ -107,5 +128,9 @@ $ch = Sub $ch '(?s)^Items:\n.*?(?=^[A-Z])' "Items:`n- Item:`n    Item: 00000F:Sk
 Write-Text (Path-Of 'Containers' '_THM_Merchant_Isra' $ID.Chest) $ch
 
 # behind the long table, where Barnabas stood; the chest under the floor
-Merge-Refs $shopFile @('IsraRef', 'ChestRef', 'Counter') ((Placed $ID.Counter '_THM_IsraCounterMarker' '000034:Skyrim.esm' '177, 243, 0' '0, 0, 3.1415927') + (Placed $ID.IsraRef '_THM_IsraREF' (Fk $ID.Isra) '177, 243, 2' '0, 0, 3.1415927' $false $true) + (Placed $ID.ChestRef '_THM_IsraChestREF' (Fk $ID.Chest) '177, 243, -130' ''))
+# the chair as 01 wrote it, made persistent; and the floor beside the bed
+$seat = Get-Ref (Read-Text $shopFile) (Fk $ID.Chair)
+if ($seat -notmatch '(?m)^  Base: 0B9E01:Skyrim\.esm$') { throw 'ref 84E is not her chair any more: 01 numbers it' }
+$seatRef = Placed $ID.Chair '_THM_IsraChairREF' '0B9E01:Skyrim.esm' ([regex]::Match($seat, '(?m)^    Position: (.+)$').Groups[1].Value) ([regex]::Match($seat, '(?m)^    Rotation: (.+)$').Groups[1].Value)
+Merge-Refs $shopFile @('IsraRef', 'ChestRef', 'Counter', 'Chair', 'BedMarker') ($seatRef + (Placed $ID.BedMarker '_THM_IsraBedMarker' '000034:Skyrim.esm' '270, -430, 0' '') + (Placed $ID.Counter '_THM_IsraCounterMarker' '000034:Skyrim.esm' '177, 243, 0' '0, 0, 3.1415927') + (Placed $ID.IsraRef '_THM_IsraREF' (Fk $ID.Isra) '177, 243, 2' '0, 0, 3.1415927' $false $true) + (Placed $ID.ChestRef '_THM_IsraChestREF' (Fk $ID.Chest) '177, 243, -130' ''))
 "Isra: $($lower.Count) tomes below Master, $($master.Count) Master: $(($master.Edid -replace '^_\d+E_(FS_)?Spell(book|Book)?_?','') -join ', ')"

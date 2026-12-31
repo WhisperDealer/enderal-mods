@@ -32,10 +32,12 @@ $ID = [ordered]@{
   StoneGlow = 0xA15    # REFR its light, enable parent StoneRef
   Stand     = 0xA16    # REFR where she stands behind the long table, before the stone (stages 50-99)
   Counter   = 0xA13    # REFR behind the long table: where she keeps shop
+  BedMarker = 0xA17    # REFR on the floor beside her bed: the sleep package looks for a bed near it
+  Chair     = 0x84E    # REFR the chair at her long table, numbered by 01; 04 makes it persistent, since a package names it
   Navmesh   = 0xAFF
   # --- B00-B3F (04)
   Isra = 0xB00; VendorFaction = 0xB01; Chest = 0xB02; Hook = 0xB03; Stock = 0xB04; MasterStock = 0xB05; MasterGlobal = 0xB06
-  IsraRef = 0xB07; ChestRef = 0xB08; WalkPackage = 0xB0A; CounterPackage = 0xB0B
+  IsraRef = 0xB07; ChestRef = 0xB08; WalkPackage = 0xB0A; CounterPackage = 0xB0B; SleepPackage = 0xB0C; SitPackage = 0xB0D
   # B09 burned: PACK _THM_IsraSandbox, the whole room; she kept stopping on long walks (2026-12-27)
   Corvan = 0xB10       # NPC_ never placed: the scene makes him, unseen, to have a voice and a subtitle
   # --- B40-CFF: the quest (05). Append only; a topic is followed by its info
