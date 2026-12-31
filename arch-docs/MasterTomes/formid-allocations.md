@@ -36,3 +36,5 @@ A plugin of its own, so its IDs have nothing to do with those above. The named o
 and `verify-thm.ps1` fails on one that is not. `800` the shop, `801` its door, `802-8B2` the room's refs in source order (cap `9FF`;
 fixed once a build has been played), `A00-A3F` what 03 adds, `AFF` the navmesh, `B00-B3F` Isra, Corvan and the shop's records,
 `B40-BFF` the quest `B40` and its dialogue, `C00-CFF` the visions (07; quest `C00`, lines `C30-C7B`; the burned IDs are in `thm-common.ps1`), `D00-D7F` items and refs in SureAI's cells. Free: the rest.
+
+**`A10-A1B` (2026-12-31): Adrian's routine, Sunfire's Light** (generator 08). `A10` sleep, `A11` evening and `A12` work packages; `A13-A15` their centre markers; `A16-A1B` idle markers.

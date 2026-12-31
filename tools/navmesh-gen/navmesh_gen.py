@@ -105,6 +105,9 @@ def main():
     ap.add_argument('--radius', type=float, default=12)
     ap.add_argument('--step', type=float, default=30)
     ap.add_argument('--body', type=float, default=24, help="actor radius kept clear of collision at knee, waist and chest")
+    ap.add_argument('--body-heights', type=vec, default=[40, 52, 64, 76, 90], help='heights the body test casts its rays at, comma separated')
+    ap.add_argument('--furniture-body', type=float, default=0, help='clearance round Furniture records; 0 leaves them out of the body test')
+    ap.add_argument('--approach', nargs='*', default=[], help='name=X,Y,Z spots where an NPC uses a piece of furniture: only 16 units of furniture clearance within 80 of each')
     ap.add_argument('--grid', type=int, default=0, help='NavmeshGridDivisor; default ~300 units a square')
     ap.add_argument('--write', action='store_true', help='write the NAVM into the cell YAML')
     args = ap.parse_args()
@@ -126,13 +129,13 @@ def main():
     if r.returncode:
         raise SystemExit('cell-render failed')
 
-    reach = []
-    for s in args.reach:
-        name, at = s.split('=', 1)
-        reach.append({'what': name, 'at': vec(at)})
+    def spots(given):
+        return [{'what': n, 'at': vec(at)} for n, at in (s.split('=', 1) for s in given)]
+    reach = spots(args.reach)
     cfg = {'scene': str(work / 'before' / 'scene.json'), 'out': str(work / 'navmesh.json'),
            'arrival': args.arrival, 'reach': reach, 'sample': args.sample, 'square': args.square,
-           'height': args.height, 'radius': args.radius, 'step': args.step, 'body': args.body}
+           'height': args.height, 'radius': args.radius, 'step': args.step, 'body': args.body,
+           'body_heights': args.body_heights, 'furniture_body': args.furniture_body, 'approach': spots(args.approach)}
     (work / 'config.json').write_text(json.dumps(cfg, indent=1), encoding='utf-8')
     tools = json.loads((REPO / '.claude/config/tools.json').read_text(encoding='utf-8-sig'))
     blender = tools.get('blender') or r'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe'

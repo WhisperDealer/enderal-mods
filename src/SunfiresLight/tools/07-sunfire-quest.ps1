@@ -571,10 +571,20 @@ $beamZ = $miniBase - ([double]::Parse($sm.Groups[2].Value.Split(',')[2], $inv) -
 $FLOOR = -8.0; $standX = $miniX; $standY = $miniY - 88
 $nvt = [regex]::Match($shop, '(?s)\n    Vertices:\n(.*?)\n    Triangles:').Groups[1].Value
 $nv = @([regex]::Matches($nvt, '(?m)^    - ([^,]+), ([^,]+), ([^\n]+)$') | ForEach-Object { ,@([double]::Parse($_.Groups[1].Value, $inv), [double]::Parse($_.Groups[2].Value, $inv), [double]::Parse($_.Groups[3].Value, $inv)) })
-if ($nv.Count -lt 100) { throw 'the workshop has no navmesh: run 06-navmesh.ps1 first' }
-$near = @($nv | Where-Object { [Math]::Abs($_[2] - $FLOOR) -lt 1 -and [Math]::Abs($_[0] - $standX) -le 32 -and [Math]::Abs($_[1] - $standY) -le 32 })
-$qs = @($near | ForEach-Object { '{0}{1}' -f [int]($_[0] -gt $standX), [int]($_[1] -gt $standY) } | Sort-Object -Unique)
-if ($qs.Count -lt 4) { throw "the stand point ($standX, $standY) is not surrounded by ground navmesh" }
+if ($nv.Count -lt 20) { throw 'the workshop has no navmesh: run 06-navmesh.ps1 first' }
+# He and the floor 16 units to each side of him must lie on ground triangles. (Counting vertices
+# near him only worked on the old 16-unit lattice; the mesh now has large triangles.)
+$nt = @([regex]::Matches($shop, '(?m)^    - Vertices: (\d+), (\d+), (\d+)$') | ForEach-Object { ,@($nv[[int]$_.Groups[1].Value], $nv[[int]$_.Groups[2].Value], $nv[[int]$_.Groups[3].Value]) } | Where-Object { @($_ | Where-Object { [Math]::Abs($_[2] - $FLOOR) -gt 4 }).Count -eq 0 })
+function On-Ground([double]$px, [double]$py) {
+  foreach ($tv in $nt) {
+    $signs = @(for ($k = 0; $k -lt 3; $k++) { $va = $tv[$k]; $vb = $tv[($k + 1) % 3]; ($vb[0] - $va[0]) * ($py - $va[1]) - ($vb[1] - $va[1]) * ($px - $va[0]) })
+    if (@($signs | Where-Object { $_ -lt 0 }).Count -eq 0) { return $true }      # every triangle is counter-clockwise
+  }
+  $false
+}
+foreach ($off in @(0, 0), @(16, 0), @(-16, 0), @(0, 16), @(0, -16)) {
+  if (-not (On-Ground ($standX + $off[0]) ($standY + $off[1]))) { throw "the stand point ($standX, $standY) is not surrounded by ground navmesh: nothing at offset $($off -join ', ')" }
+}
 function F([double]$v) { $v.ToString('0.####', $inv) }
 $markers = @"
 - MutagenObjectType: PlacedObject

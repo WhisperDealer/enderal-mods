@@ -8,15 +8,26 @@ description: Build, repair and verify a navmesh (NAVM) for an Enderal SE interio
 Tool: `tools/navmesh-gen/`. Its README has the algorithm and its calibration. This file is the
 workflow. It builds on the `cell-render` skill, which renders the cell with its collision.
 
-**Seen working in game 2026-12-20:** with Adrian wandering the whole Master Tomes workshop on a
-baked mesh (7528 triangles: ground floor, two stairs, loft, study, bedroom), he walked into
-nothing.
+**Not yet proven in game.** The 2026-12-20 test only had Adrian walk from the enchanter to the
+miniature's table, a few steps. On 2026-12-30, wandering, he walked into both. The mesh was right
+in the Creation Kit, but the plugin had no NAVI record registering it.
+
+**The workshop no longer uses the baked mesh (2026-12-30).** With the NAVI record in place Adrian
+still walked straight into a wall. SureAI's warehouse has 89 large triangles and the bake had 7,936
+tiny ones, so the mesh was remade in the Creation Kit: 226 triangles, kept in
+`src/SunfiresLight/tools/workshop-navmesh.json` and written by `tools/navmesh-gen/import_navmesh.py`.
+**Seen working in game 2026-12-31:** Adrian followed the player round the room, up the stairs and
+into the bedroom. The build before it, without block labels, failed on the same mesh, so **every new interior
+also needs `GroupRecordData.yaml` in its block and sub-block folders** (`06-navmesh.ps1` writes
+them). Isra's shop still uses a baked mesh and has no NAVI record. Never ship the
+plugin as the Creation Kit saves it: it gave the mesh an ID above FFF, which an ESL-flagged plugin
+cannot use, and rewrote about 60 unrelated records.
 
 ## Run it LAST
 
 Every generator that rewrites the cell (shell, dressing, NPC placement, markers) invalidates the
 mesh. Bake after all of them, every time. For the workshop after `01-workshop-cell.ps1` the
-order is **01, 03, 02, 06, 07**. `06-navmesh.ps1` calls the baker.
+order is **01, 03, 02, 06, 07, 08**. `06-navmesh.ps1` calls the baker.
 
 ## 1. Bake
 
@@ -97,8 +108,10 @@ idles, so a loft with nothing on it may go untested.
 - **Removing a ref from a room that numbers its refs in sequence: burn its slot.** Renumbering
   every later ref breaks other generators' FormKeys and existing saves (`$RETIRED_REFS` in
   `01-workshop-cell.ps1`).
-- **No NAVI entry is written.** Enderal's NAVI has a null FormKey. NPCs inside a room path fine
-  without one; nothing paths in from outside.
+- **Register every navmesh in a NAVI record.** Write `NavigationMeshInfoMaps/Null.yaml` with
+  `FormKey: 000000:Skyrim.esm` (Spriggit fails without the line) and one entry for each of our own
+  meshes. `src/SunfiresLight/tools/06-navmesh.ps1` does it. All 6,895 navmeshes of Enderal, EAM SE
+  and Apocalypse have an entry. The in-game effect is still to be confirmed (2026-12-30).
 
 ## The older lattice builder (the closet still uses it)
 

@@ -29,6 +29,16 @@ Responses:
   Edits: ''
 Conditions:
 - MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetCurrentTimeConditionData
+  ComparisonValue: 8
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThan
+  Data:
+    MutagenObjectType: GetCurrentTimeConditionData
+  ComparisonValue: 22
+- MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetIsIDConditionData
     Object: 000A00:Master Tomes - Sunfire's Light.esp

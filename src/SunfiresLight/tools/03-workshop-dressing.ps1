@@ -131,9 +131,9 @@ $CLUSTERS = @(
   @{ Donor='Chronicum'; Anchor='0EB807'; Is='OrcShelf01';       X=-2408; Y=-990;  H=$N }
   @{ Donor='Chronicum'; Anchor='0EB7F9'; Is='OrcShelf01';       X=-2200; Y=-990;  H=$N }
   @{ Donor='Chronicum'; Anchor='0EB808'; Is='OrcShelf01';       X=-2000; Y=-990;  H=$N }
-  # -- west wall under the loft: a writing desk with its hutch. THIS desk backs onto local -y
+  # -- against the side of the upper stair flight, where the enchanter stood until 2026-12-30: a writing desk with its hutch. THIS desk backs onto local -y
   #    (its hutch is on that side), so its heading points into the room. [seen in game]
-  @{ Donor='Chronicum'; Anchor='0F8382'; Is='NobleDesk02';      X=-2580; Y=-1050; H=$E }
+  @{ Donor='Chronicum'; Anchor='0F8382'; Is='NobleDesk02';      X=-2372; Y=-1768; H=$E }
   # -- open floor: the reading table. Its Mentalism primer becomes the Light Magic one.
   @{ Donor='Chronicum'; Anchor='0EB804'; Is='CommonTable01';    X=-2170; Y=-1560; H=$N; Chairs=110
      Swap=@{ '0F8354'='0672AC:Skyrim.esm' }
@@ -159,18 +159,18 @@ $CLUSTERS = @(
 #   Panel   an upright ImpJailTop01 grate; X/Y is the CENTRE of the grate, H the way it faces
 $SINGLES = @(
   # ============ THE WORKSHOP ============
-  # -- the arcane enchanter against the open side of the upper stair flight, and the alchemy lab
+  # -- the arcane enchanter in the corner under the entrance door (swapped with the writing desk 2026-12-30), and the alchemy lab
   #    on the west wall. A crafting bench's ORIGIN IS WHERE ITS USER STANDS: the table lies
   #    behind it at local +y (out to 160 for the enchanter, 123 for the alchemy bench), so the
   #    origin goes that far out from the wall and the heading is the wall's direction.
-  @{ Base='0BAD0D:Skyrim.esm'; Is='Furniture/CraftingEnchantingWorkbench';  X=-2264; Y=-1770; H=$W }
+  @{ Base='0BAD0D:Skyrim.esm'; Is='Furniture/CraftingEnchantingWorkbench';  X=-2468; Y=-1075; H=$W }
   @{ Base='0BAD0C:Skyrim.esm'; Is='Furniture/CraftingAlchemyWorkbench';     X=-2507; Y=-1470; H=$W }
   # -- more of the library: a full bookshelf on the west wall (a container that rolls its own books)
   @{ Base='147157:Skyrim.esm'; Is='Containers/_00E_BookShelf';              X=-2605; Y=-1256; H=$W }
   @{ Base='0B7E3E:Skyrim.esm'; Is='Statics/Rug09';                          X=-2170; Y=-1560; H=$E; Flat=$true }
-  # -- barrels against the lower stair flight and at its foot
-  @{ Base='07BB9F:Skyrim.esm'; Is='Statics/_00E_Barrel03Static';            X=-2285; Y=-1842; H=0 }
-  @{ Base='10C0E3:Skyrim.esm'; Is='Statics/Barrel02Static';                 X=-2227; Y=-1840; H=0 }
+  # -- two barrels in the side store (they stood behind Adrian at the enchanter and boxed him in), one at the stair's foot
+  @{ Base='07BB9F:Skyrim.esm'; Is='Statics/_00E_Barrel03Static';            X=-1278; Y=-1616; H=0 }
+  @{ Base='10C0E3:Skyrim.esm'; Is='Statics/Barrel02Static';                 X=-1212; Y=-1670; H=0 }
   @{ Base='07BB9F:Skyrim.esm'; Is='Statics/_00E_Barrel03Static';            X=-2148; Y=-2044; H=0 }
   # -- THE SUNFIRE RESEARCH. Enderal's Pyrean relics are the "... of an Ancient Nation" items
   #    (the NQ19 "Pyrean Urn" is the same urn model), and the Sunfire cell (Vyn 14,9) is built

@@ -155,8 +155,9 @@
   - The mesh is a 32-unit lattice of squares cut in two. Ground squares come from floor tiles
     minus structure and furniture; the loft and stairs are sampled from SureAI's mirrored
     warehouse mesh. Only what the door reaches is kept, and named spots are asserted reachable.
-  - **No NAVI entry is written.** Enderal's NAVI has a null FormKey and cannot be overridden
-    from Spriggit. Whether a NAVM without one is used in game is the first thing to test.
+  - **A NAVI record registers the mesh.** It carries Enderal's null FormKey, written out as
+    `FormKey: 000000:Skyrim.esm`. Without one Adrian walked into things his mesh went round
+    (2026-12-30). That the record fixes it is still to be confirmed in game.
   - A 14-unit clearance closed the 86-unit gap Adrian stands in; 10 is what the script uses.
 
 - **Placing a ref in an EXTERIOR cell needs three scaffolding files, or Spriggit silently drops the

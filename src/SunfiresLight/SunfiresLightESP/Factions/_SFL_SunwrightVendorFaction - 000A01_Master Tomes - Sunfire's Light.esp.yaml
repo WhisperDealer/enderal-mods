@@ -13,7 +13,7 @@ VendorBuySellList: 0937A1:Skyrim.esm
 MerchantContainer: 000A05:Master Tomes - Sunfire's Light.esp
 VendorValues:
   StartHour: 8
-  EndHour: 20
+  EndHour: 22
   Radius: 1500
 VendorLocation:
   Target:

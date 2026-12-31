@@ -34,7 +34,14 @@ BODY = C.get('body', 24.0)              # actor radius, tested against collision
 # Above the floor it stands on. Nothing below 40: at 20 a ray from a stair tread meets the riser
 # of the step after next, and the stairs closed. 12 apart, so a table top (a slab ~10 thick at
 # 50-65) cannot pass between two rays. Lower things are left to the vertical head-room test.
-BODY_HEIGHTS = (40.0, 52.0, 64.0, 76.0, 90.0)
+BODY_HEIGHTS = tuple(C.get('body_heights', (40.0, 52.0, 64.0, 76.0, 90.0)))
+# Furniture's own clearance. 0 leaves furniture out of the body test. Within APPROACH_RANGE of a spot
+# where an NPC uses a piece (`approach`: beside a bed, in front of a bench) FURNITURE_NEAR applies
+# instead, so the mesh still runs up to it.
+FURNITURE_BODY = C.get('furniture_body', 0.0)
+FURNITURE_NEAR = C.get('furniture_near', 16.0)
+APPROACH = [a['at'] for a in C.get('approach', [])]
+APPROACH_RANGE = C.get('approach_range', 80.0)
 BODY_DIRS = 16
 STEP = C.get('step', 30.0)
 MIN_NZ = math.cos(math.radians(C.get('max_slope', 50.0)))
@@ -80,7 +87,8 @@ for r in S['refs']:
 bvh = BVHTree.FromPolygons(verts, polys, all_triangles=False)
 # Furniture (chairs, beds, benches, crafting stations) is what NPCs walk UP to: SureAI's meshes run
 # right to it, and a body-width ring round it cut Adrian off from the alchemy lab and the reading
-# table's chair. It still blocks head room and links, so nothing walks through a bench.
+# table's chair. It still blocks head room and links, so nothing walks through a bench. `furniture_body`
+# gives it a ring of its own, narrower where the piece is used.
 bvh_body = BVHTree.FromPolygons(verts, body_polys, all_triangles=False)
 log(f'collision from {used} refs: {len(polys)} faces; {len(nocol)} meshes have none')
 
@@ -194,15 +202,22 @@ log(f'eroded by {RADIUS} ({need} samples): {len(kept)} of {len(allspans)} surfac
 DIRS = [Vector((math.cos(2 * math.pi * k / BODY_DIRS), math.sin(2 * math.pi * k / BODY_DIRS), 0)) for k in range(BODY_DIRS)]
 def body_clear(s):
     p0 = Vector((x0 + s[0] * SAMPLE, y0 + s[1] * SAMPLE, spans[(s[0], s[1])][s[2]]))
+    furniture = FURNITURE_BODY
+    if any(math.hypot(p0.x - a[0], p0.y - a[1]) <= APPROACH_RANGE and abs(p0.z - a[2]) <= 48 for a in APPROACH):
+        furniture = min(furniture, FURNITURE_NEAR)
     for h in BODY_HEIGHTS:
         p = p0 + Vector((0, 0, h))
         for d in DIRS:
             if bvh_body.ray_cast(p, d, BODY)[0] is not None:
                 return False
+            if furniture and bvh.ray_cast(p, d, furniture)[0] is not None:
+                return False
     return True
 before_body = len(kept)
 kept = {s for s in kept if body_clear(s)}
-log(f'body test ({BODY} at {", ".join(str(int(h)) for h in BODY_HEIGHTS)}): {len(kept)} of {before_body} surfaces clear')
+log(f'body test ({BODY} at {", ".join(str(int(h)) for h in BODY_HEIGHTS)}; furniture {FURNITURE_BODY}'
+    + (f', {FURNITURE_NEAR} at {len(APPROACH)} approach spots' if FURNITURE_BODY and APPROACH else '')
+    + f'): {len(kept)} of {before_body} surfaces clear')
 
 def height(s):
     return spans[(s[0], s[1])][s[2]]

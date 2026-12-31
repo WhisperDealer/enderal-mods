@@ -34,9 +34,12 @@
   overlap rule are CHECKED by rebuilding the warehouse's own grid from its triangles and
   comparing it with the bytes SureAI's Creation Kit wrote.
 
-  NOT DONE: cover edges (none are written), and the plugin has no NAVI entry for these meshes.
-  Enderal's NAVI record has a null FormKey, which Spriggit cannot override. NPCs inside a room
-  path on its mesh; nothing can path INTO a room from the temple, and nothing needs to.
+  THE NAVI RECORD registers both meshes with the game. Every other navmesh in the load order has
+  an entry; ours had none until 2026-12-30, and Adrian walked straight into the enchanter and the
+  miniature's table although the mesh goes round both. It has Enderal's own null FormID and lists
+  only our meshes.
+
+  NOT DONE: cover edges (none are written).
 
   NOT YET SEEN IN GAME.
 #>
@@ -347,30 +350,50 @@ function Arrival([string]$templeDoor, [string]$ourDoor) {
   if (-not $am.Success) { throw "$templeDoor does not teleport to $ourDoor in the tree" }
   ,@((D $am.Groups[1].Value), (D $am.Groups[2].Value), (D $am.Groups[3].Value))
 }
-$adrian = [regex]::Match($shopText, '(?s)FormKey: 000A04:.*?Position: ([^,]+), ([^,]+), ([^\n]+)')
-$reach = @(
-  @{ What = 'Adrian'; Island = $true;         At = @((D $adrian.Groups[1].Value), (D $adrian.Groups[2].Value), -8.0) }
-  @{ What = 'the enchanter';                  At = @(-2264.0, -1770.0, -8.0) }
-  @{ What = 'the alchemy lab';                At = @(-2507.0, -1470.0, -8.0) }
-  @{ What = 'the reading table';              At = @(-2170.0, -1460.0, -8.0) }
-  @{ What = 'the bedroom, beside the bed';    At = @(-1600.0, -1150.0, -8.0) }
-  @{ What = "Adrian's work table";            At = @(-1600.0, -1700.0, -8.0) }
-  @{ What = 'his stand marker at the model';  At = @(-2188.2841, -1649.4556, -8.0) }
-)
-# The workshop's mesh is baked from the room's Havok collision by tools/navmesh-gen (2026-12-20):
-# the floor, both stairs, the loft and every doorway as the game's actors meet them, at a 16-unit
-# lattice. The lattice-from-tile-names builder below (Build-Room) still makes the closet. It needs
-# Blender with PyNifly (tools.json "blender") and Enderal's BSAs; see tools/navmesh-gen/README.md.
-$arr = Arrival '12965E' (Fk 0x801)
-$inv2 = [Globalization.CultureInfo]::InvariantCulture
-$gen = @((Join-Path $repo 'tools\navmesh-gen\navmesh_gen.py'), $shopPath, '--navmesh', '93F', '--door', '801',
-  "--arrival=$($arr[0].ToString($inv2)),$($arr[1].ToString($inv2)),$($arr[2].ToString($inv2))", '--write', '--reach')
-foreach ($want in $reach) { $gen += "$($want.What)=$($want.At[0].ToString($inv2)),$($want.At[1].ToString($inv2)),$($want.At[2].ToString($inv2))" }
-& py -u @gen
-if ($LASTEXITCODE -ne 0) { throw "tools/navmesh-gen failed for the workshop (exit $LASTEXITCODE)" }
+# The workshop's mesh is made in the Creation Kit and kept in workshop-navmesh.json: large triangles,
+# like SureAI's. The baked one (tools/navmesh-gen/navmesh_gen.py) had 7,936 tiny ones, and Adrian
+# walked in straight lines into walls and furniture on it (2026-12-30). IF THE ROOM'S LAYOUT CHANGES,
+# remake it in the Creation Kit and replace the JSON; it does not follow the furniture by itself.
+& py -u (Join-Path $repo 'tools\navmesh-gen\import_navmesh.py') $shopPath (Join-Path $PSScriptRoot 'workshop-navmesh.json') --navmesh 93F --door 801
+if ($LASTEXITCODE -ne 0) { throw "importing the workshop's navmesh failed (exit $LASTEXITCODE)" }
 
 # ---------------------------------------------------------------- the closet
 $closetPath = Join-Path $tree "Cells\2\9\_SFL_TempleCloset - 000D40_$ESP\RecordData.yaml"
 $closetMesh = Build-Room 'closet' (Read-Text $closetPath) -8.0 $null (Arrival '12965D' (Fk 0xD41)) @(@{ What = 'the far end'; At = @(-1416.0, -2240.0, -8.0) })
 Install-Navmesh $closetPath (Navmesh-Yaml $closetMesh (Fk 0xD5F) (Fk 0xD40) (Fk 0xD41)) (Fk 0xD5F) (Fk 0xD41) $closetMesh.DoorTri
-'written: NAVM 00093F in the workshop and NAVM 000D5F in the closet, each with its door link'
+
+# ---------------------------------------------------------------- the cells' block and sub-block
+# Without these files Spriggit writes both groups with type 0 (top level) in place of 2 and 3. The
+# room still loads, so nothing looks wrong. The numbers are the last two decimal digits of the
+# cell's FormID: 0x800 = 2048 is block 8, sub-block 4.
+foreach ($cellId in 0x800, 0xD40) {
+  $blockNo = $cellId % 10; $subNo = [Math]::Floor($cellId / 10) % 10
+  $blockDir = Join-Path $tree "Cells\$blockNo"; $subDir = Join-Path $blockDir "$subNo"
+  if (-not (Get-ChildItem -LiteralPath $subDir -Directory | Where-Object { $_.Name -like ('* - {0:X6}_*' -f $cellId) })) { throw ('cell {0:X6} is not in Cells\{1}\{2}' -f $cellId, $blockNo, $subNo) }
+  foreach ($grp in @(@{ Dir = $blockDir; No = $blockNo; Type = 'InteriorCellBlock' }, @{ Dir = $subDir; No = $subNo; Type = 'InteriorCellSubBlock' })) {
+    $num = if ($grp.No) { "BlockNumber: $($grp.No)`n" } else { '' }      # Spriggit leaves out a zero
+    [IO.File]::WriteAllText((Join-Path $grp.Dir 'GroupRecordData.yaml'), "$($num)GroupType: $($grp.Type)`n", $enc)
+  }
+}
+
+# ---------------------------------------------------------------- register both meshes (NAVI)
+# As in the 569 interior entries of Enderal, EAM SE and Apocalypse: Point is the average of the
+# mesh's vertices, the load doors are listed, Unknown2 is always the same. Spriggit needs the null
+# FormKey spelled out; without the line it fails.
+$NAVI_UNKNOWN2 = -1511415748
+$navi = New-Object Text.StringBuilder
+[void]$navi.Append("FormKey: 000000:Skyrim.esm`nVersion2: 1`nNavMeshVersion: 12`nMapInfos:`n")
+foreach ($room in @(@{ Path = $shopPath; Cell = 0x800; Nav = 0x93F; Door = 0x801 }, @{ Path = $closetPath; Cell = 0xD40; Nav = 0xD5F; Door = 0xD41 })) {
+  $made = Read-Navmesh (Read-Text $room.Path)
+  $sum = @(0.0, 0.0, 0.0); foreach ($vv in $made.Verts) { for ($i = 0; $i -lt 3; $i++) { $sum[$i] += $vv[$i] } }
+  $cnt = $made.Verts.Count
+  [void]$navi.Append("- NavigationMesh: $(Fk $room.Nav)`n  Point: $(F ($sum[0]/$cnt)), $(F ($sum[1]/$cnt)), $(F ($sum[2]/$cnt))`n")
+  [void]$navi.Append("  LinkedDoors:`n  - Unknown: $DOOR_UNKNOWN`n    Door: $(Fk $room.Door)`n  Unknown2: $NAVI_UNKNOWN2`n")
+  [void]$navi.Append("  Parent:`n    MutagenObjectType: NavigationMapInfoCellParent`n    ParentCell: $(Fk $room.Cell)`n")
+}
+# The Creation Kit ends every NAVI with this block, copied from Enderal's own.
+[void]$navi.Append("PreferredPathing:`n  NavmeshSets:`n  - Navmeshes:`n    - 07BC48:Skyrim.esm`n  NavmeshTree:`n  - NavMesh: 07BC48:Skyrim.esm`n")
+$naviDir = Join-Path $tree 'NavigationMeshInfoMaps'
+New-Item -ItemType Directory -Force $naviDir | Out-Null
+[IO.File]::WriteAllText((Join-Path $naviDir 'Null.yaml'), $navi.ToString(), $enc)
+'written: NAVM 00093F in the workshop and NAVM 000D5F in the closet, each with its door link, and the NAVI record that registers them'

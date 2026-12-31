@@ -1,0 +1,28 @@
+FormKey: 000000:Skyrim.esm
+Version2: 1
+NavMeshVersion: 12
+MapInfos:
+- NavigationMesh: 00093F:Master Tomes - Sunfire's Light.esp
+  Point: -2004.424508, -1545.79685, 43.459998
+  LinkedDoors:
+  - Unknown: -460622861
+    Door: 000801:Master Tomes - Sunfire's Light.esp
+  Unknown2: -1511415748
+  Parent:
+    MutagenObjectType: NavigationMapInfoCellParent
+    ParentCell: 000800:Master Tomes - Sunfire's Light.esp
+- NavigationMesh: 000D5F:Master Tomes - Sunfire's Light.esp
+  Point: -1408, -2112, -8
+  LinkedDoors:
+  - Unknown: -460622861
+    Door: 000D41:Master Tomes - Sunfire's Light.esp
+  Unknown2: -1511415748
+  Parent:
+    MutagenObjectType: NavigationMapInfoCellParent
+    ParentCell: 000D40:Master Tomes - Sunfire's Light.esp
+PreferredPathing:
+  NavmeshSets:
+  - Navmeshes:
+    - 07BC48:Skyrim.esm
+  NavmeshTree:
+  - NavMesh: 07BC48:Skyrim.esm

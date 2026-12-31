@@ -36,6 +36,9 @@ re-run). Needs Blender with PyNifly (`tools.json` `blender`) and Enderal's BSAs.
    tread's ray meets the riser after next and the stairs close. **Furniture records are exempt**
    (chairs, beds, benches, crafting stations): NPCs walk up to them, and a body-width ring round
    them cut Adrian off from the alchemy lab and a chair. They still block head room and links.
+   `--furniture-body 24` gives them a ring too, narrowed to 16 within 80 units of each `--approach`
+   spot (where an NPC uses the piece). In SureAI's rooms the mesh starts 45-56 units from a double
+   bed's sleeping marker and about 30 from a chair's; a flat 24 falls outside that.
 7. A 16-unit lattice of squares (two triangles each, counter-clockwise like SureAI's) covers
    the samples that are all linked. Only what the door's arrival point reaches is kept, and
    every `--reach` spot must lie within 40 units of it, or nothing is written.
@@ -77,5 +80,6 @@ which is exempt).
 lab and the reading table because three `ImpWoodbeam03` logs lay across the floor at waist height.
 They were removed from the room (`01-workshop-cell.ps1`, slots `8A2–8A4` burned).
 
-The first bake was seen in game on 2026-12-20: Adrian wandered the whole room and walked into
-those spots. The body-tested bake is not yet seen in game.
+The 2026-12-20 test in game only covered the few steps from the enchanter to the miniature's table.
+No bake is proven in game yet: until 2026-12-30 no NAVI record registered the mesh (see the
+`enderal-navmesh` skill).
