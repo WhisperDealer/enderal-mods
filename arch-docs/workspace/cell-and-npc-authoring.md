@@ -159,8 +159,10 @@
     `FormKey: 000000:Skyrim.esm`. Without one Adrian walked into things his mesh went round
     (2026-12-30). The record alone did not fix it.
   - **A new interior needs `GroupRecordData.yaml` in its block and sub-block folders**
-    (`GroupType: InteriorCellBlock` / `InteriorCellSubBlock`). Without them Spriggit writes type 0: the
-    room loads, but NPCs very likely ignore its navmesh. With them Adrian walks (2026-12-31).
+    (`GroupType: InteriorCellBlock` / `InteriorCellSubBlock`). Without them Spriggit writes type 0.
+    NPCs ignored the workshop's navmesh until these files and the NAVI's `PreferredPathing` block were
+    added together (2026-12-31), so do both. An override that holds no navmesh works without them: Talia
+    and Turious walk normally in `SuntempleAlchemy`.
   - A 14-unit clearance closed the 86-unit gap Adrian stands in; 10 is what the script uses.
 
 - **Placing a ref in an EXTERIOR cell needs three scaffolding files, or Spriggit silently drops the

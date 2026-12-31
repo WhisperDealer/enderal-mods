@@ -19,9 +19,9 @@ still walked straight into a wall. SureAI's warehouse has 89 large triangles and
 tiny ones, so the mesh was remade in the Creation Kit: 226 triangles, kept in
 `src/SunfiresLight/tools/workshop-navmesh.json` and written by `tools/navmesh-gen/import_navmesh.py`.
 **Seen working in game 2026-12-31:** Adrian followed the player round the room, up the stairs and
-into the bedroom. The build before it, without block labels, failed on the same mesh, so **every new interior
-also needs `GroupRecordData.yaml` in its block and sub-block folders** (`06-navmesh.ps1` writes
-them). Isra's shop still uses a baked mesh and has no NAVI record. Never ship the
+into the bedroom. A build without block labels and without the NAVI's `PreferredPathing` block failed on
+the same mesh. The two were added together, so we don't know which one mattered: **give every new
+interior both** (`06-navmesh.ps1` writes them). Isra's shop still uses a baked mesh and has no NAVI record. Never ship the
 plugin as the Creation Kit saves it: it gave the mesh an ID above FFF, which an ESL-flagged plugin
 cannot use, and rewrote about 60 unrelated records.
 
