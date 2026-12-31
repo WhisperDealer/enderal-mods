@@ -26,7 +26,8 @@ lines of their own.
 ## Credits
 
 - **Nithog**, author of **Vel'dun UI Enderal** (https://www.nexusmods.com/enderalspecialedition/mods/1098), whose
-  recoloured `knotwork.swf` this adds to, and those credited on that page.
+  recoloured `knotwork.swf` this adds to, and those credited on that page. Nithog also redrew six of the nine
+  knotworks for it: the main quest, side quests, Golden Sickle, Rhalâta, Calia and collection quests.
 - **Jelidity** for **Knotwork** and its art, and **SeaSparrow** for its DLL.
 - **SureAI** for Enderal and the emblems the art is drawn after.
 - The knotworks were made with Artlist's image generator and traced to vector.

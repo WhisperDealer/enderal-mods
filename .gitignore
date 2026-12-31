@@ -98,6 +98,8 @@ __pycache__/
 
 # Vel'dun UI's own files with our knotworks: never commit them (Enderal Knotworks' patch is on Nexus, with its author's OK)
 /src/EnderalKnotworks/veldun/interface/
+# Nithog's own drawings of six of them, which that patch is built from: keep a copy elsewhere
+/nithog/
 /src/QuestJournalOverhaul/veldun/interface/
 /src/QuestJournalOverhaul/base/
 

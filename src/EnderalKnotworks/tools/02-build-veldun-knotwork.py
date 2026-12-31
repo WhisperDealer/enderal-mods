@@ -17,19 +17,26 @@ the SCALE that fits the longest one there, about the stock bracket's middle (the
 line), so they share one stroke weight and one bracket size. The bracket itself is then redrawn as
 Vel'dun's slanted end (slant.py; Nithog, 2026-12-29), its tip where Vel'dun's own pieces end.
 
-Source: <modsDir>/Vel'dun UI Enderal - Quest Journal Knotwork/Interface/jelidity/knotwork.swf (the patch
+Six of the nine are Nithog's own redrawings of that result (2026-12-31), in nithog/ at the repo root and
+listed in REDRAWN: those are placed as drawn, not traced. All six share one canvas, 1310 x 520 at 2 twips
+to the unit, which is the space above. Jespar, Bounty and DustPit are still traced.
+
+Source: nithog/*.svg (gitignored: Nithog's art, like the SWF; keep a copy)
+        <modsDir>/Vel'dun UI Enderal - Quest Journal Knotwork/Interface/jelidity/knotwork.swf (the patch
         folder "Vel'dun Vanilla Quest System Journal Knotwork patch" of Vel'dun UI Enderal 1.7)
 Output: src/EnderalKnotworks/veldun/interface/jelidity/knotwork.swf (gitignored: Nithog's file with our
         pieces on it. On our Nexus page with Nithog's permission; never commit it or release it from here)
         src/EnderalKnotworks/veldun/SKSE/Plugins/Knotwork/enderal-knotworks.ini (ours, committed)
 Run:    py -I src/EnderalKnotworks/tools/02-build-veldun-knotwork.py
-Needs tools.json keys ffdec and modsDir, and reference/base/.
+Needs the svgelements package (as well as potracer), tools.json keys ffdec and modsDir, and reference/base/.
 """
 import pathlib
 import shutil
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+
+import svgelements
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
 from knotworks import (HERE, IDS, LABELS, MOD, REPO, _values, art, die, ffdec, frames_of, knot, pin_source,  # noqa: E402
@@ -41,6 +48,13 @@ RIGHT = -2882          # twips from the sprite's origin: where the tips of Vel'd
 WIDTH = 2420           # of a piece with its bracket; slant.py adds 47 and the longest then starts 51 further right
 LONGEST = 2303         # twips: the Dust Pit's and the book's
 SCALE = WIDTH / LONGEST  # 1.05
+
+# label -> Nithog's drawing of it. The canvas's place was measured on the slanted end, which these share with the
+# traced pieces
+REDRAWN = {"HolyOrderQuest": "main", "EnderalQuest": "side", "GoldenSickle": "sickle", "Rhalata": "rhalata",
+           "Calia": "calia", "EnderalMiscQuest": "misc"}
+CANVAS = (0, 0, 1310, 520)
+UNIT, ORIGIN = 2, (-5450, -160)  # twips
 
 SPRITE = "182"         # exported as "Knotwork"
 PLACEHOLDER = "553"    # the shape on every unused frame
@@ -62,6 +76,53 @@ def left(label):
     y = middle + (knot.BRACKET[0] - top * k - middle) * SCALE
     k *= SCALE
     return mask, tuple(round(v) for v in (RIGHT - w * k, y, RIGHT, y + h * k))
+
+
+def path_data(shape):
+    """Absolute commands in plain decimals: FFDec drops the rest of a path at a number like 1e-05."""
+    out = []
+    for seg in shape:
+        if isinstance(seg, svgelements.Close):
+            out.append("Z")
+            continue
+        pts = {svgelements.Move: ("M", "end"), svgelements.Line: ("L", "end"),
+               svgelements.QuadraticBezier: ("Q", "control", "end"),
+               svgelements.CubicBezier: ("C", "control1", "control2", "end")}.get(type(seg))
+        if not pts:
+            die(f"path segment {type(seg).__name__} not handled")
+        out.append(pts[0] + " ".join(f"{getattr(seg, a).x:.2f},{getattr(seg, a).y:.2f}" for a in pts[1:]))
+    return "".join(out)
+
+
+def redrawn(path):
+    """(SVG text cropped to its ink, target box in twips) of one of Nithog's drawings."""
+    if not path.is_file():
+        die(f"no {path.relative_to(REPO)}: Nithog's drawings are not in git")
+    root = ET.parse(path).getroot()
+    if tuple(float(v) for v in root.get("viewBox").split()) != CANVAS:
+        die(f"{path.name}: canvas {root.get('viewBox')}, expected {CANVAS}")
+    tags = [e for e in root.iter() if isinstance(e.tag, str) and e.tag.split("}")[1] not in ("svg", "g")]
+    if any(e.tag.split("}")[1] != "path" or e.get("fill") != COLOUR for e in tags) \
+            or any(e.get(a) for e in root.iter() for a in ("transform", "style", "class", "stroke")):
+        die(f"{path.name}: something other than plain {COLOUR} paths")
+    place = svgelements.Matrix(UNIT, 0, 0, UNIT, *ORIGIN)
+    shapes = []
+    for e in tags:
+        shape = svgelements.Path(e.get("d")) * place
+        shape.reify()
+        box = shape.bbox()
+        if box and max(box[2] - box[0], box[3] - box[1]) > 1:  # Illustrator leaves empty paths behind
+            shapes.append((shape, e.get("fill-rule", "nonzero"), box))
+    x0, y0 = (min(b[i] for *_, b in shapes) for i in (0, 1))
+    x1, y1 = (max(b[i] for *_, b in shapes) for i in (2, 3))
+    out = []
+    for shape, rule, _ in shapes:
+        shape *= svgelements.Matrix.translate(-x0, -y0)
+        shape.reify()
+        out.append(f'<path fill="{COLOUR}" fill-rule="{rule}" d="{path_data(shape)}"/>')
+    w, h = x1 - x0, y1 - y0
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.2f}" height="{h:.2f}" viewBox="0 0 {w:.2f} {h:.2f}">'
+            + "".join(out) + "</svg>"), tuple(round(v) for v in (x0, y0, x1, y1))
 
 
 def parts(root):
@@ -141,8 +202,12 @@ def main():
         tmp = pathlib.Path(tmp)
         boxes, svgs = [], []
         for label in LABELS:
-            mask, box = left(label)
-            (tmp / f"{label}.svg").write_text(knot.svg(mask)[0], encoding="utf-8")
+            if label in REDRAWN:
+                text, box = redrawn(REPO / "nithog" / f"{REDRAWN[label]}.svg")
+            else:
+                mask, box = left(label)
+                text = knot.svg(mask)[0]
+            (tmp / f"{label}.svg").write_text(text, encoding="utf-8")
             svgs.append(tmp / f"{label}.svg")
             boxes.append(box)
             print(f"    {IDS[label]} {label}: {sum(map(len, table[label]))} quests, box {box}")
