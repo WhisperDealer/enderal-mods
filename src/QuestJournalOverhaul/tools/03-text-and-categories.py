@@ -59,9 +59,14 @@ quests/enderal.json  <- per-quest section ("category") and knotwork ("type").
   draw "EnderalMisc", the open book (the cut-off logo until 2026-12-22).
   Since 2026-12-23 (user) main and side quests draw compact pieces of their own, HolyOrderQuest and
   EnderalQuest; the wide HolyOrder and Enderal are on the section headers only.
+  Every quest here carries a "category" (2026-12-31), also where its type would file it right: Jelidity's
+  Knotwork writes a knotwork ID over the type, so with it installed the type says nothing about the section.
   Keyed by the DEFINING plugin, because the DLL looks quests up by GetFile(0).
   Read from reference/base/{Skyrim,EnderalFS}/Quests (gitignored; regenerate it with
   /spriggit-decompile-reference if it is missing). FS's copy of an overridden quest wins.
+
+knotwork/interface/quests/enderal.json, veldun/interface/quests/enderal.json  <- the same without "type", for the two
+  versions where Knotwork's INI chooses the piece (questpage.py's knotwork part).
 
 Run:  py -I src/QuestJournalOverhaul/tools/03-text-and-categories.py
 """
@@ -79,6 +84,7 @@ SRC = MOD / "upstream" / "interface" / "translations" / "Quest Journal Overhaul_
 OUT = MOD / "interface" / "translations" / "Quest Journal Overhaul_ENGLISH.txt"
 MAPPING = MOD / "interface" / "quests" / "categories" / "mapping.json"
 ENDERAL_JSON = MOD / "interface" / "quests" / "enderal.json"
+KNOTWORK_JSONS = [MOD / look / "interface" / "quests" / "enderal.json" for look in ("knotwork", "veldun")]
 
 DROP_PREFIXES = ("$SKYRIM", "$MORROWIND", "$CYRODIIL", "$OBLIVION")
 DROP_SUFFIXES = ("_HOLD", "_TERRITORIES", "_COUNTY", "_PLANE")
@@ -191,12 +197,14 @@ def knotwork():
             entry["type"] = MISC_KNOTWORK[1]
         elif cat == "side" or (cat is None and ty in SIDE_TYPES):  # the Enderal logo
             entry["type"] = SIDE_QUEST_KNOTWORK[1]
+            entry["category"] = "side"
             counts["enderal"] += 1
         elif ty in NEUTRAL_KNOTWORK_TYPES:
             entry["type"] = PLAIN_FRAME
             counts["plain"] += 1
         elif ty == "MainQuest":  # the Holy Order's compact piece
             entry["type"] = MAIN_QUEST_KNOTWORK[1]
+            entry["category"] = "main"
             counts["main"] += 1
         if entry:
             out[plugin][edid] = entry
@@ -217,10 +225,14 @@ def knotwork():
     if misc != MISC_QUESTS:
         die(f"misc quests {sorted(misc)} != {sorted(MISC_QUESTS)}")
     n = sum(len(v) for v in out.values())
-    ENDERAL_JSON.parent.mkdir(parents=True, exist_ok=True)
-    with open(ENDERAL_JSON, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(out, fh, indent=2)
-        fh.write("\n")
+    if any(set(q) != {"category", "type"} for p in out.values() for q in p.values()):
+        die("a quest has no category or no knotwork")
+    bare = {p: {e: {"category": q["category"]} for e, q in v.items()} for p, v in out.items()}
+    for path, data in [(ENDERAL_JSON, out)] + [(p, bare) for p in KNOTWORK_JSONS]:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(data, fh, indent=2)
+            fh.write("\n")
     back = json.loads(ENDERAL_JSON.read_text(encoding="utf-8"))
     if any("location" in q for p in back.values() for q in p.values()):
         die("enderal.json must carry no locations")

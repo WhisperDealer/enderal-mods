@@ -13,8 +13,14 @@ Layout, in stage pixels (1280x720): the stock body is x 164-1116, y 101-592, wit
 into the gap its double gutter filled (as in 07). The stock quests tab has no level bar; to fit one beside
 QJO's four buttons it sits at METER_X on all three pages.
 
+It builds the page twice (user, 2026-12-31): the ordinary one, and the Knotwork version, where Jelidity's Knotwork
+chooses each quest's piece from an INI (questpage.py's knotwork part). That one draws our nine from QJO's endpieces
+and the rest from the installed Knotwork's own jelidity/knotwork.swf, so it ships none of Jelidity's art.
+
 Sources: base/questjournal.swf (02); <gameDataDir>/interface/quest_journal.swf (01's pin).
+         <modsDir>/Knotwork/interface/jelidity/knotwork.swf (Knotwork 2.1.2, pinned), only measured.
 Output:  interface/questjournal.swf
+         knotwork/interface/questjournal.swf
          interface/resources/knotwork_endpieces.swf (06), for where each knotwork begins.
 Run:     py -I src/QuestJournalOverhaul/tools/08-dress-menu.py   (after 02, and after 06)
 """
@@ -24,10 +30,11 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from questpage import (FRAME_COLOR, GONE, METER_NUDGE, METER_X, PAGE, RIGHT_SIDE, add_hints, dress_script, name_toggle_text, next_id,  # noqa: E402
+from questpage import (BRACKET_END, FRAME_COLOR, GONE, METER_NUDGE, METER_X, PAGE, RIGHT_SIDE, add_hints, add_knot_clips, dress_script,  # noqa: E402
+                       knot_methods, knot_script, name_toggle_text, next_id,
                        place_title_method, scale_page, title_script, widen_text)
 from swfpatch import (HERE, MOD, _frame_placement, _sprite, as2_functions, die, ffdec, move, patch_swf, pin_source,  # noqa: E402
-                      tools)
+                      replace_once, tools)
 
 QJ = "scripts/__Packages/QuestJournal.as"
 
@@ -208,8 +215,23 @@ ON_LOAD = r'''   function onLoad()
 '''
 
 
-def menu_script(t, place_title):
-    return title_script(dress_script(t, [("onLoad", METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)]))
+BACK_MASK = "      this.BackgroundKnotwork.setMask(mask);\n"
+
+
+def knot_look(methods):
+    """METHODS with a second mask, for Knotwork's background clip: a mask clip serves one clip."""
+    made = [ln for ln in methods.splitlines(True) if "(mask,[" in ln]
+    if len(made) != 1:
+        die("the background's mask is not where it was")
+    return replace_once(methods, BACK_MASK, BACK_MASK
+                        + '      var mask2 = this.QJO_StageClip("QJO_KnotMask2_mc",this.getNextHighestDepth());\n'
+                        + made[0].replace("(mask,", "(mask2,") + "      this.QJO_BackJel.setMask(mask2);\n", "the second mask")
+
+
+def menu_script(t, place_title, knotwork):
+    methods = knot_look(METHODS) if knotwork else METHODS
+    t = title_script(dress_script(t, [("onLoad", methods + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)]))
+    return knot_script(t) if knotwork else t
 
 
 def stage_matrix(x, y):
@@ -236,7 +258,7 @@ def place(char, depth, matrix, mults=None, name=None):
         f'placeFlagHasRatio="false" placeFlagMove="false">{matrix}{colour}</item>')
 
 
-def menu_tags(root, stock):
+def menu_tags(root, stock, knotwork):
     top = root.find("tags")
     page = _sprite(root, PAGE)
     subs = page.find("subTags")
@@ -244,6 +266,8 @@ def menu_tags(root, stock):
         subs.remove(_frame_placement(root, PAGE, 1, depth, char))
     for depth, char in RIGHT_SIDE:
         move(_frame_placement(root, PAGE, 1, depth, char), dx=-RIGHT_SHIFT)
+    if knotwork:
+        add_knot_clips(root, BRACKET_END)
     widen_text(root, TEXT_LEFT)
     # The quest title shrinks to fit its field, but the field ended at stage x 1090, behind the frame's cut corner
     # (x ~1073 at the title's top), so a long title ran onto the border (user, ScreenShot112, 2026-12-23).
@@ -330,17 +354,25 @@ def menu_tags(root, stock):
 
 
 def main():
-    cfg = tools("gameDataDir")
+    cfg = tools("gameDataDir", "modsDir")
     stock_swf = pathlib.Path(cfg["gameDataDir"]) / "interface" / "quest_journal.swf"
     pin_source(stock_swf, HERE / "quest_journal.stock.sha256")
     with tempfile.TemporaryDirectory(prefix="qjo-stock-") as tmp:
         ffdec(cfg, "-swf2xml", str(stock_swf), str(pathlib.Path(tmp) / "stock.xml"))
         stock = ET.parse(pathlib.Path(tmp) / "stock.xml").getroot()
-    place_title = place_title_method(cfg, TEXT_LEFT, (TITLE_RIGHT - ORIGIN[0]) / SCALE)
-    patch_swf(cfg, MOD / "base" / "questjournal.swf", MOD / "interface" / "questjournal.swf", None,
-              {QJ: lambda t: menu_script(t, place_title)}, tag_fn=lambda root: menu_tags(root, stock),
-              must_have={QJ: as2_functions(METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)
-                         + ['attachMovie("QJO_StockTab",', "this.QJO_LayoutButtons();"]})
+    end = (TITLE_RIGHT - ORIGIN[0]) / SCALE
+    jel = pathlib.Path(cfg["modsDir"]) / "Knotwork" / "interface" / "jelidity" / "knotwork.swf"
+    if not jel.is_file():
+        die(f"no {jel}")
+    pin_source(jel, HERE / "knotwork.jelidity.sha256")
+    looks = [(MOD / "interface", place_title_method(cfg, TEXT_LEFT, end), False),
+             (MOD / "knotwork" / "interface", knot_methods(cfg, TEXT_LEFT, end, jel, BRACKET_END, own_ids=True), True)]
+    for out, place_title, knotwork in looks:
+        patch_swf(cfg, MOD / "base" / "questjournal.swf", out / "questjournal.swf", None,
+                  {QJ: lambda t: menu_script(t, place_title, knotwork)}, tag_fn=lambda root: menu_tags(root, stock, knotwork),
+                  must_have={QJ: as2_functions(METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)
+                             + ['attachMovie("QJO_StockTab",', "this.QJO_LayoutButtons();"]
+                             + (["this.QJO_ShowKnot(quest);", "this.QJO_InitKnot();", "this.QJO_BackJel.setMask(mask2);"] if knotwork else [])})
 
 
 if __name__ == "__main__":

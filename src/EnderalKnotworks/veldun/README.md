@@ -16,7 +16,8 @@ quest draws which piece is a list in an INI file that you can edit.
 - Enderal Knotworks itself is not needed with this patch, and must not win over Vel'dun's
   `interface/quest_journal.swf`.
 - **Knotwork for Enderal** is not needed. If you have it, this patch's choices win.
-- Do not use it with Quest Journal Overhaul.
+- With **Quest Journal Overhaul - Enderal Conversion**, also install that mod's own Vel'dun UI patch. It needs
+  this one, and must win over it.
 - Quests added by other mods keep the piece Knotwork gives them.
 
 ## Changing a quest's knotwork

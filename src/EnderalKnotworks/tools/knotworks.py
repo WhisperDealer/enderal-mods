@@ -20,7 +20,7 @@ REPO = MOD.parent.parent
 QJO = REPO / "src" / "QuestJournalOverhaul"
 sys.dont_write_bytecode = True  # leave nothing behind in QJO's folder
 sys.path.insert(0, str(QJO / "tools"))
-from emblems import BOUNTY_KNOTWORK  # noqa: E402
+from emblems import BOUNTY_KNOTWORK, KNOTWORK_FIRST_ID, KNOTWORK_LABELS  # noqa: E402
 from swfpatch import _code, die, export, ffdec, pin_source, read, replace_once, tools, write  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("qjo_knotwork", QJO / "tools" / "06-faction-knotwork.py")
@@ -42,6 +42,8 @@ FS = "Enderal - Forgotten Stories.esm"
 # 02 and 03: the pieces' IDs in Knotwork's jelidity/knotwork.swf. 1-36 are its own, 57-61 its QJO patch's
 FIRST_ID = 37
 IDS = {label: FIRST_ID + n for n, label in enumerate(LABELS)}
+if FIRST_ID != KNOTWORK_FIRST_ID or [x.replace("EnderalMiscQuest", "EnderalMisc") for x in LABELS] != KNOTWORK_LABELS:
+    die("the IDs differ from KNOTWORK_LABELS in QJO's emblems.py, which reads this mod's INI")
 NAMES = {"HolyOrderQuest": "Main quest (Holy Order)", "EnderalQuest": "Side quests (Enderal logo)",
          "GoldenSickle": "Golden Sickle", "Rhalata": "Rhalata", "Calia": "Calia", "Jespar": "Jespar",
          "Bounty": "Bounties", "EnderalMiscQuest": "Collection quests (book)", "DustPit": "Blood and Dust"}

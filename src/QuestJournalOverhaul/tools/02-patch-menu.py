@@ -357,7 +357,8 @@ def patch(t):
         + branch("main", "main", "aMainQuests")
         + branch("companion", "companion", "aCompanionQuests")
         + branch("guild", "guild", "aGuildQuests")
-        + branch("side", "side", "aSideQuests"),
+        + branch("side", "side", "aSideQuests").replace(
+            '.qjoCategory == "side")', '.qjoCategory == "side" || this.QuestsList[_loc3_].qjoCategory == "misc")'),
         "SetQuests: per-quest category override")
     t = replace_once(
         t,
@@ -456,7 +457,7 @@ def patch(t):
     # reference/mods/) has objectives, so in stock Enderal it is always empty.
     # WD-129 (user, 2026-12-21): Enderal's collection quests (enderal.json "category": "misc", from 03)
     # list their OPEN objectives here instead of appearing under Side Quests. A collection quest with
-    # no open objective falls through to the ordinary rules (Side), so a running quest never vanishes;
+    # no open objective goes to Side, so a running quest never vanishes;
     # a finished one goes to Completed as before. SetMiscObjectives rebuilds the screen from ONE
     # quest, so the rows are gathered during the loop (the engine's own Miscellaneous entry too) and
     # the screen is built once after it. Each row carries its quest's formID and active state, which

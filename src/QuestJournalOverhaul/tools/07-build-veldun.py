@@ -10,12 +10,18 @@ win over both mods.
 The quest page holds none of Vel'dun's art: it loads the frame, tab and bar SWFs from the installed mod
 at runtime (deardiary_dm/quest_journal/), as Vel'dun's journal does, and imports skyui/buttonArtDD.swf.
 
+Since 2026-12-31 (user) it needs Enderal Knotworks' Vel'dun patch and, through it, Jelidity's Knotwork: the quest page
+draws every quest's piece from that patch's jelidity/knotwork.swf (Nithog's redrawn ones among them), by the ID its INI
+gives the quest, so players can change it (questpage.py's knotwork part). Section headers, and pieces other mods'
+quests/*.json name, still come from QJO's own endpieces. 03 writes the patch's quests/enderal.json.
+
 Layout, in stage pixels (1280x720). Vel'dun's frame is x 144-1136, y 25-631. QJO's page is drawn at SCALE
 and its right side moved RIGHT_SHIFT left, into the gap its double gutter filled. Vel'dun's divider is
 part of the frame picture, at x 453, too far left for QJO's list: QJO_BuildFrame shows the picture in
 vertical strips, hiding the divider there and showing it at DIVIDER instead.
 
-Sources: <modsDir>/Vel'dun UI Enderal/Interface/quest_journal.swf, as installed; base/questjournal.swf (02).
+Sources: <modsDir>/Vel'dun UI Enderal/Interface/quest_journal.swf, as installed; base/questjournal.swf (02);
+         src/EnderalKnotworks/veldun/interface/jelidity/knotwork.swf (that mod's 02), only measured: re-run after redrawing one.
 Output:  veldun/interface/ (gitignored: the journal is Vel'dun's; never commit or release it here)
 Run:     py -I src/QuestJournalOverhaul/tools/07-build-veldun.py   (after 02, and after 06)
 """
@@ -26,8 +32,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # py -I drops the script dir
-from questpage import (GONE, PAGE, RIGHT_SIDE, add_hints, dress_script, name_toggle_text, next_id, place_title_method,  # noqa: E402
-                       replace_function, scale_page, title_script, widen_text)
+from questpage import (GONE, PAGE, RIGHT_SIDE, add_hints, add_knot_clips, dress_script, knot_methods, knot_script,  # noqa: E402
+                       name_toggle_text, next_id, replace_function, scale_page, title_script, widen_text)
 from swfpatch import (HERE, MOD, REPO, _frame_placement, _sprite, apply_edits, as2_functions, die, ffdec, move, patch_swf, pin_source,  # noqa: E402
                       replace_once, tools)
 
@@ -193,6 +199,8 @@ def build_journal(cfg):
 # ---------------------------------------------------------------------------------------------
 # QJO's quest page
 # ---------------------------------------------------------------------------------------------
+KNOTWORKS = REPO / "src" / "EnderalKnotworks" / "veldun" / "interface" / "jelidity" / "knotwork.swf"
+VELDUN_BRACKET = -2885             # twips: where Vel'dun's pieces end (QJO's: -2348)
 SCALE = 0.88
 LEFT, TOP = 125.4, 22.6            # where QJO's own (0, 0) lands
 RIGHT_SHIFT = 66                   # QJO px, before SCALE
@@ -274,6 +282,7 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
       frame.attachMovie("QJO_StockDate","date",24)._y = 713.5;
       this.QJO_Frame = frame;
       this.BackgroundKnotwork.setMask(this.QJO_RectClip(this.QJO_StageClip("QJO_KnotMask_mc"),"box",1,DIVIDER_X,92,1132,604,100));
+      this.QJO_BackJel.setMask(this.QJO_RectClip(this.QJO_StageClip("QJO_KnotMask2_mc"),"box",1,DIVIDER_X,92,1132,604,100));
    }
    function QJO_PaintHeader()
    {
@@ -445,7 +454,8 @@ def objective_colours(t):
 
 def menu_script(t, place_title):
     t = objective_colours(t)
-    return title_script(dress_script(t, [("onLoad", METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD), ("SetHeaderInfo", SET_HEADER)]))
+    t = dress_script(t, [("onLoad", METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD), ("SetHeaderInfo", SET_HEADER)])
+    return knot_script(title_script(t))
 
 
 def set_color(place, mult, add=(0, 0, 0)):
@@ -548,6 +558,7 @@ def menu_tags(root, journal):
         page.find("subTags").remove(_frame_placement(root, PAGE, 1, depth, char))
     for depth, char in RIGHT_SIDE:
         move(_frame_placement(root, PAGE, 1, depth, char), dx=-RIGHT_SHIFT)
+    add_knot_clips(root, VELDUN_BRACKET)  # already parchment, so left out of `knots` below
     widen_text(root, TEXT_LEFT)
     move(_frame_placement(root, PAGE, 1, 82, 274), dx=-54.7)  # the misc card: centred in the frame
     name_toggle_text(root)
@@ -591,7 +602,9 @@ def menu_tags(root, journal):
 
 
 def build_menu(cfg):
-    place_title = place_title_method(cfg, TEXT_LEFT, FIELD_END)
+    if not KNOTWORKS.is_file():
+        die(f"no {KNOTWORKS}: run Enderal Knotworks' 02 first")
+    place_title = knot_methods(cfg, TEXT_LEFT, FIELD_END, KNOTWORKS, VELDUN_BRACKET, own_ids=False)
     with tempfile.TemporaryDirectory(prefix="qjo-vel-") as tmp:
         ffdec(cfg, "-swf2xml", str(journal_source(cfg)), str(pathlib.Path(tmp) / "j.xml"))
         journal = ET.parse(pathlib.Path(tmp) / "j.xml").getroot()
@@ -599,7 +612,8 @@ def build_menu(cfg):
     patch_swf(cfg, MOD / "base" / "questjournal.swf", OUT / "questjournal.swf", None,
               {f"{PKG}/QuestJournal.as": lambda t: menu_script(t, place_title)}, tag_fn=lambda root: menu_tags(root, journal),
               must_have={f"{PKG}/QuestJournal.as": as2_functions(METHODS + BUILD_TABS + PAINT_TABS + place_title + ON_LOAD)
-                         + ['"deardiary_dm/quest_journal/quest_journal_"', "this.QJO_aHeader = [playerLevel,xpProgress,datetime];"]})
+                         + ['"deardiary_dm/quest_journal/quest_journal_"', "this.QJO_ShowKnot(quest);", "this.QJO_InitKnot();",
+                            "this.QJO_BackJel.setMask(", "this.QJO_aHeader = [playerLevel,xpProgress,datetime];"]})
 
 
 if __name__ == "__main__":
