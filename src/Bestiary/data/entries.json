@@ -49,7 +49,8 @@
       "names": [
         "Stag"
       ],
-      "render": "_00E_Hirsch"
+      "render": "_00E_Hirsch",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -60,7 +61,8 @@
       "names": [
         "Elk"
       ],
-      "render": "_00E_Elch"
+      "render": "_00E_Elch",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -71,7 +73,11 @@
       "names": [
         "Rabbit"
       ],
-      "render": "_00E_Hase"
+      "render": "_00E_Hase",
+      "also": [
+        "_00E_Flusshaim_HaseZarasutra"
+      ],
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -82,7 +88,8 @@
       "names": [
         "Fox"
       ],
-      "render": "_02E_Fuchs"
+      "render": "_02E_Fuchs",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -93,7 +100,8 @@
       "names": [
         "Snow Fox"
       ],
-      "render": "_10E_Fuchs"
+      "render": "_10E_Fuchs",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -115,7 +123,8 @@
       "names": [
         "Goat"
       ],
-      "render": "_00E_GoatDomestic"
+      "render": "_00E_GoatDomestic",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -126,7 +135,8 @@
       "names": [
         "Cow"
       ],
-      "render": "_00E_Cow"
+      "render": "_00E_Cow",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -138,7 +148,15 @@
         "Pig",
         "Piglet"
       ],
-      "render": "_00E_Ark_Pig"
+      "render": "_00E_Ark_Pig",
+      "also": [
+        "_00E_Affinity_Message_Actor_01",
+        "_00E_Affinity_Message_Actor_02",
+        "_00E_FS_NQ07_Alfons",
+        "_00E_FS_NQ07_Egberta",
+        "_00E_FS_NQ07_Manfred"
+      ],
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -150,7 +168,11 @@
         "Chicken",
         "Chick"
       ],
-      "render": "_00E_Chicken"
+      "render": "_00E_Chicken",
+      "also": [
+        "_00E_Flusshaim_ChickenElfriede"
+      ],
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -162,7 +184,11 @@
         "Horse",
         "Wild Horse"
       ],
-      "render": "CapitalCityGuardHorse02"
+      "render": "CapitalCityGuardHorse02",
+      "also": [
+        "_00E_NQ06Bonni"
+      ],
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -174,7 +200,8 @@
         "Donkey",
         "Burro"
       ],
-      "render": "_00E_Donkey"
+      "render": "_00E_Donkey",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -185,7 +212,17 @@
       "names": [
         "Dog"
       ],
-      "render": "_00E_Dog"
+      "render": "_00E_Dog",
+      "also": [
+        "_00E_Bauernkueste_HundBruna",
+        "_00E_Bauernkueste_HundRufus",
+        "_00E_Bauernkueste_HundSep",
+        "_00E_Flusshaim_Dog",
+        "_00E_HundBelloFlee",
+        "_00E_HundSandbox",
+        "_00E_MQ11c_DogThorus"
+      ],
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -196,7 +233,8 @@
       "names": [
         "Sparrow"
       ],
-      "render": "_00E_Bird_Sparrow01"
+      "render": "_00E_Bird_Sparrow01",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -207,7 +245,8 @@
       "names": [
         "Firefinch"
       ],
-      "render": "_00E_Bird_Firefinch"
+      "render": "_00E_Bird_Firefinch",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -218,7 +257,8 @@
       "names": [
         "Pheasant"
       ],
-      "render": "_00E_Bird_Pheasant"
+      "render": "_00E_Bird_Pheasant",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -229,7 +269,8 @@
       "names": [
         "Seagull"
       ],
-      "render": "_00E_Bird_Seagull"
+      "render": "_00E_Bird_Seagull",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -240,7 +281,8 @@
       "names": [
         "Kingfisher"
       ],
-      "render": "_00E_Bird_Kingfisher"
+      "render": "_00E_Bird_Kingfisher",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -251,7 +293,8 @@
       "names": [
         "Oystercatcher"
       ],
-      "render": "_00E_Bird_Ooystercatcher"
+      "render": "_00E_Bird_Ooystercatcher",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -262,7 +305,8 @@
       "names": [
         "Magpie"
       ],
-      "render": "_00E_Bird_Magpie"
+      "render": "_00E_Bird_Magpie",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -273,7 +317,8 @@
       "names": [
         "Crow"
       ],
-      "render": "_00E_Bird_Crow"
+      "render": "_00E_Bird_Crow",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -284,7 +329,8 @@
       "names": [
         "Raven"
       ],
-      "render": "_00E_Bird_Raven"
+      "render": "_00E_Bird_Raven",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -295,7 +341,8 @@
       "names": [
         "Pigeon"
       ],
-      "render": "_00E_Bird_PidgeonTaube03"
+      "render": "_00E_Bird_PidgeonTaube03",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -306,7 +353,8 @@
       "names": [
         "Wood Grouse"
       ],
-      "render": "_00E_Bird_GrouseSemicolor"
+      "render": "_00E_Bird_GrouseSemicolor",
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -317,7 +365,11 @@
       "names": [
         "Myrad"
       ],
-      "render": "_00E_Ark_Myrad_0"
+      "render": "_00E_Ark_Myrad_0",
+      "also": [
+        "_00E_Ark_Myrad_Berylo"
+      ],
+      "peaceful": true
     },
     {
       "category": "animals",
@@ -422,7 +474,12 @@
       "names": [
         "Panda"
       ],
-      "render": "_30E_FS_SummonablePanda_Player"
+      "render": "_30E_FS_SummonablePanda_Player",
+      "kid": {
+        "Spell": [
+          "_30E_FS_SummonPandaSP"
+        ]
+      }
     },
     {
       "category": "beasts",
@@ -767,7 +824,12 @@
       "names": [
         "Fleshless Lost One"
       ],
-      "render": "_02E_Skelett_Range1200"
+      "render": "_02E_Skelett_Range1200",
+      "kid": {
+        "Spell": [
+          "_07E_SpellSummonSkeleton"
+        ]
+      }
     },
     {
       "category": "undead",
@@ -1275,7 +1337,12 @@
       "names": [
         "Ghostly Wolf"
       ],
-      "render": "_05E_SummonableGhostlyWolf_Player"
+      "render": "_05E_SummonableGhostlyWolf_Player",
+      "kid": {
+        "Spell": [
+          "_05E_SpellSummonGhostlyWolf"
+        ]
+      }
     },
     {
       "category": "spirits",
@@ -1286,7 +1353,12 @@
       "names": [
         "Ghostly Black Bear"
       ],
-      "render": "_08E_SummonableGhostlyBlackBear_Player"
+      "render": "_08E_SummonableGhostlyBlackBear_Player",
+      "kid": {
+        "Spell": [
+          "_08E_SpellSummonGhostlyBlackBear"
+        ]
+      }
     },
     {
       "category": "spirits",
@@ -1297,7 +1369,12 @@
       "names": [
         "Spirit Piglet Cuthbert"
       ],
-      "render": "_25E_Summonable_SpiritPiglet_Player"
+      "render": "_25E_Summonable_SpiritPiglet_Player",
+      "kid": {
+        "Spell": [
+          "_00E_FS_SummonSpiritPigletSP"
+        ]
+      }
     },
     {
       "category": "spirits",
@@ -1341,7 +1418,16 @@
       "names": [
         "Oorbâya"
       ],
-      "render": "_30E_Oorbaya_Undead"
+      "render": "_30E_Oorbaya_Undead",
+      "kid": {
+        "Spell": [
+          "_30E_SpellSummonOorbaya",
+          "_50E_SpellSummonOorbaya"
+        ],
+        "Enchantment": [
+          "StaffEnchConjureOrbayer"
+        ]
+      }
     },
     {
       "category": "spirits",
@@ -1504,7 +1590,16 @@
       "names": [
         "Fire Elemental"
       ],
-      "render": "_40E_FireElemental"
+      "render": "_40E_FireElemental",
+      "kid": {
+        "Spell": [
+          "_16E_SpellSummonFireElemental",
+          "_39E_SpellSummonFireElemental"
+        ],
+        "Enchantment": [
+          "StaffEnchConjureAtronachFlame"
+        ]
+      }
     },
     {
       "category": "elementals",
@@ -1527,7 +1622,13 @@
       "names": [
         "Ice Elemental"
       ],
-      "render": "_32E_IceElemental_Bandit"
+      "render": "_32E_IceElemental_Bandit",
+      "kid": {
+        "Spell": [
+          "_12E_SpellSummonIceElemental",
+          "_36E_SpellSummonIceElemental"
+        ]
+      }
     },
     {
       "category": "elementals",
@@ -1653,7 +1754,13 @@
       "names": [
         "Soil Elemental"
       ],
-      "render": "_35E_SoilElemental"
+      "render": "_35E_SoilElemental",
+      "kid": {
+        "Spell": [
+          "_20E_SpellSummonSoilElemental",
+          "_43E_SpellSummonSoilElemental"
+        ]
+      }
     },
     {
       "category": "elementals",
@@ -1697,7 +1804,12 @@
       "names": [
         "Elemental Wolf"
       ],
-      "render": "_30E_ElementalWolf_Bandit"
+      "render": "_30E_ElementalWolf_Bandit",
+      "kid": {
+        "Spell": [
+          "_24E_SpellSummonElementalWolf"
+        ]
+      }
     },
     {
       "category": "monsters",
@@ -1830,7 +1942,12 @@
       "names": [
         "Vatyr"
       ],
-      "render": "_11E_Vatyr"
+      "render": "_11E_Vatyr",
+      "kid": {
+        "Enchantment": [
+          "StaffEnchConjureVatyr"
+        ]
+      }
     },
     {
       "category": "monsters",
@@ -1990,7 +2107,12 @@
       "names": [
         "Abomination"
       ],
-      "render": "_60E_FS_Summonable_Abnormality_Player"
+      "render": "_60E_FS_Summonable_Abnormality_Player",
+      "kid": {
+        "Spell": [
+          "_60E_FS_Mystical_SummonAtrocity"
+        ]
+      }
     },
     {
       "category": "monsters",

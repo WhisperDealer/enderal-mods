@@ -83,8 +83,12 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
   (`grep StartCombat` in the Enderal scripts); the records do not show them.
 - **Check the creature is ever alive**: `00-census.py` counts bodies placed dead apart (`corpses`).
 - **Ids** are plain letters, spaces and hyphens (`ygnrok`); the display name keeps its accents.
-- **`kid`**: `Spell`, `Scroll` or `Book` EditorIDs. Use the spells the player casts, not the
-  `_NPC` / `_NPCRightHand` copies.
+- **`kid`**: `Spell`, `Scroll`, `Book` or `Enchantment` EditorIDs. Use the spells the player casts, not
+  the `_NPC` / `_NPCRightHand` copies. A summoning staff is an `Enchantment` (`StaffEnchConjure...`).
+  Apparitions have none: the DLL hears the mod event `Phasmalist_ApparationSummon`.
+- **`"peaceful": true`** lets the player unlock the page by pressing Activate at a calm, living one
+  (`ExamineAnimalInView` in the DLL; most Enderal animals raise no activate event).
+- **`also`**: EditorIDs of single creatures named otherwise (the dog Strietzl on the Dog page).
 - **Loot is not typed in** (since WD-136). `loot.py` reads it from the death item, inventory and
   outfit through every leveled list. To change how an item is filed or iconed, edit `classify`,
   `GROUPS`, `ICONS` or `ALIAS` there, never the output. A script that empties, locks or removes a

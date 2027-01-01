@@ -120,7 +120,7 @@ def build():
 def _build():
     data = {'npcs': {k: _npc(v) for k, v in _load('Npcs').items()}}
     for group, key in (('Factions', 'factions'), ('Keywords', 'keywords'), ('Scrolls', 'scrolls'),
-                       ('Books', 'books')):
+                       ('Books', 'books'), ('ObjectEffects', 'enchantments')):
         data[key] = {k: {'EditorID': v.get('EditorID', ''), 'Name': english(v.get('Name'))}
                      for k, v in _load(group).items()}
     data['spells'] = {k: {'EditorID': v.get('EditorID', ''), 'Name': english(v.get('Name')),

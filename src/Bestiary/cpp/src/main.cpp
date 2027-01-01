@@ -28,6 +28,7 @@ void SKSEMessageHandler(SKSE::MessagingInterface::Message* message) {
             RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESSpellCastEvent>(eventProcessor);
             RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESQuestStageEvent>(eventProcessor);
             RE::UI::GetSingleton()->AddEventSink<RE::MenuOpenCloseEvent>(eventProcessor);
+            SKSE::GetModCallbackEventSource()->AddEventSink(eventProcessor);
             Scaleform::BestiaryMenu::Register();
             Scaleform::HUDWidget::Register();
             Scaleform::HUDWidget::Show();

@@ -80,6 +80,12 @@ py src/Bestiary/tools/02-render-creatures.py         # images, from Enderal's me
   leveled list, with its chance. Items nobody can take are left out: unplayable ones, and those of
   summoned creatures or of bodies a script empties or locks. At most eight rows show; alike items
   share one ("weapons", "gems"), and a boss's own pieces keep their names.
+- **Summoning** (`kid` in `entries.json`) puts the page's keyword on the player's summon spells and on
+  the enchantments of the three summoning staves. An apparition has no such spell: the DLL listens
+  for the mod event SureAI's script sends, and leaves out the Phasmalist's workbench.
+- **Peaceful animals** (`"peaceful": true`) unlock when the player presses Activate while looking at a
+  living, calm one from close by. The DLL works out which animal that is, because Enderal lets only
+  dogs and horses be activated. `also` adds single animals with a name of their own, by EditorID.
 - **Resistances and weaknesses** are read from the abilities of the creature and its race, from 15%
   up, and 100% is immunity. A weakness is an effect flagged `Detrimental` with a positive number.
   Silver comes from the perk a silver weapon gives its wielder (+20 damage to undead and ghosts).

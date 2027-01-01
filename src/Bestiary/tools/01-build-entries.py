@@ -52,7 +52,7 @@ RESIST_FROM = 15        # an ability of at least this much is worth showing
 # A silver weapon gives whoever wields it SilverPerk 10D685: +20 damage against these.
 SILVER = {'013796:Skyrim.esm', '03346E:Skyrim.esm', '0D205E:Skyrim.esm'}   # undead, undead humanoid, ghost
 IMMUNE_FROM = 100
-KID_TYPES = {'Spell': 'spells', 'Scroll': 'scrolls', 'Book': 'books'}
+KID_TYPES = {'Spell': 'spells', 'Scroll': 'scrolls', 'Book': 'books', 'Enchantment': 'enchantments'}
 
 
 def fail(msg):
@@ -221,6 +221,7 @@ def main():
 
     seen_variants, claimed = {}, {}
     kid_lines, outputs, no_loot, unlike = [], [], 0, []
+    peaceful = set()
     keywords, own, allowed, unique = {}, {}, {}, set()
     for e in spec['entries']:
         variant, where = e['variant'], f"{e['category']}/{e['creature']}/{e['variant']}"
@@ -236,7 +237,11 @@ def main():
         if e['category'] not in categories:
             fail(f"{where}: category '{e['category']}' is not in the categories of entries.json")
 
-        named = [fk for fk in data['npcs'] if full_name[fk] in e['names']
+        # `also`: single creatures with a name of their own (a farmer's dog), by EditorID.
+        also = {fk for fk, n in data['npcs'].items() if n['EditorID'] in e.get('also', [])}
+        if len(also) != len(e.get('also', [])):
+            fail(f"{where}: 'also' names an EditorID that does not exist")
+        named = [fk for fk in data['npcs'] if fk in also or full_name[fk] in e['names']
                  and (not e.get('eids') or any(x.lower() in data['npcs'][fk]['EditorID'].lower()
                                                for x in e['eids']))]
         absent = set(e['names']) - {full_name[fk] for fk in named}
@@ -273,6 +278,8 @@ def main():
         keywords[where] = keyword
         if e.get('unique') or e.get('any_killer'):
             unique.add(where)
+        if e.get('peaceful'):
+            peaceful.add(where)
         own[where], allowed[where] = set(npcs), set(named)
         for kind, ids in (e.get('kid') or {}).items():
             for i in ids:
@@ -330,6 +337,10 @@ def main():
     if once:
         spid_lines.append(f"Faction = RPGUI_BestiaryAddEntryOnDeathUnique|{','.join(once)}|NONE|NONE|NONE|NONE|NONE")
 
+    # The DLL unlocks these when the player examines or activates a living, calm one.
+    calm = [keywords[w] for w in order if w in peaceful]
+    spid_lines.append(f"Faction = RPGUI_BestiaryAddEntryOnTalkFaction|{','.join(calm)}|NONE|NONE|NONE|NONE|NONE")
+
     # The menu reads a creature's list name from <creature>/<creature>.json. Where no variant has
     # that id, the file is written from "families" and marked so that the DLL skips it.
     for cat, creature in sorted({(e['category'], e['creature']) for e in spec['entries']}):
@@ -374,7 +385,7 @@ def main():
         if not any(d.iterdir()):
             d.rmdir()
     blanks = sum(p.stat().st_size == BLANK_SIZE for p in want)
-    print(f"{len(spec['entries'])} entries, {len(order)} SPID keywords, {len(once)} of them counted whoever kills, {len(kid_lines)} KID lines,"
+    print(f"{len(spec['entries'])} entries, {len(order)} SPID keywords, {len(once)} of them counted whoever kills, {len(calm)} unlocked by examining, {len(kid_lines)} KID lines,"
           f" {len(claimed)} NPCs tagged, {no_loot} entries with no loot, {blanks} without a picture")
     if unlike:
         print(f'{len(unlike)} entries whose NPCs differ in a resistance; more than half decides:')

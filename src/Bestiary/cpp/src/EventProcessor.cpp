@@ -23,7 +23,7 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESActivateEvent
 
         if (targetBase->Is(RE::FormType::NPC)) {
             auto actor = objectActivated->As<RE::Actor>();
-            if (actor && recFaction && actor->IsInFaction(recFaction)) {
+            if (actor && recFaction && !actor->IsDead() && actor->IsInFaction(recFaction)) {
                 logger::debug("Player activated {}, who is a member of RPGUI_BestiaryAddEntryOnTalkFaction faction",
                               targetBase->GetName());
                 getBestiaryKeywords(targetBase);
@@ -93,7 +93,11 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESSpellCastEven
         return RE::BSEventNotifyControl::kContinue;
     }
 
-    auto spell = RE::TESForm::LookupByID<RE::SpellItem>(event->spell);
+    // Enderal: three staves summon creatures. A staff casts an enchantment, not a spell, so any kind
+    // of magic item is taken here; a weapon is looked through to what it casts.
+    auto* form = RE::TESForm::LookupByID(event->spell);
+    auto* weapon = form ? form->As<RE::TESObjectWEAP>() : nullptr;
+    auto* spell = weapon ? static_cast<RE::MagicItem*>(weapon->formEnchanting) : skyrim_cast<RE::MagicItem*>(form);
     if (!spell) {
         logger::trace("Spell not found");
         return RE::BSEventNotifyControl::kContinue;
@@ -103,12 +107,11 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESSpellCastEven
     auto addedVariants = getBestiaryKeywords(spell);
     for (const auto& variant : addedVariants) {
         auto& data = BestiaryDataMap[variant];
-        if (spell->GetSpellType() == RE::MagicSystem::SpellType::kSpell || spell->GetSpellType() == RE::MagicSystem::SpellType::kScroll) {
-            data.summons++;
-            logger::info("Incremented summon count for {}: {}", variant, data.summons);
-
-            SKSE::ModCallbackEvent modEvent("IncrementCounter", variant);
-            SKSE::GetModCallbackEventSource()->SendEvent(&modEvent);
+        if (spell->GetSpellType() == RE::MagicSystem::SpellType::kSpell ||
+            spell->GetSpellType() == RE::MagicSystem::SpellType::kScroll ||
+            spell->GetSpellType() == RE::MagicSystem::SpellType::kEnchantment ||
+            spell->GetSpellType() == RE::MagicSystem::SpellType::kStaffEnchantment) {
+            CountSummon(variant);
         } else if (spell->GetSpellType() == RE::MagicSystem::SpellType::kPower ||
                    spell->GetSpellType() == RE::MagicSystem::SpellType::kLesserPower) {
             data.transformations++;
@@ -120,6 +123,112 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESSpellCastEven
     }
 
     return RE::BSEventNotifyControl::kContinue;
+}
+
+void EventProcessor::CountSummon(const std::string& variant) {
+    auto& data = BestiaryDataMap[variant];
+    data.summons++;
+    logger::info("Incremented summon count for {}: {}", variant, data.summons);
+
+    SKSE::ModCallbackEvent modEvent("IncrementCounter", variant);
+    SKSE::GetModCallbackEventSource()->SendEvent(&modEvent);
+}
+
+// Enderal: a Phasmalist's apparition is not summoned by a spell but placed by SureAI's script
+// (_00E_Phasmalist_NewApparitionAlias), which announces each one with these two mod events.
+RE::BSEventNotifyControl EventProcessor::ProcessEvent(const SKSE::ModCallbackEvent* event,
+                                                      RE::BSTEventSource<SKSE::ModCallbackEvent>*) {
+    if (!event) {
+        return RE::BSEventNotifyControl::kContinue;
+    }
+    const std::string_view name = event->eventName.c_str() ? event->eventName.c_str() : "";
+    const bool summoned = name == "Phasmalist_ApparationSummon";
+    if (summoned || name == "Phasmalist_ApparationUnSummon") {
+        // The event comes from a script thread.
+        SKSE::GetTaskInterface()->AddTask([this, summoned] { OnApparition(summoned); });
+    }
+    return RE::BSEventNotifyControl::kContinue;
+}
+
+// The Phasmalist's workbench shows the apparition in its tank and, on leaving, puts back the one
+// that was out before. Neither is a summon by the player.
+void EventProcessor::OnApparition(bool summoned) {
+    static bool out = false;        // the player has one summoned
+    static bool putBack = false;    // the workbench took it away and will return it
+    const auto* tank = RE::TESForm::LookupByEditorID<RE::TESGlobal>("_00E_Phasmalist_TankMode");
+    const bool atWorkbench = tank && tank->value != 0.0f;
+
+    if (!summoned) {
+        putBack = putBack || (atWorkbench && out);
+        out = false;
+        return;
+    }
+    if (atWorkbench) {
+        return;
+    }
+    out = true;
+    if (putBack) {
+        putBack = false;
+        return;
+    }
+    logger::debug("Player summoned an apparition");
+    for (const auto& variant : unlockVariants({"APPARITION"})) {
+        CountSummon(variant);
+    }
+}
+
+// Enderal: of its animals only dogs and horses can be activated at all; a cow, a bird or a Myrad
+// gives no activate event. So the activate key, pressed while looking at one from close by, counts
+// as examining it. Which creatures are peaceful is the faction's business, as in the event above.
+void EventProcessor::ExamineAnimalInView() {
+    constexpr float kReach = 350.0f;        // from the player to the animal's outline, in game units
+    constexpr float kSmallest = 45.0f;      // a sparrow still needs a fair target
+
+    auto* player = RE::PlayerCharacter::GetSingleton();
+    auto* camera = RE::PlayerCamera::GetSingleton();
+    auto* lists = RE::ProcessLists::GetSingleton();
+    auto* faction = RE::TESForm::LookupByEditorID<RE::TESFaction>("RPGUI_BestiaryAddEntryOnTalkFaction");
+    if (!player || !player->Is3DLoaded() || !camera || !camera->cameraRoot || !lists || !faction) {
+        return;
+    }
+
+    const auto& view = camera->cameraRoot->world;
+    const RE::NiPoint3 eye = view.translate;
+    const RE::NiPoint3 ahead{view.rotate.entry[0][1], view.rotate.entry[1][1], view.rotate.entry[2][1]};
+
+    RE::Actor* best = nullptr;
+    float bestMiss = 1.0f;
+    for (const auto& handle : lists->highActorHandles) {
+        const auto actor = handle.get();
+        if (!actor || actor.get() == player || !actor->Is3DLoaded() || !actor->IsInFaction(faction) ||
+            actor->IsDead() || actor->IsHostileToActor(player)) {
+            continue;
+        }
+        const float height = actor->GetHeight();
+        const float radius = std::max(kSmallest, height * 0.5f);
+        RE::NiPoint3 centre = actor->GetPosition();
+        centre.z += height * 0.5f;
+
+        if (centre.GetDistance(player->GetPosition()) - radius > kReach) {
+            continue;
+        }
+        const RE::NiPoint3 to = centre - eye;
+        const float along = to.Dot(ahead);
+        if (along <= 0.0f) {
+            continue;
+        }
+        const float miss = (to - ahead * along).Length() / radius;      // below 1: the look goes through it
+        bool unused = false;
+        if (miss < bestMiss && player->HasLineOfSight(actor.get(), unused)) {
+            bestMiss = miss;
+            best = actor.get();
+        }
+    }
+
+    if (best) {
+        logger::debug("Player examined {}", best->GetName());
+        getBestiaryKeywords(best->GetActorBase());
+    }
 }
 
 RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESQuestStageEvent* event,
@@ -265,6 +374,18 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(RE::InputEvent* const* eve
         }
     }
 
+    for (auto* input = *eventPtr; input; input = input->next) {
+        const auto* button = input->AsButtonEvent();
+        const auto* names = RE::UserEvents::GetSingleton();
+        const auto* controls = RE::ControlMap::GetSingleton();
+        auto* ui = RE::UI::GetSingleton();
+        if (button && button->IsDown() && names && button->QUserEvent() == names->activate && controls &&
+            controls->IsActivateControlsEnabled() && ui && !ui->GameIsPaused() &&
+            !ui->IsMenuOpen(RE::DialogueMenu::MENU_NAME)) {
+            SKSE::GetTaskInterface()->AddTask([this] { ExamineAnimalInView(); });
+        }
+    }
+
     auto* event = *eventPtr;
     if (event->eventType == RE::INPUT_EVENT_TYPE::kButton) {
         auto* buttonEvent = event->AsButtonEvent(); 
@@ -314,24 +435,29 @@ std::vector<std::string> EventProcessor::getBestiaryKeywords(RE::TESBoundObject*
             }
         }
 
-        for (const auto& variant : variantsToAdd) {
-            auto it = VariantMap.find(variant);
-            if (it != VariantMap.end()) {
-                logger::debug("Found bestiary keyword: {}", variant);
-                auto [creatureName, category, localizedName] = it->second;
-                auto [insertIt, inserted] = BestiaryDataMap.emplace(variant, CreatureData{0, 0, 0, true});
-                if (inserted) {
-                    logger::info("{} added to Bestiary with initial values", variant);
-                    if (enableWidget == 1) {
-                        DisplayEntryWithWait(variant);
-                    }
-                    CheckAndShowHint();
-                } else {
-                    logger::debug("{} already exists in Bestiary", variant);
-                }
-                addedVariants.push_back(variant);
-            }
+        addedVariants = unlockVariants(variantsToAdd);
+    }
+    return addedVariants;
+}
+
+std::vector<std::string> EventProcessor::unlockVariants(const std::unordered_set<std::string>& variants) {
+    std::vector<std::string> addedVariants;
+    for (const auto& variant : variants) {
+        if (!VariantMap.contains(variant)) {
+            continue;
         }
+        logger::debug("Found bestiary keyword: {}", variant);
+        auto [insertIt, inserted] = BestiaryDataMap.emplace(variant, CreatureData{0, 0, 0, true});
+        if (inserted) {
+            logger::info("{} added to Bestiary with initial values", variant);
+            if (enableWidget == 1) {
+                DisplayEntryWithWait(variant);
+            }
+            CheckAndShowHint();
+        } else {
+            logger::debug("{} already exists in Bestiary", variant);
+        }
+        addedVariants.push_back(variant);
     }
     return addedVariants;
 }

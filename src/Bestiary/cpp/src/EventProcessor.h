@@ -12,6 +12,7 @@ class EventProcessor : public RE::BSTEventSink<RE::TESActivateEvent>,
                        public RE::BSTEventSink<RE::TESSpellCastEvent>,
                        public RE::BSTEventSink<RE::TESQuestStageEvent>,
                        public RE::BSTEventSink<RE::InputEvent*>,
+                       public RE::BSTEventSink<SKSE::ModCallbackEvent>,
                        public RE::BSTEventSink<RE::MenuOpenCloseEvent>{
 public:
     static EventProcessor* GetSingleton() {
@@ -31,7 +32,14 @@ public:
     RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* event,
                                           RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override;
 
+    RE::BSEventNotifyControl ProcessEvent(const SKSE::ModCallbackEvent* event,
+                                          RE::BSTEventSource<SKSE::ModCallbackEvent>*) override;
+
 private:
+    void CountSummon(const std::string& variant);
+    void OnApparition(bool summoned);
+    void ExamineAnimalInView();
+    std::vector<std::string> unlockVariants(const std::unordered_set<std::string>& variants);
     std::vector<std::string> getBestiaryKeywords(RE::TESBoundObject* targetBase);
 };
 
