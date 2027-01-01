@@ -22,6 +22,8 @@ vertical strips, hiding the divider there and showing it at DIVIDER instead.
 The outer strips run far past the stage (FAR): Vel'dun's "expanded" picture is a plain 2000 px wide backdrop, and a
 screen wider than 16:9 shows what lies beside the stage (taller: above and below it). Masks that ended at the
 stage's edge cut it off there on the Quests tab alone (user, 2027-01-01).
+That picture still ends at x -353 and 1647, short of a 32:9 screen's -640 and 1920, so BOTH files show its plain edge
+again past each end (ENDS). Vel'dun's small card falls outside those strips, so they stay empty with it.
 
 Sources: <modsDir>/Vel'dun UI Enderal/Interface/quest_journal.swf, as installed; base/questjournal.swf (02);
          src/EnderalKnotworks/veldun/interface/jelidity/knotwork.swf (that mod's 02), only measured: re-run after redrawing one.
@@ -51,6 +53,12 @@ PARCHMENT_DIM = 0x9D9583               # parchment at 3/4 brightness: finished o
 TAB_ALPHA = 50                          # an unselected tab: parchment as bright as Vel'dun's white at 40
 # the same source file as the Enderal Knotworks patch, so the same pin
 PIN = REPO / "src" / "EnderalKnotworks" / "tools" / "quest_journal.veldun.sha256"
+
+
+FAR = 2000                         # past every edge a screen can show: 32:9 reaches 640 px beside the stage
+# strips of the frame picture past the ends of the expanded one: (left, right, how far the picture is moved)
+LEFT_END, RIGHT_END = -352, 1644
+ENDS = [(-FAR, LEFT_END, -470), (RIGHT_END, 1280 + FAR, 480)]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -102,6 +110,41 @@ SHIFT_TAB = r'''   function QJO_ShiftTab(aiStep)
 '''
 
 
+# Vel'dun's Background clip loads the picture into itself, so it cannot be masked: journal_tags moves it out of sight
+# and this shows the picture in strips, under the clip's name, because its scripts set
+# Background._alpha from the player's fJournalAlpha. The journal draws 15 px above its own coordinates.
+JOURNAL_BACK = r'''   function onLoad()
+   {
+      var back = this.createEmptyMovieClip("Background",this.getNextHighestDepth());
+      back.swapDepths(-16384);
+      var strips = [%STRIPS%];
+      var i = 0;
+      var s;
+      var art;
+      var box;
+      while(i < strips.length)
+      {
+         s = strips[i];
+         art = back.createEmptyMovieClip("bg" + i,i * 2 + 1);
+         art._x = 157.1 + s[2];
+         art._y = 46.3;
+         art.createEmptyMovieClip("art",1).loadMovie("deardiary_dm/quest_journal/quest_journal_BG.swf");
+         box = back.createEmptyMovieClip("bgMask" + i,i * 2 + 2);
+         box.beginFill(0,100);
+         box.moveTo(s[0],%TOP%);
+         box.lineTo(s[1],%TOP%);
+         box.lineTo(s[1],%BOTTOM%);
+         box.lineTo(s[0],%BOTTOM%);
+         box.lineTo(s[0],%TOP%);
+         box.endFill();
+         art.setMask(box);
+         i += 1;
+      }
+   }
+'''.replace("%STRIPS%", ",".join("[%d,%d,%d]" % s for s in (ENDS[0], (LEFT_END, RIGHT_END, 0), ENDS[1]))).replace(
+    "%TOP%", str(-FAR)).replace("%BOTTOM%", str(720 + FAR))
+
+
 def quest_journal(t):
     edits = {what: (what, old, new) for what, old, new in j01.QJ_EDITS}
     pending = edits["RestoreSavedSettings: a tab handed over from QJO's menu wins over the saved one"]
@@ -109,7 +152,7 @@ def quest_journal(t):
         pending,
         edits["QJO_OpenTab: the DLL's half of the hand-over"],
         ("the tab helpers", "   function SwitchPageToFront(aiTab, abForceFade)\n",
-         SHIFT_TAB + "   function SwitchPageToFront(aiTab, abForceFade)\n"),
+         JOURNAL_BACK + SHIFT_TAB + "   function SwitchPageToFront(aiTab, abForceFade)\n"),
         ("onTabClick: the Quests tab opens QJO's menu",
          "      if(event.item == this.QuestsTab)\n      {\n         this.iCurrentTab = 0;\n      }\n",
          "      if(event.item == this.QuestsTab)\n      {\n         this.QJO_OpenQuestMenu();\n"
@@ -172,6 +215,12 @@ def journal_tags(root):
     if place.get("alphaMultTerm") != "102":
         die("Vel'dun's unselected tab is not at 40%")
     place.set("alphaMultTerm", str(round(256 * TAB_ALPHA / 100)))
+    back = _frame_placement(root, "303", 1, 1, 299)
+    m = back.find("matrix")
+    if (back.get("name"), m.get("translateX"), m.get("translateY")) != ("Background", "3142", "926"):
+        die("Vel'dun's background is not where it was")
+    back.set("name", "QJO_StockBack")
+    move(back, dx=10000)               # out of sight: JOURNAL_BACK draws it
 
 
 def journal_source(cfg):
@@ -188,7 +237,7 @@ def build_journal(cfg):
         "QuestsPage": j01.MUST_HAVE["QuestsPage.as"],
         "StatsPage": j01.MUST_HAVE["StatsPage.as"],
         "JournalBottomBar": j01.MUST_HAVE["JournalBottomBar.as"],
-        "Quest_Journal": as2_functions(SHIFT_TAB) + [
+        "Quest_Journal": as2_functions(JOURNAL_BACK + SHIFT_TAB) + [
             "function QJO_OpenTab(aiTab)", "this.iCurrentTab = _root.QJO_PendingTab;", "this.QJO_ShiftTab(-1);",
             "this.QJO_ShiftTab(1);", "this.iCurrentTab != 0"]}.items()}
     patch_swf(cfg, src, OUT / "quest_journal.swf", PIN,
@@ -216,12 +265,11 @@ ORNAMENT = tuple(c / 153 for c in (209, 199, 174))  # QJO's grey 153 -> parchmen
 SHIELD_FACE = 198                       # the pale grey of 05's difficulty shields
 PANEL = (29, 26, 23)               # Vel'dun's frame fill
 
-FAR = 2000                         # past every edge a screen can show: 32:9 reaches 640 px beside the stage
 OVERLAY = 250                      # %: the misc screen's dimming, 1532 x 795 px on the stage at 100, covers 32:9 and 16:10
 # (left, right, how far the picture is moved) - see the docstring
-STRIPS = [(-FAR, DIVIDER_ART - STRIP, 0), (DIVIDER_ART - STRIP, DIVIDER_ART + STRIP, 34),
+STRIPS = [ENDS[0], (LEFT_END, DIVIDER_ART - STRIP, 0), (DIVIDER_ART - STRIP, DIVIDER_ART + STRIP, 34),
           (DIVIDER_ART + STRIP, DIVIDER - STRIP, 0), (DIVIDER - STRIP, DIVIDER + STRIP, DIVIDER - DIVIDER_ART),
-          (DIVIDER + STRIP, 1280 + FAR, 0)]
+          (DIVIDER + STRIP, RIGHT_END, 0), ENDS[1]]
 
 METHODS = r'''   function QJO_StageClip(asName, aiDepth)
    {

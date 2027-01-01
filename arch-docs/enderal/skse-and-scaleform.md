@@ -137,16 +137,18 @@
   `deardiary_dm/quest_journal/*.swf`, so another menu can wear the same look without containing any of it
   (`src/QuestJournalOverhaul/tools/07-build-veldun.py`; worked in game 2026-12-23). The page divider is part of
   the frame picture at stage x 453; 07 moves it by showing the picture in masked strips. Its "expanded" option is a
-  plain 2000 px wide picture (stage x -318 to 1682), so **a mask or dimmer must reach past the 1280x720 stage**: 21:9
+  plain 2000 px wide picture (stage x -353 to 1647), so **a mask or dimmer must reach past the 1280x720 stage**: 21:9
   shows 220 px more on each side, 32:9 640, and 16:10 40 above and below (the Quests tab was cut off, 2027-01-01).
-  At 32:9 Vel'dun's own picture ends before the screen does. Its key icons,
+  At 32:9 that picture ends before the screen does, so 07 repeats its plain edge past each end, in both menus. The
+  journal's `Background` clip sets the player's `fJournalAlpha`: whatever replaces it must keep the name. Its key icons,
   `skyui/buttonArtDD.swf`, use the same frames as QJO's (frame = key code).
   Text that two menus share (tabs, date, level) must be a copy of the journal's own field AND placement (scale,
   shadow, letter spacing), set through `getTextFormat`/`setTextFormat`: a look-alike shifts on a tab switch.
 - **Ruffle previews a menu SWF without the game** (`@ruffle-rs/ruffle` in headless Chrome, serving the
   mods' `Interface` folders; fake data injected into a copy's `onLoad`). Fonts need a stand-in
   `gfxfontlib.swf` holding the font `fontconfig.txt` maps to. For a wide screen set `letterbox: "off"` and a
-  wide window, one Chrome per view (background tabs do not draw). It does not do `textAutoSize` "shrink" or
+  wide window, one Chrome per view (background tabs do not draw), and give a Python
+  test server a large `request_queue_size`, or files go missing at random. It does not do `textAutoSize` "shrink" or
   `$key` translation, and **cloning an IMPORTED sprite with `duplicateMovieClip` blanked the whole
   page**: place a second copy in the file instead. It says nothing about SKSE or the engine's calls.
 - **QJO's quest gets its `enderal.json` "type" late.** The DLL writes it during the menu's
