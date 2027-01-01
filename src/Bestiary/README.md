@@ -24,12 +24,13 @@ Press K to open the menu. The key and the popup are set in `Dragonborns Bestiary
 |---|---|
 | `interface/bestiarymenu.swf`, `bestiarywidget.swf`, `translations/`, `tweenoptions/`, `Dragonborns Bestiary.ini`, `Scripts/` | jpsteel's 1.6.0 files, unchanged |
 | `Dragonborns Bestiary.esp` (`BestiaryESP/`) | his plugin under its own name and FormIDs; plugin version 1.70, and the DLC masters dropped (no record used them) |
-| `SKSE/Plugins/DragonbornsBestiary.dll` | rebuilt from his source (`cpp/`, upstream commit in `cpp/UPSTREAM`) with two changes. It skips the files that only name a family in the list, and one check is removed: it waits for Skyrim's intro quest `MQ101` to finish, and Enderal keeps that quest running for the whole game, so the menu never opened |
+| `SKSE/Plugins/DragonbornsBestiary.dll` | rebuilt from his source (`cpp/`, upstream commit in `cpp/UPSTREAM`) with three changes. It skips the files that only name a family in the list; it counts a boss's death when
+no killer is recorded; and one check is removed: it waits for Skyrim's intro quest `MQ101` to finish, and Enderal keeps that quest running for the whole game, so the menu never opened |
 | Creature entries, pictures, SPID and KID files | new, for Enderal |
 
 ## What is in it
 
-236 pages in 11 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
+250 pages in 12 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
 Bear) are pages inside it.
 
 | Category | Pages |
@@ -41,22 +42,23 @@ Bear) are pages inside it.
 | Undead (37) | Lost One, Fleshless Lost One, Awoken Lost One, Withered Lost One, Decayed Lost One, Rotting Lost One, Plated Lost One, Grotesque Lost One, Controlled Lost One, Lost Fleshmaggot Sufferer, Lord of the Lost Ones, Servant, Krustis Darkhand, Sabat Darkhand, Mustok Darkhand, Enma Darkhand, Eschtak Darkhand, Maruk Darkhand, Modruk Darkhand, Zu-Sherath, Bandur, Gorgosch, Belosh the Searcher, Lost Mage, Lost Embalmer, Captain Plumb, Ulvar, Murath the Faceless, Miskahmur, Ishmartep, Lost Fire Mage, The Archivist, Sister Deyna, Sister Korrie, Sister Celea, The Manhunter, Lost One From the Wardrobe |
 | Spirits (25) | Ancestral Spirit, Ea, Yogosh, The Experimenter, Seducer, Specter, Crystal Specter, Ghostly Wolf, Ghostly Black Bear, Spirit Piglet Cuthbert, Wisp, Mighty Wisp, Magic Anomaly, Oorbâya, Rynéus, Spectral Apothecarius, Monk, Conjured Guardian, Echo of the Cleansing, Forsaken One, Ishyian Ghost, Aura Thief, Dohra Dal'Goldenford, Lost Wild Mage, Apparition |
 | Elementals (10) | Fire Elemental, Frost Elemental, Ice Elemental, Crystal Elemental, Mud Elemental, Soil Elemental, Elemental Ghost, Wood Elemental, Goldenforst Matriarch, Elemental Wolf |
-| Monsters (25) | Cave Troll, Frost Troll, Gnarldalf, Mugmug, Kartosh, Pakpak, Momog, Grodok, Vatyr, Vatyr Leader, Vadim, Sixhoof, Arp, Arp Shaman, Tomb Guardian, Boneripper, Boneshredder, Dragon, Perversion, Mutated Perversion, Burned Flesh, Daddy, Flesh Construct, Abomination, Crystal Widow |
+| Monsters (24) | Cave Troll, Frost Troll, Gnarldalf, Mugmug, Kartosh, Pakpak, Momog, Grodok, Vatyr, Vatyr Leader, Vadim, Sixhoof, Arp, Arp Shaman, Tomb Guardian, Boneripper, Boneshredder, Dragon, Perversion, Mutated Perversion, Burned Flesh, Flesh Construct, Abomination, Crystal Widow |
 | Constructs (8) | Starling Spider, Starling Guardian, Starling Centurion, The Navigator, The Mechanist, Horst, Magic Construction, The Colossus |
-| People (64) | Highwayman, Vagrant, Marauder, Plunderer, Smuggler, Cutthroat, Desert Bandit, Poacher, Treasure Hunter, Runaway Prisoner, Mercenary, Kiléan Mercenary, Endralean Mercenary, Wild Mage, Entropist, Dustmixer, Nehrimese Soldier, Nehrimese Infiltrator, Nehrimese Scientist, Expedition Leader Melren, Skaragg Soldier, Skaragg Witcher, Sunborn One, Urtas, Possessed Person, Megran Ironford, Phasmalist Guardian, Redrick Borecut, Pyalas Nay'Darim, Bertulus the Ripper, Maulus Pawdance, Ora Millendance, Gagantua, Poldir, Ralaf Crocco, Leader Helene, Galgart, Kritos, Innkeeper Asire, Grupub the Bone Breaker, Leader Baldor, Kartis, Podrim, Esartira, Kurek, Maugor, Anthal, Gildaumier the Mad One, Nasina, Bodumir Shadowdance, Bethula, Bentelor, Thordem, Mogar Bitterstone, Malgor, Bordam, Kata Tannerdaughter, Simael Roth, Tamas Sha'Gar, The Twins, Gur Hal'Nan, Raga Shadowclaw, The Beast, Jakal's Soldier |
+| People (63) | Highwayman, Vagrant, Marauder, Plunderer, Smuggler, Cutthroat, Desert Bandit, Poacher, Treasure Hunter, Runaway Prisoner, Mercenary, Kiléan Mercenary, Endralean Mercenary, Wild Mage, Entropist, Dustmixer, Nehrimese Soldier, Nehrimese Infiltrator, Nehrimese Scientist, Expedition Leader Melren, Commander Silvas, Skaragg Soldier, Skaragg Witcher, Sunborn One, Urtas, Possessed Person, Megran Ironford, Phasmalist Guardian, Redrick Borecut, Pyalas Nay'Darim, Bertulus the Ripper, Maulus Pawdance, Ora Millendance, Gagantua, Poldir, Ralaf Crocco, Leader Helene, Galgart, Kritos, Innkeeper Asire, Grupub the Bone Breaker, Leader Baldor, Kartis, Podrim, Esartira, Anthal, Gildaumier the Mad One, Nasina, Bodumir Shadowdance, Bethula, Bentelor, Thordem, Mogar Bitterstone, Malgor, Bordam, Kata Tannerdaughter, Simael Roth, Tamas Sha'Gar, The Twins, Gur Hal'Nan, Raga Shadowclaw, The Beast, Jakal's Soldier |
 | Legends (5) | The Blind Miner, Arveldhiin the Wanderer, The Ash Widow, The Steel Warden, Triceratops |
+| Story (16) | Riq, Sebald, Constantine Firespark, Adila Dal'Varek, Andrasta Braveblood, Mirell Hoofbeat, Silia Foxhand, Duncan, Yuslan Sha'Rim, Devra, Alyx, Mendelus Pennypouches, Dijaam Onêlys, Tharaêl Narys, Renegade Keeper, Daddy |
 
 Every page unlocks on a kill. The Mud Elemental also unlocks on casting Summon Mud Elemental; the
 other summons do not yet (WD-139). Until then the pages for creatures that exist only as summons
 (Ghostly Wolf, Ghostly Black Bear, Panda, Spirit Piglet Cuthbert, Apparition, Abomination) will
 hardly ever unlock.
 
-Bosses and named enemies (97 of them) unlock whoever lands the last blow, a companion or a summon
-included, since they die only once. A death with no killer (a fall, say) does not count.
+Bosses, named enemies and the people of the story (110 of them) unlock on any death, by a companion, a
+summon or a fall, since they die only once. A body placed dead from the start does not count.
 
 Not covered yet: unlocking by summoning (WD-139) and unlocking harmless animals without killing them
-(WD-142). People have pages only if they are enemies: guards, Keepers, townsfolk and the people of
-the story (Adila, Andrasta and others who can be fought by choice) have none.
+(WD-142). People have pages only if they are enemies: guards, Keepers and townsfolk
+have none, and neither do companions and story characters the player never fights.
 
 **Only nine pages have pictures so far**; the rest carry a transparent placeholder (WD-138).
 

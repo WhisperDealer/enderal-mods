@@ -39,13 +39,21 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESDeathEvent* e
     auto killer = event->actorKiller.get();
     uint8_t state = event->dead;
 
-    if (!victim || !killer || state == 1) {
+    // Enderal: a script can end a creature with no killer named (the Perversions), and a boss can
+    // fall to its death. Such a death still counts for members of the faction below.
+    if (!victim || state == 1) {
+        return RE::BSEventNotifyControl::kContinue;
+    }
+
+    // A corpse placed in the world was never killed here, whatever event it raises on loading.
+    constexpr std::uint32_t kStartsDead = 1 << 9;
+    if (!killer && (victim->GetFormFlags() & kStartsDead)) {
         return RE::BSEventNotifyControl::kContinue;
     }
 
     auto* victimBase = victim->GetBaseObject();
-    auto* killerBase = killer->GetBaseObject();
-    if (!victimBase || !killerBase) {
+    auto* killerBase = killer ? killer->GetBaseObject() : nullptr;
+    if (!victimBase) {
         return RE::BSEventNotifyControl::kContinue;
     }
 
@@ -54,7 +62,7 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESDeathEvent* e
     RE::TESFaction* recFaction = skyrim_cast<RE::TESFaction*>(recForm);
 
     auto victimActor = victim->As<RE::Actor>();
-    if (killerBase->IsPlayer() || (recFaction && victimActor && victimActor->IsInFaction(recFaction))) {
+    if ((killerBase && killerBase->IsPlayer()) || (recFaction && victimActor && victimActor->IsInFaction(recFaction))) {
         logger::debug("Player killed {}", victimBase->GetName());
         auto addedVariants = getBestiaryKeywords(victimBase);
         for (const auto& variant : addedVariants) {

@@ -77,8 +77,12 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
   tagged this way; read that list after a change.
 - **`"unique": true`** for a boss or named enemy. `01` puts its keyword in the
   `RPGUI_BestiaryAddEntryOnDeathUnique` faction line, so the page unlocks even when a companion
-  lands the last blow. Creatures go in their family (Momog under `troll`), named people in
-  `outlaw`, `bandit leader`, `renegade mage`, `pit fighter`, named undead in `darkhand`, `revenant`.
+  lands the last blow, or nobody does. `"any_killer": true` does the same for an ordinary creature
+  that its own script finishes off (`Kill(None)`: the Perversions). Creatures go in their family (Momog under `troll`), named people in
+  `outlaw`, `bandit leader`, `renegade mage`, `pit fighter`, named undead in `darkhand`, `revenant`, and people a
+  quest turns on the player in the `story` category. Quest scripts start such fights
+  (`grep StartCombat` in the Enderal scripts); the records do not show them.
+- **Check the creature is ever alive**: `00-census.py` counts bodies placed dead apart (`corpses`).
 - **Ids** are plain letters, spaces and hyphens (`ygnrok`); the display name keeps its accents.
 - **`kid`**: `Spell`, `Scroll` or `Book` EditorIDs. Use the spells the player casts, not the
   `_NPC` / `_NPCRightHand` copies.

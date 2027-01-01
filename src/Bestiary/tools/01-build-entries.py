@@ -276,7 +276,7 @@ def main():
 
         keyword = 'Bestiary' + variant.title()
         keywords[where] = keyword
-        if e.get('unique'):
+        if e.get('unique') or e.get('any_killer'):
             unique.add(where)
         own[where], allowed[where] = set(npcs), set(named)
         for kind, ids in (e.get('kid') or {}).items():
@@ -326,7 +326,8 @@ def main():
     spid_lines += [f"Keyword = {keywords[w]}|{','.join(filters[w])}|NONE|NONE|NONE|NONE|NONE" for w in order]
 
     # A unique creature dies once, and its entry would be lost if a companion landed the last blow.
-    # The DLL counts a death by anyone's hand for members of this faction; the original mod hands it
+    # The same goes for a creature that a script finishes off (`any_killer`: the Perversions).
+    # The DLL counts a death by anyone's hand, or by nobody's, for members of this faction; the original mod hands it
     # out by its own keywords in the same way.
     once = [keywords[w] for w in order if w in unique]
     if once:
@@ -376,7 +377,7 @@ def main():
         if not any(d.iterdir()):
             d.rmdir()
     blanks = sum(p.stat().st_size == BLANK_SIZE for p in want)
-    print(f"{len(spec['entries'])} entries, {len(order)} SPID keywords, {len(once)} of them uniques, {len(kid_lines)} KID lines,"
+    print(f"{len(spec['entries'])} entries, {len(order)} SPID keywords, {len(once)} of them counted whoever kills, {len(kid_lines)} KID lines,"
           f" {len(claimed)} NPCs tagged, {blanks} entries without a picture")
     if stray:
         print(f'{len(stray)} NPCs no entry names are tagged through their template or a shared EditorID'

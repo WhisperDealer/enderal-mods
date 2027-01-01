@@ -10,7 +10,8 @@
     "monsters": "monsters",
     "constructs": "constructs",
     "people": "people",
-    "legends": "legends"
+    "legends": "legends",
+    "story": "story"
   },
   "families": {
     "deer": "DEER",
@@ -3148,7 +3149,8 @@
       "names": [
         "Perversion"
       ],
-      "render": "_45E_FS_NQR05_Perversion_Ambush"
+      "render": "_45E_FS_NQR05_Perversion_Ambush",
+      "any_killer": true
     },
     {
       "category": "monsters",
@@ -3193,27 +3195,6 @@
       ],
       "render": "_00E_FS_NQR05_Abnormality",
       "unique": true
-    },
-    {
-      "category": "monsters",
-      "creature": "perversion",
-      "variant": "daddy",
-      "name": "DADDY",
-      "description": "There are names that are spoken with love, and names that are spoken with fear. Now and then they are the same name.\n\nNothing else should be written here. Those who have met him know why.",
-      "loot": [
-        [
-          "father's legacy",
-          "key"
-        ]
-      ],
-      "names": [
-        "Daddy"
-      ],
-      "render": "_00E_FS_NQR05_FatherREF",
-      "unique": true,
-      "eids": [
-        "NQR05_FatherREF"
-      ]
     },
     {
       "category": "monsters",
@@ -3790,6 +3771,19 @@
     },
     {
       "category": "people",
+      "creature": "nehrimese",
+      "variant": "commander silvas",
+      "name": "COMMANDER SILVAS",
+      "description": "Commander Silvas leads a detachment of the Nehrimese army, and is a battlemage besides. His orders are to break through, and he has never failed to carry out an order.\n\nHe stands in the first line, where his soldiers can see him.",
+      "loot": [],
+      "names": [
+        "Commander Silvas"
+      ],
+      "unique": true,
+      "render": "_00E_MQ12b_SC5_NehrimeseBattlemage"
+    },
+    {
+      "category": "people",
       "creature": "skaragg",
       "variant": "skaragg soldier",
       "name": "SKARAGG SOLDIER",
@@ -4272,50 +4266,6 @@
         "Esartira"
       ],
       "render": "_35E_EsartiraGoldenforst",
-      "unique": true
-    },
-    {
-      "category": "people",
-      "creature": "bandit leader",
-      "variant": "kurek",
-      "name": "KUREK",
-      "description": "Kurek is one of two brothers in crime who have settled at the Powder Cliff. He watches over the camp while the other one counts the loot.\n\nHe trusts nobody, his partner included.",
-      "loot": [
-        [
-          "beef",
-          "food"
-        ],
-        [
-          "endralean crusty bread",
-          "food"
-        ]
-      ],
-      "names": [
-        "Kurek"
-      ],
-      "render": "_00E_PulverkippeKurek",
-      "unique": true
-    },
-    {
-      "category": "people",
-      "creature": "bandit leader",
-      "variant": "maugor",
-      "name": "MAUGOR",
-      "description": "Maugor shares the camp at the Powder Cliff with Kurek, and the spoils as well, though not evenly.\n\nWhoever comes for one of them has to deal with both.",
-      "loot": [
-        [
-          "beef",
-          "food"
-        ],
-        [
-          "endralean crusty bread",
-          "food"
-        ]
-      ],
-      "names": [
-        "Maugor"
-      ],
-      "render": "_00E_PulverkippeMaugor",
       "unique": true
     },
     {
@@ -4812,6 +4762,305 @@
       ],
       "render": "_00E_NQ29_Boss_Triceratops",
       "unique": true
+    },
+    {
+      "category": "story",
+      "creature": "riq",
+      "variant": "riq",
+      "name": "RIQ",
+      "description": "Riq is a sailor on a ship bound for Enderal, and no friend of stowaways. He does as he is told, and does not ask what becomes of them.",
+      "loot": [],
+      "names": [
+        "Riq"
+      ],
+      "unique": true,
+      "render": "_00E_MQP02_Riq"
+    },
+    {
+      "category": "story",
+      "creature": "sebald",
+      "variant": "sebald",
+      "name": "SEBALD",
+      "description": "Sebald sails on the same ship as Riq. Between the two of them they have thrown more than ballast overboard.",
+      "loot": [],
+      "names": [
+        "Sebald"
+      ],
+      "unique": true,
+      "render": "_00E_MQP02_Sebald"
+    },
+    {
+      "category": "story",
+      "creature": "constantine firespark",
+      "variant": "constantine firespark",
+      "name": "CONSTANTINE FIRESPARK",
+      "description": "Constantine Firespark is an arcanist of the Order, a master of Elementalism with a short temper and a long memory. Many a mage in Enderal learned from him, Gagantua among them.\n\nHe is the last man one would want as an enemy.",
+      "loot": [
+        [
+          "silver sword",
+          "slash"
+        ],
+        [
+          "staff of fire wrath",
+          "staff"
+        ]
+      ],
+      "names": [
+        "Constantine Firespark"
+      ],
+      "unique": true,
+      "render": "_00E_MC_Konstantin"
+    },
+    {
+      "category": "story",
+      "creature": "adila dalvarek",
+      "variant": "adila dalvarek",
+      "name": "ADILA DAL'VAREK",
+      "description": "Adila is the sister of Jespar Dal'Varek. They were close as children, and lost everything on the same day.\n\nShe did not forgive, and she did not forget. She believes that what she does is justice.",
+      "loot": [
+        [
+          "red sun",
+          "slash"
+        ],
+        [
+          "silver sword",
+          "slash"
+        ]
+      ],
+      "names": [
+        "Adila Dal'Varek"
+      ],
+      "unique": true,
+      "render": "_00E_MC_Adila"
+    },
+    {
+      "category": "story",
+      "creature": "andrasta braveblood",
+      "variant": "andrasta braveblood",
+      "name": "ANDRASTA BRAVEBLOOD",
+      "description": "Andrasta is a painter, and lives a quiet life. Those who have seen her portraits say that the eyes follow them through the room.\n\nShe has strict views on right and wrong, and a talent of which she does not speak.",
+      "loot": [
+        [
+          "rune dagger",
+          "slash"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Andrasta Braveblood"
+      ],
+      "unique": true,
+      "render": "_00E_AndrastaTapferblutes"
+    },
+    {
+      "category": "story",
+      "creature": "mirell hoofbeat",
+      "variant": "mirell hoofbeat",
+      "name": "MIRELL HOOFBEAT",
+      "description": "Mirell is a farmer on the Farmers Coast, and would do anything for his daughter Bea. She has been ill for a long time.\n\nThere is no more dangerous man than a father who has run out of hope.",
+      "loot": [
+        [
+          "steel sword",
+          "slash"
+        ]
+      ],
+      "names": [
+        "Mirell Hoofbeat"
+      ],
+      "unique": true,
+      "render": "FS_NQ05_Mirell"
+    },
+    {
+      "category": "story",
+      "creature": "silia foxhand",
+      "variant": "silia foxhand",
+      "name": "SILIA FOXHAND",
+      "description": "Silia and her brother Milbert grew up in Foamville, where their parents were murdered. He became a merchant. She ended up in the Undercity, and found comfort in Glimmercapdust.\n\nHer brother does not speak well of her. He does not tell the whole story either.",
+      "loot": [
+        [
+          "steel sword",
+          "slash"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Silia Foxhand"
+      ],
+      "unique": true,
+      "render": "_00E_UndercitySilaFuchshand"
+    },
+    {
+      "category": "story",
+      "creature": "duncan",
+      "variant": "duncan",
+      "name": "DUNCAN",
+      "description": "Duncan is a capable man who minds his own business, and would like others to do the same.\n\nHe keeps a dagger within reach when he talks. He has found that talks can take a wrong turn.",
+      "loot": [
+        [
+          "rune dagger",
+          "slash"
+        ]
+      ],
+      "names": [
+        "Duncan"
+      ],
+      "unique": true,
+      "render": "_00E_FS_NQ02_Dunkan"
+    },
+    {
+      "category": "story",
+      "creature": "yuslan sharim",
+      "variant": "yuslan sharim",
+      "name": "YUSLAN SHA'RIM",
+      "description": "Yuslan Sha'Rim is an arcanist from Qyra in the service of the Order. He is friendly, clever, and given to long looks out of the window.\n\nThere is something he has lost, and he has not accepted that it is gone.",
+      "loot": [
+        [
+          "yuslan's staff",
+          "staff"
+        ]
+      ],
+      "names": [
+        "Yuslan Sha'Rim"
+      ],
+      "unique": true,
+      "render": "_00E_MC_Yuslan"
+    },
+    {
+      "category": "story",
+      "creature": "devra",
+      "variant": "devra",
+      "name": "DEVRA",
+      "description": "Devra carries a battleaxe, and her skin is as hard as stone. Blades slide off her, and a barrier protects her when she falls.\n\nShe is never far from Alyx. Whoever fights one of them fights both.",
+      "loot": [
+        [
+          "rune battleaxe",
+          "slash"
+        ]
+      ],
+      "names": [
+        "Devra"
+      ],
+      "unique": true,
+      "render": "_00E_NQ_G_03_Devra"
+    },
+    {
+      "category": "story",
+      "creature": "alyx",
+      "variant": "alyx",
+      "name": "ALYX",
+      "description": "Alyx is the quicker of the two. He fights with daggers, and his skin turns away steel as Devra's does.\n\nHe guards her life more carefully than his own.",
+      "loot": [
+        [
+          "silver steel dagger",
+          "slash"
+        ]
+      ],
+      "names": [
+        "Alyx"
+      ],
+      "unique": true,
+      "render": "_00E_NQ_G_03_Alyx"
+    },
+    {
+      "category": "story",
+      "creature": "mendelus pennypouches",
+      "variant": "mendelus pennypouches",
+      "name": "MENDELUS PENNYPOUCHES",
+      "description": "Mendelus is quartermaster of the Golden Sickle in Ark. He knows the price of everything, and has an errand for anyone who can hold a sword.\n\nA man who counts other people's money for a living has time to think about it.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "silver goblet",
+          "silver"
+        ]
+      ],
+      "names": [
+        "Mendelus Pennypouches"
+      ],
+      "unique": true,
+      "render": "_00E_CapitalCityMendelusVollerbeutel"
+    },
+    {
+      "category": "story",
+      "creature": "dijaam onelys",
+      "variant": "dijaam onelys",
+      "name": "DIJAAM ONÊLYS",
+      "description": "Dijaam comes from Kilé, and is as good with a blade as with words. She is charming, proud, and hard to see through.\n\nShe prefers to be on the side that wins. It is wise to ask which one that is.",
+      "loot": [],
+      "names": [
+        "Dijaam Onêlys"
+      ],
+      "unique": true,
+      "render": "_00E_SC_Dijaam"
+    },
+    {
+      "category": "story",
+      "creature": "tharael narys",
+      "variant": "tharael narys",
+      "name": "THARAÊL NARYS",
+      "description": "Tharaêl served the Rhalâta from childhood, and was among the best of its killers. He has since turned away from it.\n\nHe moves faster than the eye can follow. He has settled many scores, and the longest one is still open.",
+      "loot": [
+        [
+          "atonement",
+          "slash"
+        ],
+        [
+          "silver steel bow",
+          "pierce"
+        ]
+      ],
+      "names": [
+        "Tharaêl Narys"
+      ],
+      "unique": true,
+      "render": "_00E_SC_Tharael"
+    },
+    {
+      "category": "story",
+      "creature": "renegade keeper",
+      "variant": "renegade keeper",
+      "name": "RENEGADE KEEPER",
+      "description": "A Keeper swears an oath to the Order and to the Path. Most of them die before they would break it.\n\nNot all. Those who did were trained as well as the others, and know every stone of the Sun Temple.",
+      "loot": [],
+      "names": [
+        "Keeper",
+        "Arcanist"
+      ],
+      "eids": [
+        "MQ14_SC04_Keeper",
+        "MQ14_SC04_Arcanist"
+      ],
+      "render": "_00E_MQ14_SC04_Keeper02"
+    },
+    {
+      "category": "story",
+      "creature": "daddy",
+      "variant": "daddy",
+      "name": "DADDY",
+      "description": "There are names that are spoken with love, and names that are spoken with fear. Now and then they are the same name.\n\nNothing else should be written here. Those who have met him know why.",
+      "loot": [
+        [
+          "father's legacy",
+          "key"
+        ]
+      ],
+      "names": [
+        "Daddy"
+      ],
+      "render": "_00E_FS_NQR05_FatherREF",
+      "unique": true,
+      "eids": [
+        "NQR05_FatherREF"
+      ]
     }
   ]
 }
