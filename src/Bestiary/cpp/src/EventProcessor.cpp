@@ -189,37 +189,56 @@ void EventProcessor::ExamineAnimalInView() {
     auto* lists = RE::ProcessLists::GetSingleton();
     auto* faction = RE::TESForm::LookupByEditorID<RE::TESFaction>("RPGUI_BestiaryAddEntryOnTalkFaction");
     if (!player || !player->Is3DLoaded() || !camera || !camera->cameraRoot || !lists || !faction) {
+        logger::warn("Examine: the player, the camera, the actor list or the faction is missing");
         return;
     }
 
+    // The look is taken twice, along the camera and along the player's own aim, because the two part
+    // in third person. Either may hit.
     const auto& view = camera->cameraRoot->world;
-    const RE::NiPoint3 eye = view.translate;
-    const RE::NiPoint3 ahead{view.rotate.entry[0][1], view.rotate.entry[1][1], view.rotate.entry[2][1]};
+    const float pitch = player->GetAngleX();
+    const float yaw = player->GetAngleZ();
+    const std::array<std::pair<RE::NiPoint3, RE::NiPoint3>, 2> looks{{
+        {view.translate, {view.rotate.entry[0][1], view.rotate.entry[1][1], view.rotate.entry[2][1]}},
+        {player->GetLookingAtLocation(),
+         {std::sin(yaw) * std::cos(pitch), std::cos(yaw) * std::cos(pitch), -std::sin(pitch)}},
+    }};
 
     RE::Actor* best = nullptr;
     float bestMiss = 1.0f;
     for (const auto& handle : lists->highActorHandles) {
         const auto actor = handle.get();
-        if (!actor || actor.get() == player || !actor->Is3DLoaded() || !actor->IsInFaction(faction) ||
-            actor->IsDead() || actor->IsHostileToActor(player)) {
+        if (!actor || actor.get() == player || !actor->Is3DLoaded() || !actor->IsInFaction(faction)) {
             continue;
         }
-        const float height = actor->GetHeight();
-        const float radius = std::max(kSmallest, height * 0.5f);
+        // A cow is much longer than it is high, so its longest side sets the size of the target.
+        const RE::NiPoint3 size = actor->GetBoundMax() - actor->GetBoundMin();
+        const float scale = actor->GetScale();
+        const float radius = std::max(kSmallest, std::max({size.x, size.y, size.z}) * 0.5f * scale);
         RE::NiPoint3 centre = actor->GetPosition();
-        centre.z += height * 0.5f;
+        centre.z += size.z * 0.5f * scale;
 
-        if (centre.GetDistance(player->GetPosition()) - radius > kReach) {
+        const float distance = centre.GetDistance(player->GetPosition()) - radius;
+        if (distance > kReach) {
             continue;
         }
-        const RE::NiPoint3 to = centre - eye;
-        const float along = to.Dot(ahead);
-        if (along <= 0.0f) {
-            continue;
+        float miss = 99.0f;             // below 1: the look goes through the animal
+        for (const auto& [eye, ahead] : looks) {
+            const RE::NiPoint3 to = centre - eye;
+            const float along = to.Dot(ahead);
+            if (to.Length() < radius) {
+                miss = 0.0f;            // standing against it
+            } else if (along > 0.0f) {
+                miss = std::min(miss, (to - ahead * along).Length() / radius);
+            }
         }
-        const float miss = (to - ahead * along).Length() / radius;      // below 1: the look goes through it
         bool unused = false;
-        if (miss < bestMiss && player->HasLineOfSight(actor.get(), unused)) {
+        const bool dead = actor->IsDead();
+        const bool hostile = actor->IsHostileToActor(player);
+        const bool seen = player->HasLineOfSight(actor.get(), unused);
+        logger::debug("Examine: {} at {:.0f}, target size {:.0f}, miss {:.2f}, dead {}, hostile {}, in sight {}",
+                      actor->GetName(), distance, radius, miss, dead, hostile, seen);
+        if (miss < bestMiss && !dead && !hostile && seen) {
             bestMiss = miss;
             best = actor.get();
         }
@@ -376,12 +395,10 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(RE::InputEvent* const* eve
 
     for (auto* input = *eventPtr; input; input = input->next) {
         const auto* button = input->AsButtonEvent();
-        const auto* names = RE::UserEvents::GetSingleton();
-        const auto* controls = RE::ControlMap::GetSingleton();
         auto* ui = RE::UI::GetSingleton();
-        if (button && button->IsDown() && names && button->QUserEvent() == names->activate && controls &&
-            controls->IsActivateControlsEnabled() && ui && !ui->GameIsPaused() &&
+        if (button && button->IsDown() && button->QUserEvent() == "Activate" && ui && !ui->GameIsPaused() &&
             !ui->IsMenuOpen(RE::DialogueMenu::MENU_NAME)) {
+            logger::debug("Activate pressed");
             SKSE::GetTaskInterface()->AddTask([this] { ExamineAnimalInView(); });
         }
     }
