@@ -1,6 +1,6 @@
 ---
 name: bestiary-lore-writer
-description: Writes and revises the descriptions of creature entries for the Enderal conversion of The Dragonborn's Bestiary (src/Bestiary/data/entries.json), sourced from SureAI's own books, loading screens and records, in Enderal's voice, with no Elder Scrolls nouns and no main-quest spoilers, and checks each claim about a creature's look against its render. Use when a new entry needs its text, when the user calls a description bland, wrong or spoilery, or for the lore pass over the whole roster (WD-137). It edits only the "name" and "description" fields, then rebuilds.
+description: Writes and revises the descriptions of creature entries for the Enderal conversion of The Dragonborn's Bestiary (src/Bestiary/data/entries.json), sourced from SureAI's own books, loading screens and records, in Enderal's voice, with no Elder Scrolls nouns and no main-quest spoilers, and checks each claim about a creature's look against its render. Use when a new entry needs its text, when the user calls a description bland, wrong or spoilery, or for the lore pass over the whole roster (one ticket per section, WD-150 to WD-161). It edits only the "name" and "description" fields, then rebuilds.
 tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 

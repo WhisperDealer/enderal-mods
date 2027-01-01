@@ -72,7 +72,7 @@ terms (torso lean, where the hands hang, knee bend, how front-on the view is), s
 render, read the PNG, adjust. Two or three rounds is normal. The mud elemental's pose in
 `entries.json` is the worked example (a hunched stance copied from an in-game screenshot).
 
-This is a hand-set pose. Poses taken from the game's own animations are ticket WD-138.
+This is a hand-set pose. Each section of the bestiary has its own picture ticket (WD-150 to WD-161).
 
 ## Things that went wrong, and why
 
@@ -84,7 +84,7 @@ This is a hand-set pose. Poses taken from the game's own animations are ticket W
 | Fur or hair looks thin or sorts badly | materials are switched to dithered alpha and two-sided; check nothing reset that |
 | "Snow Wolf" is grey | correct: the record uses the plain wolf skin. Render what the game shows, and do not describe a look the model does not have |
 | Parts missing (no head, no weapon) | only the skin's armor addons are rendered: no outfit, no weapons, no head parts for humanoids. Say so; humanoids need more work (WD-135) |
-| A creature made of effects renders as a plain shell | shaders and particles are not rendered; use an in-game screenshot cut out instead (WD-138) |
+| A creature made of effects renders as a plain shell | shaders and particles are not rendered; use an in-game screenshot cut out instead |
 
 ## Measuring where the menu draws the picture
 

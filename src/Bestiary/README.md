@@ -60,7 +60,7 @@ Not covered yet: unlocking by summoning (WD-139) and unlocking harmless animals 
 (WD-142). People have pages only if they are enemies: guards, Keepers and townsfolk
 have none, and neither do companions and story characters the player never fights.
 
-**Only nine pages have pictures so far**; the rest carry a transparent placeholder (WD-138).
+**Only nine pages have pictures so far**; the rest carry a transparent placeholder (WD-150 to WD-161, one ticket per section).
 
 ## How it is built
 
