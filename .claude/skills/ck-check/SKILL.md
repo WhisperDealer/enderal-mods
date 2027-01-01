@@ -34,6 +34,7 @@ py .claude/skills/ck-check/scripts/mesh-route.py "<cell RecordData.yaml>" chair=
 ```
 
 Take the spots from the refs the NPC's packages name. A chair or bed is a little off the mesh (23.6 for Isra's chair).
+Leave out the centre of a sandbox area, which need not be on the mesh, and the door ref itself: use the point where the player arrives.
 `mesh-route` shows that the mesh is joined; its width is only an upper limit.
 
 ## 3. The installed plugin: no CK window yet
@@ -50,7 +51,9 @@ The tools read **what is deployed in MO2**, not the repo. Deploy first, or compa
 2. `launch_ck` with the plugin. Tell the user it opens a window, and not to type while the camera moves.
 3. **Read the warnings in its result.** Ours are those that name our EditorIDs; `_00E_` and the harbour office are
    Enderal's. **Only the first warning of each kind is shown.** One of ours can hide another: after a fix, build, deploy and launch again until
-   none of ours is left. (Fixing Isra's `B43` uncovered `B4B`, 2027-01-01.)
+   none of ours is left. (Fixing Isra's `B43` uncovered `B4B`, 2027-01-01.) The full list is in `overwrite/Root/EditorWarnings.txt` of the
+   MO2 instance: grep it for our prefix. Harmless there: a form count that differs by a few (plugins with worldspace groups,
+   Apocalypse too), a vendor faction that is a one-sided ally of the temple (SureAI's own shape), and an EditorID shared by a marker and a package.
 4. `load_cell`. The view from above usually shows only the ceiling. That is no fault.
 5. `look_at` a marker or a piece of furniture **with `zoom_out` -3 or -4 and `tilt` 50 to 60**. At 1 or more the camera is outside
    the walls of a small room. A picture of planks only: change `turn` by 180. Red ground is mesh; yellow lines are open edges.
