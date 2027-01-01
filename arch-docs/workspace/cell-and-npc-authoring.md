@@ -77,6 +77,10 @@
   record does it, not even on joining the Order), so an owned, non-public cell gave a bounty on
   arrival. Every owned SureAI temple room (`SuntempleEmporium`, `SuntempleChronikum`, ...)
   carries `PublicArea`. When you set an owner on a cloned cell, copy the flag with it.
+- **A shop that is a trespass after hours:** an owned `PublicArea` cell, and a script that calls `Cell.SetPublic` at opening and
+  closing time. **[verified in game 2027-01-01]** `_THM_ShopHours.psc` in `src/HollowMan` does it from a marker, with
+  `RegisterForSingleUpdateGameTime`. A cell without an owner is never a trespass. The warnings are a `Subtype: Trespass`
+  topic with one info per `GetTrespassWarningLevel` (1 to 3).
 
 - **A placed ref's rotation is `R = Rx(-rx) * Ry(-ry) * Rz(-rz)`: X outermost, Z innermost,
   angles clockwise.** **[verified 2026-11-30]** This matters the moment you compute anything

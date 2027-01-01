@@ -25,6 +25,10 @@ Conditions:
     Object: 000B00:Master Tomes - The Hollow Man.esp
   ComparisonValue: 1
 - MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsTrespassingConditionData
+    RunOnType: Target
+- MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo
   Data:
     MutagenObjectType: GetStageConditionData

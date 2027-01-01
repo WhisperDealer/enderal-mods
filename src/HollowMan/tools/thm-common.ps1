@@ -33,6 +33,7 @@ $ID = [ordered]@{
   Stand     = 0xA16    # REFR where she stands behind the long table, before the stone (stages 50-99)
   Counter   = 0xA13    # REFR behind the long table: where she keeps shop
   BedMarker = 0xA17    # REFR on the floor beside her bed: the sleep package looks for a bed near it
+  ShopHours = 0xA18    # REFR XMarker with _THM_ShopHours: the shop is not public from 20 to 8; _THM_HollowQuest.psc knows it by number
   Chair     = 0x84E    # REFR the chair at her long table, numbered by 01; 04 makes it persistent, since a package names it
   Navmesh   = 0xAFF
   # --- B00-B3F (04)
@@ -62,6 +63,9 @@ $ID = [ordered]@{
   CircleTopic = 0xBC8; CircleInfo = 0xBC9; DidYouTopic = 0xBCA; DidYouInfo = 0xBCB; PromiseTopic = 0xBCE; PromiseInfo = 0xBCF
   # BCC, BCD burned: what she said about the prisoner's lamp (removed at the user's request, 2026-12-27)
   SeenEleventh = 0xBD0; SeenCircle = 0xBD1; SeenLamp = 0xBD2; SeenThrone = 0xBD3   # GLOB
+  # What she says to a trespasser (05): the first, second and last warning, before and after her quest
+  Trespass = 0xBD4; TrespassA1 = 0xBD5; TrespassA2 = 0xBD6; TrespassA3 = 0xBD7; TrespassB1 = 0xBD8; TrespassB2 = 0xBD9; TrespassB3 = 0xBDA
+  HelloClosedA = 0xBDB; HelloClosedB = 0xBDC   # spoken to after hours: the first warning again, and no conversation
   # --- C00-C7F: the visions in Rockwatch (07). The lines' IDs are added below the table: C20 on, a topic followed by its info
   VisQuest = 0xC00; VisBranch = 0xC01; VisPlace = 0xC02; VisCorvan = 0xC03; VisIsra = 0xC04; VisPrisoner = 0xC05; VisBoy = 0xC06
   VisCageAct = 0xC07; VisBedAct = 0xC08; VisShade = 0xC09; VisMage = 0xC0A; VisThroneAct = 0xC0B; VisPkShadeCage = 0xC0C; VisPkManCage = 0xC0D

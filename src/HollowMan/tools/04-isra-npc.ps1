@@ -132,5 +132,11 @@ Write-Text (Path-Of 'Containers' '_THM_Merchant_Isra' $ID.Chest) $ch
 $seat = Get-Ref (Read-Text $shopFile) (Fk $ID.Chair)
 if ($seat -notmatch '(?m)^  Base: 0B9E01:Skyrim\.esm$') { throw 'ref 84E is not her chair any more: 01 numbers it' }
 $seatRef = Placed $ID.Chair '_THM_IsraChairREF' '0B9E01:Skyrim.esm' ([regex]::Match($seat, '(?m)^    Position: (.+)$').Groups[1].Value) ([regex]::Match($seat, '(?m)^    Rotation: (.+)$').Groups[1].Value)
+# Opening hours: the script on this marker makes the shop public from 8 to 20 and a trespass the rest of the day (user, 2027-01-01)
+$hoursRef = Placed $ID.ShopHours '_THM_ShopHoursREF' '000034:Skyrim.esm' '177, 243, 2' ''
+$hoursVm = "  VirtualMachineAdapter:`n    Scripts:`n    - Name: _THM_ShopHours`n      Properties:`n"
+foreach ($pr in @(@('GameHour', '000038:Skyrim.esm'), @('HollowQuest', (Fk $ID.Quest)), @('Shop', (Fk $ID.ShopCell)))) { $hoursVm += "      - MutagenObjectType: ScriptObjectProperty`n        Name: $($pr[0])`n        Object: $($pr[1])`n" }
+$hoursRef = Sub $hoursRef '^  Base: ' "$hoursVm  Base: "
+Merge-Refs $shopFile @('ShopHours') $hoursRef
 Merge-Refs $shopFile @('IsraRef', 'ChestRef', 'Counter', 'Chair', 'BedMarker') ($seatRef + (Placed $ID.BedMarker '_THM_IsraBedMarker' '000034:Skyrim.esm' '270, -430, 0' '') + (Placed $ID.Counter '_THM_IsraCounterMarker' '000034:Skyrim.esm' '177, 243, 0' '0, 0, 3.1415927') + (Placed $ID.IsraRef '_THM_IsraREF' (Fk $ID.Isra) '177, 243, 2' '0, 0, 3.1415927' $false $true) + (Placed $ID.ChestRef '_THM_IsraChestREF' (Fk $ID.Chest) '177, 243, -130' ''))
 "Isra: $($lower.Count) tomes below Master, $($master.Count) Master: $(($master.Edid -replace '^_\d+E_(FS_)?Spell(book|Book)?_?','') -join ', ')"

@@ -1,0 +1,28 @@
+FormKey: 000BDC:Master Tomes - The Hollow Man.esp
+Flags:
+  Flags:
+  - Goodbye
+PreviousDialog: 000BDB:Master Tomes - The Hollow Man.esp
+FavorLevel: None
+ResponseData: 000BD8:Master Tomes - The Hollow Man.esp
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsIDConditionData
+    Object: 000B00:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsInDialogueWithPlayerConditionData
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsTrespassingConditionData
+    RunOnType: Target
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 000B40:Master Tomes - The Hollow Man.esp
+  ComparisonValue: 100

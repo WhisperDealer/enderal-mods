@@ -2,7 +2,7 @@ FormKey: 000B43:Master Tomes - The Hollow Man.esp
 Flags:
   Flags:
   - SayOnce
-PreviousDialog: Null
+PreviousDialog: 000BDC:Master Tomes - The Hollow Man.esp
 FavorLevel: None
 Responses:
 - EmotionValue: 50
@@ -24,6 +24,10 @@ Conditions:
     MutagenObjectType: GetIsIDConditionData
     Object: 000B00:Master Tomes - The Hollow Man.esp
   ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsTrespassingConditionData
+    RunOnType: Target
 - MutagenObjectType: ConditionFloat
   CompareOperator: LessThan
   Data:

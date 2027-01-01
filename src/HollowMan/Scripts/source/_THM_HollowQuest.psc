@@ -44,6 +44,10 @@ ObjectReference Function Stand()
 	Return Game.GetFormFromFile(0xA16, "Master Tomes - The Hollow Man.esp") as ObjectReference
 EndFunction
 
+_THM_ShopHours Function ShopHours()
+	Return Game.GetFormFromFile(0xA18, "Master Tomes - The Hollow Man.esp") as _THM_ShopHours
+EndFunction
+
 _THM_Visions Function Visions()
 	Return Game.GetFormFromFile(0xC00, "Master Tomes - The Hollow Man.esp") as _THM_Visions
 EndFunction
@@ -141,6 +145,8 @@ Function HandIn()
 		IsraRef.RemoveItem(StoneFilled, held, True)
 	EndIf
 	Go(50, 40)
+	; also after closing time: from here on the player is her guest
+	ShopHours().Refresh()
 	RegisterForSingleUpdate(0.5)
 EndFunction
 
