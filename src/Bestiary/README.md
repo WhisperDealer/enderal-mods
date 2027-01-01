@@ -4,7 +4,7 @@ A conversion of [The Dragonborn's Bestiary](https://www.nexusmods.com/skyrimspec
 by jpsteel for Enderal: a menu that records the creatures you have met, with what they carry,
 what they resist, and how many you have killed or summoned.
 
-**Status: an MVP for testing, with nine entries.** Not released.
+**Status: full roster, in testing.** Not released.
 
 ## Requirements
 
@@ -24,20 +24,34 @@ Press K to open the menu. The key and the popup are set in `Dragonborns Bestiary
 |---|---|
 | `interface/bestiarymenu.swf`, `bestiarywidget.swf`, `translations/`, `tweenoptions/`, `Dragonborns Bestiary.ini`, `Scripts/` | jpsteel's 1.6.0 files, unchanged |
 | `Dragonborns Bestiary.esp` (`BestiaryESP/`) | his plugin under its own name and FormIDs; plugin version 1.70, and the DLC masters dropped (no record used them) |
-| `SKSE/Plugins/DragonbornsBestiary.dll` | rebuilt from his source (`cpp/`, upstream commit in `cpp/UPSTREAM`) with one check removed: it waits for Skyrim's intro quest `MQ101` to finish, and Enderal keeps that quest running for the whole game, so the menu never opened |
+| `SKSE/Plugins/DragonbornsBestiary.dll` | rebuilt from his source (`cpp/`, upstream commit in `cpp/UPSTREAM`) with two changes. It skips the files that only name a family in the list, and one check is removed: it waits for Skyrim's intro quest `MQ101` to finish, and Enderal keeps that quest running for the whole game, so the menu never opened |
 | Creature entries, pictures, SPID and KID files | new, for Enderal |
 
 ## What is in it
 
-| Entry | Category | Unlocks on |
-|---|---|---|
-| Wolf, Snow Wolf, Coastal Deerstalker (three variants) | Beasts | kill |
-| Bear | Beasts | kill |
-| Cave Troll | Monsters | kill |
-| Vatyr | Monsters | kill |
-| Lost One | Undead | kill |
-| Moss Crawler | Insectoids | kill |
-| Mud Elemental | Elementals (new) | kill, or casting Summon Mud Elemental |
+133 pages in 11 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
+Bear) are pages inside it.
+
+| Category | Pages |
+|---|---|
+| Animals (25) | Stag, Elk, Rabbit, Fox, Snow Fox, Rabid Fox, Goat, Cow, Pig, Chicken, Horse, Donkey, Dog, Sparrow, Firefinch, Pheasant, Seagull, Kingfisher, Oystercatcher, Magpie, Crow, Raven, Pigeon, Wood Grouse, Myrad |
+| Beasts (24) | Wolf, Starving Wolf, Snow Wolf, Coastal Deerstalker, Brown Bear, Black Bear, Ice Bear, Mountain Deerstalker, Shadow Deerstalker, Lion, Lioness, Leopard, Panther, Tiger, Four Tusk, Tyarge, Steppe Crusher, Triceratops, Glacier Hound, Rat, Pit Rat, Sewer Rat, Desert Rat, Mad Rat |
+| Aquatic (4) | River Crab, King Crab, Bonefish, Gareasnake |
+| Insectoids (6) | Moss Crawler, Frost Crawler, Tunnel Spider, Sand Spider, Desert Spider, Pus Beetle |
+| Undead (12) | Lost One, Fleshless Lost One, Awoken Lost One, Withered Lost One, Decayed Lost One, Rotting Lost One, Plated Lost One, Grotesque Lost One, Controlled Lost One, Lost Fleshmaggot Sufferer, Lord of the Lost Ones, Servant |
+| Spirits (13) | Ancestral Spirit, Seducer, Specter, Crystal Specter, Wisp, Mighty Wisp, Magic Anomaly, Oorbâya, Spectral Apothecarius, Monk, Conjured Guardian, Echo of the Cleansing, Forsaken One |
+| Elementals (10) | Fire Elemental, Frost Elemental, Ice Elemental, Crystal Elemental, Mud Elemental, Soil Elemental, Elemental Ghost, Wood Elemental, Goldenforst Matriarch, Elemental Wolf |
+| Monsters (12) | Cave Troll, Frost Troll, Vatyr, Vatyr Leader, Arp, Arp Shaman, Tomb Guardian, Boneripper, Boneshredder, Dragon, Perversion, Flesh Construct |
+| Constructs (4) | Starling Spider, Starling Guardian, Starling Centurion, Magic Construction |
+| People (23) | Highwayman, Vagrant, Marauder, Plunderer, Smuggler, Cutthroat, Desert Bandit, Poacher, Treasure Hunter, Runaway Prisoner, Mercenary, Kiléan Mercenary, Endralean Mercenary, Wild Mage, Entropist, Dustmixer, Nehrimese Soldier, Nehrimese Infiltrator, Nehrimese Scientist, Skaragg Soldier, Sunborn One, Possessed Person, Phasmalist Guardian |
+
+Every page unlocks on a kill. The Mud Elemental also unlocks on casting Summon Mud Elemental.
+
+Only creatures and groups are here. Not covered yet: bosses and named individuals (WD-134), summons
+that exist only as summons (WD-139), and unlocking harmless animals without killing them (WD-142).
+People have pages only if they are enemies: guards, Keepers and townsfolk have none.
+
+**Only nine pages have pictures so far**; the rest carry a transparent placeholder (WD-138).
 
 ## How it is built
 
@@ -49,8 +63,10 @@ py src/Bestiary/tools/01-build-entries.py --report   # JSON + INIs, checked agai
 py src/Bestiary/tools/02-render-creatures.py         # images, from Enderal's meshes in Blender
 ```
 
-- `01` refuses to write unless each entry's SPID filters match exactly the creatures it names,
-  its loot is something those creatures can carry, and its icons exist in the menu. Resistances
+- `00-census.py` lists every NPC in the game by display name, with its level, kill XP, and where it
+  is placed. Use it to see what is not covered. `01` reads its cache.
+- `01` works out the SPID filters from the creatures' display names, and refuses to write unless they
+  match exactly those creatures, its loot is something those creatures can carry, and its icons exist in the menu. Resistances
   are read from the creatures' abilities, not typed in.
 - `02` renders the creature's body meshes on a transparent background at 720x720 and saves them
   as DXT5, the format of the original's images. It needs Blender with PyNifly, and writes a

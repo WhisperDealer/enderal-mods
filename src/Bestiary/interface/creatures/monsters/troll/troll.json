@@ -1,5 +1,5 @@
 {
   "id": "troll",
-  "name": "CAVE TROLL",
-  "description": "Cave trolls are hulking, three-eyed brutes that make their homes in caves and ruins all over Enderal. They are not clever, a fact the people of Enderal have turned into a good many sayings, but they do not need to be.\n\nA troll's wounds close while it fights. A long, careful battle favors the troll, and those who hunt them try to end things quickly.\n\nThe fat of a troll is used in alchemy."
+  "name": "TROLL",
+  "list_only": true
 }

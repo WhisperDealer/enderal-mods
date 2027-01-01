@@ -21,6 +21,9 @@ Run every command from the repo root. README: `src/Bestiary/README.md`.
   carries the keyword `Bestiary<Variant>` (`snow wolf` -> `BestiarySnow Wolf`). SPID puts the
   keyword on NPCs, KID on spells, scrolls and books.
 - The DLL keys entries by variant id alone, so an id can be used once (`01` checks).
+- A family whose members have their own names (Bear: Brown, Black, Ice) has no variant with the
+  family's id. Its list name goes in `"families"` in `entries.json`; `01` writes a `list_only` file,
+  which our DLL skips.
 - A new category also needs a line in `"categories"` in `entries.json`; `01` refuses one with no
   entry.
 - The mod is **standalone** since 2027-01-01 (WD-143): the original must be disabled in MO2.
@@ -40,6 +43,9 @@ for fk, n in d['npcs'].items():
 print(c)
 ```
 
+Or print the census, one line per display name with levels, XP, and how often it is placed:
+`py -I src/Bestiary/tools/00-census.py`.
+
 `records.resolved()` follows template chains; about a fifth of NPCs inherit name, factions or
 inventory. `arch-docs/enderal/bestiary.md` lists the families and the `Creature_*Faction` records.
 Rebuild the cache with `--rebuild-cache` on `01` after the reference trees change.
@@ -50,27 +56,25 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
 {
   "category": "beasts", "creature": "wolf", "variant": "snow wolf", "name": "SNOW WOLF",
   "description": "Two or three short paragraphs, separated by \n\n.",
-  "spid": ["*Schneewolf"],
-  "expect_names": ["Snow Wolf", "Young Snow Wolf"],
+  "names": ["Snow Wolf", "Young Snow Wolf"],
   "kid": {"Spell": ["_10E_SpellSummonMudElemental"]},
   "loot": [["wolf pelt", "hide"], ["wolf claws", "ingredient"]],
   "render": "_35E_Schneewolf"
 }
 ```
 
-- **`spid`: every filter starts with `*`** (contains). In game a plain EditorID (`_10E_Wolf`)
-  tagged nothing while `*Hoehlentroll` worked; `01` refuses a filter without `*`.
-- **`expect_names`** is the exact set of display names the filters may match. It is what stops
-  `*Wolf` from swallowing Elemental Wolf and the summons. When the build fails on it, narrow the
-  filter (`*_20E_LostOne0`), do not widen the list to fit.
+- **`names`** is the list of English display names the entry covers, and is all it takes to select
+  the creatures. `01` works out the SPID filters from it and checks them against every NPC in the
+  game. Add `"eids": ["text"]` to keep only NPCs whose EditorID contains one of the texts (the
+  Servants of one castle, not every servant).
+- NPCs that are neither placed nor used by any record are left out; `00-census.py` decides that.
+- Filters are always wildcards (`*Hoehlentroll`). In game a plain EditorID (`_10E_Wolf`) tagged
+  nothing.
 - **SPID matches a filter against an NPC's templates too, not only its own EditorID.** Seen in
-  game: `_10E_Wolf` is templated on `_03E_Coastprawler`, so `*Coastprawler` tagged every wolf,
-  and a filter naming `_00ELostOne01Template` tagged most of the undead in the game. `01`
-  emulates this. It writes one `ExclusiveGroup` over all keywords (an NPC keeps the first that
-  matches) and orders the lines so the entry naming the NPC itself comes first. When it fails
-  with "also reach these NPCs through a template": narrow the filter, never name a template
-  NPC, and only if the stray NPC truly belongs to the entry list its display name in
-  `"via_template": [...]` (Vadim under Vatyr).
+  game: `_10E_Wolf` is templated on `_03E_Coastprawler`, so `*Coastprawler` tagged every wolf. `01`
+  emulates this: one `ExclusiveGroup` over all keywords (an NPC keeps the first that matches), and
+  the entry naming the NPC itself comes first. `--report` lists the few NPCs no entry names that are
+  tagged this way; read that list after a change.
 - **`kid`**: `Spell`, `Scroll` or `Book` EditorIDs. Use the spells the player casts, not the
   `_NPC` / `_NPCRightHand` copies.
 - **`loot`**: `[item name in lower case, icon]`, at most eight. `01` fails unless one of the

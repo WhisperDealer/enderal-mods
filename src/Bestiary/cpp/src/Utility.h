@@ -48,6 +48,7 @@ void SetupLog();
 void LoadDataFromINI();
 void UpdateUltraWide(const RE::GFxMovieView& movie);
 void PopulateVariantMap();
+bool IsListNameOnly(const std::string& filePath);
 std::string GetVariantName(const std::string& filePath);
 void ShowTutorialHintText();
 void HideTutorialHintText();

@@ -10,9 +10,10 @@ Writes, under src/Bestiary/:
 The SPID file keeps the original mod's file name, so that if both mods are ever installed ours
 replaces its Skyrim distribution, whose filters would unlock Skyrim entries on Enderal's creatures.
 
-Every claim in entries.json is checked against Enderal's records before anything is written:
-the SPID filters must match exactly the creatures named in `expect_names`, loot must be
-something the creature can carry, and resistances are read from its abilities.
+An entry names its creatures by their English display names (`names`; `eids` narrows them to
+EditorIDs containing one of the given texts). The SPID filters are worked out from that, against
+every NPC in the game, so they match those NPCs and no others. Loot must be something the creature
+can carry, and resistances are read from its abilities.
 
     py src/Bestiary/tools/01-build-entries.py            build
     py src/Bestiary/tools/01-build-entries.py --report   also list each entry's NPCs and loot
@@ -21,12 +22,16 @@ import argparse
 import collections
 import json
 import pathlib
+import re
 import struct
 import sys
 import zlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import records  # noqa: E402
+
+sys.dont_write_bytecode = True
+census = __import__('importlib').import_module('00-census')  # noqa: E402
 
 MOD = pathlib.Path(__file__).resolve().parents[1]
 DATA = MOD / 'data' / 'entries.json'
@@ -85,6 +90,39 @@ def spid_match(filters, editor_id):
         if (f.startswith('*') and f[1:] in eid) or f == eid:
             return True
     return False
+
+
+def pieces(editor_id):
+    """Substrings of an EditorID that start and end on a word, number or underscore boundary."""
+    cuts = sorted({0, len(editor_id)} | {m.start() for m in re.finditer(r'_|(?<=_)|(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Za-z])',
+                                                                      editor_id)})
+    return {editor_id[a:b].lower() for a in cuts for b in cuts if b - a >= 5}
+
+
+def derive_filters(targets, others, texts):
+    """The fewest `*text` filters that match every EditorID in `targets` and nothing in `others`.
+
+    Only the wildcard form is used: seen in game (SPID 7.3.3, 2027-01-01), `*Hoehlentroll` tagged
+    its trolls while the plain EditorIDs `_10E_Wolf,_18E_Wolf` tagged nothing. A full EditorID
+    that is part of a stranger's cannot be told apart; the caller sees it as a stray.
+    `texts` is every other text SPID compares a filter with (display names)."""
+    options = collections.defaultdict(set)
+    for eid in targets:
+        for piece in pieces(eid):
+            options[piece].add(eid)
+    blob = '\n'.join(o.lower() for o in others) + '\n' + '\n'.join(x.lower() for x in texts)
+    options = {p: hit for p, hit in options.items() if p not in blob}
+    filters, left = [], set(targets)
+    while left:
+        best = max(options, key=lambda p: (len(options[p] & left), len(p), p), default=None)
+        if best is None or not options[best] & left:
+            filters += ['*' + e for e in sorted(left)]
+            break
+        at = next(e for e in sorted(options[best]) if best in e.lower())
+        k = at.lower().index(best)
+        filters.append('*' + at[k:k + len(best)])
+        left -= options[best]
+    return sorted(filters)
 
 
 def template_ids(data, fk):
@@ -151,6 +189,16 @@ def entry_resists(data, npcs):
     return resist, weak
 
 
+BLANK_SIZE = 128 + 16 * 16 * 16          # 64x64 DXT5
+
+
+def blank_dds():
+    """A transparent 64x64 DXT5 picture with the header fields of the original mod's images."""
+    head = struct.pack('<4s7I44x', b'DDS ', 124, 0xA1007, 64, 64, BLANK_SIZE - 128, 1, 1)
+    head += struct.pack('<2I4s5I', 32, 4, b'DXT5', 0, 0, 0, 0, 0) + struct.pack('<5I', 0x1000, 0, 0, 0, 0)
+    return head + bytes(BLANK_SIZE - 128)
+
+
 def dump(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
@@ -164,6 +212,9 @@ def main():
 
     spec = json.loads(DATA.read_text(encoding='utf-8'))
     data = records.load(rebuild=args.rebuild_cache)
+    met = census.load(rebuild=args.rebuild_cache)
+    full_name = {fk: records.resolved(data, fk, 'Name') or '' for fk in data['npcs']}
+    families = spec['families']
     icons = set(swf_exports(MENU))
     by_editor = {kind: {v['EditorID'].lower(): v['EditorID'] for v in data[group].values()}
                  for kind, group in KID_TYPES.items()}
@@ -175,7 +226,7 @@ def main():
 
     seen_variants, claimed = {}, {}
     kid_lines, outputs = [], []
-    keywords, spid_line, own, via_template, expect = {}, {}, {}, {}, {}
+    keywords, own, allowed = {}, {}, {}
     for e in spec['entries']:
         variant, where = e['variant'], f"{e['category']}/{e['creature']}/{e['variant']}"
         if variant != variant.lower() or e['creature'] != e['creature'].lower():
@@ -187,23 +238,21 @@ def main():
         if e['category'] not in categories:
             fail(f"{where}: category '{e['category']}' is not in the categories of entries.json")
 
-        # Seen in game (SPID 7.3.3, 2027-01-01): `*Hoehlentroll` tagged its trolls, while the plain
-        # EditorIDs `_10E_Wolf,_18E_Wolf` tagged nothing. Only the wildcard form is proven.
-        for f in e['spid']:
-            if not f.startswith('*'):
-                fail(f"{where}: SPID filter '{f}' must be a *wildcard; a plain EditorID matched nothing in game")
-        npcs = [fk for fk, n in data['npcs'].items() if spid_match(e['spid'], n['EditorID'])]
-        for f in e['spid']:
-            if not any(spid_match([f], data['npcs'][fk]['EditorID']) for fk in npcs):
-                fail(f"{where}: SPID filter '{f}' matches no NPC")
-        names = collections.Counter(records.resolved(data, fk, 'Name') or '(unnamed)' for fk in npcs)
-        if set(names) != set(e['expect_names']):
-            fail(f"{where}: filters match {dict(names)}, expected {e['expect_names']}")
+        named = [fk for fk in data['npcs'] if full_name[fk] in e['names']
+                 and (not e.get('eids') or any(x.lower() in data['npcs'][fk]['EditorID'].lower()
+                                               for x in e['eids']))]
+        absent = set(e['names']) - {full_name[fk] for fk in named}
+        if absent:
+            fail(f'{where}: no NPC is called {sorted(absent)}')
+        # An NPC that is neither placed nor used by anything (a template, cut content) is left out.
+        npcs = [fk for fk in named if met[fk]['placed'] or met[fk]['named']]
+        if not npcs:
+            fail(f'{where}: none of its NPCs appears in the game')
         for fk in npcs:
             if fk in claimed:
                 fail(f"{where}: {data['npcs'][fk]['EditorID']} is also matched by {claimed[fk]}")
             claimed[fk] = where
-        if e['render'] not in {data['npcs'][fk]['EditorID'] for fk in npcs}:
+        if e['render'] not in {data['npcs'][fk]['EditorID'] for fk in named}:
             fail(f"{where}: render NPC {e['render']} is not one of the entry's NPCs")
 
         carried = set()
@@ -224,11 +273,7 @@ def main():
 
         keyword = 'Bestiary' + variant.title()
         keywords[where] = keyword
-        spid_line[where] = f"Keyword = {keyword}|{','.join(e['spid'])}|NONE|NONE|NONE|NONE|NONE"
-        own[where] = set(npcs)
-        via_template[where] = {fk for fk in data['npcs'] if fk not in own[where]
-                               and any(spid_match(e['spid'], t) for t in template_ids(data, fk))}
-        expect[where] = set(e['expect_names']) | set(e.get('via_template', []))
+        own[where], allowed[where] = set(npcs), set(named)
         for kind, ids in (e.get('kid') or {}).items():
             for i in ids:
                 if i.lower() not in by_editor[kind]:
@@ -243,26 +288,27 @@ def main():
                         {'resistance': {s: resist for s in RESIST_SETS},
                          'weakness': {s: weak for s in RESIST_SETS}}))
         if args.report:
+            names = collections.Counter(full_name[fk] for fk in npcs)
             print(f'== {where}  keyword "{keyword}"  {len(npcs)} NPCs {dict(names)}')
             print(f'   resist {resist}  weak {weak}  can carry {sorted(carried)}')
 
-    # SPID also matches a filter against an NPC's templates, so one NPC can be hit by two
-    # entries. All keywords share one ExclusiveGroup (an NPC keeps the first that matches) and
-    # the lines are ordered so that the entry naming the NPC itself comes first.
-    before = {w: set() for w in own}               # before[w]: entries that must precede w
-    stray = []
-    for w, extra in via_template.items():
-        for fk in extra:
-            owner = claimed.get(fk)
-            name = records.resolved(data, fk, 'Name') or '(unnamed)'
-            if owner:
-                before[w].add(owner)
-            elif name not in expect[w]:
-                stray.append(f"{w}: {data['npcs'][fk]['EditorID']} (\"{name}\")")
-    if stray:
-        fail('filters also reach these NPCs through a template, and no entry names them. If they '
-             'belong to the entry, list their names in its "via_template"; if not, narrow the '
-             'filter:\n  ' + '\n  '.join(sorted(stray)))
+    # SPID also matches a filter against an NPC's templates and its display name, so one NPC can
+    # be hit by two entries. All keywords share one ExclusiveGroup (an NPC keeps the first that
+    # matches) and the lines are ordered so that the entry naming the NPC itself comes first.
+    eid = {fk: n['EditorID'] for fk, n in data['npcs'].items()}
+    texts = {fk: [eid[fk], full_name[fk]] + template_ids(data, fk) for fk in eid}
+    filters, before, stray = {}, {w: set() for w in own}, []
+    for w in own:
+        filters[w] = derive_filters({eid[fk] for fk in own[w]}, [eid[fk] for fk in eid if fk not in allowed[w]],
+                                    {full_name[fk] for fk in eid if fk not in allowed[w]})
+        hit = {fk for fk in eid if any(spid_match(filters[w], x) for x in texts[fk])}
+        if own[w] - hit:
+            fail(f'{w}: filters miss {[eid[fk] for fk in own[w] - hit]}')
+        for fk in hit - allowed[w]:
+            if fk in claimed:
+                before[w].add(claimed[fk])
+            elif met[fk]['placed'] or met[fk]['named']:
+                stray.append((w, full_name[fk] or '(unnamed)', eid[fk]))
     order, placed = [], set()
     while len(order) < len(own):
         ready = [w for w in own if w not in placed and before[w] <= placed]
@@ -272,13 +318,22 @@ def main():
         order.append(ready[0])
         placed.add(ready[0])
     spid_lines = ['ExclusiveGroup = BestiaryEntries|' + ','.join(keywords[w] for w in order)]
-    spid_lines += [spid_line[w] for w in order]
+    spid_lines += [f"Keyword = {keywords[w]}|{','.join(filters[w])}|NONE|NONE|NONE|NONE|NONE" for w in order]
 
-    # A creature folder needs <creature>.json: the menu reads the list name from it.
-    for e in spec['entries']:
-        own = f"{e['category']}/{e['creature']}/{e['creature']}"
-        if own not in seen_variants.values():
-            fail(f"{e['category']}/{e['creature']}: no variant named '{e['creature']}' for the list name")
+    # The menu reads a creature's list name from <creature>/<creature>.json. Where no variant has
+    # that id, the file is written from "families" and marked so that the DLL skips it.
+    for cat, creature in sorted({(e['category'], e['creature']) for e in spec['entries']}):
+        if creature in seen_variants:
+            if seen_variants[creature] != f'{cat}/{creature}/{creature}' or creature in families:
+                fail(f'{cat}/{creature}: "{creature}" is both a creature and a variant elsewhere')
+        elif creature not in families:
+            fail(f'{cat}/{creature}: no variant named "{creature}", so "families" must give its list name')
+        else:
+            dump_later = {'id': creature, 'name': families[creature], 'list_only': True}
+            outputs.append((CREATURES / cat / creature / f'{creature}.json', dump_later))
+    unused = set(families) - {e['creature'] for e in spec['entries']}
+    if unused:
+        fail(f'families with no entry: {sorted(unused)}')
 
     # Wipe what the last run wrote, so a removed entry leaves nothing behind. Images stay.
     if CREATURES.exists():
@@ -294,15 +349,28 @@ def main():
     KID.parent.mkdir(exist_ok=True)
     KID.write_text(head + '\n'.join(kid_lines) + '\n', encoding='utf-8', newline='\r\n')
 
-    missing = [str(p.with_suffix('.dds').relative_to(MOD)) for p, _ in outputs
-               if p.stem == p.stem.replace('_LOOT', '').replace('_RESIST', '')
-               and not p.with_suffix('.dds').exists()]
+    # A variant with no picture yet gets a small transparent one, or the menu may leave the last
+    # creature's picture standing. 02-render-creatures.py replaces it.
+    want = {CREATURES / e['category'] / e['creature'] / f"{e['variant']}.dds" for e in spec['entries']}
+    for p in CREATURES.rglob('*.dds'):
+        if p not in want:
+            if p.stat().st_size > BLANK_SIZE:
+                fail(f'{p.relative_to(MOD)} is a picture of no entry: move or delete it')
+            p.unlink()
+    for p in want:
+        if not p.exists():
+            p.write_bytes(blank_dds())
+    for d in sorted((d for d in CREATURES.rglob('*') if d.is_dir()), reverse=True):
+        if not any(d.iterdir()):
+            d.rmdir()
+    blanks = sum(p.stat().st_size == BLANK_SIZE for p in want)
     print(f"{len(spec['entries'])} entries, {len(spid_lines) - 1} SPID lines, {len(kid_lines)} KID lines,"
-          f" {len(claimed)} NPCs tagged")
-    if missing:
-        print('no image yet (run 02-render-creatures.py):')
-        for m in missing:
-            print('  ' + m)
+          f" {len(claimed)} NPCs tagged, {blanks} entries without a picture")
+    if stray:
+        print(f'{len(stray)} NPCs no entry names are tagged through their template or a shared EditorID'
+              + ('' if args.report else ' (--report lists them)'))
+        for w, name, e in sorted(stray) if args.report else []:
+            print(f'   {w}: {name} ({e})')
 
 
 if __name__ == '__main__':

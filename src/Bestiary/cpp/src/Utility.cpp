@@ -85,6 +85,10 @@ void PopulateVariantMap() {
                                     const auto filePath = variantEntry.path().string();
                                     std::string localizedName;
                                     try {
+                                        // Enderal: a file that only names the creature in the list is no variant.
+                                        if (IsListNameOnly(filePath)) {
+                                            continue;
+                                        }
                                         localizedName = GetVariantName(filePath);
                                     }
                                     catch (const nlohmann::json::exception& e) {
@@ -107,6 +111,13 @@ void PopulateVariantMap() {
     } catch (const std::exception& e) {
         logger::error("Error: {}", e.what());
     }
+}
+
+bool IsListNameOnly(const std::string& filePath) {
+    std::ifstream file(filePath);
+    nlohmann::json json;
+    file >> json;
+    return json.value("list_only", false);
 }
 
 std::string GetVariantName(const std::string& filePath) {

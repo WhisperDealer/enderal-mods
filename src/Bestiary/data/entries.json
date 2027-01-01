@@ -1,27 +1,442 @@
 {
   "categories": {
+    "animals": "animals",
     "beasts": "beasts",
-    "monsters": "monsters",
-    "undead": "undead",
+    "aquatic": "aquatic",
     "insectoids": "insectoids",
-    "elementals": "elementals"
+    "undead": "undead",
+    "spirits": "spirits",
+    "elementals": "elementals",
+    "monsters": "monsters",
+    "constructs": "constructs",
+    "people": "people"
+  },
+  "families": {
+    "deer": "DEER",
+    "bird": "BIRD",
+    "bear": "BEAR",
+    "deerstalker": "DEERSTALKER",
+    "crab": "CRAB",
+    "crawler": "CRAWLER",
+    "spider": "SPIDER",
+    "ghost": "GHOST",
+    "troll": "TROLL",
+    "bandit": "BANDIT",
+    "mage": "MAGE",
+    "nehrimese": "NEHRIMESE",
+    "skaragg": "SKARAGG",
+    "sunborn": "SUNBORN",
+    "possessed": "POSSESSED"
   },
   "entries": [
+    {
+      "category": "animals",
+      "creature": "deer",
+      "variant": "stag",
+      "name": "STAG",
+      "description": "Stags graze in the woods and meadows of Enderal, most of all in the Heartland. They are shy, and will be gone at the first careless step.\n\nFor anyone with a bow and an empty purse they are a blessing. The meat needs only a fire and a pinch of salt, and a merchant will take the pelt and antlers.",
+      "loot": [
+        [
+          "venison",
+          "food"
+        ],
+        [
+          "deer pelt",
+          "hide"
+        ],
+        [
+          "large antlers",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Stag"
+      ],
+      "render": "_00E_Hirsch"
+    },
+    {
+      "category": "animals",
+      "creature": "deer",
+      "variant": "elk",
+      "name": "ELK",
+      "description": "The elk is the largest of Enderal's deer, and the rarest. Many hunters go years between one sighting and the next.\n\nIt gives the same meat, pelt and antlers as the common stag.",
+      "loot": [
+        [
+          "venison",
+          "food"
+        ],
+        [
+          "deer pelt",
+          "hide"
+        ],
+        [
+          "large antlers",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Elk"
+      ],
+      "render": "_00E_Elch"
+    },
+    {
+      "category": "animals",
+      "creature": "rabbit",
+      "variant": "rabbit",
+      "name": "RABBIT",
+      "description": "Rabbits live wherever there is grass to eat and a hole to hide in, on farmland and in the wild alike.\n\nThey are quick and hard to hit, and there is little on them for the trouble. Some people carry the foot for luck.",
+      "loot": [
+        [
+          "rabbit's foot",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Rabbit"
+      ],
+      "render": "_00E_Hase"
+    },
+    {
+      "category": "animals",
+      "creature": "fox",
+      "variant": "fox",
+      "name": "FOX",
+      "description": "Foxes keep to the edges of Enderal's woods and fields, hunting small animals and the odd chicken. They want nothing to do with people and run when they see one.\n\nTrappers hunt them for their pelts.",
+      "loot": [
+        [
+          "fox pelt",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Fox"
+      ],
+      "render": "_02E_Fuchs"
+    },
+    {
+      "category": "animals",
+      "creature": "fox",
+      "variant": "snow fox",
+      "name": "SNOW FOX",
+      "description": "The snow fox lives in the cold heights of Enderal, where few other small hunters can find a living.\n\nLike its cousin of the lowlands it is harmless to people, and is hunted only for its pelt.",
+      "loot": [
+        [
+          "fox pelt",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Snow Fox"
+      ],
+      "render": "_10E_Fuchs"
+    },
+    {
+      "category": "animals",
+      "creature": "fox",
+      "variant": "rabid fox",
+      "name": "RABID FOX",
+      "description": "A healthy fox runs from people. A rabid one does not. It has lost its fear along with its wits, and will go for the legs of anyone who comes near.\n\nIt is a small animal and soon dealt with, but farmers on the Farmers Coast are quick to put one down when it is seen.",
+      "loot": [
+        [
+          "fox pelt",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Rabid Fox"
+      ],
+      "render": "_04E_TollwuetigerFuchs"
+    },
+    {
+      "category": "animals",
+      "creature": "goat",
+      "variant": "goat",
+      "name": "GOAT",
+      "description": "Goats are kept on farms across Enderal, and wild ones climb the hills and mountains. They ask for little and stand the cold well.\n\nThey give meat and skins, and do no harm to anyone who leaves them in peace.",
+      "loot": [
+        [
+          "goat meat",
+          "food"
+        ],
+        [
+          "goat skin",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Goat"
+      ],
+      "render": "_00E_GoatDomestic"
+    },
+    {
+      "category": "animals",
+      "creature": "cow",
+      "variant": "cow",
+      "name": "COW",
+      "description": "Cows are raised on the fields of the Suncoast and the farms of the Heartland. They give the Endraleans meat, milk and hide.\n\nEvery cow belongs to someone, and farmers remember faces.",
+      "loot": [
+        [
+          "beef",
+          "food"
+        ],
+        [
+          "cow hide",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Cow"
+      ],
+      "render": "_00E_Cow"
+    },
+    {
+      "category": "animals",
+      "creature": "pig",
+      "variant": "pig",
+      "name": "PIG",
+      "description": "Pigs and their piglets are a common sight on Endralean farms, and even behind the walls of Ark. They eat whatever the household leaves over.\n\nThey are harmless, and worth most to the people who own them.",
+      "loot": [
+        [
+          "pork meat",
+          "food"
+        ]
+      ],
+      "names": [
+        "Pig",
+        "Piglet"
+      ],
+      "render": "_00E_Ark_Pig"
+    },
+    {
+      "category": "animals",
+      "creature": "chicken",
+      "variant": "chicken",
+      "name": "CHICKEN",
+      "description": "Hardly a farm or market in Enderal is without its chickens and chicks. They are kept for their eggs and their meat.\n\nNo traveler was ever in danger from one. The farmer is another matter.",
+      "loot": [
+        [
+          "poultry meat",
+          "food"
+        ]
+      ],
+      "names": [
+        "Chicken",
+        "Chick"
+      ],
+      "render": "_00E_Chicken"
+    },
+    {
+      "category": "animals",
+      "creature": "horse",
+      "variant": "horse",
+      "name": "HORSE",
+      "description": "Horses carry riders and goods along Enderal's roads. They can be bought for a small price in front of Ark's gates, and shorten a journey considerably.\n\nA good horse is a companion first and a beast of burden second.",
+      "loot": [
+        [
+          "horse meat",
+          "food"
+        ],
+        [
+          "horse pelt",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Horse",
+        "Wild Horse"
+      ],
+      "render": "CapitalCityGuardHorse02"
+    },
+    {
+      "category": "animals",
+      "creature": "horse",
+      "variant": "donkey",
+      "name": "DONKEY",
+      "description": "The donkey is the poor man's horse: slower, more stubborn, and far cheaper to feed. Peddlers and farmers rely on them to carry loads over roads that would trouble a cart.",
+      "loot": [],
+      "names": [
+        "Donkey",
+        "Burro"
+      ],
+      "render": "_00E_Donkey"
+    },
+    {
+      "category": "animals",
+      "creature": "dog",
+      "variant": "dog",
+      "name": "DOG",
+      "description": "Many Endraleans keep dogs, as shepherds, as comrades for the hunt, or simply as loyal companions. They guard farms and mills, and greet strangers with more noise than malice.",
+      "loot": [],
+      "names": [
+        "Dog"
+      ],
+      "render": "_00E_Dog"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "sparrow",
+      "name": "SPARROW",
+      "description": "Sparrows are the most common of Enderal's small birds. They gather around farms, mills and city walls, wherever there is grain to steal.",
+      "loot": [],
+      "names": [
+        "Sparrow"
+      ],
+      "render": "_00E_Bird_Sparrow01"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "firefinch",
+      "name": "FIREFINCH",
+      "description": "The firefinch is a small bird found in many parts of Enderal, seen more often in flight than at rest.",
+      "loot": [],
+      "names": [
+        "Firefinch"
+      ],
+      "render": "_00E_Bird_Firefinch"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "pheasant",
+      "name": "PHEASANT",
+      "description": "Pheasants keep to the meadows and light woods of the Heartland. They would sooner run than fly, and their meat is a welcome change from venison.",
+      "loot": [
+        [
+          "pheasant meat",
+          "food"
+        ]
+      ],
+      "names": [
+        "Pheasant"
+      ],
+      "render": "_00E_Bird_Pheasant"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "seagull",
+      "name": "SEAGULL",
+      "description": "Seagulls circle every harbor and beach in Enderal. Fishermen curse them as thieves, and sailors are glad of them, for they mean that land is near.",
+      "loot": [],
+      "names": [
+        "Seagull"
+      ],
+      "render": "_00E_Bird_Seagull"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "kingfisher",
+      "name": "KINGFISHER",
+      "description": "The kingfisher waits above still or slow water and dives for small fish. Most are seen along the southern coast.",
+      "loot": [],
+      "names": [
+        "Kingfisher"
+      ],
+      "render": "_00E_Bird_Kingfisher"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "oystercatcher",
+      "name": "OYSTERCATCHER",
+      "description": "A bird of the shoreline, the oystercatcher walks the beach at the water's edge in search of shellfish.",
+      "loot": [],
+      "names": [
+        "Oystercatcher"
+      ],
+      "render": "_00E_Bird_Ooystercatcher"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "magpie",
+      "name": "MAGPIE",
+      "description": "Magpies are clever, noisy birds found near roads and crossroads. Folk say they will carry off anything that shines.",
+      "loot": [],
+      "names": [
+        "Magpie"
+      ],
+      "render": "_00E_Bird_Magpie"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "crow",
+      "name": "CROW",
+      "description": "Crows live close to people, and in Ark they are at home on the roofs of the poorer streets. They eat what others throw away.",
+      "loot": [],
+      "names": [
+        "Crow"
+      ],
+      "render": "_00E_Bird_Crow"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "raven",
+      "name": "RAVEN",
+      "description": "Ravens are larger than crows and keep more to themselves. They are known in the lake country and around lonely mills.",
+      "loot": [],
+      "names": [
+        "Raven"
+      ],
+      "render": "_00E_Bird_Raven"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "pigeon",
+      "name": "PIGEON",
+      "description": "Pigeons nest on roofs and in towers, and are found in villages as well as in the wild. Their feathers are of some use.",
+      "loot": [
+        [
+          "feathers",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Pigeon"
+      ],
+      "render": "_00E_Bird_PidgeonTaube03"
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "wood grouse",
+      "name": "WOOD GROUSE",
+      "description": "The wood grouse is a shy bird of the forest floor and seldom shows itself. Its meat is much like a pheasant's.",
+      "loot": [
+        [
+          "pheasant meat",
+          "food"
+        ]
+      ],
+      "names": [
+        "Wood Grouse"
+      ],
+      "render": "_00E_Bird_GrouseSemicolor"
+    },
+    {
+      "category": "animals",
+      "creature": "myrad",
+      "variant": "myrad",
+      "name": "MYRAD",
+      "description": "Myrads are great winged animals that carry travelers across Enderal. Keepers look after them in high towers, and for a few pennies anyone may fly with them, faster and more safely than by any road.\n\nTo many people they are a symbol of freedom from all earthly concerns.",
+      "loot": [],
+      "names": [
+        "Myrad"
+      ],
+      "render": "_00E_Ark_Myrad_0"
+    },
     {
       "category": "beasts",
       "creature": "wolf",
       "variant": "wolf",
       "name": "WOLF",
-      "description": "Wolves hunt across most of Enderal, from the woods of the Sun Coast to the edges of the Heartland. A lone wolf will think twice about a well-armed traveler. A pack will not, and where one wolf is seen there are usually others close by.\n\nThe starving wolves that roam near roads and farms are the most dangerous for their size. Hunger has cost them their caution, and they attack whatever crosses their path.\n\nHunters take the pelt, the claws and the meat.",
-      "spid": [
-        "*_10E_Wolf",
-        "*_18E_Wolf",
-        "*HungrigerWolf"
-      ],
-      "expect_names": [
-        "Wolf",
-        "Starving Wolf"
-      ],
+      "description": "Wolves hunt across most of Enderal. A lone wolf will think twice about a well-armed traveler. A pack will not, and where one wolf is seen there are usually others close by.\n\nThey have grown unusually aggressive of late. Some arcanists blame the same illness that has driven people mad.\n\nHunters take the pelt, the claws and the meat.",
       "loot": [
         [
           "wolf pelt",
@@ -36,7 +451,35 @@
           "food"
         ]
       ],
+      "names": [
+        "Wolf"
+      ],
       "render": "_10E_Wolf"
+    },
+    {
+      "category": "beasts",
+      "creature": "wolf",
+      "variant": "starving wolf",
+      "name": "STARVING WOLF",
+      "description": "Starving wolves roam the hills and roads of the Suncoast. Hunger has weakened them, but it has also cost them their caution, and they attack whatever crosses their path.\n\nOne of them is no great danger. They seldom come as one.",
+      "loot": [
+        [
+          "wolf pelt",
+          "hide"
+        ],
+        [
+          "wolf claws",
+          "ingredient"
+        ],
+        [
+          "wolf meat",
+          "food"
+        ]
+      ],
+      "names": [
+        "Starving Wolf"
+      ],
+      "render": "_05E_HungrigerWolf"
     },
     {
       "category": "beasts",
@@ -44,13 +487,6 @@
       "variant": "snow wolf",
       "name": "SNOW WOLF",
       "description": "Snow wolves live in Enderal's frozen north, among the mountains and the ice.\n\nThey are larger and far stronger than the wolves of the lowlands, and the cold that slows a traveler does nothing to slow them. Those who cross the mountains are advised to keep a fire burning and their weapons within reach.",
-      "spid": [
-        "*Schneewolf"
-      ],
-      "expect_names": [
-        "Snow Wolf",
-        "Young Snow Wolf"
-      ],
       "loot": [
         [
           "wolf pelt",
@@ -64,6 +500,10 @@
           "wolf meat",
           "food"
         ]
+      ],
+      "names": [
+        "Snow Wolf",
+        "Young Snow Wolf"
       ],
       "render": "_35E_Schneewolf"
     },
@@ -73,12 +513,6 @@
       "variant": "coastal deerstalker",
       "name": "COASTAL DEERSTALKER",
       "description": "The coastal deerstalker is a small wolf of Enderal's shores, and often the first predator a newcomer to the island meets.\n\nIt is lighter and weaker than the wolves of the inland woods, and one alone is little threat to anyone with a weapon in hand. They seldom hunt alone.\n\nIt yields the same pelt, claws and meat as its larger kin.",
-      "spid": [
-        "*Coastprawler"
-      ],
-      "expect_names": [
-        "Coastal Deerstalker"
-      ],
       "loot": [
         [
           "wolf pelt",
@@ -93,31 +527,41 @@
           "food"
         ]
       ],
+      "names": [
+        "Coastal Deerstalker"
+      ],
       "render": "_03E_Coastprawler"
     },
     {
       "category": "beasts",
       "creature": "bear",
-      "variant": "bear",
-      "name": "BEAR",
-      "description": "Brown and black bears are found in Enderal's forests and hills, and in the caves they take as dens. A bear does not hunt people, but it will not tolerate one near its den or its kill, and it can outrun a man over short ground.\n\nYoung bears are a fair fight for a prepared traveler. A full-grown one is not, and the old, powerful animals of the wilder regions have ended many hunts the wrong way round.\n\nThe pelt and claws fetch a good price.",
-      "spid": [
-        "*Braunbaer",
-        "*Schwarzbr",
-        "*_04E_Baer"
-      ],
-      "expect_names": [
-        "Brown Bear",
-        "Young Brown Bear",
-        "Powerful Brown Bear",
-        "Black Bear",
-        "Young Black Bear"
-      ],
+      "variant": "brown bear",
+      "name": "BROWN BEAR",
+      "description": "Brown bears live in Enderal's forests and hills, and in the caves they take as dens. A bear will not tolerate anyone near its den or its kill, and can outrun a man over short ground.\n\nYoung bears are a fair fight for a prepared traveler. A full-grown one is not.\n\nThe pelt and claws fetch a good price.",
       "loot": [
         [
           "brown bear pelt",
           "hide"
         ],
+        [
+          "bear claw",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Brown Bear",
+        "Young Brown Bear",
+        "Powerful Brown Bear"
+      ],
+      "render": "_26E_Braunbaer"
+    },
+    {
+      "category": "beasts",
+      "creature": "bear",
+      "variant": "black bear",
+      "name": "BLACK BEAR",
+      "description": "The black bear is smaller than the brown, and found mostly in the woods of the Heartland. It is no less ready to fight when it is surprised.\n\nCaves that look empty are best entered with care. Its dark pelt is valued by merchants.",
+      "loot": [
         [
           "black bear pelt",
           "hideblack"
@@ -127,84 +571,547 @@
           "ingredient"
         ]
       ],
-      "render": "_26E_Braunbaer"
+      "names": [
+        "Black Bear",
+        "Young Black Bear"
+      ],
+      "render": "_07E_JungerSchwarzbr"
     },
     {
-      "category": "monsters",
-      "creature": "troll",
-      "variant": "troll",
-      "name": "CAVE TROLL",
-      "description": "Cave trolls are hulking, three-eyed brutes that make their homes in caves and ruins all over Enderal. They are not clever, a fact the people of Enderal have turned into a good many sayings, but they do not need to be.\n\nA troll's wounds close while it fights. A long, careful battle favors the troll, and those who hunt them try to end things quickly.\n\nThe fat of a troll is used in alchemy.",
-      "spid": [
-        "*Hoehlentroll"
-      ],
-      "expect_names": [
-        "Cave Troll",
-        "Guarding Cave Troll"
-      ],
+      "category": "beasts",
+      "creature": "bear",
+      "variant": "ice bear",
+      "name": "ICE BEAR",
+      "description": "The ice bear rules the snowfields and frozen passes of Enderal's north. It is the strongest of the island's bears, and the cold does nothing to slow it.\n\nThose who must cross its hunting grounds should do so in company. Its pelt is worth the danger only to the very skilled.",
       "loot": [
         [
-          "troll fat",
+          "ice bear pelt",
+          "hidewhite"
+        ],
+        [
+          "bear claw",
           "ingredient"
         ]
       ],
-      "render": "_15E_Hoehlentroll",
-      "pose": [
-        [
-          "NPC Spine1",
-          "x",
-          -12
-        ],
-        [
-          "NPC UpperArm.R",
-          "y",
-          58
-        ],
-        [
-          "NPC UpperArm.L",
-          "y",
-          -58
-        ],
-        [
-          "NPC Forearm.R",
-          "x",
-          28
-        ],
-        [
-          "NPC Forearm.L",
-          "x",
-          28
-        ]
-      ]
+      "names": [
+        "Ice Bear"
+      ],
+      "render": "_45E_Eisbaer"
     },
     {
-      "category": "monsters",
-      "creature": "vatyr",
-      "variant": "vatyr",
-      "name": "VATYR",
-      "description": "The Vatyr are horned, goat-headed beasts that walk upright and live in packs. Their growl carries a long way, and few who have heard it mistake it for anything else.\n\nThey are most numerous in the wild parts of the Farmers Coast and the Goldenforst, where they have grown bold enough to threaten farms and work camps. A pack usually gathers around a leader, larger and stronger than the rest.\n\nIn Enderal a Vatyr is the very picture of something wild and witless. To call a man the son of one is an insult.",
-      "spid": [
-        "*Vatyr"
-      ],
-      "expect_names": [
-        "Vatyr",
-        "Vatyr Leader",
-        "Vatyr Leader in the Haystacks"
-      ],
+      "category": "beasts",
+      "creature": "deerstalker",
+      "variant": "mountain deerstalker",
+      "name": "MOUNTAIN DEERSTALKER",
+      "description": "The mountain deerstalker is a great cat of Enderal's passes and high slopes. It shares a name with the small wolf of the coast, but nothing else.\n\nIt stalks its prey unseen and strikes at close range. Pelt and teeth can both be sold.",
       "loot": [
         [
-          "vatyr ear",
-          "ingredient"
+          "feline cat pelt",
+          "hide"
         ],
         [
-          "vatyr eyeball",
+          "feline cat teeth",
           "ingredient"
         ]
       ],
-      "render": "_11E_Vatyr",
-      "via_template": [
-        "Vadim"
-      ]
+      "names": [
+        "Mountain Deerstalker",
+        "Young Mountain Deerstalker"
+      ],
+      "render": "_30E_Gebirgspirscher"
+    },
+    {
+      "category": "beasts",
+      "creature": "deerstalker",
+      "variant": "shadow deerstalker",
+      "name": "SHADOW DEERSTALKER",
+      "description": "The shadow deerstalker is a rare hunting cat, a near relative of the mountain deerstalker. Few people see it before it attacks.\n\nIt relies on surprise and speed. Whoever survives its first leap has survived the worst of it.",
+      "loot": [
+        [
+          "feline cat pelt",
+          "hide"
+        ],
+        [
+          "feline cat teeth",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Shadow Deerstalker"
+      ],
+      "render": "_22E_Schattenpirscher"
+    },
+    {
+      "category": "beasts",
+      "creature": "lion",
+      "variant": "lion",
+      "name": "LION",
+      "description": "Lions are among the strongest of Enderal's great cats. They fear nothing that walks on two legs, and do not give way to travelers.\n\nWhere a lion is found, lionesses are seldom far.",
+      "loot": [
+        [
+          "feline cat pelt",
+          "hide"
+        ],
+        [
+          "feline cat teeth",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Lion"
+      ],
+      "render": "_31E_Lion"
+    },
+    {
+      "category": "beasts",
+      "creature": "lion",
+      "variant": "lioness",
+      "name": "LIONESS",
+      "description": "The lioness is a little smaller than the lion, and every bit as dangerous. She is fast, patient, and rarely hunts without help close by.",
+      "loot": [
+        [
+          "feline cat pelt",
+          "hide"
+        ],
+        [
+          "feline cat teeth",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Lioness"
+      ],
+      "render": "_25E_Lioness"
+    },
+    {
+      "category": "beasts",
+      "creature": "leopard",
+      "variant": "leopard",
+      "name": "LEOPARD",
+      "description": "The leopard is the most powerful of Enderal's spotted hunters, and a loner. It closes the distance to its prey in a few bounds.\n\nA shield is of more use against it than a bow.",
+      "loot": [
+        [
+          "feline cat pelt",
+          "hide"
+        ],
+        [
+          "feline cat teeth",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Leopard"
+      ],
+      "render": "_36E_Leopard"
+    },
+    {
+      "category": "beasts",
+      "creature": "leopard",
+      "variant": "panther",
+      "name": "PANTHER",
+      "description": "Panthers are close kin to the leopard, and far more common. They hunt in the undergrowth, where they are easily overlooked.\n\nTravelers are advised to listen as much as look.",
+      "loot": [
+        [
+          "feline cat pelt",
+          "hide"
+        ],
+        [
+          "feline cat teeth",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Panther"
+      ],
+      "render": "_27E_Panther"
+    },
+    {
+      "category": "beasts",
+      "creature": "tiger",
+      "variant": "tiger",
+      "name": "TIGER",
+      "description": "The tiger is a rare and mighty cat. It hunts alone, and it defends its ground against all comers, people included.\n\nIts pelt is prized, and has cost more than one hunter his life.",
+      "loot": [
+        [
+          "feline cat pelt",
+          "hide"
+        ],
+        [
+          "feline cat teeth",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Tiger"
+      ],
+      "render": "_31E_Tiger"
+    },
+    {
+      "category": "beasts",
+      "creature": "four tusk",
+      "variant": "four tusk",
+      "name": "FOUR TUSK",
+      "description": "The Four Tusk is the largest animal on Enderal's land. It is peaceful for as long as it is left alone, and the ground shakes when it is not.\n\nOnly a fool hunts one by himself. The ivory of its tusks commands a high price.",
+      "loot": [
+        [
+          "ivory",
+          "ingredient"
+        ],
+        [
+          "four tusk meat",
+          "food"
+        ]
+      ],
+      "names": [
+        "Four Tusk",
+        "Old Fourtusk"
+      ],
+      "render": "_55E_AltesMammuth"
+    },
+    {
+      "category": "beasts",
+      "creature": "tyarge",
+      "variant": "tyarge",
+      "name": "TYARGE",
+      "description": "Tyarges are strong, aggressive beasts that live in the overgrown parts of the Powder Desert, where palms and thick brush hide them well.\n\nNeither heat nor cold troubles them much, and the old ones are the worst. The fat is used in alchemy, and the pelt is sold.",
+      "loot": [
+        [
+          "tyarge pelt",
+          "hide"
+        ],
+        [
+          "tyarge fat",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Tyarge",
+        "Old Tyarge"
+      ],
+      "render": "_35E_JungleTyarge"
+    },
+    {
+      "category": "beasts",
+      "creature": "steppe crusher",
+      "variant": "steppe crusher",
+      "name": "STEPPE CRUSHER",
+      "description": "The steppe crusher is a heavy grazing animal of Enderal's dry southern lands. It does not go looking for a fight.\n\nIt does not run from one either. Those who wound a steppe crusher soon learn where its name comes from.",
+      "loot": [
+        [
+          "venison",
+          "food"
+        ]
+      ],
+      "names": [
+        "Steppe Crusher"
+      ],
+      "render": "_25E_Steppecrusher"
+    },
+    {
+      "category": "beasts",
+      "creature": "triceratops",
+      "variant": "triceratops",
+      "name": "TRICERATOPS",
+      "description": "The triceratops is a giant out of another age, armored in front and nearly impossible to stop once it charges. Only the desert still hides any.\n\nFire and poison do nothing to it, and frost and lightning do little.",
+      "loot": [
+        [
+          "amethyst",
+          "gem"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Triceratops"
+      ],
+      "render": "_00E_NQ29_Boss_Triceratops"
+    },
+    {
+      "category": "beasts",
+      "creature": "glacier hound",
+      "variant": "glacier hound",
+      "name": "GLACIER HOUND",
+      "description": "Glacier hounds live in the northern mountains of Enderal. They are heavy, thick-skinned animals, and will defend themselves fiercely.\n\nSo few of them are left that the Order has forbidden hunting them. Their tusks and meat are traded all the same.",
+      "loot": [
+        [
+          "tusk",
+          "ingredient"
+        ],
+        [
+          "glacier hound bacon",
+          "food"
+        ]
+      ],
+      "names": [
+        "Glacier Hound"
+      ],
+      "render": "_55E_Gletscherhund"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "rat",
+      "name": "RAT",
+      "description": "Rats live in cellars, ruins and holds all over Enderal. They are a nuisance rather than a danger, and worse for the grain than for the people.",
+      "loot": [],
+      "names": [
+        "Rat"
+      ],
+      "render": "_01E_Ratte"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "pit rat",
+      "name": "PIT RAT",
+      "description": "Pit rats live in caves, mines and old tunnels, where they grow larger than their cousins in the towns. A full-grown one will bite anything that corners it.\n\nMiners count them among the lesser evils below ground.",
+      "loot": [
+        [
+          "rat skin",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Pit Rat",
+        "Fully-Grown Rat"
+      ],
+      "render": "_05E_Grubenratte"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "sewer rat",
+      "name": "SEWER RAT",
+      "description": "The sewer rat is at home beneath Ark, in the drains and the alleys of the Undercity. It is small, filthy and everywhere.",
+      "loot": [],
+      "names": [
+        "Sewer Rat"
+      ],
+      "render": "_01E_UndercityRatte"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "desert rat",
+      "name": "DESERT RAT",
+      "description": "The desert rat has made itself at home in the dry and abandoned places of the south. It lives in empty houses and cellars, on whatever their owners left behind.",
+      "loot": [],
+      "names": [
+        "Desert Rat"
+      ],
+      "render": "_15E_DesertRat"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "mad rat",
+      "name": "MAD RAT",
+      "description": "Something has driven these rats mad. They are large, they feel no fear, and they attack in numbers.\n\nThey are found in barns, cellars and ruins in many parts of Enderal. Anyone who hears scratching behind a door should have a weapon ready before opening it.",
+      "loot": [
+        [
+          "rat skin",
+          "hide"
+        ],
+        [
+          "rat meat",
+          "food"
+        ]
+      ],
+      "names": [
+        "Mad Rat"
+      ],
+      "render": "_15E_Muratte"
+    },
+    {
+      "category": "aquatic",
+      "creature": "crab",
+      "variant": "river crab",
+      "name": "RIVER CRAB",
+      "description": "River crabs live by lakes, seashores and big rivers. They pose almost no risk, though they will pinch if stepped on.\n\nThe shell is used by alchemists.",
+      "loot": [
+        [
+          "crab shell",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "River Crab"
+      ],
+      "render": "_03E_Crab"
+    },
+    {
+      "category": "aquatic",
+      "creature": "crab",
+      "variant": "king crab",
+      "name": "KING CRAB",
+      "description": "The king crab is the enormous relative of the river crab, and shares its shores. Many people who knew only the small ones have died between its pincers.\n\nIts shell turns aside a careless blow. It is best fought on dry land.",
+      "loot": [
+        [
+          "crab shell",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "King Crab",
+        "Imposing King Crab"
+      ],
+      "render": "_08E_KingscrabNormal"
+    },
+    {
+      "category": "aquatic",
+      "creature": "bonefish",
+      "variant": "bonefish",
+      "name": "BONEFISH",
+      "description": "Bonefish hunt in the dark water of caves and flooded ruins. They are quick and have a taste for flesh, and a swimmer is an easy meal.\n\nNow and then a gem is found in the belly of one. It is better not to ask how it came there.",
+      "loot": [
+        [
+          "fish meat",
+          "food"
+        ],
+        [
+          "fish scales",
+          "ingredient"
+        ],
+        [
+          "garnet",
+          "gem"
+        ],
+        [
+          "amethyst",
+          "gem"
+        ]
+      ],
+      "names": [
+        "Bonefish"
+      ],
+      "render": "_15E_Bonefish"
+    },
+    {
+      "category": "aquatic",
+      "creature": "gareasnake",
+      "variant": "gareasnake",
+      "name": "GAREASNAKE",
+      "description": "The gareasnake is a large hunter of deep water, and is seldom seen. Most who meet one are swimming at the time, and do not get the chance to describe it.\n\nIf the water moves against the current, get out of it.",
+      "loot": [
+        [
+          "fish meat",
+          "food"
+        ],
+        [
+          "fish scales",
+          "ingredient"
+        ],
+        [
+          "garnet",
+          "gem"
+        ],
+        [
+          "amethyst",
+          "gem"
+        ]
+      ],
+      "names": [
+        "Gareasnake"
+      ],
+      "render": "_30E_Underwaterbeast"
+    },
+    {
+      "category": "insectoids",
+      "creature": "crawler",
+      "variant": "moss crawler",
+      "name": "MOSS CRAWLER",
+      "description": "Moss crawlers are large spiders that nest in the damp woods and caves of Enderal's milder regions. Their young are the size of a dog. The mothers are the size of a cart.\n\nA moss crawler spits its venom from a distance before it closes in, and a nest is rarely home to just one.\n\nThe venom can be collected from the body.",
+      "loot": [
+        [
+          "spider venom",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Moss Crawler",
+        "Young Moss Crawler",
+        "Large Moss Crawler",
+        "Moss Crawler Mother",
+        "Mighty Moss Crawler"
+      ],
+      "render": "_05E_Mooskrabbler"
+    },
+    {
+      "category": "insectoids",
+      "creature": "crawler",
+      "variant": "frost crawler",
+      "name": "FROST CRAWLER",
+      "description": "Frost crawlers are the moss crawler's kin in the cold north. They nest in mountain caves, mines and frozen passes.\n\nThey are stronger than their cousins of the lowlands, and the mothers are larger than a horse and cart. Nobody should enter such a nest alone.",
+      "loot": [],
+      "names": [
+        "Frost Crawler",
+        "Frost Crawler Mother"
+      ],
+      "render": "_50E_FrostSpiderGiant"
+    },
+    {
+      "category": "insectoids",
+      "creature": "spider",
+      "variant": "tunnel spider",
+      "name": "TUNNEL SPIDER",
+      "description": "Tunnel spiders live below ground, in mines, caves and the passages of old ruins. They feel the steps of an intruder long before they can be seen.\n\nEach nest has a queen, larger and more venomous than the rest.",
+      "loot": [],
+      "names": [
+        "Tunnel Spider",
+        "Tunnel Spider Queen",
+        "Spider"
+      ],
+      "render": "_05E_Tunnelspider"
+    },
+    {
+      "category": "insectoids",
+      "creature": "spider",
+      "variant": "sand spider",
+      "name": "SAND SPIDER",
+      "description": "Sand spiders live in the ruins and pits of the Powder Desert. They are smaller than the desert spider, and come in greater numbers.\n\nTheir eggs are collected by alchemists, usually in a hurry.",
+      "loot": [
+        [
+          "spider egg",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Sand Spider"
+      ],
+      "render": "_30E_DesertSpiderSmall"
+    },
+    {
+      "category": "insectoids",
+      "creature": "spider",
+      "variant": "desert spider",
+      "name": "DESERT SPIDER",
+      "description": "The desert spider shelters from the sun in caves, cellars and abandoned houses in the south. It waits there for whatever comes in out of the heat.\n\nThe queens grow to a monstrous size and rarely leave the nest.",
+      "loot": [],
+      "names": [
+        "Desert Spider",
+        "Desert Spider Queen"
+      ],
+      "render": "_30E_DesertSpider"
+    },
+    {
+      "category": "insectoids",
+      "creature": "pus beetle",
+      "variant": "pus beetle",
+      "name": "PUS BEETLE",
+      "description": "Pus beetles are mainly found in the Powder Desert, but they also live in old ruins and tombs. They do not look very imposing.\n\nMany reckless treasure hunters have succumbed to their poison. Poison, in turn, is of little use against them.",
+      "loot": [
+        [
+          "bug eggs",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Pus Beetle",
+        "Abortive Pus Beetle"
+      ],
+      "render": "_31E_Pusbug"
     },
     {
       "category": "undead",
@@ -212,19 +1119,6 @@
       "variant": "lost one",
       "name": "LOST ONE",
       "description": "Lost Ones are the dead who walk. They haunt crypts, ruins and forgotten places throughout Enderal, and they attack the living on sight.\n\nSome are raised on purpose. Entropists are known to fill a corpse with artificial life and bind it to their will. The faithful say that becoming a Lost One is the fate of those who strayed from their Path, and that the blade is a mercy to them.\n\nLost Ones carry whatever they were buried with. Cold troubles them little, and poison not at all.",
-      "spid": [
-        "*_08E_LostOne",
-        "*_14E_LostOne",
-        "*_16E_LostOneBlack",
-        "*_20E_LostOne0",
-        "*_25E_LostOne0",
-        "*_26E_LostOne0",
-        "*_28E_LostOne0",
-        "*_30E_LostOneMage"
-      ],
-      "expect_names": [
-        "Lost One"
-      ],
       "loot": [
         [
           "bone meal",
@@ -235,34 +1129,520 @@
           "gold"
         ]
       ],
-      "render": "_08E_LostOne_Range0900",
-      "via_template": [
-        "Fleshless Lost One"
-      ]
+      "names": [
+        "Lost One"
+      ],
+      "render": "_08E_LostOne_Range0900"
     },
     {
-      "category": "insectoids",
-      "creature": "moss crawler",
-      "variant": "moss crawler",
-      "name": "MOSS CRAWLER",
-      "description": "Moss crawlers are large spiders that nest in the damp woods and caves of Enderal's milder regions. Their young are the size of a dog. The mothers are the size of a cart.\n\nA moss crawler spits its venom from a distance before it closes in, and a nest is rarely home to just one.\n\nThe venom can be collected from the body.",
-      "spid": [
-        "*Mooskrabbler"
-      ],
-      "expect_names": [
-        "Moss Crawler",
-        "Young Moss Crawler",
-        "Large Moss Crawler",
-        "Moss Crawler Mother",
-        "Mighty Moss Crawler"
-      ],
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "fleshless lost one",
+      "name": "FLESHLESS LOST ONE",
+      "description": "Nothing is left of these dead but bones and the magic that holds them upright. They are the most common of the Lost Ones, and the frailest.\n\nThey still know how to hold a blade or draw a bow. Poison has nothing in them to work on.",
       "loot": [
         [
-          "spider venom",
+          "bone meal",
           "ingredient"
         ]
       ],
-      "render": "_05E_Mooskrabbler"
+      "names": [
+        "Fleshless Lost One"
+      ],
+      "render": "_02E_Skelett_Range1200"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "awoken lost one",
+      "name": "AWOKEN LOST ONE",
+      "description": "Some of the fleshless dead are stronger than others. People call these the Awoken. They move with more purpose, and have not forgotten how to fight.\n\nThey are met in tombs and crypts all over Enderal, often several at once.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ],
+        [
+          "ectoplasm",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Awoken Lost One"
+      ],
+      "render": "_25E_SkelettBogen_Range1200"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "withered lost one",
+      "name": "WITHERED LOST ONE",
+      "description": "These dead have dried out instead of rotting. They are found in the tombs and houses of the south and in old caves.\n\nFrost does them little harm, and poison none.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Withered Lost One"
+      ],
+      "render": "_30E_LostOneDesert01"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "decayed lost one",
+      "name": "DECAYED LOST ONE",
+      "description": "The decayed Lost Ones have been dead for a long time, and it shows. They haunt forts, monasteries and ruins, many of them in and around the Goldenforst.\n\nThey are tougher than their state suggests.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Decayed Lost One"
+      ],
+      "render": "_25E_Skelett03_Aggressive"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "rotting lost one",
+      "name": "ROTTING LOST ONE",
+      "description": "A rotting Lost One is announced by its smell. Flesh still clings to it, and with the flesh some of the strength it had in life.\n\nThey are met in tombs, and in the sewers and cellars beneath abandoned places.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Rotting Lost One"
+      ],
+      "render": "_30E_LostOneDesert_Range1200"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "plated lost one",
+      "name": "PLATED LOST ONE",
+      "description": "Some of the dead were buried in their armor, and rise in it. The steel is old, but it still turns a blade.\n\nHeavy weapons serve better against them than light ones.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Plated Lost One"
+      ],
+      "render": "_17E_LostOneBlackVer6_Aggressive"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "grotesque lost one",
+      "name": "GROTESQUE LOST ONE",
+      "description": "Now and then the dead come back as something that was never one man. The grotesque Lost One is a towering mass of dead flesh, and every blow it lands can break bones.\n\nIt is slow. That is the only good thing to be said about it.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Grotesque Lost One"
+      ],
+      "render": "_50E_LostOneGiant"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "controlled lost one",
+      "name": "CONTROLLED LOST ONE",
+      "description": "Most Lost Ones are mindless. These move as if someone else did their thinking for them, side by side and without hesitation.\n\nWhoever sees the dead keep ranks should wonder who gives the orders.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Controlled Lost One"
+      ],
+      "render": "_00E_MQ16_LostOne02"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "lost fleshmaggot sufferer",
+      "name": "LOST FLESHMAGGOT SUFFERER",
+      "description": "Fleshmaggots are the scourge of the Undercity. They eat the sick alive, and there is little even the Apothecarii can do against them.\n\nThese are the ones for whom death was not the end. Those who knew them would not do so now.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Lost Fleshmaggot Sufferer"
+      ],
+      "render": "_35E_LostOne_Rhalata_03"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "lord of the lost ones",
+      "name": "LORD OF THE LOST ONES",
+      "description": "Where many Lost Ones gather, one of them is often far stronger than the rest. The others seem to follow it, though nobody can say why.\n\nSuch a lord is a match for a whole party of adventurers. It is often found beside the riches of the grave it came from.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "diamond",
+          "gem"
+        ],
+        [
+          "ruby",
+          "gem"
+        ],
+        [
+          "emerald",
+          "gem"
+        ],
+        [
+          "sapphire",
+          "gem"
+        ]
+      ],
+      "names": [
+        "Lord of the Lost Ones"
+      ],
+      "render": "_30E_LostOneLord_Range1200"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "servant",
+      "name": "SERVANT",
+      "description": "These dead still wear the clothes of a great house and go about its halls as if their service had never ended.\n\nSome do not seem to notice the living at first. It is a mistake to rely on that.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Servant",
+        ""
+      ],
+      "eids": [
+        "DalGalarDeadServant"
+      ],
+      "render": "25E_DalGalarDeadServant_SC08_05"
+    },
+    {
+      "category": "spirits",
+      "creature": "ancestral spirit",
+      "variant": "ancestral spirit",
+      "name": "ANCESTRAL SPIRIT",
+      "description": "An ancestral spirit is a soul that did not pass on. They linger in tombs and burial grounds, and guard them against the living.\n\nMagic and poison do less to them than they should. They are feared more than any Lost One, and with good reason.",
+      "loot": [
+        [
+          "ectoplasm",
+          "ingredient"
+        ],
+        [
+          "ghost wrapping",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Ancestral Spirit"
+      ],
+      "render": "_25E_Ahnengeist"
+    },
+    {
+      "category": "spirits",
+      "creature": "seducer",
+      "variant": "seducer",
+      "name": "SEDUCER",
+      "description": "The Seducers are pale spirits that drift through the dark and draw near to the living. Alone they are weak, and a single blow will scatter one.\n\nThey are rarely alone.",
+      "loot": [],
+      "names": [
+        "Seducer"
+      ],
+      "render": "_00E_MQ05Ghost"
+    },
+    {
+      "category": "spirits",
+      "creature": "specter",
+      "variant": "specter",
+      "name": "SPECTER",
+      "description": "Specters are creatures of magic, without flesh or bone. They are rare, and little is known of them beyond the fact that they are hostile.\n\nSpells lose some of their force against them, and poison is wasted.",
+      "loot": [
+        [
+          "specter tooth",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Specter"
+      ],
+      "render": "_30E_Schemen"
+    },
+    {
+      "category": "spirits",
+      "creature": "specter",
+      "variant": "crystal specter",
+      "name": "CRYSTAL SPECTER",
+      "description": "The crystal specter is a cold, glittering thing that flies at its victims in narrow circles. They gather in places where magic has soaked into the stone.\n\nFrost cannot harm them, and fire does less than one would hope.",
+      "loot": [
+        [
+          "ectoplasm",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Crystal Specter"
+      ],
+      "render": "_30E_Kristallgeist"
+    },
+    {
+      "category": "spirits",
+      "creature": "wisp",
+      "variant": "wisp",
+      "name": "WISP",
+      "description": "Wisps are small lights that hover over graves, ruins and quiet clearings. Travelers have followed them in the belief that they were lanterns.\n\nUp close they drain and burn. What remains of one is a pinch of mana salt.",
+      "loot": [
+        [
+          "mana salt",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Wisp"
+      ],
+      "render": "_20E_IrrlichtGrouped"
+    },
+    {
+      "category": "spirits",
+      "creature": "wisp",
+      "variant": "mighty wisp",
+      "name": "MIGHTY WISP",
+      "description": "The mighty wisp is larger and brighter than the common kind. It is most often met in tombs and old monasteries, and in the company of the dead.\n\nIt shocks from a distance, and there is little in it for a blade to hit.",
+      "loot": [
+        [
+          "mana salt",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Mighty Wisp"
+      ],
+      "render": "_30E_AnomalitaetGrouped"
+    },
+    {
+      "category": "spirits",
+      "creature": "magic anomaly",
+      "variant": "magic anomaly",
+      "name": "MAGIC ANOMALY",
+      "description": "Where magic is worked carelessly, or has lain too long in one place, it can take on a shape of its own. Scholars call the result a magic anomaly.\n\nIt has no will that anyone could reason with. It lashes out at everything near it until it is dispersed.",
+      "loot": [
+        [
+          "mana salt",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Magic Anomaly"
+      ],
+      "render": "_00E_MQ11a_DalGalarMagicAnomaly"
+    },
+    {
+      "category": "spirits",
+      "creature": "oorbaya",
+      "variant": "oorbaya",
+      "name": "OORBÂYA",
+      "description": "A mage who pays no heed to his Arcane Fever succumbs to it in the end. In the worst case he is transformed into an abominable creature, the Oorbâya. In the vernacular this fate is called the Blue Death.\n\nNothing of the person remains. It is outrageously strong, and impossible to predict.",
+      "loot": [],
+      "names": [
+        "Oorbâya"
+      ],
+      "render": "_30E_Oorbaya_Undead"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "spectral apothecarius",
+      "name": "SPECTRAL APOTHECARIUS",
+      "description": "These are the shades of apothecarii who never left their place of work. They still walk between their tables, and they still have hands for the knife and the flask.\n\nThey do not know the living as patients any longer.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Spectral Apothecarius"
+      ],
+      "render": "_23E_VerlorenerApotekarius02_Range1200"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "monk",
+      "name": "MONK",
+      "description": "The brothers of the old monastery in Thalgard are long dead, and still keep to its halls. They go about in silence until they are disturbed.\n\nEven the most hardened adventurers avoid Thalgard. The monks are one reason.",
+      "loot": [
+        [
+          "ectoplasm",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Monk"
+      ],
+      "render": "_40E_MoenchGeist01"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "conjured guardian",
+      "name": "CONJURED GUARDIAN",
+      "description": "Conjured guardians were bound to a place by magic, to keep intruders out. Those who called them are mostly dead, and the guardians keep their posts.\n\nThey are found in tombs and ruins throughout Enderal. Poison is useless against them.",
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ],
+        [
+          "ectoplasm",
+          "ingredient"
+        ],
+        [
+          "mana salt",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Conjured Guardian"
+      ],
+      "render": "_30E_SkelettGhost_Range1200"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "echo of the cleansing",
+      "name": "ECHO OF THE CLEANSING",
+      "description": "An echo is what remains when something terrible has happened in a place. These have the shape of people, and none of their warmth.\n\nThey can strike the living all the same, with blade and bow.",
+      "loot": [
+        [
+          "ectoplasm",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Echo of the Cleansing"
+      ],
+      "render": "_00E_MQ16_HighOne_Ghost_01"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "forsaken one",
+      "name": "FORSAKEN ONE",
+      "description": "The Forsaken Ones are restless dead, old people in life, who were left behind below ground and never found their way out.\n\nThey are weak, and more to be pitied than feared. They attack nonetheless.",
+      "loot": [
+        [
+          "ectoplasm",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Forsaken One"
+      ],
+      "render": "_04E_UniVerlassenerBraunfelsenstollen"
+    },
+    {
+      "category": "elementals",
+      "creature": "fire elemental",
+      "variant": "fire elemental",
+      "name": "FIRE ELEMENTAL",
+      "description": "Elementals emerge in places with much magical energy. The fire elemental is a living flame, quick, graceful and eager to burn.\n\nEntropists call them as servants. Fire cannot harm them, and even frost is only a small help.\n\nThey leave behind fire salts.",
+      "loot": [
+        [
+          "fire salts",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Fire Elemental"
+      ],
+      "render": "_40E_FireElemental"
+    },
+    {
+      "category": "elementals",
+      "creature": "frost elemental",
+      "variant": "frost elemental",
+      "name": "FROST ELEMENTAL",
+      "description": "The frost elemental is a mass of ice moved by magic. It is slow, but a blow from it can throw a grown man across a room, and the cold around it saps the strength.\n\nFrost is useless against it. Its remains yield frost salts.",
+      "loot": [
+        [
+          "frost salts",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Frost Elemental",
+        "Weak Frost Elemental"
+      ],
+      "render": "_48E_FrostElemental_StarlingBot"
+    },
+    {
+      "category": "elementals",
+      "creature": "frost elemental",
+      "variant": "ice elemental",
+      "name": "ICE ELEMENTAL",
+      "description": "Ice elementals are the lesser kin of the frost elemental. They are found in caves and ruins, and in the service of mages who wanted a guard that does not sleep.\n\nFrost does them no harm at all.",
+      "loot": [
+        [
+          "frost salts",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Ice Elemental"
+      ],
+      "render": "_32E_IceElemental_Bandit"
+    },
+    {
+      "category": "elementals",
+      "creature": "frost elemental",
+      "variant": "crystal elemental",
+      "name": "CRYSTAL ELEMENTAL",
+      "description": "A crystal elemental is rarer and harder than one of ice. Few have been seen, all of them in places with a great deal of magic.\n\nFrost does not harm it, fire does little, and spells of every kind lose some of their force.",
+      "loot": [],
+      "names": [
+        "Crystal Elemental"
+      ],
+      "render": "_20E_CrystallElemental"
     },
     {
       "category": "elementals",
@@ -270,12 +1650,11 @@
       "variant": "mud elemental",
       "name": "MUD ELEMENTAL",
       "description": "A mud elemental is earth and stone given a body and a will by magic. It has no life of its own: something made it, or called it.\n\nEntropists summon them as guardians, and the ones found standing in caves and ruins were left there by someone. They are slow and immensely strong, and they feel neither pain nor fear.\n\nWhat remains of one is of use to alchemists.",
-      "spid": [
-        "*MudElemental"
-      ],
-      "expect_names": [
-        "Mud Elemental",
-        "Powerful Mud Elemental"
+      "loot": [
+        [
+          "void salts",
+          "ingredient"
+        ]
       ],
       "kid": {
         "Spell": [
@@ -283,13 +1662,15 @@
           "_33E_SpellSummonMudElemental"
         ]
       },
-      "loot": [
-        [
-          "void salts",
-          "ingredient"
-        ]
+      "names": [
+        "Mud Elemental",
+        "Powerful Mud Elemental"
       ],
       "render": "_15E_MudElemental",
+      "shot": {
+        "azimuth": -25,
+        "elevation": 6
+      },
       "pose": [
         [
           "NPC Spine",
@@ -371,11 +1752,829 @@
           "x",
           12
         ]
+      ]
+    },
+    {
+      "category": "elementals",
+      "creature": "soil elemental",
+      "variant": "soil elemental",
+      "name": "SOIL ELEMENTAL",
+      "description": "The soil elemental is a storm of earth and stone held together by magic. It strikes from a distance with lightning, and crushes what comes close.\n\nLightning does nothing to it. Its remains yield void salts and mana salt.",
+      "loot": [
+        [
+          "void salts",
+          "ingredient"
+        ],
+        [
+          "mana salt",
+          "ingredient"
+        ]
       ],
-      "shot": {
-        "azimuth": -25,
-        "elevation": 6
-      }
+      "names": [
+        "Soil Elemental"
+      ],
+      "render": "_35E_SoilElemental"
+    },
+    {
+      "category": "elementals",
+      "creature": "soil elemental",
+      "variant": "elemental ghost",
+      "name": "ELEMENTAL GHOST",
+      "description": "In the monastery of Thalgard there are elementals that seem as dead as the monks. They have the shape of a soil elemental, and have taken on something of the ghosts around them.\n\nThey are as strong as ever. Lightning does nothing to them.",
+      "loot": [
+        [
+          "void salts",
+          "ingredient"
+        ],
+        [
+          "mana salt",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Elemental Ghost"
+      ],
+      "render": "_43E_ElementGhost_Undead"
+    },
+    {
+      "category": "elementals",
+      "creature": "wood elemental",
+      "variant": "wood elemental",
+      "name": "WOOD ELEMENTAL",
+      "description": "The wood elemental is the forest itself given a will. Standing still, it is easily taken for a stump or a young tree.\n\nIt is at home in the deep woods, and does not care for visitors. The taproot at its heart is sought by alchemists.",
+      "loot": [
+        [
+          "taproot",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Wood Elemental"
+      ],
+      "render": "_26E_ForestElemental"
+    },
+    {
+      "category": "elementals",
+      "creature": "wood elemental",
+      "variant": "goldenforst matriarch",
+      "name": "GOLDENFORST MATRIARCH",
+      "description": "The matriarch is the oldest and strongest of the wood elementals. She is found in the Goldenforst, among trees that carry their autumn leaves all year long.\n\nShe is seldom alone for long once a fight begins. Woodcutters leave her groves standing.",
+      "loot": [
+        [
+          "taproot",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Goldenforst Matriarch"
+      ],
+      "render": "_35E_Goldenforstmatronarch"
+    },
+    {
+      "category": "elementals",
+      "creature": "elemental wolf",
+      "variant": "elemental wolf",
+      "name": "ELEMENTAL WOLF",
+      "description": "The elemental wolf is a wolf in shape only. It is made of fire and magic, and is called by Entropists or born where magical energy gathers.\n\nIt hunts as a living wolf would, and burns what it catches. Fire does nothing to it.",
+      "loot": [
+        [
+          "fire salts",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Elemental Wolf"
+      ],
+      "render": "_30E_ElementalWolf_Bandit"
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "cave troll",
+      "name": "CAVE TROLL",
+      "description": "Cave trolls are hulking, three-eyed brutes that make their homes in caves and ruins all over Enderal. They are not clever, a fact the people of Enderal have turned into a good many sayings, but they do not need to be.\n\nA troll's wounds close while it fights. A long, careful battle favors the troll, and those who hunt them try to end things quickly.\n\nThe fat of a troll is used in alchemy.",
+      "loot": [
+        [
+          "troll fat",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Cave Troll",
+        "Guarding Cave Troll"
+      ],
+      "render": "_15E_Hoehlentroll",
+      "pose": [
+        [
+          "NPC Spine1",
+          "x",
+          -12
+        ],
+        [
+          "NPC UpperArm.R",
+          "y",
+          58
+        ],
+        [
+          "NPC UpperArm.L",
+          "y",
+          -58
+        ],
+        [
+          "NPC Forearm.R",
+          "x",
+          28
+        ],
+        [
+          "NPC Forearm.L",
+          "x",
+          28
+        ]
+      ]
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "frost troll",
+      "name": "FROST TROLL",
+      "description": "Frost trolls live in the mountains and ice caves of the north. They are larger and stronger than cave trolls, and no cleverer.\n\nTheir wounds close while they fight, so a long battle favors the troll. Neither frost nor fire does as much to them as one would wish.",
+      "loot": [
+        [
+          "troll fat",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Frost Troll"
+      ],
+      "render": "_50E_Eistroll_Range1500"
+    },
+    {
+      "category": "monsters",
+      "creature": "vatyr",
+      "variant": "vatyr",
+      "name": "VATYR",
+      "description": "The Vatyr are horned, goat-headed beasts that walk upright and live in packs. Their growl carries a long way, and few who have heard it mistake it for anything else.\n\nThey are most numerous in the wild parts of the Farmers Coast and the Goldenforst, where they have grown bold enough to threaten farms and work camps. A pack usually gathers around a leader, larger and stronger than the rest.\n\nIn Enderal a Vatyr is the very picture of something wild and witless. To call a man the son of one is an insult.",
+      "loot": [
+        [
+          "vatyr ear",
+          "ingredient"
+        ],
+        [
+          "vatyr eyeball",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Vatyr"
+      ],
+      "render": "_11E_Vatyr"
+    },
+    {
+      "category": "monsters",
+      "creature": "vatyr",
+      "variant": "vatyr leader",
+      "name": "VATYR LEADER",
+      "description": "Where many Vatyrs live together, the largest and strongest leads. It has won that place in blood, and will defend it in the same way.\n\nIt hoards whatever shines. Farmers who are troubled by a pack are advised to send someone for the leader first.",
+      "loot": [
+        [
+          "vatyr ear",
+          "ingredient"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "diamond",
+          "gem"
+        ],
+        [
+          "ruby",
+          "gem"
+        ],
+        [
+          "emerald",
+          "gem"
+        ],
+        [
+          "sapphire",
+          "gem"
+        ]
+      ],
+      "names": [
+        "Vatyr Leader",
+        "Vatyr Leader in the Haystacks"
+      ],
+      "render": "_35E_VatyrVaBoss"
+    },
+    {
+      "category": "monsters",
+      "creature": "arp",
+      "variant": "arp",
+      "name": "ARP",
+      "description": "The Arps are pale, stunted creatures that live in caves, ruins and abandoned villages. According to legend, the first of them were a young Endralean couple who strayed from the righteous path.\n\nThey hunt in groups and use simple weapons, and darkness does not hinder them at all.",
+      "loot": [],
+      "names": [
+        "Arp"
+      ],
+      "render": "_17E_Arp03Scheutze_Range1500"
+    },
+    {
+      "category": "monsters",
+      "creature": "arp",
+      "variant": "arp shaman",
+      "name": "ARP SHAMAN",
+      "description": "A few Arps have a gift for magic, and the others follow them. What they know of it is crude, but it kills as well as anything taught at the Sun Temple.\n\nIt is wise to deal with the shaman before the rest.",
+      "loot": [
+        [
+          "mana salt",
+          "ingredient"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Arp Shaman"
+      ],
+      "render": "_18E_ArpSchamane_Aggressive"
+    },
+    {
+      "category": "monsters",
+      "creature": "arp",
+      "variant": "tomb guardian",
+      "name": "TOMB GUARDIAN",
+      "description": "The tomb guardians haunt the old tombs beneath the southern desert. They have the build of an Arp, but they are far stronger, and nobody has seen one outside its tomb.\n\nWhoever disturbs the dead there will have to answer to them.",
+      "loot": [],
+      "names": [
+        "Tomb Guardian"
+      ],
+      "render": "_40E_Arp"
+    },
+    {
+      "category": "monsters",
+      "creature": "boneripper",
+      "variant": "boneripper",
+      "name": "BONERIPPER",
+      "description": "Bonerippers are the terror of the Powder Desert. By day they keep to their caves. When it grows dark they come out and hunt everything that moves, and even hardened nomads fear them.\n\nThey are fast and immensely strong, and a door will not stop one. Fire does less to them than one would hope.",
+      "loot": [
+        [
+          "claw",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Boneripper"
+      ],
+      "render": "_45E_Boneripper"
+    },
+    {
+      "category": "monsters",
+      "creature": "boneripper",
+      "variant": "boneshredder",
+      "name": "BONESHREDDER",
+      "description": "The boneshredder is a smaller relative of the boneripper. What it lacks in size it makes up for in speed.\n\nIt has been seen on an island off the coast, where it has little else to eat.",
+      "loot": [
+        [
+          "claw",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Boneshredder"
+      ],
+      "render": "_15E_BoneripperBoss"
+    },
+    {
+      "category": "monsters",
+      "creature": "dragon",
+      "variant": "dragon",
+      "name": "DRAGON",
+      "description": "According to legend, gigantic lizard-like creatures linger in the Frostcliff Mountains. In the vernacular they are called dragons.\n\nMost scholars would call it a tale, had there not been a few survivors. They agree on the wings, the fire and the noise, and that they ran.",
+      "loot": [
+        [
+          "dragon bone",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Dragon"
+      ],
+      "render": "_35E_Dragon"
+    },
+    {
+      "category": "monsters",
+      "creature": "perversion",
+      "variant": "perversion",
+      "name": "PERVERSION",
+      "description": "There is no proper name for these creatures. They are flesh that has been put together wrongly, and they still walk.\n\nPoison does nothing to them, and frost does little. Whoever made them did not do it out of kindness.",
+      "loot": [
+        [
+          "otherworldly flesh",
+          "ingredient"
+        ]
+      ],
+      "names": [
+        "Perversion"
+      ],
+      "render": "_45E_FS_NQR05_Perversion_Ambush"
+    },
+    {
+      "category": "monsters",
+      "creature": "flesh construct",
+      "variant": "flesh construct",
+      "name": "FLESH CONSTRUCT",
+      "description": "A flesh construct is a body without a soul, made to fight and for nothing else. It feels neither fear nor pain, and there are always more.\n\nIt falls as easily as any man. The danger lies in their number.",
+      "loot": [],
+      "names": [
+        "Flesh Construct"
+      ],
+      "render": "_00E_MQ17_FinalFight_FleshConstruct"
+    },
+    {
+      "category": "constructs",
+      "creature": "starling spider",
+      "variant": "starling spider",
+      "name": "STARLING SPIDER",
+      "description": "Starling spiders are small machines that were built to mend larger ones. The Starlings are long gone from their ruins, and the spiders still carry out their work.\n\nThey treat visitors as damage. Poison and frost do nothing to metal, and spells lose some of their force.",
+      "loot": [],
+      "names": [
+        "Starling Spider"
+      ],
+      "render": "_35E_Sternlingsspinne"
+    },
+    {
+      "category": "constructs",
+      "creature": "starling guardian",
+      "variant": "starling guardian",
+      "name": "STARLING GUARDIAN",
+      "description": "The Starlings left guardians behind to watch over their halls. They wait folded up in the walls, and unfold with astonishing speed when a stranger enters.\n\nThey strike with blade and bolt. Poison and frost do nothing to them.",
+      "loot": [],
+      "names": [
+        "Starling Guardian"
+      ],
+      "render": "_45E_Sternlingswaechter"
+    },
+    {
+      "category": "constructs",
+      "creature": "starling centurion",
+      "variant": "starling centurion",
+      "name": "STARLING CENTURION",
+      "description": "The centurion is the greatest of the Starling machines to be found in any number. It stands as tall as a house, and guards what its makers thought most valuable.\n\nOne blow can end a fight. Poison and frost do nothing to it, but the parts inside are worth a great deal.",
+      "loot": [
+        [
+          "starling gyro",
+          "dwarven"
+        ],
+        [
+          "old dynamo",
+          "dwarven"
+        ],
+        [
+          "diamond",
+          "gem"
+        ],
+        [
+          "ruby",
+          "gem"
+        ],
+        [
+          "emerald",
+          "gem"
+        ],
+        [
+          "sapphire",
+          "gem"
+        ]
+      ],
+      "names": [
+        "Starling Centurion",
+        "Mighty Starling Centurion"
+      ],
+      "render": "_50E_Sternlingszenturio"
+    },
+    {
+      "category": "constructs",
+      "creature": "magic construction",
+      "variant": "magic construction",
+      "name": "MAGIC CONSTRUCTION",
+      "description": "A magic construction is a giant put together by mages, to guard or to fight. It knows no exhaustion, and does what it was made to do until it falls apart.\n\nThey have been seen in the service of wild mages in the mountains.",
+      "loot": [],
+      "names": [
+        "Magic Construction"
+      ],
+      "render": "_50E_Boss_Colossus"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "highwayman",
+      "name": "HIGHWAYMAN",
+      "description": "Highwaymen and highwaywomen wait along Enderal's roads, in ruins, and in old watchtowers. Many took to the life out of need, and stayed for the money.\n\nThey look for easy prey. Someone who travels armed and in company is often left alone.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "lockpick",
+          "key"
+        ],
+        [
+          "leather",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Highwayman",
+        "Highwaywoman",
+        "Bandit"
+      ],
+      "render": "_05E_Bandit03Ranged_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "vagrant",
+      "name": "VAGRANT",
+      "description": "Not everyone on the road has somewhere to go. Vagrants live in abandoned mines, forts and monasteries, and take what they need from those who pass.\n\nThey are tougher than common highwaymen. Hunger and bad winters have seen to that.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "lockpick",
+          "key"
+        ],
+        [
+          "leather",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Vagrant"
+      ],
+      "render": "_20E_Bandit08Ranged_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "marauder",
+      "name": "MARAUDER",
+      "description": "Marauders are robbers by trade. They are well armed, know their business, and hold whole mines and fortresses against all comers.\n\nThe law knows one answer to them, and it is a rope. They know it too, and do not surrender.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "lockpick",
+          "key"
+        ],
+        [
+          "leather",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Marauder"
+      ],
+      "render": "_20E_Bandit09Ranged_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "plunderer",
+      "name": "PLUNDERER",
+      "description": "When order breaks down, plunderers are the first to profit. They go where others have fled, and carry off what was left behind.\n\nThey kill anyone who disturbs them. It is less trouble than talking.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "lockpick",
+          "key"
+        ],
+        [
+          "leather",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Plunderer"
+      ],
+      "render": "_30E_MQ15_Plunderer01"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "smuggler",
+      "name": "SMUGGLER",
+      "description": "Smugglers bring goods past the eyes of the Order and the Golden Sickle, and prefer hidden coves and desert camps to harbors.\n\nThey do not look for trouble. Anyone who finds their camp is trouble.",
+      "loot": [
+        [
+          "endralean crusty bread",
+          "food"
+        ],
+        [
+          "beef",
+          "food"
+        ]
+      ],
+      "names": [
+        "Smuggler"
+      ],
+      "render": "_30E_BanditDessert04Smuggler_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "cutthroat",
+      "name": "CUTTHROAT",
+      "description": "The cutthroat kills for money, and is good at it. Most of them come from the Undercity, where there is no shortage of work.\n\nThey are far more skilled than the robbers on the roads, and ought not to be mistaken for them.",
+      "loot": [],
+      "names": [
+        "Cutthroat"
+      ],
+      "render": "_40E_FS_Mine_Bandit_01"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "desert bandit",
+      "name": "DESERT BANDIT",
+      "description": "The bandits of the Powder Desert prey on caravans and lone travelers. They know every well and every shaded place, and wait where people must stop.\n\nThe desert has hardened them, and it hides what they leave behind.",
+      "loot": [],
+      "names": [
+        "Desert Bandit"
+      ],
+      "render": "_00E_FS_NQ02_SC16_Bandit1"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "poacher",
+      "name": "POACHER",
+      "description": "Poachers hunt where and what they should not, and do not like to be seen at it.\n\nThey are decent shots, and a witness is one more thing that can be made to disappear in the woods.",
+      "loot": [
+        [
+          "silver ingot",
+          "silver"
+        ]
+      ],
+      "names": [
+        "Poacher"
+      ],
+      "render": "_07E_Hunter01"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "treasure hunter",
+      "name": "TREASURE HUNTER",
+      "description": "Enderal is full of old ruins, and of people who hope to grow rich in them. Most treasure hunters find only dust, and some of them find it in one another's company.\n\nOne who thinks he is close to a discovery will not share it.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Treasure Hunter"
+      ],
+      "render": "_03E_Schatzsucher"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "runaway prisoner",
+      "name": "RUNAWAY PRISONER",
+      "description": "These men and women escaped from forced labor, and have nothing to lose. They hide in caves and camps in the wild, armed with whatever they could carry off.\n\nThey take every stranger for someone sent to bring them back.",
+      "loot": [],
+      "names": [
+        "Runaway Prisoner"
+      ],
+      "render": "_05E_Sklave02"
+    },
+    {
+      "category": "people",
+      "creature": "mercenary",
+      "variant": "mercenary",
+      "name": "MERCENARY",
+      "description": "A mercenary fights for whoever pays. Some guard merchants and expeditions. Others do work that nobody would put in a contract.\n\nThey are trained and well equipped, and most are not fond of dying for somebody else's money.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Mercenary"
+      ],
+      "render": "_25E_Soeldner01Patrol"
+    },
+    {
+      "category": "people",
+      "creature": "mercenary",
+      "variant": "kilean mercenary",
+      "name": "KILÉAN MERCENARY",
+      "description": "Kilé is a belt of 77 tropical islands in a distant sea, and its people are seen in Enderal mostly as sailors and hired swords.\n\nA band of Kiléan mercenaries keeps together, far from home, and asks few questions about the work.",
+      "loot": [],
+      "names": [
+        "Kiléan Mercenary"
+      ],
+      "render": "_00E_MQ11a_SC20_Mercenary01"
+    },
+    {
+      "category": "people",
+      "creature": "mercenary",
+      "variant": "endralean mercenary",
+      "name": "ENDRALEAN MERCENARY",
+      "description": "Endraleans who sell their sword do so in their own country, and know it well. Some were soldiers once, and some were turned away by the Order.\n\nThey fight with blade and spell alike, in small, practiced groups.",
+      "loot": [],
+      "names": [
+        "Endralean Mercenary"
+      ],
+      "render": "_00E_NQ_G_06_MercenaryEnderalean_Mage"
+    },
+    {
+      "category": "people",
+      "creature": "mage",
+      "variant": "wild mage",
+      "name": "WILD MAGE",
+      "description": "In Enderal, anyone who has the gift and refuses the training of the Order is a wild mage in the eyes of the law, and therefore a Pathless criminal. Many have little choice but to hide.\n\nThey use fire, frost and lightning without restraint. Most were never taught to control the Arcane Fever, and it will have them in the end.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "common soul gem",
+          "soulgem"
+        ]
+      ],
+      "names": [
+        "Wild Mage"
+      ],
+      "render": "_26E_Magier03_Range1000"
+    },
+    {
+      "category": "people",
+      "creature": "mage",
+      "variant": "entropist",
+      "name": "ENTROPIST",
+      "description": "Entropists practice the forbidden school of magic. They bring death out of other realities into ours, raise the dead as servants, and call elementals to their side.\n\nThey hide in mines, ruins and lonely houses, for the Order hunts them. Not a few die of their own magic first.",
+      "loot": [
+        [
+          "broken soul gem",
+          "soulgem"
+        ]
+      ],
+      "names": [
+        "Entropist",
+        "Wild Witch"
+      ],
+      "render": "_33E_UniEntropiemagier_Range1000"
+    },
+    {
+      "category": "people",
+      "creature": "mage",
+      "variant": "dustmixer",
+      "name": "DUSTMIXER",
+      "description": "Glimmercapdust brings happiness in small doses, and ruin after the first. Making it is forbidden in Enderal, and very profitable.\n\nDustmixers work in caves and cellars, often for the Rhalâta. They guard their kitchens well, and they do not let witnesses leave.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Dustmixer",
+        "Rhalâta Dustmixer"
+      ],
+      "render": "_05E_Dustmixer01"
+    },
+    {
+      "category": "people",
+      "creature": "nehrimese",
+      "variant": "nehrimese soldier",
+      "name": "NEHRIMESE SOLDIER",
+      "description": "Soldiers from Nehrim, the great continent to the south-west, have come ashore in Enderal. They roam the land and build outposts, and have no business here that they care to explain.\n\nThey are well drilled and well armed, and fight as a unit. Archers and mages support the line.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "names": [
+        "Nehrimese Soldier",
+        "Nehrimese Officer"
+      ],
+      "render": "_40E_NehrimesianSoldier03Bow_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "nehrimese",
+      "variant": "nehrimese infiltrator",
+      "name": "NEHRIMESE INFILTRATOR",
+      "description": "Not every Nehrimese soldier wears his colors openly. The infiltrators come ahead of the rest, in small groups, to open doors from within.\n\nThey are quick and quiet, and seldom leave anyone behind who could raise the alarm.",
+      "loot": [],
+      "names": [
+        "Nehrimese Infiltrator",
+        "Nehrimese Assassin"
+      ],
+      "render": "_00E_MQ12b_SC4_NehrimeseInfiltrator03"
+    },
+    {
+      "category": "people",
+      "creature": "nehrimese",
+      "variant": "nehrimese scientist",
+      "name": "NEHRIMESE SCIENTIST",
+      "description": "Nehrim has sent scholars along with its soldiers. They dig in old ruins, and are under orders to find something before anyone else does.\n\nThey are mages of great skill. A pen in the hand does not make them harmless.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "mana potion (cheap)",
+          "magic"
+        ]
+      ],
+      "names": [
+        "Nehrimese Scientist"
+      ],
+      "render": "_29E_UniWissenschaftler"
+    },
+    {
+      "category": "people",
+      "creature": "skaragg",
+      "variant": "skaragg soldier",
+      "name": "SKARAGG SOLDIER",
+      "description": "The Skaragg come from harsh, rocky islands beyond the civilized world, where three tribes are forever at war. In Enderal they are known as raiders, and their culture is called barbaric and bloodthirsty.\n\nThey neither ask for mercy nor show it.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "leather",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Skaragg Soldier"
+      ],
+      "render": "_27E_SkaraggRanged01_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "sunborn",
+      "variant": "sunborn one",
+      "name": "SUNBORN ONE",
+      "description": "The Sunborn are the descendants of those who survived the Sunfire. They live in the ruins of Thalgard, disfigured and forgotten, and to the Order they are little more than savages.\n\nThey regard every outsider as an enemy. Wise travelers do not enter Thalgard at all.",
+      "loot": [
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ],
+        [
+          "leather",
+          "hide"
+        ]
+      ],
+      "names": [
+        "Sunborn One"
+      ],
+      "render": "_45E_Sunborn01Mage"
+    },
+    {
+      "category": "people",
+      "creature": "possessed",
+      "variant": "possessed person",
+      "name": "POSSESSED PERSON",
+      "description": "Over the last two years a strange sickness has plagued Enderal. It makes peaceful people commit senseless acts of violence, and is known as the Red Madness.\n\nThe afflicted attack whoever is near, neighbors and family included. There is no reasoning with them, and no cure is known.",
+      "loot": [],
+      "names": [
+        "Possessed Person"
+      ],
+      "render": "_01E_Besessene"
+    },
+    {
+      "category": "people",
+      "creature": "phasmalist guardian",
+      "variant": "phasmalist guardian",
+      "name": "PHASMALIST GUARDIAN",
+      "description": "A phasmalist binds the souls of the dead to talismans and calls them as apparitions. The strongest can set such spirits to guard a place.\n\nThese guardians are warriors still, and do not tire. Where they stand watch, somebody has something to hide.",
+      "loot": [],
+      "names": [
+        "Phasmalist Guardian"
+      ],
+      "render": "_00E_FS_NQ02_Phasmalist"
     }
   ]
 }
