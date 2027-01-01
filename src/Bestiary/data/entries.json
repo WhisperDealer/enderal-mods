@@ -1,0 +1,259 @@
+{
+  "categories": {
+    "elementals": "elementals"
+  },
+  "entries": [
+    {
+      "category": "beasts",
+      "creature": "wolf",
+      "variant": "wolf",
+      "name": "WOLF",
+      "description": "Wolves hunt across most of Enderal, from the woods of the Sun Coast to the edges of the Heartland. A lone wolf will think twice about a well-armed traveler. A pack will not, and where one wolf is seen there are usually others close by.\n\nThe starving wolves that roam near roads and farms are the most dangerous for their size. Hunger has cost them their caution, and they attack whatever crosses their path.\n\nHunters take the pelt, the claws and the meat.",
+      "spid": [
+        "*_10E_Wolf",
+        "*_18E_Wolf",
+        "*HungrigerWolf"
+      ],
+      "expect_names": [
+        "Wolf",
+        "Starving Wolf"
+      ],
+      "loot": [
+        [
+          "wolf pelt",
+          "hide"
+        ],
+        [
+          "wolf claws",
+          "ingredient"
+        ],
+        [
+          "wolf meat",
+          "food"
+        ]
+      ],
+      "render": "_10E_Wolf"
+    },
+    {
+      "category": "beasts",
+      "creature": "wolf",
+      "variant": "snow wolf",
+      "name": "SNOW WOLF",
+      "description": "Snow wolves live in Enderal's frozen north, among the mountains and the ice.\n\nThey are larger and far stronger than the wolves of the lowlands, and the cold that slows a traveler does nothing to slow them. Those who cross the mountains are advised to keep a fire burning and their weapons within reach.",
+      "spid": [
+        "*Schneewolf"
+      ],
+      "expect_names": [
+        "Snow Wolf",
+        "Young Snow Wolf"
+      ],
+      "loot": [
+        [
+          "wolf pelt",
+          "hide"
+        ],
+        [
+          "wolf claws",
+          "ingredient"
+        ],
+        [
+          "wolf meat",
+          "food"
+        ]
+      ],
+      "render": "_35E_Schneewolf"
+    },
+    {
+      "category": "beasts",
+      "creature": "wolf",
+      "variant": "coastal deerstalker",
+      "name": "COASTAL DEERSTALKER",
+      "description": "The coastal deerstalker is a small wolf of Enderal's shores, and often the first predator a newcomer to the island meets.\n\nIt is lighter and weaker than the wolves of the inland woods, and one alone is little threat to anyone with a weapon in hand. They seldom hunt alone.\n\nIt yields the same pelt, claws and meat as its larger kin.",
+      "spid": [
+        "*Coastprawler"
+      ],
+      "expect_names": [
+        "Coastal Deerstalker"
+      ],
+      "loot": [
+        [
+          "wolf pelt",
+          "hide"
+        ],
+        [
+          "wolf claws",
+          "ingredient"
+        ],
+        [
+          "wolf meat",
+          "food"
+        ]
+      ],
+      "render": "_03E_Coastprawler"
+    },
+    {
+      "category": "beasts",
+      "creature": "bear",
+      "variant": "bear",
+      "name": "BEAR",
+      "description": "Brown and black bears are found in Enderal's forests and hills, and in the caves they take as dens. A bear does not hunt people, but it will not tolerate one near its den or its kill, and it can outrun a man over short ground.\n\nYoung bears are a fair fight for a prepared traveler. A full-grown one is not, and the old, powerful animals of the wilder regions have ended many hunts the wrong way round.\n\nThe pelt and claws fetch a good price.",
+      "spid": [
+        "*Braunbaer",
+        "*Schwarzbr",
+        "*_04E_Baer"
+      ],
+      "expect_names": [
+        "Brown Bear",
+        "Young Brown Bear",
+        "Powerful Brown Bear",
+        "Black Bear",
+        "Young Black Bear"
+      ],
+      "loot": [
+        [
+          "brown bear pelt",
+          "hide"
+        ],
+        [
+          "black bear pelt",
+          "hideblack"
+        ],
+        [
+          "bear claw",
+          "ingredient"
+        ]
+      ],
+      "render": "_26E_Braunbaer"
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "troll",
+      "name": "CAVE TROLL",
+      "description": "Cave trolls are hulking, three-eyed brutes that make their homes in caves and ruins all over Enderal. They are not clever, a fact the people of Enderal have turned into a good many sayings, but they do not need to be.\n\nA troll's wounds close while it fights. A long, careful battle favors the troll, and those who hunt them try to end things quickly.\n\nThe fat of a troll is used in alchemy.",
+      "spid": [
+        "*Hoehlentroll"
+      ],
+      "expect_names": [
+        "Cave Troll",
+        "Guarding Cave Troll"
+      ],
+      "loot": [
+        [
+          "troll fat",
+          "ingredient"
+        ]
+      ],
+      "render": "_15E_Hoehlentroll"
+    },
+    {
+      "category": "monsters",
+      "creature": "vatyr",
+      "variant": "vatyr",
+      "name": "VATYR",
+      "description": "The Vatyr are horned, goat-headed beasts that walk upright and live in packs. Their growl carries a long way, and few who have heard it mistake it for anything else.\n\nThey are most numerous in the wild parts of the Farmers Coast and the Goldenforst, where they have grown bold enough to threaten farms and work camps. A pack usually gathers around a leader, larger and stronger than the rest.\n\nIn Enderal a Vatyr is the very picture of something wild and witless. To call a man the son of one is an insult.",
+      "spid": [
+        "*Vatyr"
+      ],
+      "expect_names": [
+        "Vatyr",
+        "Vatyr Leader",
+        "Vatyr Leader in the Haystacks"
+      ],
+      "loot": [
+        [
+          "vatyr ear",
+          "ingredient"
+        ],
+        [
+          "vatyr eyeball",
+          "ingredient"
+        ]
+      ],
+      "render": "_11E_Vatyr"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "lost one",
+      "name": "LOST ONE",
+      "description": "Lost Ones are the dead who walk. They haunt crypts, ruins and forgotten places throughout Enderal, and they attack the living on sight.\n\nSome are raised on purpose. Entropists are known to fill a corpse with artificial life and bind it to their will. The faithful say that becoming a Lost One is the fate of those who strayed from their Path, and that the blade is a mercy to them.\n\nLost Ones carry whatever they were buried with. Cold troubles them little, and poison not at all.",
+      "spid": [
+        "*_00ELostOne01Template",
+        "*_08E_LostOne",
+        "*_14E_LostOne",
+        "*_16E_LostOneBlack",
+        "*_20E_LostOne0",
+        "*_25E_LostOne0",
+        "*_26E_LostOne0",
+        "*_28E_LostOne0",
+        "*_30E_LostOneMage"
+      ],
+      "expect_names": [
+        "Lost One"
+      ],
+      "loot": [
+        [
+          "bone meal",
+          "ingredient"
+        ],
+        [
+          "endralean penny coin(s)",
+          "gold"
+        ]
+      ],
+      "render": "_08E_LostOne_Range0900"
+    },
+    {
+      "category": "insectoids",
+      "creature": "moss crawler",
+      "variant": "moss crawler",
+      "name": "MOSS CRAWLER",
+      "description": "Moss crawlers are large spiders that nest in the damp woods and caves of Enderal's milder regions. Their young are the size of a dog. The mothers are the size of a cart.\n\nA moss crawler spits its venom from a distance before it closes in, and a nest is rarely home to just one.\n\nThe venom can be collected from the body.",
+      "spid": [
+        "*Mooskrabbler"
+      ],
+      "expect_names": [
+        "Moss Crawler",
+        "Young Moss Crawler",
+        "Large Moss Crawler",
+        "Moss Crawler Mother",
+        "Mighty Moss Crawler"
+      ],
+      "loot": [
+        [
+          "spider venom",
+          "ingredient"
+        ]
+      ],
+      "render": "_05E_Mooskrabbler"
+    },
+    {
+      "category": "elementals",
+      "creature": "mud elemental",
+      "variant": "mud elemental",
+      "name": "MUD ELEMENTAL",
+      "description": "A mud elemental is earth and stone given a body and a will by magic. It has no life of its own: something made it, or called it.\n\nEntropists summon them as guardians, and the ones found standing in caves and ruins were left there by someone. They are slow and immensely strong, and they feel neither pain nor fear.\n\nWhat remains of one is of use to alchemists.",
+      "spid": [
+        "*MudElemental"
+      ],
+      "expect_names": [
+        "Mud Elemental",
+        "Powerful Mud Elemental"
+      ],
+      "kid": {
+        "Spell": [
+          "_10E_SpellSummonMudElemental",
+          "_33E_SpellSummonMudElemental"
+        ]
+      },
+      "loot": [
+        [
+          "void salts",
+          "ingredient"
+        ]
+      ],
+      "render": "_15E_MudElemental"
+    }
+  ]
+}
