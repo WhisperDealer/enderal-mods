@@ -44,6 +44,7 @@ package the template carries for a quest scene (the MQ17 dump package).
   chance of yielding nothing: 100 is off and 0 is on. Set it to 0 from the reward fragment, then
   `MerchantChest.AddItem(StockList)` so it shows at once instead of after the 2-day restock.
 - The chest ref is persistent and placed out of sight (under the floor beneath him).
+- **Opening hours**, and trespass lines after closing: the `enderal-shop-hours` skill.
 - The barter line is a dialogue topic whose fragment calls `ShowBarterMenu()` (`enderal-dialogue`).
 
 ## Placement

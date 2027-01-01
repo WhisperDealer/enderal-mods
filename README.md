@@ -414,6 +414,8 @@ the verified CLI paths and flags so you don't retype them.
 | `papyrus-compile` | Compile `.psc` → `.pex` with the correct three-tree import order |
 | `package-mod` | Assemble `dist/<PatchName>/` (esp + scripts) for MO2 testing |
 | `mod-deploy` | **Deploy into an MO2 instance and verify it landed** under the exact expected folder name |
+| `ck-check` | Check a deployed plugin in the Creation Kit through the ck-agent tools, read-only: navmesh, walking routes, schedules, load warnings |
+| `enderal-shop-hours` | Opening hours for an interior: trespass after closing, the NPC's own warnings, no talk or trade |
 | `github-release` | Cut a curated `vX.Y.Z` release — changelog, tag push, then curate CI's notes |
 
 **Subagents:**
@@ -422,6 +424,7 @@ the verified CLI paths and flags so you don't retype them.
 |----------|------|
 | `spriggit-record-editor` | Creates/edits Spriggit YAML records following this repo's naming & FormKey conventions |
 | `spriggit-formkey-auditor` | Read-only audit for collisions, dangling references, broken invariants, and in-game anti-patterns |
+| `ck-inspector` | Runs the `ck-check` inspection and reports; never saves or edits |
 | `papyrus-script-engineer` | Cleans decompiled `.psc`, fixes compile errors, drives the extract→compile→package loop |
 
 **Automatic checks.** `.claude/settings.json` registers a `PostToolUse` hook that runs

@@ -47,6 +47,14 @@ Chain the extra infos with `PreviousDialog`, flag them `Random`, and keep their 
 mutually exclusive across quests. A `Goodbye` flag on a Hello info ends the conversation on it
 (a brush-off; SureAI's `096836` "Walk blessed." does this). Idle infos: `Random` + `ResetHours: 12`.
 
+**`PreviousDialog` must name an info that is stored earlier**, and Spriggit stores them by FormID. So a new info goes at the **end** of the
+chain, never in front of older ones. The Creation Kit warns otherwise; in game it made no difference we saw (2027-01-01).
+`py .claude/skills/ck-check/scripts/info-order.py <Mod>` finds them.
+
+**An NPC who won't talk now** (closed shop, trespasser): a Hello with `Goodbye`, `IsInDialogueWithPlayer` == 1 and the reason, and the
+opposite condition on the other Hellos and on every starting topic. `ResponseData: <info>` reuses a recorded line. See
+`enderal-shop-hours`.
+
 **Generic barks come from a VOICE FACTION, not the voice type.** An NPC copied from a SureAI
 generic (e.g. a Magister) inherits `IsVoiceActorGeneric*` membership, and every one of SureAI's
 generic lines for that voice (26 for `IsVoiceActorGenericMaleMagister 14863D`) is conditioned on

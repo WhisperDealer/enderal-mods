@@ -14,6 +14,9 @@ You make NPCs walk properly in rooms this repo builds. Read `CLAUDE.md`, then fo
   in-game proof;
 - `.claude/skills/mod-test-loop/SKILL.md`: regenerate in order, build, deploy.
 
+To check a finished mesh in the Creation Kit, the main session uses the `ck-check` skill or the `ck-inspector` agent; you have no
+ck-agent tools.
+
 The worked example is the Sunfire's Light workshop (`src/SunfiresLight/tools/06-navmesh.ps1`, cell
 `000800`, NAVM `00093F`): seen working in game on 2026-12-20.
 

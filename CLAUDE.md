@@ -412,6 +412,8 @@ The rules; the full notes, with evidence, the knotwork frame table and the FFDec
   `enderal-vision` skill.
 - **Voicing an NPC, or redoing a line or a pronunciation**: the `enderal-voice-lines` skill (Artlist
   text-to-speech, Enderal name respellings, `.fuz` conversion).
+- **A shop that closes at night**, trespass lines, an NPC who won't talk after hours: the
+  `enderal-shop-hours` skill.
 - **A Nexus mod page's description** (write, restyle, put on the page through Chrome): the
   `nexus-description` skill.
 - **New or redrawn UI emblem art** (knotworks, header emblems, icons): the `ui-emblem-art` skill
@@ -428,7 +430,9 @@ lighting or scripts. See `tools/cell-render/README.md` and the `cell-render` ski
 `cell-visual-reviewer` agent reviews a room for placement defects, and the `navmesh-engineer`
 agent builds and repairs navmeshes. After `01-workshop-cell.ps1` the
 workshop regenerates in the order **01, 03, 02, 06, 07, 08** (then 09 if Talia's records matter).
-**For a navmesh, use
+**To check a deployed plugin in the real
+Creation Kit** (navmesh intact, walkable, schedule kept, load warnings): the `ck-check` skill, or the
+`ck-inspector` agent. **For a navmesh, use
 `tools/navmesh-gen/`**: it builds one from the room's real collision (stairs, lofts, doorways) and
 writes it into the YAML, and its debug view shows why two parts of a room do not join.
 

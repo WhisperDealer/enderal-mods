@@ -21,9 +21,13 @@ tiny ones, so the mesh was remade in the Creation Kit: 226 triangles, kept in
 **Seen working in game 2026-12-31:** Adrian followed the player round the room, up the stairs and
 into the bedroom. A build without block labels and without the NAVI's `PreferredPathing` block failed on
 the same mesh. The two were added together, so we don't know which one mattered: **give every new
-interior both** (`06-navmesh.ps1` writes them). Isra's shop still uses a baked mesh and has no NAVI record. Never ship the
+interior both** (`06-navmesh.ps1` writes them). Isra's shop has had a Creation Kit mesh
+(53 triangles, `src/HollowMan/tools/shop-navmesh.json`) and a NAVI record since 2026-12-31. Never ship the
 plugin as the Creation Kit saves it: it gave the mesh an ID above FFF, which an ESL-flagged plugin
 cannot use, and rewrote about 60 unrelated records.
+
+**The `ck-agent` tools drive the Creation Kit from here**: generate, close gaps, test a path, get the mesh out as JSON. The guide above
+gives the order. `save_navmesh` needs the user's approval. To check a finished mesh without changing it, use the `ck-check` skill.
 
 ## Run it LAST
 

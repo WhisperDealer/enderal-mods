@@ -52,6 +52,12 @@ The build ships whatever audio is there, so a text edit alone goes out with the 
 check fails if a line's text differs from what was recorded, a line has no recording, or a new take
 was never converted. Fix it with the `enderal-voice-lines` skill.
 
+## 2c. Dialogue order (whenever an info was added)
+
+```bash
+py .claude/skills/ck-check/scripts/info-order.py SunfiresLight    # under a second, read-only
+```
+
 ## 3. Build
 
 ```powershell
@@ -69,6 +75,10 @@ not, so step 2 is not optional.
 
 To put a build in another list, pass `-Modlist <name>`, and only when the user asks. A new mod folder must also
 be ticked in that MO2, plugin included, and an ESL's `FE` prefix differs from list to list.
+
+**"creating NEW mod folder" for a mod that was tested before means an older copy has another name**, such as the Nexus install
+(`The Hollow Man`, 2027-01-01). The user would test that one. Look for the plugin in the other mod folders, leave the old copy alone,
+and tell the user which to tick and which to untick.
 
 If it fails with *"being used by another process"* / *"Device or resource busy"*, **the game is
 running and the user will test the OLD plugin.** Tell them to close it, and re-run. This happened
