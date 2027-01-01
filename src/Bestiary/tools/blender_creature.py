@@ -3,7 +3,7 @@
 """
 import bpy, json, math, sys, addon_utils
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 
 def log(msg):
@@ -82,9 +82,35 @@ for job in J['jobs']:
                     m.surface_render_method = 'DITHERED'
                 m.use_backface_culling = False
 
-    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
-    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
-    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    # Pose: a list of [bone, world axis, degrees], applied in order (parents first). Each turns
+    # the bone about that world axis through its own head, so "y" lowers or raises an arm that
+    # sticks out sideways whatever the bone's own axes are.
+    for bone_name, axis, degrees in job.get('pose') or []:
+        hit = False
+        for arm in [o for o in bpy.data.objects if o.type == 'ARMATURE']:
+            pb = arm.pose.bones.get(bone_name)
+            if pb is None:
+                continue
+            hit = True
+            bpy.context.view_layer.update()
+            world = arm.matrix_world @ pb.matrix
+            head = world.to_translation()
+            turn = (Matrix.Translation(head) @ Matrix.Rotation(math.radians(degrees), 4, axis.upper())
+                    @ Matrix.Translation(-head))
+            pb.matrix = arm.matrix_world.inverted() @ turn @ world
+        if not hit:
+            log(f"{job['variant']}: no bone named '{bone_name}'")
+    bpy.context.view_layer.update()
+
+    # Measure the posed (evaluated) meshes: bound boxes are those of the bind pose.
+    dg = bpy.context.evaluated_depsgraph_get()
+    verts = []
+    for o in meshes:
+        ev = o.evaluated_get(dg)
+        step = max(1, len(ev.data.vertices) // 4000)
+        verts += [ev.matrix_world @ v.co for v in list(ev.data.vertices)[::step]]
+    lo = Vector((min(p.x for p in verts), min(p.y for p in verts), min(p.z for p in verts)))
+    hi = Vector((max(p.x for p in verts), max(p.y for p in verts), max(p.z for p in verts)))
     center, radius = (lo + hi) / 2, (hi - lo).length / 2
 
     shot = job.get('shot') or {}
@@ -103,12 +129,6 @@ for job in J['jobs']:
     bpy.context.view_layer.update()
 
     # Fit: project the vertices of every mesh and pull the camera back until all are in frame.
-    dg = bpy.context.evaluated_depsgraph_get()
-    verts = []
-    for o in meshes:
-        ev = o.evaluated_get(dg)
-        step = max(1, len(ev.data.vertices) // 4000)
-        verts += [ev.matrix_world @ v.co for v in list(ev.data.vertices)[::step]]
     right = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
     up = cam.matrix_world.to_3x3() @ Vector((0, 1, 0))
     xs = [(v - center).dot(right) for v in verts]

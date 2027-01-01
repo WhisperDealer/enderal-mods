@@ -11,8 +11,12 @@ PNG copies and a contact sheet go to reference/renders/bestiary/ for review.
     py src/Bestiary/tools/02-render-creatures.py                 all entries
     py src/Bestiary/tools/02-render-creatures.py "snow wolf"     some, by variant id
 
-The creatures stand in their bind pose. An entry may tune its shot in entries.json:
+The creatures stand in their bind pose unless posed. An entry may tune its shot in entries.json:
     "shot": {"azimuth": -35, "elevation": 8, "zoom": 1.0}
+and give it a pose, as [bone, world axis, degrees] turns applied in order (parents first):
+    "pose": [["NPC UpperArm.R", "y", 55], ["NPC UpperArm.L", "y", -55]]
+An actor faces +y with its right arm along +x, so "y" swings a sideways arm down (+ for the
+right arm, - for the left) and "x" bends a hanging limb forward.
 """
 import argparse
 import importlib.util
@@ -108,7 +112,7 @@ def main():
         lost = render_cell.ensure_assets(tools, sorted(textures), 'tex')
         if lost:
             print(f'    textures not found: {sorted(lost)}')
-        jobs.append({'variant': e['variant'], 'meshes': meshes, 'shot': e.get('shot', {}),
+        jobs.append({'variant': e['variant'], 'meshes': meshes, 'shot': e.get('shot', {}), 'pose': e.get('pose', []),
                      'png': str(OUT / f"{e['variant']}.png")})
 
     job_file = OUT / 'jobs.json'

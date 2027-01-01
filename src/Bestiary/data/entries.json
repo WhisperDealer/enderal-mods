@@ -144,7 +144,34 @@
           "ingredient"
         ]
       ],
-      "render": "_15E_Hoehlentroll"
+      "render": "_15E_Hoehlentroll",
+      "pose": [
+        [
+          "NPC Spine1",
+          "x",
+          -12
+        ],
+        [
+          "NPC UpperArm.R",
+          "y",
+          58
+        ],
+        [
+          "NPC UpperArm.L",
+          "y",
+          -58
+        ],
+        [
+          "NPC Forearm.R",
+          "x",
+          28
+        ],
+        [
+          "NPC Forearm.L",
+          "x",
+          28
+        ]
+      ]
     },
     {
       "category": "monsters",
@@ -253,7 +280,34 @@
           "ingredient"
         ]
       ],
-      "render": "_15E_MudElemental"
+      "render": "_15E_MudElemental",
+      "pose": [
+        [
+          "NPC Spine1",
+          "x",
+          -12
+        ],
+        [
+          "NPC UpperArm.R",
+          "y",
+          58
+        ],
+        [
+          "NPC UpperArm.L",
+          "y",
+          -58
+        ],
+        [
+          "NPC Forearm.R",
+          "x",
+          28
+        ],
+        [
+          "NPC Forearm.L",
+          "x",
+          28
+        ]
+      ]
     }
   ]
 }
