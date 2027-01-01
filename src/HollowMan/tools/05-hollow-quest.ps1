@@ -121,11 +121,6 @@ foreach ($rw in @(@('Sword', 'Summon Mystical Sword (Rank V).', '137981'), @('El
 # Her greetings: one Hello topic, conditions that exclude each other where the line is not Random.
 $hello = Write-BarkTopic $ID.Hello '_THM_IsraHello' $ID.Quest 'Misc' 'Hello' 'HELO'
 $prev = 'Null'
-# Spoken to by a trespasser: the first warning, borrowed with its recording, and Goodbye. In the shape of SureAI's 139D04.
-foreach ($c in @(@('HelloClosedA', 'TrespassA1', (St 'LessThan' 100)), @('HelloClosedB', 'TrespassB1', (St 'GreaterThanOrEqualTo' 100)))) {
-  Write-Info $hello $ID[$c[0]] ("FormKey: $(Fk $ID[$c[0]])`nFlags:`n  Flags:`n  - Goodbye`nPreviousDialog: $prev`nFavorLevel: None`nResponseData: $(Fk $ID[$c[1]])`nConditions:`n" + $isIsra + (Cond 'IsInDialogueWithPlayerConditionData' @() '' 1) + $intruder + $c[2])
-  $prev = Fk $ID[$c[0]]
-}
 foreach ($h in @(
   @('HelloFirst', 'The sign says closed. Most people take the hint.', 'SayOnce', (St 'LessThan' 10)),
   @('HelloBefore', "Back again. You didn't tell anyone, did you?", '', (St 'LessThan' 10)),
@@ -135,9 +130,14 @@ foreach ($h in @(
   @('HelloReward', "I still owe you a book.", '', (St 'EqualTo' 70)),
   @('HelloKept', "He's quiet today. I don't like it when he's quiet.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 1))),
   @('HelloBroken', "I keep listening for him. Silly.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 1))),
-  @('HelloReleased', "Mind the floor by the table. I'm still finding splinters of him.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 2))),
-  @('HelloSign', "The sign's down. I've had two customers. One of them was lost.", 'Random', (St 'GreaterThanOrEqualTo' 100)))) {
+  @('HelloSign', "The sign's down. I've had two customers. One of them was lost.", 'Random', (St 'GreaterThanOrEqualTo' 100)),
+  @('HelloReleased', "Mind the floor by the table. I'm still finding splinters of him.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 2))))) {
   Write-Info $hello $ID[$h[0]] (Info-Text $ID[$h[0]] @($h[1]) ($isIsra + $welcome + $h[3]) $prev $h[2]); $prev = Fk $ID[$h[0]]
+}
+# Spoken to by a trespasser: the first warning, borrowed with its recording, and Goodbye. Last in the chain: an info must follow the one it names. In the shape of SureAI's 139D04.
+foreach ($c in @(@('HelloClosedA', 'TrespassA1', (St 'LessThan' 100)), @('HelloClosedB', 'TrespassB1', (St 'GreaterThanOrEqualTo' 100)))) {
+  Write-Info $hello $ID[$c[0]] ("FormKey: $(Fk $ID[$c[0]])`nFlags:`n  Flags:`n  - Goodbye`nPreviousDialog: $prev`nFavorLevel: None`nResponseData: $(Fk $ID[$c[1]])`nConditions:`n" + $isIsra + (Cond 'IsInDialogueWithPlayerConditionData' @() '' 1) + $intruder + $c[2])
+  $prev = Fk $ID[$c[0]]
 }
 
 # From 20 to 8 the shop is closed (_THM_ShopHours). A line for each of the engine's three warnings, in the shape of SureAI's

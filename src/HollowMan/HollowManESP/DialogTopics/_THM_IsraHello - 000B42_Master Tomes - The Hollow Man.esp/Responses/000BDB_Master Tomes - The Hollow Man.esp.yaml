@@ -2,7 +2,7 @@ FormKey: 000BDB:Master Tomes - The Hollow Man.esp
 Flags:
   Flags:
   - Goodbye
-PreviousDialog: Null
+PreviousDialog: 000B4C:Master Tomes - The Hollow Man.esp
 FavorLevel: None
 ResponseData: 000BD5:Master Tomes - The Hollow Man.esp
 Conditions:

@@ -2,7 +2,7 @@ FormKey: 000B4C:Master Tomes - The Hollow Man.esp
 Flags:
   Flags:
   - Random
-PreviousDialog: 000B4A:Master Tomes - The Hollow Man.esp
+PreviousDialog: 000B4B:Master Tomes - The Hollow Man.esp
 FavorLevel: None
 Responses:
 - EmotionValue: 50
