@@ -37,7 +37,14 @@ import records  # noqa: E402
 REPO = records.REPO
 MOD = HERE.parent
 OUT = REPO / 'reference' / 'renders' / 'bestiary'
-SIZE = 720
+SIZE = 720        # the finished picture, as the original mod's
+RENDER = 1440     # rendered larger, then cropped to the creature and scaled down
+MARGIN = 44       # clear border inside the finished picture
+# The menu does not draw the picture centred on its diamond frame. Measured on Basenderal at
+# 1920x1080 (2027-01-01, two screenshots): the 720 px canvas is drawn at about 0.9 scale with
+# its centre 30 px right of and 18 px below the diamond's. The creature is placed off the
+# canvas centre by that much, in canvas pixels, so it lands on the diamond.
+NUDGE = (-33, -20)
 
 spec = importlib.util.spec_from_file_location('render_cell', REPO / 'tools' / 'cell-render' / 'render_cell.py')
 render_cell = importlib.util.module_from_spec(spec)
@@ -116,7 +123,7 @@ def main():
                      'png': str(OUT / f"{e['variant']}.png")})
 
     job_file = OUT / 'jobs.json'
-    job_file.write_text(json.dumps({'data_root': str(cache), 'size': SIZE, 'jobs': jobs}, indent=1),
+    job_file.write_text(json.dumps({'data_root': str(cache), 'size': RENDER, 'jobs': jobs}, indent=1),
                         encoding='utf-8')
     proc = subprocess.run([blender, '--background', '--factory-startup', '--python',
                            str(HERE / 'blender_creature.py'), '--', str(job_file)],
@@ -134,8 +141,20 @@ def main():
         if not png.exists():
             sys.exit(f"no render for {job['variant']}; see {OUT / 'blender.log'}")
         im = Image.open(png).convert('RGBA')
-        if im.size != (SIZE, SIZE):
-            sys.exit(f'{png}: {im.size}, expected {SIZE}x{SIZE}')
+        if im.size != (RENDER, RENDER):
+            sys.exit(f'{png}: {im.size}, expected {RENDER}x{RENDER}')
+        # Centre on what was actually drawn. The camera is aimed at the model's middle, but in
+        # perspective the near side is drawn larger, so the picture sat off-centre in the menu.
+        box = im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
+        if box is None:
+            sys.exit(f'{png}: the render is empty')
+        cut = im.crop(box)
+        scale = (SIZE - 2 * MARGIN) / max(cut.size)
+        cut = cut.resize((max(1, round(cut.width * scale)), max(1, round(cut.height * scale))),
+                         Image.LANCZOS)
+        im = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+        im.paste(cut, ((SIZE - cut.width) // 2 + NUDGE[0], (SIZE - cut.height) // 2 + NUDGE[1]))
+        im.save(png)
         covered = sum(im.getchannel('A').histogram()[9:]) / (SIZE * SIZE)
         if covered < 0.05:
             sys.exit(f"{png}: only {covered:.1%} of the picture is drawn; the render is empty")
