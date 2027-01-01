@@ -1,35 +1,31 @@
 # The Dragonborn's Bestiary - Enderal Conversion
 
-Enderal's creatures for [The Dragonborn's Bestiary](https://www.nexusmods.com/skyrimspecialedition/mods/123521)
-by jpsteel: a menu that records the creatures you have met, with what they carry, what they
-resist, and how many you have killed or summoned.
+A conversion of [The Dragonborn's Bestiary](https://www.nexusmods.com/skyrimspecialedition/mods/123521)
+by jpsteel for Enderal: a menu that records the creatures you have met, with what they carry,
+what they resist, and how many you have killed or summoned.
 
 **Status: an MVP for testing, with nine entries.** Not released.
 
 ## Requirements
 
-- The Dragonborn's Bestiary 1.6.0 (the original mod: this is an overlay on it)
 - Keyword Item Distributor (KID) and Spell Perk Item Distributor (SPID), in builds for Enderal's
   game version (1.7.104)
 - powerofthree's Tweaks and Address Library for SKSE Plugins
 
-## Installing
+**The original mod is not needed. Do not enable it beside this one:** its Skyrim entries would
+appear in the game's files again, and Keyword Item Distributor 5.0.1 shows a warning on the main
+menu for the `_KID.ini` it puts in `Data`.
 
-Install this **after** the original and let it overwrite. Two files must win:
+Press K to open the menu. The key and the popup are set in `Dragonborns Bestiary.ini`.
 
-- `Dragonborns Bestiary_DISTR.ini`. The original's tags creatures by Skyrim's names, some of
-  which Enderal still uses, so without ours a Skyrim entry can unlock on an Enderal creature.
-- `SKSE/Plugins/DragonbornsBestiary.dll`. The original's loads on Enderal but never opens the
-  menu: it waits for Skyrim's intro quest `MQ101` to finish, and Enderal keeps that quest
-  running at stage 10 for the whole game. Ours is the same source with that one check removed
-  (`cpp/`, upstream commit in `cpp/UPSTREAM`; `cpp/build.cmd` rebuilds it).
+## What comes from the original
 
-**Hide or delete the original's `Dragonborns Bestiary_KID.ini`.** Keyword Item Distributor 5.0.1
-reads configs only from `Data\KeywordItemDistributor\` and shows a warning box on the main menu
-for any `_KID.ini` left in `Data` itself. Ours is in the right folder; the original's is not, and
-an overlay cannot remove it.
-
-The original's Skyrim entries stay installed and never unlock.
+| Part | Here |
+|---|---|
+| `interface/bestiarymenu.swf`, `bestiarywidget.swf`, `translations/`, `tweenoptions/`, `Dragonborns Bestiary.ini`, `Scripts/` | jpsteel's 1.6.0 files, unchanged |
+| `Dragonborns Bestiary.esp` (`BestiaryESP/`) | his plugin under its own name and FormIDs; plugin version 1.70, and the DLC masters dropped (no record used them) |
+| `SKSE/Plugins/DragonbornsBestiary.dll` | rebuilt from his source (`cpp/`, upstream commit in `cpp/UPSTREAM`) with one check removed: it waits for Skyrim's intro quest `MQ101` to finish, and Enderal keeps that quest running for the whole game, so the menu never opened |
+| Creature entries, pictures, SPID and KID files | new, for Enderal |
 
 ## What is in it
 
@@ -59,19 +55,16 @@ py src/Bestiary/tools/02-render-creatures.py         # images, from Enderal's me
 - `02` renders the creature's body meshes on a transparent background at 720x720 and saves them
   as DXT5, the format of the original's images. It needs Blender with PyNifly, and writes a
   contact sheet to `reference/renders/bestiary/contact-sheet.png`.
-- `tools/stock-entries.json` is a snapshot of the original mod's entries, categories and icon
-  names. Refresh it after the original updates:
-  `py src/Bestiary/tools/01-build-entries.py --snapshot "<original mod folder>"`.
 - The record cache (`reference/render-cache/bestiary-records.json`) is rebuilt with
   `--rebuild-cache` after the reference trees change.
 
 An entry's variant id is its keyword: `snow wolf` is distributed as `BestiarySnow Wolf`. The DLL
-keys entries by variant id alone, so an id the original already uses must sit at the original's
-path (that is how our Wolf, Bear and Troll replace the Skyrim text).
+keys entries by variant id alone, so each id can be used once. Every category in
+`entries.json` needs at least one entry; the menu shows a category once something in it is unlocked.
 
 ## Credits
 
 The Dragonborn's Bestiary is by jpsteel (GPL-3.0, https://github.com/jpsteel/skyrimbestiary).
-The DLL here is built from that source with one change, and is under the same licence (`LICENSE`
+This conversion contains his work, changed as listed above, and is under the same licence (`LICENSE`
 in the archive; our source is `src/Bestiary/cpp` in https://github.com/whisperdealer/enderal-mods).
 The creature images are renders of Enderal's own models.

@@ -1,0 +1,16 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.40
+ModKey: Dragonborns Bestiary.esp
+GameRelease: EnderalSE
+ModHeader:
+  Flags:
+  - Small
+  Stats:
+    Version: 1.7
+  Author: JPSteel2
+  Description: "The Dragonborn's Bestiary by jpsteel, converted for Enderal: Forgotten Stories SE. A menu that records the creatures you have met. Needs its SKSE plugin."
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  INTV: 1

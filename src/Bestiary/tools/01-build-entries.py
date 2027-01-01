@@ -7,8 +7,8 @@ Writes, under src/Bestiary/:
     KeywordItemDistributor/Dragonborns Bestiary_KID.ini
                                         (KID: keywords onto spells, scrolls and books)
 
-The SPID file carries the original mod's file name on purpose: it replaces its Skyrim
-distribution, whose EditorID filters would otherwise unlock Skyrim entries on Enderal's creatures.
+The SPID file keeps the original mod's file name, so that if both mods are ever installed ours
+replaces its Skyrim distribution, whose filters would unlock Skyrim entries on Enderal's creatures.
 
 Every claim in entries.json is checked against Enderal's records before anything is written:
 the SPID filters must match exactly the creatures named in `expect_names`, loot must be
@@ -16,8 +16,6 @@ something the creature can carry, and resistances are read from its abilities.
 
     py src/Bestiary/tools/01-build-entries.py            build
     py src/Bestiary/tools/01-build-entries.py --report   also list each entry's NPCs and loot
-    py src/Bestiary/tools/01-build-entries.py --snapshot "<original mod folder>"
-                                                         refresh stock-entries.json
 """
 import argparse
 import collections
@@ -32,7 +30,7 @@ import records  # noqa: E402
 
 MOD = pathlib.Path(__file__).resolve().parents[1]
 DATA = MOD / 'data' / 'entries.json'
-STOCK = pathlib.Path(__file__).with_name('stock-entries.json')
+MENU = MOD / 'interface' / 'bestiarymenu.swf'      # its library names are the icons an entry can use
 CREATURES = MOD / 'interface' / 'creatures'
 DISTR = MOD / 'Dragonborns Bestiary_DISTR.ini'
 # KID 5.0.1 reads configs only from Data\KeywordItemDistributor; one in Data itself is ignored
@@ -51,21 +49,6 @@ KID_TYPES = {'Spell': 'spells', 'Scroll': 'scrolls', 'Book': 'books'}
 
 def fail(msg):
     sys.exit('ERROR: ' + msg)
-
-
-def snapshot(mod_dir):
-    root = pathlib.Path(mod_dir) / 'interface' / 'creatures'
-    if not root.is_dir():
-        fail(f'no interface/creatures under {mod_dir}')
-    variants = sorted(
-        p.relative_to(root).with_suffix('').as_posix().lower()
-        for p in root.glob('*/*/*.json')
-        if not p.stem.endswith(('_LOOT', '_RESIST')) and not p.stem.rstrip().endswith('_LOOT'))
-    cats = json.loads((root / 'categories.json').read_text(encoding='utf-8'))['categories']
-    icons = swf_exports(pathlib.Path(mod_dir) / 'interface' / 'bestiarymenu.swf')
-    STOCK.write_text(json.dumps({'categories': cats, 'icons': icons, 'variants': variants},
-                                indent=1) + '\n', encoding='utf-8')
-    print(f'stock-entries.json: {len(cats)} categories, {len(icons)} icons, {len(variants)} variants')
 
 
 def swf_exports(path):
@@ -176,22 +159,19 @@ def dump(path, obj):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--report', action='store_true')
-    ap.add_argument('--snapshot')
     ap.add_argument('--rebuild-cache', action='store_true')
     args = ap.parse_args()
-    if args.snapshot:
-        return snapshot(args.snapshot)
 
     spec = json.loads(DATA.read_text(encoding='utf-8'))
-    stock = json.loads(STOCK.read_text(encoding='utf-8'))
     data = records.load(rebuild=args.rebuild_cache)
-    icons = set(stock['icons'])
+    icons = set(swf_exports(MENU))
     by_editor = {kind: {v['EditorID'].lower(): v['EditorID'] for v in data[group].values()}
                  for kind, group in KID_TYPES.items()}
 
-    stock_path = {v.rsplit('/', 1)[1]: v for v in stock['variants']}
-    categories = dict(stock['categories'])
-    categories.update(spec.get('categories', {}))
+    categories = spec['categories']
+    unused = set(categories) - {e['category'] for e in spec['entries']}
+    if unused:
+        fail(f'categories with no entry: {sorted(unused)}')
 
     seen_variants, claimed = {}, {}
     kid_lines, outputs = [], []
@@ -200,14 +180,12 @@ def main():
         variant, where = e['variant'], f"{e['category']}/{e['creature']}/{e['variant']}"
         if variant != variant.lower() or e['creature'] != e['creature'].lower():
             fail(f'{where}: folder and variant ids are lower case')
+        # The DLL keys entries by variant id alone, so an id can be used once.
         if variant in seen_variants:
             fail(f'{where}: variant id already used by {seen_variants[variant]}')
         seen_variants[variant] = where
-        # The DLL keys entries by variant id alone, so one id must live at one path.
-        if variant in stock_path and stock_path[variant] != where:
-            fail(f'{where}: the original mod has this variant at {stock_path[variant]}')
         if e['category'] not in categories:
-            fail(f"{where}: category '{e['category']}' is not in categories.json")
+            fail(f"{where}: category '{e['category']}' is not in the categories of entries.json")
 
         # Seen in game (SPID 7.3.3, 2027-01-01): `*Hoehlentroll` tagged its trolls, while the plain
         # EditorIDs `_10E_Wolf,_18E_Wolf` tagged nothing. Only the wildcard form is proven.
@@ -299,7 +277,7 @@ def main():
     # A creature folder needs <creature>.json: the menu reads the list name from it.
     for e in spec['entries']:
         own = f"{e['category']}/{e['creature']}/{e['creature']}"
-        if own not in seen_variants.values() and own not in stock['variants']:
+        if own not in seen_variants.values():
             fail(f"{e['category']}/{e['creature']}: no variant named '{e['creature']}' for the list name")
 
     # Wipe what the last run wrote, so a removed entry leaves nothing behind. Images stay.
@@ -311,8 +289,7 @@ def main():
         dump(path, obj)
 
     head = (';The Dragonborn\'s Bestiary - Enderal Conversion\n'
-            ';Generated by src/Bestiary/tools/01-build-entries.py from data/entries.json.\n'
-            ';Replaces the original mod\'s file of the same name.\n')
+            ';Generated by src/Bestiary/tools/01-build-entries.py from data/entries.json.\n')
     DISTR.write_text(head + '\n'.join(spid_lines) + '\n', encoding='utf-8', newline='\r\n')
     KID.parent.mkdir(exist_ok=True)
     KID.write_text(head + '\n'.join(kid_lines) + '\n', encoding='utf-8', newline='\r\n')

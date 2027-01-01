@@ -1,0 +1,11 @@
+FormKey: 000803:Dragonborns Bestiary.esp
+EditorID: RPGUI_BestiaryAddEntryOnTalkFaction
+Name:
+  TargetLanguage: English
+  Value: Bestiary Add Entry OnTalk
+Flags:
+- HiddenFromPC
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorValues: {}

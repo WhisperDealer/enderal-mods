@@ -1,0 +1,11 @@
+FormKey: 000804:Dragonborns Bestiary.esp
+EditorID: RPGUI_BestiaryAddEntryOnDeathUnique
+Name:
+  TargetLanguage: English
+  Value: Bestiary Add Entry OnDeath Unique
+Flags:
+- HiddenFromPC
+CrimeValues:
+  Arrest: True
+  AttackOnSight: True
+VendorValues: {}

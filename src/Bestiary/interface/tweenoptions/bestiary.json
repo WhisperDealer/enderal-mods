@@ -1,0 +1,7 @@
+{
+	"skseName":"BestiaryMenu",
+	"menuName":"BESTIARY",
+	"icon":"werewolf",
+	"priority": 70,
+	"category": "right"
+}

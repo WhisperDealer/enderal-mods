@@ -1,5 +1,9 @@
 {
   "categories": {
+    "beasts": "beasts",
+    "monsters": "monsters",
+    "undead": "undead",
+    "insectoids": "insectoids",
     "elementals": "elementals"
   },
   "entries": [

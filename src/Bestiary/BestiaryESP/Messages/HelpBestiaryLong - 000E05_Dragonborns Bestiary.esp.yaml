@@ -1,0 +1,18 @@
+FormKey: 000E05:Dragonborns Bestiary.esp
+EditorID: HelpBestiaryLong
+Description:
+  TargetLanguage: English
+  Value: >-
+    The Bestiary records the creatures you have discovered. Defeating or summoning creatures, transforming into another creature, reading certain books, interacting with peaceful animals or pets, and speaking to certain characters can all unlock entries.
+
+
+    Select a category, then choose a creature to learn about it. An entry can show what loot the creature may carry, what it resists, and what it is weak against.
+
+
+    Use the arrows beside the variant names to browse other variants. A diamond marks an unread entry or a category that contains one.
+Name:
+  TargetLanguage: English
+  Value: Bestiary
+INAM: 0x00000000
+Flags:
+- MessageBox

@@ -20,10 +20,10 @@ Run every command from the repo root. README: `src/Bestiary/README.md`.
 - A variant unlocks when the player kills an NPC, casts a spell or scroll, or reads a book that
   carries the keyword `Bestiary<Variant>` (`snow wolf` -> `BestiarySnow Wolf`). SPID puts the
   keyword on NPCs, KID on spells, scrolls and books.
-- The DLL keys entries by variant id alone. A variant id the original mod already uses must sit
-  at the original's path, or two folders fight over it. `01` checks this against
-  `tools/stock-entries.json`.
-- A new category also needs a line in `"categories"` in `entries.json`.
+- The DLL keys entries by variant id alone, so an id can be used once (`01` checks).
+- A new category also needs a line in `"categories"` in `entries.json`; `01` refuses one with no
+  entry.
+- The mod is **standalone** since 2027-01-01 (WD-143): the original must be disabled in MO2.
 
 ## 1. Find the creature in the records
 
@@ -74,8 +74,8 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
 - **`kid`**: `Spell`, `Scroll` or `Book` EditorIDs. Use the spells the player casts, not the
   `_NPC` / `_NPCRightHand` copies.
 - **`loot`**: `[item name in lower case, icon]`, at most eight. `01` fails unless one of the
-  matched NPCs can carry the item; its error lists what they do carry. Icons are the names in
-  `stock-entries.json` (`hide`, `hideblack`, `hidewhite`, `ingredient`, `food`, `gold`, `gem`,
+  matched NPCs can carry the item; its error lists what they do carry. Icons are the library
+  names in `interface/bestiarymenu.swf` (`hide`, `hideblack`, `hidewhite`, `ingredient`, `food`, `gold`, `gem`,
   `soulgem`, `skull`, ...).
 - **Resistances are not typed in.** `01` reads them from the abilities on the NPCs and their
   race (20+ shows, 100+ is "immune"), taking what more than half of the matched NPCs have.
@@ -123,12 +123,12 @@ shared with other modlists, so it prints their times). Read them in this order:
 |---|---|
 | `skse64.log`: DragonbornsBestiary not "loaded correctly" | wrong DLL, or the mod is not enabled in MO2 |
 | Bestiary log: no `Added variant <NAME>` for the entry | its JSON is not where the DLL looks: wrong folder, or our mod loses to another in MO2 |
-| Bestiary log: `Blocked attempt to open Bestiary during intro quest` | the **original's** DLL is winning; ours removes that lock (Enderal keeps `MQ101` running) |
+| Bestiary log: `Blocked attempt to open Bestiary during intro quest` | the **original mod is enabled** and its DLL is winning; ours removes that lock (Enderal keeps `MQ101` running) |
 | Bestiary log: `Player killed X` but no `added to Bestiary` | the NPC has no keyword: go to the SPID log |
 | SPID log: `Distribution for ... (Base: <EditorID>)` then `Nothing` | no filter matched that EditorID |
 | SPID log: one actor gets **two** Bestiary keywords, or a kill raises two counters | a filter reached it through its template; the `ExclusiveGroup` line is missing or the file is stale |
 | Bestiary log: `failed to open .../<CREATURE>/undefined.json` | harmless: the menu asks for the neighbour of the last variant when drawing the arrows |
-| KID log: `_KID INI(s) in Data not loaded` | a `_KID.ini` sits in `Data`; KID 5.0.1 reads only `Data\KeywordItemDistributor` and shows a main-menu warning. The original mod ships one there: hide it |
+| KID log: `_KID INI(s) in Data not loaded` | a `_KID.ini` sits in `Data`; KID 5.0.1 reads only `Data\KeywordItemDistributor` and shows a main-menu warning. The original mod ships one there: disable that mod |
 | Entry opens with an empty picture frame | the DDS header; see the creature-render skill |
 
 The user's screenshots land in `<modlistRoot>/overwrite/Root/ScreenShotNNN.png`; read the newest.
