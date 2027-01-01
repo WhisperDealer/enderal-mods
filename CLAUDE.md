@@ -395,7 +395,8 @@ The rules; the full notes, with evidence, the knotwork frame table and the FFDec
 [`skse-and-scaleform.md`](arch-docs/enderal/skse-and-scaleform.md).
 
 - **SKSE plugins must be rebuilt for 1.7.104** on CommonLibSSE-GG, copying EnderalSE.dll's own
-  build (`Data/SKSE/Plugins/fs_src.zip`). **Read that source before writing a hook**: EnderalSE.dll
+  build (`Data/SKSE/Plugins/fs_src.zip`), **`ENABLE_SKYRIM_VR ON` included**: with it OFF, `IsDead()`
+  and `IsInFaction()` say true for everyone. **Read that source before writing a hook**: EnderalSE.dll
   already hooks the journal.
 - **A committed DLL can go stale like a `.pex`.** `cpp/build.cmd` records its provenance;
   `tools/04-dll-provenance.py` checks it before a commit.

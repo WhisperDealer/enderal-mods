@@ -81,7 +81,9 @@ FetchContent_MakeAvailable(nlohmann_json)
 set(SKSE_SUPPORT_XBYAK ON CACHE BOOL " " FORCE)
 set(ENABLE_SKYRIM_SE ON CACHE BOOL " " FORCE)
 set(ENABLE_SKYRIM_AE ON CACHE BOOL " " FORCE)
-set(ENABLE_SKYRIM_VR OFF CACHE BOOL " " FORCE)
+# VR stays ON, as in EnderalSE.dll. With it OFF this CommonLibSSE lays out Actor's virtual functions one
+# slot off past 0x90, and IsDead() and IsInFaction() answer true for everyone (seen in game 2027-01-01).
+set(ENABLE_SKYRIM_VR ON CACHE BOOL " " FORCE)
 set(BUILD_TESTS OFF CACHE BOOL " " FORCE)
 FetchContent_Declare(CommonLibSSE
     GIT_REPOSITORY https://github.com/eddoursul/CommonLibSSE-GG
