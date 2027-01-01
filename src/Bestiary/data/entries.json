@@ -26,7 +26,8 @@
     "nehrimese": "NEHRIMESE",
     "skaragg": "SKARAGG",
     "sunborn": "SUNBORN",
-    "possessed": "POSSESSED"
+    "possessed": "POSSESSED",
+    "ghostly animal": "GHOSTLY ANIMAL"
   },
   "entries": [
     {
@@ -576,6 +577,18 @@
         "Young Black Bear"
       ],
       "render": "_07E_JungerSchwarzbr"
+    },
+    {
+      "category": "beasts",
+      "creature": "bear",
+      "variant": "panda",
+      "name": "PANDA",
+      "description": "No panda has ever been seen in the wild in Enderal. The only ones known are called up by magic, and stay no longer than the spell that brought them.\n\nIt is hard to take one seriously. That lasts until it fights, for it has all the strength of a bear.",
+      "loot": [],
+      "names": [
+        "Panda"
+      ],
+      "render": "_30E_FS_SummonablePanda_Player"
     },
     {
       "category": "beasts",
@@ -1426,6 +1439,42 @@
     },
     {
       "category": "spirits",
+      "creature": "ghostly animal",
+      "variant": "ghostly wolf",
+      "name": "GHOSTLY WOLF",
+      "description": "Entropists know how to conjure magical anomalies in the shape of animals, and the ghostly wolf is the first that most of them learn to call.\n\nIt is no stronger than a young wolf and fades after a short time. Until then it is loyal, which cannot be said of every ally.",
+      "loot": [],
+      "names": [
+        "Ghostly Wolf"
+      ],
+      "render": "_05E_SummonableGhostlyWolf_Player"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghostly animal",
+      "variant": "ghostly black bear",
+      "name": "GHOSTLY BLACK BEAR",
+      "description": "The ghostly black bear is an ethereal creature in the likeness of a bear. It takes more skill to call than the ghostly wolf, and is a good deal harder to bring down.\n\nIt stands between its master and the enemy for as long as the spell holds.",
+      "loot": [],
+      "names": [
+        "Ghostly Black Bear"
+      ],
+      "render": "_08E_SummonableGhostlyBlackBear_Player"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghostly animal",
+      "variant": "spirit piglet cuthbert",
+      "name": "SPIRIT PIGLET CUTHBERT",
+      "description": "Cuthbert was a teacup pig. He died, and has not let that stop him.\n\nAs a spirit he is a deadly fighter, which nobody who knew him in life would have guessed. He comes when he is called, and leaves when he is bored.",
+      "loot": [],
+      "names": [
+        "Spirit Piglet Cuthbert"
+      ],
+      "render": "_25E_Summonable_SpiritPiglet_Player"
+    },
+    {
+      "category": "spirits",
       "creature": "wisp",
       "variant": "wisp",
       "name": "WISP",
@@ -1579,6 +1628,41 @@
         "Forsaken One"
       ],
       "render": "_04E_UniVerlassenerBraunfelsenstollen"
+    },
+    {
+      "category": "spirits",
+      "creature": "apparition",
+      "variant": "apparition",
+      "name": "APPARITION",
+      "description": "Phasmalists find the souls of the dead, bind them to a talisman, and call them back as apparitions. Warriors, archers and mages have been raised in this way, and each remembers how to fight.\n\nAn apparition grows with its master, and can be given weapons, armor and even spells of its own. Most people find the practice unsettling.",
+      "loot": [],
+      "names": [
+        "Yera Shadowsong",
+        "Pyrean Scout",
+        "Frostbitten Ranger",
+        "Aeterna Ambassador",
+        "Nameless Soul",
+        "Unlucky Vagrant",
+        "Samael Dal'Litzu",
+        "Perished Rhalâim",
+        "Kilana Hammerblow",
+        "Petrified One",
+        "Rugar Oneeye",
+        "Lucius the Jaw",
+        "Burned Keeper",
+        "Zar'Ah",
+        "Tormented Soul",
+        "Darijus Dal'Grin",
+        "Marius Dal'Goldenford",
+        "Denna Frostheart",
+        "Simael the Researcher",
+        "Starling Navigator",
+        "Loram Waterblade"
+      ],
+      "eids": [
+        "Phasmalist_Apparation"
+      ],
+      "render": "_23E_Phasmalist_Apparation_Warrior_Tier3"
     },
     {
       "category": "elementals",
@@ -2092,6 +2176,18 @@
         "Flesh Construct"
       ],
       "render": "_00E_MQ17_FinalFight_FleshConstruct"
+    },
+    {
+      "category": "monsters",
+      "creature": "abomination",
+      "variant": "abomination",
+      "name": "ABOMINATION",
+      "description": "The abomination does not belong in this world. It is called into it by one of the most powerful spells known, and only the greatest Entropists could hope to command it.\n\nNobody can say where it is when it is not here. It is generally agreed that this is for the best.",
+      "loot": [],
+      "names": [
+        "Abomination"
+      ],
+      "render": "_60E_FS_Summonable_Abnormality_Player"
     },
     {
       "category": "constructs",

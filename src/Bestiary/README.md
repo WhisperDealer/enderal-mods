@@ -29,26 +29,28 @@ Press K to open the menu. The key and the popup are set in `Dragonborns Bestiary
 
 ## What is in it
 
-133 pages in 11 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
+139 pages in 11 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
 Bear) are pages inside it.
 
 | Category | Pages |
 |---|---|
 | Animals (25) | Stag, Elk, Rabbit, Fox, Snow Fox, Rabid Fox, Goat, Cow, Pig, Chicken, Horse, Donkey, Dog, Sparrow, Firefinch, Pheasant, Seagull, Kingfisher, Oystercatcher, Magpie, Crow, Raven, Pigeon, Wood Grouse, Myrad |
-| Beasts (24) | Wolf, Starving Wolf, Snow Wolf, Coastal Deerstalker, Brown Bear, Black Bear, Ice Bear, Mountain Deerstalker, Shadow Deerstalker, Lion, Lioness, Leopard, Panther, Tiger, Four Tusk, Tyarge, Steppe Crusher, Triceratops, Glacier Hound, Rat, Pit Rat, Sewer Rat, Desert Rat, Mad Rat |
+| Beasts (25) | Wolf, Starving Wolf, Snow Wolf, Coastal Deerstalker, Brown Bear, Black Bear, Panda, Ice Bear, Mountain Deerstalker, Shadow Deerstalker, Lion, Lioness, Leopard, Panther, Tiger, Four Tusk, Tyarge, Steppe Crusher, Triceratops, Glacier Hound, Rat, Pit Rat, Sewer Rat, Desert Rat, Mad Rat |
 | Aquatic (4) | River Crab, King Crab, Bonefish, Gareasnake |
 | Insectoids (6) | Moss Crawler, Frost Crawler, Tunnel Spider, Sand Spider, Desert Spider, Pus Beetle |
 | Undead (12) | Lost One, Fleshless Lost One, Awoken Lost One, Withered Lost One, Decayed Lost One, Rotting Lost One, Plated Lost One, Grotesque Lost One, Controlled Lost One, Lost Fleshmaggot Sufferer, Lord of the Lost Ones, Servant |
-| Spirits (13) | Ancestral Spirit, Seducer, Specter, Crystal Specter, Wisp, Mighty Wisp, Magic Anomaly, Oorbâya, Spectral Apothecarius, Monk, Conjured Guardian, Echo of the Cleansing, Forsaken One |
+| Spirits (17) | Ancestral Spirit, Seducer, Specter, Crystal Specter, Ghostly Wolf, Ghostly Black Bear, Spirit Piglet Cuthbert, Wisp, Mighty Wisp, Magic Anomaly, Oorbâya, Spectral Apothecarius, Monk, Conjured Guardian, Echo of the Cleansing, Forsaken One, Apparition |
 | Elementals (10) | Fire Elemental, Frost Elemental, Ice Elemental, Crystal Elemental, Mud Elemental, Soil Elemental, Elemental Ghost, Wood Elemental, Goldenforst Matriarch, Elemental Wolf |
-| Monsters (12) | Cave Troll, Frost Troll, Vatyr, Vatyr Leader, Arp, Arp Shaman, Tomb Guardian, Boneripper, Boneshredder, Dragon, Perversion, Flesh Construct |
+| Monsters (13) | Cave Troll, Frost Troll, Vatyr, Vatyr Leader, Arp, Arp Shaman, Tomb Guardian, Boneripper, Boneshredder, Dragon, Perversion, Flesh Construct, Abomination |
 | Constructs (4) | Starling Spider, Starling Guardian, Starling Centurion, Magic Construction |
 | People (23) | Highwayman, Vagrant, Marauder, Plunderer, Smuggler, Cutthroat, Desert Bandit, Poacher, Treasure Hunter, Runaway Prisoner, Mercenary, Kiléan Mercenary, Endralean Mercenary, Wild Mage, Entropist, Dustmixer, Nehrimese Soldier, Nehrimese Infiltrator, Nehrimese Scientist, Skaragg Soldier, Sunborn One, Possessed Person, Phasmalist Guardian |
 
-Every page unlocks on a kill. The Mud Elemental also unlocks on casting Summon Mud Elemental.
+Every page unlocks on a kill. The Mud Elemental also unlocks on casting Summon Mud Elemental; the
+other summons do not yet (WD-139). Until then the pages for creatures that exist only as summons
+(Ghostly Wolf, Ghostly Black Bear, Panda, Spirit Piglet Cuthbert, Apparition, Abomination) will
+hardly ever unlock.
 
-Only creatures and groups are here. Not covered yet: bosses and named individuals (WD-134), summons
-that exist only as summons (WD-139), and unlocking harmless animals without killing them (WD-142).
+Only creatures and groups are here. Not covered yet: bosses and named individuals (WD-134), and unlocking harmless animals without killing them (WD-142).
 People have pages only if they are enemies: guards, Keepers and townsfolk have none.
 
 **Only nine pages have pictures so far**; the rest carry a transparent placeholder (WD-138).

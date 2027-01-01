@@ -71,7 +71,7 @@ def build():
                 where[b].add(cell)
         named = collections.defaultdict(set)
         groups = ['Quests', 'MagicEffects', 'Activators', 'Scenes', 'FormLists', 'DialogTopics', 'Spells',
-                  'Packages', 'Cells', 'Books', 'Containers', 'MiscItems', 'Perks', 'Npcs']
+                  'Packages', 'Cells', 'Books', 'Containers', 'MiscItems', 'Perks', 'Armors', 'Weapons', 'Npcs']
         jobs = [(g, f) for g in groups for f in files(g)]
         for (g, f), found in zip(jobs, ex.map(scan_refs, [f for _, f in jobs], chunksize=60)):
             own = pathlib.Path(f).name
