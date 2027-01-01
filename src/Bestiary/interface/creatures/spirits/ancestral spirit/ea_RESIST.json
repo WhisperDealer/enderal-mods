@@ -1,0 +1,26 @@
+{
+  "resistance": {
+    "r&w": [
+      "magic",
+      "poison"
+    ],
+    "kye2": [
+      "magic",
+      "poison"
+    ],
+    "req": [
+      "magic",
+      "poison"
+    ],
+    "vanilla": [
+      "magic",
+      "poison"
+    ]
+  },
+  "weakness": {
+    "r&w": [],
+    "kye2": [],
+    "req": [],
+    "vanilla": []
+  }
+}

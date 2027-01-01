@@ -75,6 +75,11 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
   emulates this: one `ExclusiveGroup` over all keywords (an NPC keeps the first that matches), and
   the entry naming the NPC itself comes first. `--report` lists the few NPCs no entry names that are
   tagged this way; read that list after a change.
+- **`"unique": true`** for a boss or named enemy. `01` puts its keyword in the
+  `RPGUI_BestiaryAddEntryOnDeathUnique` faction line, so the page unlocks even when a companion
+  lands the last blow. Creatures go in their family (Momog under `troll`), named people in
+  `outlaw`, `bandit leader`, `renegade mage`, `pit fighter`, named undead in `darkhand`, `revenant`.
+- **Ids** are plain letters, spaces and hyphens (`ygnrok`); the display name keeps its accents.
 - **`kid`**: `Spell`, `Scroll` or `Book` EditorIDs. Use the spells the player casts, not the
   `_NPC` / `_NPCRightHand` copies.
 - **`loot`**: `[item name in lower case, icon]`, at most eight. `01` fails unless one of the

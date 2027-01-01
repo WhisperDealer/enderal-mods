@@ -1,0 +1,26 @@
+{
+  "resistance": {
+    "r&w": [
+      "frost",
+      "immune poison"
+    ],
+    "kye2": [
+      "frost",
+      "immune poison"
+    ],
+    "req": [
+      "frost",
+      "immune poison"
+    ],
+    "vanilla": [
+      "frost",
+      "immune poison"
+    ]
+  },
+  "weakness": {
+    "r&w": [],
+    "kye2": [],
+    "req": [],
+    "vanilla": []
+  }
+}

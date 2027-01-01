@@ -226,11 +226,14 @@ def main():
 
     seen_variants, claimed = {}, {}
     kid_lines, outputs = [], []
-    keywords, own, allowed = {}, {}, {}
+    keywords, own, allowed, unique = {}, {}, {}, set()
     for e in spec['entries']:
         variant, where = e['variant'], f"{e['category']}/{e['creature']}/{e['variant']}"
         if variant != variant.lower() or e['creature'] != e['creature'].lower():
             fail(f'{where}: folder and variant ids are lower case')
+        # The menu splits its lists on these characters, and SPID its lines on some of them.
+        if not re.fullmatch(r"[a-z][a-z -]*[a-z]", variant) or not re.fullmatch(r"[a-z][a-z -]*[a-z]", e['creature']):
+            fail(f"{where}: ids may hold only plain letters, spaces and hyphens")
         # The DLL keys entries by variant id alone, so an id can be used once.
         if variant in seen_variants:
             fail(f'{where}: variant id already used by {seen_variants[variant]}')
@@ -273,6 +276,8 @@ def main():
 
         keyword = 'Bestiary' + variant.title()
         keywords[where] = keyword
+        if e.get('unique'):
+            unique.add(where)
         own[where], allowed[where] = set(npcs), set(named)
         for kind, ids in (e.get('kid') or {}).items():
             for i in ids:
@@ -320,6 +325,13 @@ def main():
     spid_lines = ['ExclusiveGroup = BestiaryEntries|' + ','.join(keywords[w] for w in order)]
     spid_lines += [f"Keyword = {keywords[w]}|{','.join(filters[w])}|NONE|NONE|NONE|NONE|NONE" for w in order]
 
+    # A unique creature dies once, and its entry would be lost if a companion landed the last blow.
+    # The DLL counts a death by anyone's hand for members of this faction; the original mod hands it
+    # out by its own keywords in the same way.
+    once = [keywords[w] for w in order if w in unique]
+    if once:
+        spid_lines.append(f"Faction = RPGUI_BestiaryAddEntryOnDeathUnique|{','.join(once)}|NONE|NONE|NONE|NONE|NONE")
+
     # The menu reads a creature's list name from <creature>/<creature>.json. Where no variant has
     # that id, the file is written from "families" and marked so that the DLL skips it.
     for cat, creature in sorted({(e['category'], e['creature']) for e in spec['entries']}):
@@ -364,7 +376,7 @@ def main():
         if not any(d.iterdir()):
             d.rmdir()
     blanks = sum(p.stat().st_size == BLANK_SIZE for p in want)
-    print(f"{len(spec['entries'])} entries, {len(spid_lines) - 1} SPID lines, {len(kid_lines)} KID lines,"
+    print(f"{len(spec['entries'])} entries, {len(order)} SPID keywords, {len(once)} of them uniques, {len(kid_lines)} KID lines,"
           f" {len(claimed)} NPCs tagged, {blanks} entries without a picture")
     if stray:
         print(f'{len(stray)} NPCs no entry names are tagged through their template or a shared EditorID'
