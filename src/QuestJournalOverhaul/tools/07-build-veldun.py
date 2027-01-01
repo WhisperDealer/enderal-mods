@@ -19,6 +19,9 @@ Layout, in stage pixels (1280x720). Vel'dun's frame is x 144-1136, y 25-631. QJO
 and its right side moved RIGHT_SHIFT left, into the gap its double gutter filled. Vel'dun's divider is
 part of the frame picture, at x 453, too far left for QJO's list: QJO_BuildFrame shows the picture in
 vertical strips, hiding the divider there and showing it at DIVIDER instead.
+The outer strips run far past the stage (FAR): Vel'dun's "expanded" picture is a plain 2000 px wide backdrop, and a
+screen wider than 16:9 shows what lies beside the stage (taller: above and below it). Masks that ended at the
+stage's edge cut it off there on the Quests tab alone (user, 2027-01-01).
 
 Sources: <modsDir>/Vel'dun UI Enderal/Interface/quest_journal.swf, as installed; base/questjournal.swf (02);
          src/EnderalKnotworks/veldun/interface/jelidity/knotwork.swf (that mod's 02), only measured: re-run after redrawing one.
@@ -213,10 +216,12 @@ ORNAMENT = tuple(c / 153 for c in (209, 199, 174))  # QJO's grey 153 -> parchmen
 SHIELD_FACE = 198                       # the pale grey of 05's difficulty shields
 PANEL = (29, 26, 23)               # Vel'dun's frame fill
 
+FAR = 2000                         # past every edge a screen can show: 32:9 reaches 640 px beside the stage
+OVERLAY = 250                      # %: the misc screen's dimming, 1532 x 795 px on the stage at 100, covers 32:9 and 16:10
 # (left, right, how far the picture is moved) - see the docstring
-STRIPS = [(0, DIVIDER_ART - STRIP, 0), (DIVIDER_ART - STRIP, DIVIDER_ART + STRIP, 34),
+STRIPS = [(-FAR, DIVIDER_ART - STRIP, 0), (DIVIDER_ART - STRIP, DIVIDER_ART + STRIP, 34),
           (DIVIDER_ART + STRIP, DIVIDER - STRIP, 0), (DIVIDER - STRIP, DIVIDER + STRIP, DIVIDER - DIVIDER_ART),
-          (DIVIDER + STRIP, 1280, 0)]
+          (DIVIDER + STRIP, 1280 + FAR, 0)]
 
 METHODS = r'''   function QJO_StageClip(asName, aiDepth)
    {
@@ -270,7 +275,7 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
       while(i < strips.length)
       {
          s = strips[i];
-         this.QJO_Art(frame,"bg" + i,i * 2 + 1,"BG",157.1 + s[2],31.3,100).setMask(this.QJO_RectClip(frame,"bgMask" + i,i * 2 + 2,s[0],0,s[1],720,100));
+         this.QJO_Art(frame,"bg" + i,i * 2 + 1,"BG",157.1 + s[2],31.3,100).setMask(this.QJO_RectClip(frame,"bgMask" + i,i * 2 + 2,s[0],%TOP%,s[1],%BOTTOM%,100));
          i += 1;
       }
       this.QJO_Art(frame,"bar",20,"expbar",0,-15,100);
@@ -326,7 +331,7 @@ METHODS = r'''   function QJO_StageClip(asName, aiDepth)
          i += 1;
       }
    }
-'''.replace("%STRIPS%", ",".join("[%d,%d,%d]" % s for s in STRIPS)).replace("DIVIDER_X", str(DIVIDER + STRIP))
+'''.replace("%STRIPS%", ",".join("[%d,%d,%d]" % s for s in STRIPS)).replace("%TOP%", str(-FAR)).replace("%BOTTOM%", str(720 + FAR)).replace("DIVIDER_X", str(DIVIDER + STRIP))
 
 # Vel'dun's own tabs (JournalTab, sprite 281): each at its own x, its label the journal's own text field, or the
 # labels shift when the page hands over (user, 2026-12-23: a look-alike label centred by script moved them).
@@ -396,7 +401,8 @@ ON_LOAD = r'''   function onLoad()
    {
       this.QJO_PlaceTitle();
       this.MenuHeader_mc._visible = false;
-      this.MiscQuestsOverlayBackground_mc._xscale = 150;
+      this.MiscQuestsOverlayBackground_mc._xscale = OVERLAY;
+      this.MiscQuestsOverlayBackground_mc._yscale = OVERLAY;
       this.QJO_BuildFrame();
       this.QJO_BuildTabs(this,0);
       var hints = [this.QJO_HintLT,this.QJO_HintRT];
@@ -427,7 +433,7 @@ ON_LOAD = r'''   function onLoad()
       this.QJO_PaintHeader();
       this.QJO_LayoutButtons();
    }
-'''.replace("TITLE", str(TITLE)).replace("PARCHMENT", str(PARCHMENT))
+'''.replace("TITLE", str(TITLE)).replace("PARCHMENT", str(PARCHMENT)).replace("OVERLAY", str(OVERLAY))
 SET_HEADER = r'''   function SetHeaderInfo(playerLevel, xpProgress, datetime)
    {
       this.QJO_aHeader = [playerLevel,xpProgress,datetime];
