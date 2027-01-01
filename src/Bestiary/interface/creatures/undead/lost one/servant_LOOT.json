@@ -5,8 +5,16 @@
       "ingredient"
     ],
     [
-      "endralean penny coin(s)",
+      "pennies",
       "gold"
+    ],
+    [
+      "weapons",
+      "slash"
+    ],
+    [
+      "arrows",
+      "pierce"
     ]
   ]
 }

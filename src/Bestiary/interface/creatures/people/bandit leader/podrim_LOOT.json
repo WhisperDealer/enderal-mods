@@ -1,8 +1,36 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
+      "greatsword of righteous frost wrath",
+      "slash"
+    ],
+    [
+      "nemesis circlet",
+      "amulet"
+    ],
+    [
+      "boots of the righteous path",
+      "shoes"
+    ],
+    [
+      "fists of the north",
+      "glove"
+    ],
+    [
+      "leather skin of the tracker",
+      "armor"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "ruby",
+      "gem"
+    ],
+    [
+      "jewelry",
+      "amulet"
     ]
   ]
 }

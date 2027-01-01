@@ -1,12 +1,36 @@
 {
   "loot": [
     [
+      "steel greatsword of the blaze",
+      "slash"
+    ],
+    [
       "circlet of shadows",
       "amulet"
     ],
     [
-      "beef",
+      "skin of the rat catcher",
+      "armor"
+    ],
+    [
+      "food",
       "food"
+    ],
+    [
+      "armor",
+      "armor"
+    ],
+    [
+      "steel arrow",
+      "pierce"
+    ],
+    [
+      "spell tome: spell ward",
+      "book"
+    ],
+    [
+      "torches",
+      "fire"
     ]
   ]
 }

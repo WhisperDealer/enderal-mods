@@ -1,16 +1,28 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
-      "gold"
+      "food",
+      "food"
     ],
     [
-      "lockpick",
-      "key"
+      "weapons",
+      "slash"
     ],
     [
-      "leather",
-      "hide"
+      "armor",
+      "armor"
+    ],
+    [
+      "reinforced leather shield",
+      "shield"
+    ],
+    [
+      "steel arrow",
+      "pierce"
+    ],
+    [
+      "torches",
+      "fire"
     ]
   ]
 }

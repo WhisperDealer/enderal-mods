@@ -75,8 +75,15 @@ py src/Bestiary/tools/02-render-creatures.py         # images, from Enderal's me
 - `00-census.py` lists every NPC in the game by display name, with its level, kill XP, and where it
   is placed. Use it to see what is not covered. `01` reads its cache.
 - `01` works out the SPID filters from the creatures' display names, and refuses to write unless they
-  match exactly those creatures, its loot is something those creatures can carry, and its icons exist in the menu. Resistances
-  are read from the creatures' abilities, not typed in.
+  match exactly those creatures and every icon exists in the menu.
+- **Loot** (`loot.py`) is read from each creature's death item, inventory and outfit, through every
+  leveled list, with its chance. Items nobody can take are left out: unplayable ones, and those of
+  summoned creatures or of bodies a script empties or locks. At most eight rows show; alike items
+  share one ("weapons", "gems"), and a boss's own pieces keep their names.
+- **Resistances and weaknesses** are read from the abilities of the creature and its race, from 15%
+  up, and 100% is immunity. A weakness is an effect flagged `Detrimental` with a positive number.
+  Silver comes from the perk a silver weapon gives its wielder (+20 damage to undead and ghosts).
+  Where a page's creatures differ, more than half decides, and `01` lists those pages.
 - `02` renders the creature's body meshes on a transparent background at 720x720 and saves them
   as DXT5, the format of the original's images. It needs Blender with PyNifly, and writes a
   contact sheet to `reference/renders/bestiary/contact-sheet.png`.

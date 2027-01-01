@@ -1,3 +1,24 @@
 {
-  "loot": []
+  "loot": [
+    [
+      "skull",
+      "skull"
+    ],
+    [
+      "human flesh",
+      "ingredient"
+    ],
+    [
+      "human heart",
+      "ingredient"
+    ],
+    [
+      "weapons",
+      "slash"
+    ],
+    [
+      "clothes",
+      "pants"
+    ]
+  ]
 }

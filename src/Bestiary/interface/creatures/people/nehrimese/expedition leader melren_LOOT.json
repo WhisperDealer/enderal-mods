@@ -1,12 +1,36 @@
 {
   "loot": [
     [
+      "kiléan falcata",
+      "slash"
+    ],
+    [
+      "staff of the oorbâya",
+      "staff"
+    ],
+    [
       "shield of the destroyer",
       "shield"
     ],
     [
-      "kiléan falcata",
-      "slash"
+      "boots of the righteous beserker",
+      "shoes"
+    ],
+    [
+      "claws of the ash warrior",
+      "glove"
+    ],
+    [
+      "oath of the wanderer",
+      "glove"
+    ],
+    [
+      "shadow of the wandering mage",
+      "armor"
+    ],
+    [
+      "skaragg cuirass",
+      "armor"
     ]
   ]
 }

@@ -1,16 +1,24 @@
 {
   "loot": [
     [
-      "flawless diamond",
+      "old dynamo",
+      "dwarven"
+    ],
+    [
+      "starling scrap",
+      "dwarven"
+    ],
+    [
+      "lube oil",
+      "ingredient"
+    ],
+    [
+      "gems",
       "gem"
     ],
     [
-      "flawless ruby",
-      "gem"
-    ],
-    [
-      "flawless emerald",
-      "gem"
+      "grand soul gem",
+      "soulgembig"
     ]
   ]
 }

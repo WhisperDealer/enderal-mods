@@ -1,8 +1,28 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
+      "greatsword of righteous frost wrath",
+      "slash"
+    ],
+    [
+      "aeterna cuirass",
+      "armor"
+    ],
+    [
+      "silent step of the tracker",
+      "shoes"
+    ],
+    [
+      "hood of the tribunal",
+      "pants"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "spell tomes",
+      "book"
     ]
   ]
 }

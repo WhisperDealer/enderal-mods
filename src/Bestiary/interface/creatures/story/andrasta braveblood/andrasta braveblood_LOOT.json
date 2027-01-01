@@ -1,12 +1,24 @@
 {
   "loot": [
     [
+      "endralean sublime garb",
+      "pants"
+    ],
+    [
+      "pennies",
+      "gold"
+    ],
+    [
+      "silver ring",
+      "amulet"
+    ],
+    [
       "rune dagger",
       "slash"
     ],
     [
-      "endralean penny coin(s)",
-      "gold"
+      "fine boots",
+      "shoes"
     ]
   ]
 }

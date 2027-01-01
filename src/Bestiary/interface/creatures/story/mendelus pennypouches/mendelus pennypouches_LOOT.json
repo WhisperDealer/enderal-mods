@@ -1,12 +1,24 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
+      "carrot",
+      "food"
+    ],
+    [
+      "goat milk",
+      "food"
+    ],
+    [
+      "pennies",
       "gold"
     ],
     [
-      "silver goblet",
-      "silver"
+      "key to the trading post",
+      "key"
+    ],
+    [
+      "clothes",
+      "pants"
     ]
   ]
 }

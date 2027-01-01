@@ -1,8 +1,36 @@
 {
   "loot": [
     [
+      "food",
+      "food"
+    ],
+    [
+      "hunting longbow",
+      "pierce"
+    ],
+    [
+      "iron sword",
+      "slash"
+    ],
+    [
+      "iron cuirass",
+      "armor"
+    ],
+    [
+      "leather boots",
+      "shoes"
+    ],
+    [
       "silver ingot",
       "silver"
+    ],
+    [
+      "steel arrow",
+      "pierce"
+    ],
+    [
+      "torches",
+      "fire"
     ]
   ]
 }

@@ -1,8 +1,36 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
+      "light-born's memory",
+      "slash"
+    ],
+    [
+      "perfect shaman amulet",
+      "amulet"
+    ],
+    [
+      "hand of the wandering mage",
+      "glove"
+    ],
+    [
+      "skaragg cuirass",
+      "armor"
+    ],
+    [
+      "traces of the ash warrior",
+      "shoes"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "gems",
+      "gem"
+    ],
+    [
+      "greater soul gem",
+      "soulgem"
     ]
   ]
 }

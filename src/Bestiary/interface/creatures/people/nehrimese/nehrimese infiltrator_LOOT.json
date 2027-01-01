@@ -1,3 +1,20 @@
 {
-  "loot": []
+  "loot": [
+    [
+      "rune dagger",
+      "slash"
+    ],
+    [
+      "thief gauntlets",
+      "glove"
+    ],
+    [
+      "nehrimese shoes",
+      "shoes"
+    ],
+    [
+      "clothes",
+      "pants"
+    ]
+  ]
 }

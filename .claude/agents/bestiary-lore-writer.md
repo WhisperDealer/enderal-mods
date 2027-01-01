@@ -51,7 +51,8 @@ its elementals are not atronachs, its Starling machines are not Dwemer.
 - No spoilers: an entry can unlock in the first hour. Nothing about the High Ones, the Cleansing,
   the Black Stones, or who a named boss really is.
 - `name` is upper case and is the record's English display name, or the family's common name.
-- The closing line may say what is taken from the creature, matching the entry's `loot`.
+- The closing line may say what is taken from the creature, matching its built `_LOOT.json`.
+- What hurts or does not hurt it must match its built `_RESIST.json`.
 
 ## Report
 

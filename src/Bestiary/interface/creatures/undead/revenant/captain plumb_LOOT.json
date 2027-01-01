@@ -1,16 +1,20 @@
 {
   "loot": [
     [
-      "emerald",
-      "gem"
-    ],
-    [
-      "flawless amethyst",
-      "gem"
-    ],
-    [
       "bone meal",
       "ingredient"
+    ],
+    [
+      "jewelry",
+      "amulet"
+    ],
+    [
+      "rune war axe",
+      "slash"
+    ],
+    [
+      "spell tomes",
+      "book"
     ]
   ]
 }

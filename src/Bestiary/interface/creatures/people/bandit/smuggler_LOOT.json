@@ -1,12 +1,24 @@
 {
   "loot": [
     [
-      "endralean crusty bread",
+      "food",
       "food"
     ],
     [
-      "beef",
-      "food"
+      "silver steel sword",
+      "slash"
+    ],
+    [
+      "rune shield",
+      "shield"
+    ],
+    [
+      "clothes",
+      "pants"
+    ],
+    [
+      "torches",
+      "fire"
     ]
   ]
 }

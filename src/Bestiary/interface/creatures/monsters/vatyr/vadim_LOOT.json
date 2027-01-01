@@ -1,12 +1,20 @@
 {
   "loot": [
     [
-      "rune shield",
-      "shield"
+      "fists of the swashbuckler",
+      "glove"
     ],
     [
-      "endralean penny coin(s)",
+      "skin of the rat catcher",
+      "armor"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "rune shield",
+      "shield"
     ]
   ]
 }

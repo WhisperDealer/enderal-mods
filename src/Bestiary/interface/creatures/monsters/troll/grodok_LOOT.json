@@ -1,12 +1,20 @@
 {
   "loot": [
     [
+      "bloody bones",
+      "ingredient"
+    ],
+    [
+      "skull",
+      "skull"
+    ],
+    [
       "troll fat",
       "ingredient"
     ],
     [
-      "bloody skull",
-      "skull"
+      "blueprint: trails of the venturer",
+      "scroll"
     ]
   ]
 }

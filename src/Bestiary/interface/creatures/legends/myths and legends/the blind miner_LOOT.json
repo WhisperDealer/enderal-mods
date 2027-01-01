@@ -7,6 +7,18 @@
     [
       "bone meal",
       "ingredient"
+    ],
+    [
+      "pennies",
+      "gold"
+    ],
+    [
+      "learning book: +2 learning points",
+      "book"
+    ],
+    [
+      "spell tome: mesmerize",
+      "book"
     ]
   ]
 }

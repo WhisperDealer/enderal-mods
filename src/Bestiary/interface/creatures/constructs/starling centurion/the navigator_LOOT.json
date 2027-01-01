@@ -1,12 +1,36 @@
 {
   "loot": [
     [
+      "qalian's absolution",
+      "bludgeon"
+    ],
+    [
+      "selna's rage",
+      "bludgeon"
+    ],
+    [
+      "soul of the wandering mage",
+      "armor"
+    ],
+    [
+      "veil of the ash warrior",
+      "armor"
+    ],
+    [
+      "key of agnod's mechanist",
+      "key"
+    ],
+    [
       "old dynamo",
       "dwarven"
     ],
     [
-      "starling gyro",
+      "starling scrap",
       "dwarven"
+    ],
+    [
+      "lube oil",
+      "ingredient"
     ]
   ]
 }

@@ -1,16 +1,24 @@
 {
   "loot": [
     [
+      "skull",
+      "skull"
+    ],
+    [
       "aeterna battleaxe",
       "slash"
     ],
     [
-      "endralean penny coin(s)",
+      "arveldhiin's heart",
+      "armor"
+    ],
+    [
+      "pennies",
       "gold"
     ],
     [
-      "skull",
-      "skull"
+      "armor",
+      "armor"
     ]
   ]
 }

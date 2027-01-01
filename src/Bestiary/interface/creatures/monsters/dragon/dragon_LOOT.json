@@ -3,6 +3,30 @@
     [
       "dragon bone",
       "ingredient"
+    ],
+    [
+      "boneripper",
+      "slash"
+    ],
+    [
+      "staff of fire wrath",
+      "staff"
+    ],
+    [
+      "heart of the north",
+      "armor"
+    ],
+    [
+      "cure disease potion",
+      "potionhealth"
+    ],
+    [
+      "learning books",
+      "book"
+    ],
+    [
+      "spell tome: frostwind",
+      "book"
     ]
   ]
 }

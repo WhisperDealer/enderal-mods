@@ -1,3 +1,16 @@
 {
-  "loot": []
+  "loot": [
+    [
+      "weapons",
+      "slash"
+    ],
+    [
+      "armor",
+      "armor"
+    ],
+    [
+      "fine shoes",
+      "shoes"
+    ]
+  ]
 }

@@ -1,11 +1,15 @@
 {
   "loot": [
     [
+      "bloodstained warhammer",
+      "bludgeon"
+    ],
+    [
       "bone meal",
       "ingredient"
     ],
     [
-      "endralean penny coin(s)",
+      "pennies",
       "gold"
     ]
   ]

@@ -12,8 +12,8 @@ replaces its Skyrim distribution, whose filters would unlock Skyrim entries on E
 
 An entry names its creatures by their English display names (`names`; `eids` narrows them to
 EditorIDs containing one of the given texts). The SPID filters are worked out from that, against
-every NPC in the game, so they match those NPCs and no others. Loot must be something the creature
-can carry, and resistances are read from its abilities.
+every NPC in the game, so they match those NPCs and no others. Loot (loot.py), resistances and
+weaknesses are read from the same NPCs' records; nothing about them is typed in.
 
     py src/Bestiary/tools/01-build-entries.py            build
     py src/Bestiary/tools/01-build-entries.py --report   also list each entry's NPCs and loot
@@ -28,6 +28,7 @@ import sys
 import zlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import loot  # noqa: E402
 import records  # noqa: E402
 
 sys.dont_write_bytecode = True
@@ -47,7 +48,9 @@ KID = MOD / 'KeywordItemDistributor' / 'Dragonborns Bestiary_KID.ini'
 RESIST_SETS = ['r&w', 'kye2', 'req', 'vanilla']
 RESIST_AV = {'ResistFire': 'fire', 'ResistFrost': 'frost', 'ResistShock': 'shock',
              'ResistMagic': 'magic', 'PoisonResist': 'poison'}
-RESIST_FROM = 20        # an ability of at least this much is worth showing
+RESIST_FROM = 15        # an ability of at least this much is worth showing
+# A silver weapon gives whoever wields it SilverPerk 10D685: +20 damage against these.
+SILVER = {'013796:Skyrim.esm', '03346E:Skyrim.esm', '0D205E:Skyrim.esm'}   # undead, undead humanoid, ghost
 IMMUNE_FROM = 100
 KID_TYPES = {'Spell': 'spells', 'Scroll': 'scrolls', 'Book': 'books'}
 
@@ -137,56 +140,47 @@ def template_ids(data, fk):
     return out
 
 
-def reachable_items(data, fk, seen=None):
-    seen = set() if seen is None else seen
-    if fk in seen:
-        return set()
-    seen.add(fk)
-    if fk in data['leveled_items']:
-        out = set()
-        for e in data['leveled_items'][fk]['Entries']:
-            out |= reachable_items(data, e, seen)
-        return out
-    item = data['items'].get(fk)
-    return {item['Name'].lower()} if item and item['Name'] else set()
-
-
-def npc_loot(data, fk):
-    out = set()
-    npc = data['npcs'][fk]
-    if npc['DeathItem']:
-        out |= reachable_items(data, npc['DeathItem'])
-    for item in records.resolved(data, fk, 'Items') or []:
-        out |= reachable_items(data, item)
-    return out
-
-
 def npc_resists(data, fk):
-    """{token: magnitude} from the abilities on the NPC and on its race."""
+    """{token: magnitude} from the abilities on the NPC and on its race, below zero for a weakness.
+
+    The records give a weakness as a positive magnitude on an effect flagged Detrimental. Spells
+    the NPC casts (a ward) are not its nature and do not count."""
     out = {}
     race = data['races'].get(records.resolved(data, fk, 'Race') or '', {})
     for spell in (records.resolved(data, fk, 'ActorEffect') or []) + race.get('ActorEffect', []):
-        for effect, magnitude in data['spells'].get(spell, {}).get('Effects', []):
-            av = (data['magic_effects'].get(effect, {}).get('Archetype') or {}).get('ActorValue')
+        if data['spells'].get(spell, {}).get('Type') != 'Ability':
+            continue
+        for effect, magnitude in data['spells'][spell]['Effects']:
+            effect = data['magic_effects'].get(effect, {})
+            av = (effect.get('Archetype') or {}).get('ActorValue')
             if av in RESIST_AV and magnitude:
                 token = RESIST_AV[av]
-                out[token] = out.get(token, 0) + magnitude
+                out[token] = out.get(token, 0) + (-magnitude if effect['Detrimental'] else magnitude)
+    if SILVER & set((records.resolved(data, fk, 'Keywords') or []) + race.get('Keywords', [])):
+        out['silver'] = -IMMUNE_FROM
     return out
 
 
+def grade(value):
+    return ('immune' if value >= IMMUNE_FROM else 'resist' if value >= RESIST_FROM
+            else 'weak' if value <= -RESIST_FROM else '')
+
+
 def entry_resists(data, npcs):
-    """A resistance is shown when more than half of the entry's NPCs have it."""
+    """(resistances, weaknesses, [what the NPCs do not agree on]). More than half decides."""
     per = [npc_resists(data, fk) for fk in npcs]
-    resist, weak = [], []
-    for token in RESIST_AV.values():
-        vals = [p.get(token, 0) for p in per]
-        if sum(v >= IMMUNE_FROM for v in vals) * 2 > len(vals):
+    resist, weak, split = [], [], []
+    for token in [*RESIST_AV.values(), 'silver']:
+        votes = collections.Counter(grade(p.get(token, 0)) for p in per)
+        if votes['immune'] * 2 > len(per):
             resist.append('immune ' + token)
-        elif sum(v >= RESIST_FROM for v in vals) * 2 > len(vals):
+        elif (votes['immune'] + votes['resist']) * 2 > len(per):
             resist.append(token)
-        elif sum(v <= -RESIST_FROM for v in vals) * 2 > len(vals):
+        elif votes['weak'] * 2 > len(per):
             weak.append(token)
-    return resist, weak
+        if len(votes) > 1:
+            split.append(f"{token} {' / '.join(f'{n} {g or chr(45)}' for g, n in votes.most_common())}")
+    return resist, weak, split
 
 
 BLANK_SIZE = 128 + 16 * 16 * 16          # 64x64 DXT5
@@ -214,6 +208,7 @@ def main():
     data = records.load(rebuild=args.rebuild_cache)
     met = census.load(rebuild=args.rebuild_cache)
     full_name = {fk: records.resolved(data, fk, 'Name') or '' for fk in data['npcs']}
+    carried_by = loot.owners(data)
     families = spec['families']
     icons = set(swf_exports(MENU))
     by_editor = {kind: {v['EditorID'].lower(): v['EditorID'] for v in data[group].values()}
@@ -225,7 +220,7 @@ def main():
         fail(f'categories with no entry: {sorted(unused)}')
 
     seen_variants, claimed = {}, {}
-    kid_lines, outputs = [], []
+    kid_lines, outputs, no_loot, unlike = [], [], 0, []
     keywords, own, allowed, unique = {}, {}, {}, set()
     for e in spec['entries']:
         variant, where = e['variant'], f"{e['category']}/{e['creature']}/{e['variant']}"
@@ -258,18 +253,18 @@ def main():
         if e['render'] not in {data['npcs'][fk]['EditorID'] for fk in named}:
             fail(f"{where}: render NPC {e['render']} is not one of the entry's NPCs")
 
-        carried = set()
-        for fk in npcs:
-            carried |= npc_loot(data, fk)
-        for item, icon in e['loot']:
-            if item not in carried:
-                fail(f"{where}: no matched NPC can carry '{item}' (they carry {sorted(carried)})")
+        try:
+            carried, more = loot.rows(data, npcs, carried_by)
+        except KeyError as err:
+            fail(f'{where}: loot.py does not know what kind of item this is: {err}')
+        for item, icon, _ in carried:
             if icon not in icons:
-                fail(f"{where}: loot icon '{icon}' is not in bestiarymenu.swf")
-        if len(e['loot']) > 8:
-            fail(f'{where}: the menu shows at most eight loot rows')
+                fail(f"{where}: loot icon '{icon}' ({item}) is not in bestiarymenu.swf")
+        no_loot += not carried
 
-        resist, weak = entry_resists(data, npcs)
+        resist, weak, split = entry_resists(data, npcs)
+        if split:
+            unlike.append(f"{variant}: {'; '.join(split)}")
         for token in resist + weak:
             if token.replace('immune ', '') not in icons:
                 fail(f"{where}: resistance icon '{token}' is not in bestiarymenu.swf")
@@ -288,14 +283,16 @@ def main():
         folder = CREATURES / e['category'] / e['creature']
         outputs.append((folder / f'{variant}.json',
                         {'id': variant, 'name': e['name'], 'description': e['description']}))
-        outputs.append((folder / f'{variant}_LOOT.json', {'loot': e['loot']}))
+        outputs.append((folder / f'{variant}_LOOT.json', {'loot': [[item, icon] for item, icon, _ in carried]}))
         outputs.append((folder / f'{variant}_RESIST.json',
                         {'resistance': {s: resist for s in RESIST_SETS},
                          'weakness': {s: weak for s in RESIST_SETS}}))
         if args.report:
             names = collections.Counter(full_name[fk] for fk in npcs)
             print(f'== {where}  keyword "{keyword}"  {len(npcs)} NPCs {dict(names)}')
-            print(f'   resist {resist}  weak {weak}  can carry {sorted(carried)}')
+            print(f'   resist {resist}  weak {weak}' + (f"  not all alike: {'; '.join(split)}" if split else ''))
+            print('   loot ' + (', '.join(f'{n} {p:.0%}' for n, _, p in carried) or 'none')
+                  + (f"  (no room: {', '.join(r[0] for r in more)})" if more else ''))
 
     # SPID also matches a filter against an NPC's templates and its display name, so one NPC can
     # be hit by two entries. All keywords share one ExclusiveGroup (an NPC keeps the first that
@@ -378,7 +375,10 @@ def main():
             d.rmdir()
     blanks = sum(p.stat().st_size == BLANK_SIZE for p in want)
     print(f"{len(spec['entries'])} entries, {len(order)} SPID keywords, {len(once)} of them counted whoever kills, {len(kid_lines)} KID lines,"
-          f" {len(claimed)} NPCs tagged, {blanks} entries without a picture")
+          f" {len(claimed)} NPCs tagged, {no_loot} entries with no loot, {blanks} without a picture")
+    if unlike:
+        print(f'{len(unlike)} entries whose NPCs differ in a resistance; more than half decides:')
+        print('\n'.join('   ' + u for u in unlike))
     if stray:
         print(f'{len(stray)} NPCs no entry names are tagged through their template or a shared EditorID'
               + ('' if args.report else ' (--report lists them)'))

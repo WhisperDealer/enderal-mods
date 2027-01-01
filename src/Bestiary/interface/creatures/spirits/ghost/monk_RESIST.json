@@ -6,9 +6,17 @@
     "vanilla": []
   },
   "weakness": {
-    "r&w": [],
-    "kye2": [],
-    "req": [],
-    "vanilla": []
+    "r&w": [
+      "silver"
+    ],
+    "kye2": [
+      "silver"
+    ],
+    "req": [
+      "silver"
+    ],
+    "vanilla": [
+      "silver"
+    ]
   }
 }

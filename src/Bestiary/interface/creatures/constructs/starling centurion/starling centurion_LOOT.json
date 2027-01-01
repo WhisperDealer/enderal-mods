@@ -1,28 +1,36 @@
 {
   "loot": [
     [
-      "starling gyro",
-      "dwarven"
-    ],
-    [
       "old dynamo",
       "dwarven"
     ],
     [
-      "diamond",
+      "starling scrap",
+      "dwarven"
+    ],
+    [
+      "starling gyro",
+      "dwarven"
+    ],
+    [
+      "lube oil",
+      "ingredient"
+    ],
+    [
+      "gems",
       "gem"
     ],
     [
-      "ruby",
-      "gem"
+      "grand soul gem",
+      "soulgembig"
     ],
     [
-      "emerald",
-      "gem"
+      "ring of the summoner",
+      "amulet"
     ],
     [
-      "sapphire",
-      "gem"
+      "aeterna bow of fire wrath",
+      "pierce"
     ]
   ]
 }

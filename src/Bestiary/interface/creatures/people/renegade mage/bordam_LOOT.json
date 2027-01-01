@@ -1,12 +1,24 @@
 {
   "loot": [
     [
+      "aeterna dagger of arcane wrath",
+      "slash"
+    ],
+    [
       "staff of mighty resurrection",
       "staff"
     ],
     [
-      "aeterna dagger of arcane wrath",
-      "slash"
+      "skaragg helmet",
+      "armor"
+    ],
+    [
+      "soul of the wandering mage",
+      "armor"
+    ],
+    [
+      "aeterna boots",
+      "shoes"
     ]
   ]
 }

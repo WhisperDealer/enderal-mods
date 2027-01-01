@@ -2,15 +2,31 @@
   "loot": [
     [
       "shadowsong",
-      "slash"
+      "staff"
     ],
     [
       "ring of the phasmalist",
       "amulet"
     ],
     [
-      "endralean penny coin(s)",
+      "cuirass of the righteous keeper",
+      "armor"
+    ],
+    [
+      "shadow of the wandering mage",
+      "armor"
+    ],
+    [
+      "bone meal",
+      "ingredient"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "learning books",
+      "book"
     ]
   ]
 }

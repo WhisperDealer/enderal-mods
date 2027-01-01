@@ -1,12 +1,36 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
+      "staff of grounding",
+      "staff"
+    ],
+    [
+      "raddled mage circlet",
+      "amulet"
+    ],
+    [
+      "heart of the swashbuckler",
+      "armor"
+    ],
+    [
+      "key to the rock shelter",
+      "key"
+    ],
+    [
+      "food",
+      "food"
+    ],
+    [
+      "pennies",
       "gold"
     ],
     [
-      "beef",
-      "food"
+      "steel dagger",
+      "slash"
+    ],
+    [
+      "heavy leather boots",
+      "shoes"
     ]
   ]
 }

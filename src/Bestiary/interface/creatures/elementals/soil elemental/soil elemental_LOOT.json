@@ -1,11 +1,11 @@
 {
   "loot": [
     [
-      "void salts",
+      "mana salt",
       "ingredient"
     ],
     [
-      "mana salt",
+      "void salts",
       "ingredient"
     ]
   ]

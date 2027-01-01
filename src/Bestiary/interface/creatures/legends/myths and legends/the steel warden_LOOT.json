@@ -1,8 +1,24 @@
 {
   "loot": [
     [
-      "axe of the steel warden",
-      "slash"
+      "pennies",
+      "gold"
+    ],
+    [
+      "diamond",
+      "gem"
+    ],
+    [
+      "blueprint",
+      "scroll"
+    ],
+    [
+      "spell tomes",
+      "book"
+    ],
+    [
+      "book",
+      "book"
     ]
   ]
 }

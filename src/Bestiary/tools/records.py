@@ -4,6 +4,7 @@ Forgotten Stories overrides base Enderal (`Skyrim.esm`), so its tree is read las
 An NPC that inherits from a template takes the template's factions, keywords, stats or spells
 when the matching template flag is set; `resolved()` follows that chain.
 """
+import concurrent.futures as cf
 import json
 import pathlib
 import yaml
@@ -52,11 +53,18 @@ def _files(group):
                     yield p
 
 
+def _parse(path):
+    with open(path, encoding='utf-8') as f:
+        return yaml.load(f, Loader=Loader)
+
+
+_pool = None
+
+
 def _load(group):
+    """Every record of a group by FormKey; Forgotten Stories' copy comes last and wins."""
     out = {}
-    for p in _files(group):
-        with open(p, encoding='utf-8') as f:
-            rec = yaml.load(f, Loader=Loader)
+    for rec in _pool.map(_parse, [str(p) for p in _files(group)], chunksize=40):
         if isinstance(rec, dict) and 'FormKey' in rec:
             out[rec['FormKey']] = rec
     return out
@@ -78,12 +86,38 @@ def _npc(rec):
         'Keywords': rec.get('Keywords') or [],
         'ActorEffect': rec.get('ActorEffect') or [],
         'Items': [i['Item']['Item'] for i in rec.get('Items') or [] if 'Item' in i],
+        'DefaultOutfit': rec.get('DefaultOutfit'),
+        'Scripts': [s['Name'] for s in (rec.get('VirtualMachineAdapter') or {}).get('Scripts') or []],
         'DeathItem': rec.get('DeathItem'),
     }
 
 
+def _item(group, v):
+    weapon = v.get('Data') or {}
+    return {'EditorID': v.get('EditorID', ''), 'Name': english(v.get('Name')), 'Group': group,
+            'Keywords': v.get('Keywords') or [], 'Enchanted': bool(v.get('ObjectEffect')),
+            'Animation': weapon.get('AnimationType') if isinstance(weapon, dict) else None,
+            'NonPlayable': 'NonPlayable' in (v.get('MajorFlags') or []) + (v.get('Flags') or [])}
+
+
+def _leveled(v):
+    return {'EditorID': v.get('EditorID', ''), 'None': v.get('ChanceNone') or 0,
+            'Flags': v.get('Flags') or [],
+            'Entries': [(e['Data']['Reference'], e['Data'].get('Level') or 1)
+                        for e in v.get('Entries') or [] if 'Data' in e]}
+
+
 def build():
-    """Parse the groups the Bestiary needs into one cache file. Slow (about a minute)."""
+    """Parse the groups the Bestiary needs into one cache file, on eight processes."""
+    global _pool
+    with cf.ProcessPoolExecutor(8) as _pool:
+        data = _build()
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(data), encoding='utf-8')
+    return data
+
+
+def _build():
     data = {'npcs': {k: _npc(v) for k, v in _load('Npcs').items()}}
     for group, key in (('Factions', 'factions'), ('Keywords', 'keywords'), ('Scrolls', 'scrolls'),
                        ('Books', 'books')):
@@ -95,6 +129,7 @@ def build():
                                       for e in v.get('Effects') or []]}
                       for k, v in _load('Spells').items()}
     data['races'] = {k: {'EditorID': v.get('EditorID', ''), 'Name': english(v.get('Name')),
+                         'Keywords': v.get('Keywords') or [],
                          'Skin': v.get('Skin'), 'ActorEffect': v.get('ActorEffect') or [],
                          'Skeleton': ((v.get('SkeletalModel') or {}).get('Male') or {}).get('File')
                          if isinstance(v.get('SkeletalModel'), dict) else None,
@@ -109,21 +144,17 @@ def build():
                             for k, v in _load('ArmorAddons').items()}
     data['magic_effects'] = {k: {'EditorID': v.get('EditorID', ''), 'Name': english(v.get('Name')),
                                  'Archetype': v.get('Archetype'),
+                                 'Detrimental': 'Detrimental' in (v.get('Flags') or []),
                                  'ResistValue': v.get('ResistValue')}
                              for k, v in _load('MagicEffects').items()}
-    data['leveled_items'] = {k: {'EditorID': v.get('EditorID', ''),
-                                 'Entries': [e['Data']['Reference'] for e in v.get('Entries') or []
-                                             if 'Data' in e]}
-                             for k, v in _load('LeveledItems').items()}
+    data['leveled_items'] = {k: _leveled(v) for k, v in _load('LeveledItems').items()}
+    data['outfits'] = {k: v.get('Items') or [] for k, v in _load('Outfits').items()}
     names = {}
     for group in ('MiscItems', 'Ingredients', 'Ingestibles', 'Weapons', 'Armors', 'SoulGems',
-                  'Ammunitions'):
+                  'Ammunitions', 'Books', 'Keys', 'Scrolls', 'Lights'):
         for k, v in _load(group).items():
-            names[k] = {'EditorID': v.get('EditorID', ''), 'Name': english(v.get('Name')),
-                        'Group': group}
+            names[k] = _item(group, v)
     data['items'] = names
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CACHE.write_text(json.dumps(data), encoding='utf-8')
     return data
 
 

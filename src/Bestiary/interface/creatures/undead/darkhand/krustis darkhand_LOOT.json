@@ -1,16 +1,28 @@
 {
   "loot": [
     [
+      "nemesis circlet",
+      "amulet"
+    ],
+    [
       "ring of the necromancer",
       "amulet"
     ],
     [
-      "common soul gem (filled)",
-      "soulgem"
+      "selna's fists",
+      "glove"
     ],
     [
-      "endralean penny coin(s)",
+      "bone meal",
+      "ingredient"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "common soul gem",
+      "soulgem"
     ]
   ]
 }

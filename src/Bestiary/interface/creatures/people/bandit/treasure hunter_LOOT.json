@@ -1,8 +1,16 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
+      "pennies",
       "gold"
+    ],
+    [
+      "iron claymore",
+      "slash"
+    ],
+    [
+      "clothes",
+      "pants"
     ]
   ]
 }

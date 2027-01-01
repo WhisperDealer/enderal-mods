@@ -1,12 +1,16 @@
 {
   "loot": [
     [
+      "staff of fire wrath",
+      "staff"
+    ],
+    [
       "silver sword",
       "slash"
     ],
     [
-      "staff of fire wrath",
-      "staff"
+      "clothes",
+      "pants"
     ]
   ]
 }

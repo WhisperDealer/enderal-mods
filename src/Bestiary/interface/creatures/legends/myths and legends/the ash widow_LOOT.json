@@ -1,16 +1,24 @@
 {
   "loot": [
     [
-      "ectoplasm",
-      "ingredient"
-    ],
-    [
       "bone meal",
       "ingredient"
     ],
     [
-      "endralean penny coin(s)",
+      "ectoplasm",
+      "ingredient"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "blueprint: finger of the venturer",
+      "scroll"
+    ],
+    [
+      "spell tome: acceleration",
+      "book"
     ]
   ]
 }

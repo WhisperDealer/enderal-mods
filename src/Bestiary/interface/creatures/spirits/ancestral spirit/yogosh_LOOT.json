@@ -5,12 +5,28 @@
       "amulet"
     ],
     [
+      "mask of the fallen",
+      "armor"
+    ],
+    [
+      "robe of the tribunal",
+      "pants"
+    ],
+    [
       "bone meal",
       "ingredient"
     ],
     [
-      "endralean penny coin(s)",
+      "pennies",
       "gold"
+    ],
+    [
+      "learning books",
+      "book"
+    ],
+    [
+      "scrolls",
+      "scroll"
     ]
   ]
 }

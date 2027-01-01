@@ -1,12 +1,20 @@
 {
   "loot": [
     [
-      "endralean crusty bread",
+      "old borderwatch's key",
+      "key"
+    ],
+    [
+      "food",
       "food"
     ],
     [
-      "cheese wheels",
-      "food"
+      "steel war axe",
+      "slash"
+    ],
+    [
+      "clothes",
+      "pants"
     ]
   ]
 }

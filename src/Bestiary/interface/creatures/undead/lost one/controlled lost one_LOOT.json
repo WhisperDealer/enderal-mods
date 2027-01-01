@@ -3,6 +3,18 @@
     [
       "bone meal",
       "ingredient"
+    ],
+    [
+      "rune warhammer",
+      "bludgeon"
+    ],
+    [
+      "rune bow",
+      "pierce"
+    ],
+    [
+      "rune arrow",
+      "pierce"
     ]
   ]
 }

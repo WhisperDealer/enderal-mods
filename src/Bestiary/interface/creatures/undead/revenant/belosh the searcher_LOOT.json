@@ -1,16 +1,24 @@
 {
   "loot": [
     [
-      "iron war axe",
-      "slash"
+      "nimbus of the mysterious nomad",
+      "amulet"
     ],
     [
       "bird egg",
       "ingredient"
     ],
     [
-      "endralean penny coin(s)",
+      "bone meal",
+      "ingredient"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "iron war axe",
+      "slash"
     ]
   ]
 }

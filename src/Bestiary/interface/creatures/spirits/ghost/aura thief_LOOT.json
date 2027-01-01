@@ -1,8 +1,16 @@
 {
   "loot": [
     [
+      "iron sword of flames",
+      "slash"
+    ],
+    [
       "ectoplasm",
       "ingredient"
+    ],
+    [
+      "soulgem of the aura thief",
+      "soulgem"
     ]
   ]
 }

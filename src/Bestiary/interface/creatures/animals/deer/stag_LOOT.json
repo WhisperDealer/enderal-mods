@@ -1,16 +1,16 @@
 {
   "loot": [
     [
-      "venison",
-      "food"
+      "large antlers",
+      "ingredient"
     ],
     [
       "deer pelt",
       "hide"
     ],
     [
-      "large antlers",
-      "ingredient"
+      "venison",
+      "food"
     ]
   ]
 }

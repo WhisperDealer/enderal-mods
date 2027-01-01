@@ -1,12 +1,20 @@
 {
   "loot": [
     [
-      "fine steel shield",
-      "shield"
+      "pennies",
+      "gold"
     ],
     [
-      "endralean penny coin(s)",
-      "gold"
+      "steel mace",
+      "bludgeon"
+    ],
+    [
+      "armor",
+      "armor"
+    ],
+    [
+      "fine steel shield",
+      "shield"
     ]
   ]
 }

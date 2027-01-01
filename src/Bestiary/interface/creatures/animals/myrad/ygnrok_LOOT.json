@@ -1,12 +1,28 @@
 {
   "loot": [
     [
+      "bloody bones",
+      "ingredient"
+    ],
+    [
       "mighty myrad bone",
       "ingredient"
     ],
     [
-      "bloody skull",
+      "skull",
       "skull"
+    ],
+    [
+      "human flesh",
+      "ingredient"
+    ],
+    [
+      "pennies",
+      "gold"
+    ],
+    [
+      "spell tome: cannonade",
+      "book"
     ]
   ]
 }

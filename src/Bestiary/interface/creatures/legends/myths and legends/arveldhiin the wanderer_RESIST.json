@@ -1,34 +1,38 @@
 {
   "resistance": {
     "r&w": [
-      "fire",
       "frost",
       "shock",
       "immune poison"
     ],
     "kye2": [
-      "fire",
       "frost",
       "shock",
       "immune poison"
     ],
     "req": [
-      "fire",
       "frost",
       "shock",
       "immune poison"
     ],
     "vanilla": [
-      "fire",
       "frost",
       "shock",
       "immune poison"
     ]
   },
   "weakness": {
-    "r&w": [],
-    "kye2": [],
-    "req": [],
-    "vanilla": []
+    "r&w": [
+      "fire"
+    ],
+    "kye2": [
+      "fire"
+    ],
+    "req": [
+      "fire"
+    ],
+    "vanilla": [
+      "fire"
+    ]
   }
 }

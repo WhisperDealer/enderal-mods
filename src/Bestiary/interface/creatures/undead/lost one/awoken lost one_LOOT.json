@@ -7,6 +7,14 @@
     [
       "ectoplasm",
       "ingredient"
+    ],
+    [
+      "weapons",
+      "pierce"
+    ],
+    [
+      "arrows",
+      "pierce"
     ]
   ]
 }

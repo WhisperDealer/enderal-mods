@@ -1,26 +1,30 @@
 {
   "resistance": {
     "r&w": [
-      "fire",
-      "frost"
+      "fire"
     ],
     "kye2": [
-      "fire",
-      "frost"
+      "fire"
     ],
     "req": [
-      "fire",
-      "frost"
+      "fire"
     ],
     "vanilla": [
-      "fire",
-      "frost"
+      "fire"
     ]
   },
   "weakness": {
-    "r&w": [],
-    "kye2": [],
-    "req": [],
-    "vanilla": []
+    "r&w": [
+      "frost"
+    ],
+    "kye2": [
+      "frost"
+    ],
+    "req": [
+      "frost"
+    ],
+    "vanilla": [
+      "frost"
+    ]
   }
 }

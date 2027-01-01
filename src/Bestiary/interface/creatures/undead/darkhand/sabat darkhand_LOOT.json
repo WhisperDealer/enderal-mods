@@ -1,15 +1,27 @@
 {
   "loot": [
     [
-      "ring of the ghost caller",
-      "amulet"
-    ],
-    [
       "staff of massive fireballs",
       "staff"
     ],
     [
-      "endralean penny coin(s)",
+      "ring of the ghost caller",
+      "amulet"
+    ],
+    [
+      "claws of the fallen",
+      "glove"
+    ],
+    [
+      "silent step of the tracker",
+      "shoes"
+    ],
+    [
+      "bone meal",
+      "ingredient"
+    ],
+    [
+      "pennies",
       "gold"
     ]
   ]

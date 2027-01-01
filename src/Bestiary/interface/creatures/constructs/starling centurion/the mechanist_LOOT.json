@@ -1,12 +1,36 @@
 {
   "loot": [
     [
+      "aeterna sword of frost wrath",
+      "slash"
+    ],
+    [
+      "echo of the wandering mage",
+      "shoes"
+    ],
+    [
+      "skaragg helmet",
+      "armor"
+    ],
+    [
+      "key of agnod's mechanist",
+      "key"
+    ],
+    [
       "old dynamo",
       "dwarven"
     ],
     [
-      "starling gyro",
+      "starling scrap",
       "dwarven"
+    ],
+    [
+      "lube oil",
+      "ingredient"
+    ],
+    [
+      "gems",
+      "gem"
     ]
   ]
 }

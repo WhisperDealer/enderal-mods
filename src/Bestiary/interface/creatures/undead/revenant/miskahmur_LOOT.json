@@ -1,12 +1,36 @@
 {
   "loot": [
     [
-      "ruby",
-      "gem"
+      "silver steel bow of fire wrath",
+      "pierce"
+    ],
+    [
+      "silver sword of frost wrath",
+      "slash"
+    ],
+    [
+      "assassin shoes of deviousness",
+      "shoes"
+    ],
+    [
+      "echo of the fallen",
+      "shoes"
+    ],
+    [
+      "heart of the north",
+      "armor"
+    ],
+    [
+      "boots of the tribunal",
+      "shoes"
     ],
     [
       "bone meal",
       "ingredient"
+    ],
+    [
+      "ruby",
+      "gem"
     ]
   ]
 }

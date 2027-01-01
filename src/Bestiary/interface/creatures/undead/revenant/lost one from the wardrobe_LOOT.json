@@ -1,12 +1,16 @@
 {
   "loot": [
     [
+      "bone meal",
+      "ingredient"
+    ],
+    [
       "steel sword",
       "slash"
     ],
     [
-      "bone meal",
-      "ingredient"
+      "steel shoes",
+      "shoes"
     ]
   ]
 }

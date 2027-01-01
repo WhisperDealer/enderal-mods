@@ -1,12 +1,12 @@
 {
   "loot": [
     [
-      "ice bear pelt",
-      "hidewhite"
-    ],
-    [
       "bear claw",
       "ingredient"
+    ],
+    [
+      "ice bear pelt",
+      "hidewhite"
     ]
   ]
 }

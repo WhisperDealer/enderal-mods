@@ -1,12 +1,28 @@
 {
   "loot": [
     [
+      "fine steel gauntlets",
+      "glove"
+    ],
+    [
+      "fine steel helmet",
+      "armor"
+    ],
+    [
+      "pennies",
+      "gold"
+    ],
+    [
       "rune battleaxe",
       "slash"
     ],
     [
-      "endralean penny coin(s)",
-      "gold"
+      "fine steel boots",
+      "shoes"
+    ],
+    [
+      "fine steel cuirass",
+      "armor"
     ]
   ]
 }

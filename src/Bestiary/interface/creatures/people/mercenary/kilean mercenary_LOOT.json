@@ -1,3 +1,32 @@
 {
-  "loot": []
+  "loot": [
+    [
+      "silver sapphire amulet",
+      "amulet"
+    ],
+    [
+      "silver emerald amulet",
+      "amulet"
+    ],
+    [
+      "weapons",
+      "slash"
+    ],
+    [
+      "call of the depth",
+      "staff"
+    ],
+    [
+      "kiléan cloak",
+      "armor"
+    ],
+    [
+      "fine leather boots",
+      "shoes"
+    ],
+    [
+      "clothes",
+      "pants"
+    ]
+  ]
 }

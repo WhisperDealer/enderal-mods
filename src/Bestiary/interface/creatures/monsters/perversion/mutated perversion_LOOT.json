@@ -1,16 +1,24 @@
 {
   "loot": [
     [
-      "old claymore",
-      "slash"
+      "bloody bones",
+      "ingredient"
     ],
     [
       "skull",
       "skull"
     ],
     [
-      "endralean penny coin(s)",
+      "pennies",
       "gold"
+    ],
+    [
+      "old claymore",
+      "slash"
+    ],
+    [
+      "blueprint: inodan's judging hand",
+      "scroll"
     ]
   ]
 }

@@ -1,12 +1,20 @@
 {
   "loot": [
     [
+      "town hall key of fogville",
+      "key"
+    ],
+    [
       "mana salt",
       "ingredient"
     ],
     [
-      "endralean penny coin(s)",
+      "pennies",
       "gold"
+    ],
+    [
+      "rune sword",
+      "slash"
     ]
   ]
 }

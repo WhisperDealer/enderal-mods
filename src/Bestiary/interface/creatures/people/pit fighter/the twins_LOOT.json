@@ -1,12 +1,16 @@
 {
   "loot": [
     [
+      "pennies",
+      "gold"
+    ],
+    [
       "rune battleaxe",
       "slash"
     ],
     [
-      "endralean penny coin(s)",
-      "gold"
+      "armor",
+      "armor"
     ]
   ]
 }

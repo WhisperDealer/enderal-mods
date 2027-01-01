@@ -1,12 +1,32 @@
 {
   "loot": [
     [
-      "common soul gem (filled)",
+      "staff of the oorbâya",
+      "staff"
+    ],
+    [
+      "shroud of the fallen",
+      "armor"
+    ],
+    [
+      "hood of the tribunal",
+      "pants"
+    ],
+    [
+      "bone meal",
+      "ingredient"
+    ],
+    [
+      "pennies",
+      "gold"
+    ],
+    [
+      "common soul gem",
       "soulgem"
     ],
     [
-      "endralean penny coin(s)",
-      "gold"
+      "aeterna boots",
+      "shoes"
     ]
   ]
 }

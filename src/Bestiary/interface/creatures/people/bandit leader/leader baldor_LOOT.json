@@ -1,12 +1,36 @@
 {
   "loot": [
     [
+      "gauntlets of the righteous path",
+      "glove"
+    ],
+    [
       "grasp of the wanderer",
       "glove"
     ],
     [
-      "endralean penny coin(s)",
+      "rune boots",
+      "shoes"
+    ],
+    [
+      "rune cuirass",
+      "armor"
+    ],
+    [
+      "food",
+      "food"
+    ],
+    [
+      "pennies",
       "gold"
+    ],
+    [
+      "rune mace",
+      "bludgeon"
+    ],
+    [
+      "silver steel battleaxe",
+      "slash"
     ]
   ]
 }

@@ -1,12 +1,32 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
+      "raddled elementalist circlet",
+      "amulet"
+    ],
+    [
+      "psionicist's robe",
+      "pants"
+    ],
+    [
+      "pennies",
       "gold"
     ],
     [
-      "lockpick",
-      "key"
+      "steel war axe",
+      "slash"
+    ],
+    [
+      "firm leather shoes",
+      "shoes"
+    ],
+    [
+      "spell tome: death breath",
+      "book"
+    ],
+    [
+      "balanced sword handle",
+      "pickaxe"
     ]
   ]
 }

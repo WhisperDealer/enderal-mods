@@ -1,19 +1,19 @@
 {
   "loot": [
     [
-      "fish meat",
-      "food"
-    ],
-    [
       "fish scales",
       "ingredient"
     ],
     [
-      "garnet",
-      "gem"
+      "fish meat",
+      "food"
     ],
     [
-      "amethyst",
+      "pennies",
+      "gold"
+    ],
+    [
+      "gems",
       "gem"
     ]
   ]

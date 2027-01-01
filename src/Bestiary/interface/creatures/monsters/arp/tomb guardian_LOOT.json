@@ -1,3 +1,20 @@
 {
-  "loot": []
+  "loot": [
+    [
+      "silver steel sword",
+      "slash"
+    ],
+    [
+      "grave warden bow",
+      "pierce"
+    ],
+    [
+      "grave guard shield",
+      "shield"
+    ],
+    [
+      "arrow of the righteous path",
+      "pierce"
+    ]
+  ]
 }

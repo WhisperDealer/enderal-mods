@@ -1,12 +1,36 @@
 {
   "loot": [
     [
-      "endralean penny coin(s)",
-      "gold"
+      "staff of ice spikes",
+      "staff"
     ],
     [
-      "mana potion (cheap)",
-      "magic"
+      "staff of the oorbâya",
+      "staff"
+    ],
+    [
+      "echo of the wandering mage",
+      "shoes"
+    ],
+    [
+      "face of the tracker",
+      "armor"
+    ],
+    [
+      "gauntlets of the righteous regeneration",
+      "glove"
+    ],
+    [
+      "hand of the wandering mage",
+      "glove"
+    ],
+    [
+      "soul of the wandering mage",
+      "armor"
+    ],
+    [
+      "endralean crusty bread",
+      "food"
     ]
   ]
 }

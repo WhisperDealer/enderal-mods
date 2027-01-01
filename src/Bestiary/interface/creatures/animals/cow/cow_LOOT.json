@@ -1,12 +1,12 @@
 {
   "loot": [
     [
-      "beef",
-      "food"
-    ],
-    [
       "cow hide",
       "hide"
+    ],
+    [
+      "beef",
+      "food"
     ]
   ]
 }

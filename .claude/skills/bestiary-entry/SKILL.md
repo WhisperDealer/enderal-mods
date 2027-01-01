@@ -58,7 +58,6 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
   "description": "Two or three short paragraphs, separated by \n\n.",
   "names": ["Snow Wolf", "Young Snow Wolf"],
   "kid": {"Spell": ["_10E_SpellSummonMudElemental"]},
-  "loot": [["wolf pelt", "hide"], ["wolf claws", "ingredient"]],
   "render": "_35E_Schneewolf"
 }
 ```
@@ -86,12 +85,16 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
 - **Ids** are plain letters, spaces and hyphens (`ygnrok`); the display name keeps its accents.
 - **`kid`**: `Spell`, `Scroll` or `Book` EditorIDs. Use the spells the player casts, not the
   `_NPC` / `_NPCRightHand` copies.
-- **`loot`**: `[item name in lower case, icon]`, at most eight. `01` fails unless one of the
-  matched NPCs can carry the item; its error lists what they do carry. Icons are the library
-  names in `interface/bestiarymenu.swf` (`hide`, `hideblack`, `hidewhite`, `ingredient`, `food`, `gold`, `gem`,
-  `soulgem`, `skull`, ...).
-- **Resistances are not typed in.** `01` reads them from the abilities on the NPCs and their
-  race (20+ shows, 100+ is "immune"), taking what more than half of the matched NPCs have.
+- **Loot is not typed in** (since WD-136). `loot.py` reads it from the death item, inventory and
+  outfit through every leveled list. To change how an item is filed or iconed, edit `classify`,
+  `GROUPS`, `ICONS` or `ALIAS` there, never the output. A script that empties, locks or removes a
+  body goes in `NO_LOOT_SCRIPTS`. Icons are the library names in `interface/bestiarymenu.swf`.
+- **Resistances are not typed in either.** `01` reads them from the abilities on the NPCs and their
+  race (15+ shows, 100+ is "immune"), taking what more than half of the matched NPCs have, and
+  lists the pages whose NPCs differ. **A weakness is a positive number on an effect flagged
+  `Detrimental`**: read that flag, or every weakness turns into a resistance. Silver is a weakness
+  of anything with the undead or ghost keyword (`SilverPerk`, given by the silver weapons).
+- Text that says what hurts a creature must match its built `_RESIST.json`.
 - **`render`** is the EditorID of one matched NPC, the one pictured.
 - Text: use the `bestiary-lore-writer` agent, or follow its rules. Look at the render before
   describing what a creature looks like (the Vatyr is a goat, not a wolf).
@@ -105,8 +108,8 @@ py -I src/Bestiary/tools/02-render-creatures.py "<variant>"      # see the creat
 .claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "The Dragonborn's Bestiary - Enderal Conversion"
 ```
 
-`--report` prints, per entry, the NPCs matched, the resistances read and everything they can
-carry. Deploy fails if the game holds a file: the game must be closed. **SPID and KID read their
+`--report` prints, per entry, the NPCs matched, the resistances read and the loot with
+its chances. Deploy fails if the game holds a file: the game must be closed. **SPID and KID read their
 files at game start**, so a changed filter needs a restart; a changed picture or text does not
 need a new kill, only a relaunch.
 

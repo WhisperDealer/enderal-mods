@@ -1,12 +1,12 @@
 {
   "loot": [
     [
-      "feline cat pelt",
-      "hide"
-    ],
-    [
       "feline cat teeth",
       "ingredient"
+    ],
+    [
+      "feline cat pelt",
+      "hide"
     ]
   ]
 }

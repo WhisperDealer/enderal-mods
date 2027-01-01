@@ -1,16 +1,36 @@
 {
   "loot": [
     [
+      "aeterna sword of fire wrath",
+      "slash"
+    ],
+    [
       "staff of the flame wall",
       "staff"
     ],
     [
-      "greater soul gem (filled)",
-      "soulgem"
+      "boots of the righteous morning air",
+      "shoes"
+    ],
+    [
+      "hand of the wandering mage",
+      "glove"
+    ],
+    [
+      "leather skin of the tracker",
+      "armor"
+    ],
+    [
+      "boots of the tribunal",
+      "shoes"
     ],
     [
       "bone meal",
       "ingredient"
+    ],
+    [
+      "greater soul gem",
+      "soulgem"
     ]
   ]
 }

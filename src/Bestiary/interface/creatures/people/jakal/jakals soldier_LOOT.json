@@ -1,12 +1,3 @@
 {
-  "loot": [
-    [
-      "steel sword",
-      "slash"
-    ],
-    [
-      "steel shield",
-      "shield"
-    ]
-  ]
+  "loot": []
 }

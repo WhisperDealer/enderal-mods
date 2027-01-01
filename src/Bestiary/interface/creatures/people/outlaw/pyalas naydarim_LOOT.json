@@ -3,6 +3,18 @@
     [
       "iron sword",
       "slash"
+    ],
+    [
+      "armor",
+      "armor"
+    ],
+    [
+      "iron shield",
+      "shield"
+    ],
+    [
+      "spell tome: dreameater",
+      "book"
     ]
   ]
 }

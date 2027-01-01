@@ -1,16 +1,24 @@
 {
   "loot": [
     [
-      "skaragg axe",
-      "slash"
+      "skaragg staff",
+      "staff"
+    ],
+    [
+      "pennies",
+      "gold"
     ],
     [
       "ruby",
       "gem"
     ],
     [
-      "endralean penny coin(s)",
-      "gold"
+      "skaragg axe",
+      "slash"
+    ],
+    [
+      "clothes",
+      "pants"
     ]
   ]
 }

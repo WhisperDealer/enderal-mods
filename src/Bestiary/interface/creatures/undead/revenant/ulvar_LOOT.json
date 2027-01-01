@@ -1,16 +1,20 @@
 {
   "loot": [
     [
-      "silver steel sword",
-      "slash"
-    ],
-    [
-      "endralean penny coin(s)",
-      "gold"
+      "wrath of the wanderer",
+      "glove"
     ],
     [
       "bone meal",
       "ingredient"
+    ],
+    [
+      "pennies",
+      "gold"
+    ],
+    [
+      "silver steel sword",
+      "slash"
     ]
   ]
 }

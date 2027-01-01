@@ -5,12 +5,24 @@
       "pierce"
     ],
     [
+      "skaragg cuirass",
+      "armor"
+    ],
+    [
+      "soul of the wandering mage",
+      "armor"
+    ],
+    [
       "bone meal",
       "ingredient"
     ],
     [
-      "endralean penny coin(s)",
+      "pennies",
       "gold"
+    ],
+    [
+      "morning air potion",
+      "potionhealth"
     ]
   ]
 }
