@@ -1,0 +1,143 @@
+---
+name: bestiary-entry
+description: Add or change a creature entry in the Enderal conversion of The Dragonborn's Bestiary (src/Bestiary) end to end - pick the NPCs from Enderal's records, write the SPID and KID filters, loot and text in data/entries.json, build and check with 01-build-entries.py, render the picture, deploy to Basenderal, hand the user the console commands to test, and read the SKSE, SPID and KID logs when a kill or a cast unlocks nothing. Use when the user wants a creature, variant or category added to the bestiary, says a kill, summon or book "did nothing", or an entry shows the wrong text, loot or resistances.
+---
+
+# A Bestiary entry, from record to in-game
+
+Everything under `src/Bestiary/interface/creatures/`, the SPID file and the KID file are
+**generated**. Edit `src/Bestiary/data/entries.json` and re-run the tools; never edit the output.
+Run every command from the repo root. README: `src/Bestiary/README.md`.
+
+## How the mod works (read once)
+
+- An entry is a **variant** inside a **creature** folder inside a **category**:
+  `interface/creatures/<category>/<creature>/<variant>.json`, `_LOOT.json`, `_RESIST.json`, `.dds`.
+- The menu's left list shows the **creature** (its name comes from `<creature>/<creature>.json`).
+  Variants are pages inside it; the arrows beside the title (Q/R, LB/RB) appear only when two or
+  more variants of that creature are unlocked **in the same save**. The "entry added" popup names
+  the variant. This confuses people: a Coastal Deerstalker unlocking "Wolf" is correct.
+- A variant unlocks when the player kills an NPC, casts a spell or scroll, or reads a book that
+  carries the keyword `Bestiary<Variant>` (`snow wolf` -> `BestiarySnow Wolf`). SPID puts the
+  keyword on NPCs, KID on spells, scrolls and books.
+- The DLL keys entries by variant id alone. A variant id the original mod already uses must sit
+  at the original's path, or two folders fight over it. `01` checks this against
+  `tools/stock-entries.json`.
+- A new category also needs a line in `"categories"` in `entries.json`.
+
+## 1. Find the creature in the records
+
+Names in the records are English; **EditorIDs are German** (`Schneewolf`, `Hoehlentroll`,
+`Mooskrabbler`). Search by display name, then read the EditorIDs off the result:
+
+```python
+import sys; sys.path.insert(0, 'src/Bestiary/tools'); import records, collections
+d = records.load()
+c = collections.Counter()
+for fk, n in d['npcs'].items():
+    if 'wolf' in n['EditorID'].lower():                 # or test records.resolved(d, fk, 'Name')
+        c[records.resolved(d, fk, 'Name')] += 1
+print(c)
+```
+
+`records.resolved()` follows template chains; about a fifth of NPCs inherit name, factions or
+inventory. `arch-docs/enderal/bestiary.md` lists the families and the `Creature_*Faction` records.
+Rebuild the cache with `--rebuild-cache` on `01` after the reference trees change.
+
+## 2. Write the entry
+
+```json
+{
+  "category": "beasts", "creature": "wolf", "variant": "snow wolf", "name": "SNOW WOLF",
+  "description": "Two or three short paragraphs, separated by \n\n.",
+  "spid": ["*Schneewolf"],
+  "expect_names": ["Snow Wolf", "Young Snow Wolf"],
+  "kid": {"Spell": ["_10E_SpellSummonMudElemental"]},
+  "loot": [["wolf pelt", "hide"], ["wolf claws", "ingredient"]],
+  "render": "_35E_Schneewolf"
+}
+```
+
+- **`spid`: every filter starts with `*`** (contains). In game a plain EditorID (`_10E_Wolf`)
+  tagged nothing while `*Hoehlentroll` worked; `01` refuses a filter without `*`.
+- **`expect_names`** is the exact set of display names the filters may match. It is what stops
+  `*Wolf` from swallowing Elemental Wolf and the summons. When the build fails on it, narrow the
+  filter (`*_20E_LostOne0`), do not widen the list to fit.
+- **SPID matches a filter against an NPC's templates too, not only its own EditorID.** Seen in
+  game: `_10E_Wolf` is templated on `_03E_Coastprawler`, so `*Coastprawler` tagged every wolf,
+  and a filter naming `_00ELostOne01Template` tagged most of the undead in the game. `01`
+  emulates this. It writes one `ExclusiveGroup` over all keywords (an NPC keeps the first that
+  matches) and orders the lines so the entry naming the NPC itself comes first. When it fails
+  with "also reach these NPCs through a template": narrow the filter, never name a template
+  NPC, and only if the stray NPC truly belongs to the entry list its display name in
+  `"via_template": [...]` (Vadim under Vatyr).
+- **`kid`**: `Spell`, `Scroll` or `Book` EditorIDs. Use the spells the player casts, not the
+  `_NPC` / `_NPCRightHand` copies.
+- **`loot`**: `[item name in lower case, icon]`, at most eight. `01` fails unless one of the
+  matched NPCs can carry the item; its error lists what they do carry. Icons are the names in
+  `stock-entries.json` (`hide`, `hideblack`, `hidewhite`, `ingredient`, `food`, `gold`, `gem`,
+  `soulgem`, `skull`, ...).
+- **Resistances are not typed in.** `01` reads them from the abilities on the NPCs and their
+  race (20+ shows, 100+ is "immune"), taking what more than half of the matched NPCs have.
+- **`render`** is the EditorID of one matched NPC, the one pictured.
+- Text: use the `bestiary-lore-writer` agent, or follow its rules. Look at the render before
+  describing what a creature looks like (the Vatyr is a goat, not a wolf).
+
+## 3. Build, render, deploy
+
+```
+py -I src/Bestiary/tools/01-build-entries.py --report
+py -I src/Bestiary/tools/02-render-creatures.py "<variant>"      # see the creature-render skill
+./build/build.ps1
+.claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "The Dragonborn's Bestiary - Enderal Conversion"
+```
+
+`--report` prints, per entry, the NPCs matched, the resistances read and everything they can
+carry. Deploy fails if the game holds a file: the game must be closed. **SPID and KID read their
+files at game start**, so a changed filter needs a restart; a changed picture or text does not
+need a new kill, only a relaunch.
+
+## 4. Hand over the test
+
+Give the user console commands, with the FormID taken from the record (a `:Skyrim.esm` FormKey
+`07B30B` is `0007B30B`; a Forgotten Stories one is `07xxxxxx` on Basenderal):
+
+- kill: `player.placeatme 0007B30B`
+- summon: `player.addspell 0011C382`, then cast it
+- everything at once, for looking only: `set rpgui_devmode to 1`
+
+The user's test save is usually reloaded each time, so earlier unlocks are gone: to show variant
+arrows, both variants must be unlocked in one session. Say what is *built* and what is *seen in
+game*.
+
+## 5. When it does nothing in game
+
+```
+powershell -File .claude/skills/bestiary-entry/scripts/check-logs.ps1 [-Npc _10E_Wolf]
+```
+
+It reads the four logs of the last run (all under `Documents\My Games\Skyrim Special Edition\SKSE`,
+shared with other modlists, so it prints their times). Read them in this order:
+
+| Log says | Meaning |
+|---|---|
+| `skse64.log`: DragonbornsBestiary not "loaded correctly" | wrong DLL, or the mod is not enabled in MO2 |
+| Bestiary log: no `Added variant <NAME>` for the entry | its JSON is not where the DLL looks: wrong folder, or our mod loses to another in MO2 |
+| Bestiary log: `Blocked attempt to open Bestiary during intro quest` | the **original's** DLL is winning; ours removes that lock (Enderal keeps `MQ101` running) |
+| Bestiary log: `Player killed X` but no `added to Bestiary` | the NPC has no keyword: go to the SPID log |
+| SPID log: `Distribution for ... (Base: <EditorID>)` then `Nothing` | no filter matched that EditorID |
+| SPID log: one actor gets **two** Bestiary keywords, or a kill raises two counters | a filter reached it through its template; the `ExclusiveGroup` line is missing or the file is stale |
+| Bestiary log: `failed to open .../<CREATURE>/undefined.json` | harmless: the menu asks for the neighbour of the last variant when drawing the arrows |
+| KID log: `_KID INI(s) in Data not loaded` | a `_KID.ini` sits in `Data`; KID 5.0.1 reads only `Data\KeywordItemDistributor` and shows a main-menu warning. The original mod ships one there: hide it |
+| Entry opens with an empty picture frame | the DDS header; see the creature-render skill |
+
+The user's screenshots land in `<modlistRoot>/overwrite/Root/ScreenShotNNN.png`; read the newest.
+
+## Rules
+
+- Display names come from the record's English `Name`, never from the EditorID.
+- One NPC belongs to one entry; `01` fails on an overlap.
+- A creature with no entry is silent by design. Do not call that a bug; add the entry.
+- The DLL is committed like a `.pex`. After any change under `cpp/`, run `cpp/build.cmd`, and
+  `py -I src/Bestiary/tools/03-dll-provenance.py` before a commit.
+- Jira: epic WD-131. Note new findings on the ticket they belong to.

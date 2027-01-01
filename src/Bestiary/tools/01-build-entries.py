@@ -104,6 +104,18 @@ def spid_match(filters, editor_id):
     return False
 
 
+def template_ids(data, fk):
+    """EditorIDs of every template above this NPC. SPID's string filters match those too:
+    `_10E_Wolf` is templated on `_03E_Coastprawler`, and in game `*Coastprawler` tagged it."""
+    out, seen = [], {fk}
+    tpl = data['npcs'][fk].get('Template')
+    while tpl and tpl in data['npcs'] and tpl not in seen:
+        seen.add(tpl)
+        out.append(data['npcs'][tpl]['EditorID'])
+        tpl = data['npcs'][tpl].get('Template')
+    return out
+
+
 def reachable_items(data, fk, seen=None):
     seen = set() if seen is None else seen
     if fk in seen:
@@ -182,7 +194,8 @@ def main():
     categories.update(spec.get('categories', {}))
 
     seen_variants, claimed = {}, {}
-    spid_lines, kid_lines, outputs = [], [], []
+    kid_lines, outputs = [], []
+    keywords, spid_line, own, via_template, expect = {}, {}, {}, {}, {}
     for e in spec['entries']:
         variant, where = e['variant'], f"{e['category']}/{e['creature']}/{e['variant']}"
         if variant != variant.lower() or e['creature'] != e['creature'].lower():
@@ -232,7 +245,12 @@ def main():
                 fail(f"{where}: resistance icon '{token}' is not in bestiarymenu.swf")
 
         keyword = 'Bestiary' + variant.title()
-        spid_lines.append(f"Keyword = {keyword}|{','.join(e['spid'])}|NONE|NONE|NONE|NONE|NONE")
+        keywords[where] = keyword
+        spid_line[where] = f"Keyword = {keyword}|{','.join(e['spid'])}|NONE|NONE|NONE|NONE|NONE"
+        own[where] = set(npcs)
+        via_template[where] = {fk for fk in data['npcs'] if fk not in own[where]
+                               and any(spid_match(e['spid'], t) for t in template_ids(data, fk))}
+        expect[where] = set(e['expect_names']) | set(e.get('via_template', []))
         for kind, ids in (e.get('kid') or {}).items():
             for i in ids:
                 if i.lower() not in by_editor[kind]:
@@ -249,6 +267,34 @@ def main():
         if args.report:
             print(f'== {where}  keyword "{keyword}"  {len(npcs)} NPCs {dict(names)}')
             print(f'   resist {resist}  weak {weak}  can carry {sorted(carried)}')
+
+    # SPID also matches a filter against an NPC's templates, so one NPC can be hit by two
+    # entries. All keywords share one ExclusiveGroup (an NPC keeps the first that matches) and
+    # the lines are ordered so that the entry naming the NPC itself comes first.
+    before = {w: set() for w in own}               # before[w]: entries that must precede w
+    stray = []
+    for w, extra in via_template.items():
+        for fk in extra:
+            owner = claimed.get(fk)
+            name = records.resolved(data, fk, 'Name') or '(unnamed)'
+            if owner:
+                before[w].add(owner)
+            elif name not in expect[w]:
+                stray.append(f"{w}: {data['npcs'][fk]['EditorID']} (\"{name}\")")
+    if stray:
+        fail('filters also reach these NPCs through a template, and no entry names them. If they '
+             'belong to the entry, list their names in its "via_template"; if not, narrow the '
+             'filter:\n  ' + '\n  '.join(sorted(stray)))
+    order, placed = [], set()
+    while len(order) < len(own):
+        ready = [w for w in own if w not in placed and before[w] <= placed]
+        if not ready:
+            fail(f'SPID order: entries reach each other through templates: '
+                 f'{sorted(w for w in own if w not in placed)}')
+        order.append(ready[0])
+        placed.add(ready[0])
+    spid_lines = ['ExclusiveGroup = BestiaryEntries|' + ','.join(keywords[w] for w in order)]
+    spid_lines += [spid_line[w] for w in order]
 
     # A creature folder needs <creature>.json: the menu reads the list name from it.
     for e in spec['entries']:
@@ -274,7 +320,7 @@ def main():
     missing = [str(p.with_suffix('.dds').relative_to(MOD)) for p, _ in outputs
                if p.stem == p.stem.replace('_LOOT', '').replace('_RESIST', '')
                and not p.with_suffix('.dds').exists()]
-    print(f"{len(spec['entries'])} entries, {len(spid_lines)} SPID lines, {len(kid_lines)} KID lines,"
+    print(f"{len(spec['entries'])} entries, {len(spid_lines) - 1} SPID lines, {len(kid_lines)} KID lines,"
           f" {len(claimed)} NPCs tagged")
     if missing:
         print('no image yet (run 02-render-creatures.py):')

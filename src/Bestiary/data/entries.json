@@ -197,7 +197,10 @@
           "ingredient"
         ]
       ],
-      "render": "_11E_Vatyr"
+      "render": "_11E_Vatyr",
+      "via_template": [
+        "Vadim"
+      ]
     },
     {
       "category": "undead",
@@ -206,7 +209,6 @@
       "name": "LOST ONE",
       "description": "Lost Ones are the dead who walk. They haunt crypts, ruins and forgotten places throughout Enderal, and they attack the living on sight.\n\nSome are raised on purpose. Entropists are known to fill a corpse with artificial life and bind it to their will. The faithful say that becoming a Lost One is the fate of those who strayed from their Path, and that the blade is a mercy to them.\n\nLost Ones carry whatever they were buried with. Cold troubles them little, and poison not at all.",
       "spid": [
-        "*_00ELostOne01Template",
         "*_08E_LostOne",
         "*_14E_LostOne",
         "*_16E_LostOneBlack",
@@ -229,7 +231,10 @@
           "gold"
         ]
       ],
-      "render": "_08E_LostOne_Range0900"
+      "render": "_08E_LostOne_Range0900",
+      "via_template": [
+        "Fleshless Lost One"
+      ]
     },
     {
       "category": "insectoids",
@@ -283,31 +288,90 @@
       "render": "_15E_MudElemental",
       "pose": [
         [
+          "NPC Spine",
+          "x",
+          -22
+        ],
+        [
           "NPC Spine1",
           "x",
-          -12
+          -16
+        ],
+        [
+          "NPC Spine2",
+          "x",
+          -10
+        ],
+        [
+          "NPC Head",
+          "x",
+          30
         ],
         [
           "NPC UpperArm.R",
           "y",
-          58
+          82
         ],
         [
           "NPC UpperArm.L",
           "y",
-          -58
+          -82
+        ],
+        [
+          "NPC UpperArm.R",
+          "x",
+          -30
+        ],
+        [
+          "NPC UpperArm.L",
+          "x",
+          -30
         ],
         [
           "NPC Forearm.R",
           "x",
-          28
+          18
         ],
         [
           "NPC Forearm.L",
           "x",
+          18
+        ],
+        [
+          "NPC Thigh.R",
+          "x",
           28
+        ],
+        [
+          "NPC Thigh.L",
+          "x",
+          28
+        ],
+        [
+          "NPC Calf.R",
+          "x",
+          -40
+        ],
+        [
+          "NPC Calf.L",
+          "x",
+          -40
+        ],
+        [
+          "NPC Foot.R",
+          "x",
+          12
+        ],
+        [
+          "NPC Foot.L",
+          "x",
+          12
         ]
-      ]
+      ],
+      "shot": {
+        "azimuth": -25,
+        "elevation": 6
+      }
     }
   ]
 }

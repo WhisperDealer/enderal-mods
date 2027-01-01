@@ -416,6 +416,10 @@ The rules; the full notes, with evidence, the knotwork frame table and the FFDec
   `enderal-shop-hours` skill.
 - **A Nexus mod page's description** (write, restyle, put on the page through Chrome): the
   `nexus-description` skill.
+- **A creature entry for the Bestiary conversion** (filters, loot, text, test commands, reading the SKSE/SPID/KID logs): the
+  `bestiary-entry` skill; its pictures, poses and centring: the `creature-render` skill; the
+  `bestiary-lore-writer` and `creature-render-reviewer` agents write the text and check the renders.
+  **SPID string filters also match an NPC's templates**, and **KID 5.0.1 reads only `Data\KeywordItemDistributor`**.
 - **New or redrawn UI emblem art** (knotworks, header emblems, icons): the `ui-emblem-art` skill
   (Artlist concepts in the UI's own ink style, fitting with `tools/ui-art/`, tracing into the SWF); the
   `ui-art-reviewer` agent checks size and legibility against the sibling frames.
