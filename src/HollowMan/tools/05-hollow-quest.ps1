@@ -16,6 +16,9 @@ $sky = Join-Path $ref 'Skyrim'; $fsTree = Join-Path $ref 'EnderalFS'
 $Q = Fk $ID.Quest
 foreach ($g in 'DialogTopics', 'DialogBranches') { $old = Join-Path $tree $g; if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force } }   # all of it is written below
 $isIsra = Cond 'GetIsIDConditionData' @("Object: $(Fk $ID.Isra)") '' 1
+# After hours there is no talking to her: no greeting but the warning, and no topic to start from (user, 2027-01-01)
+$welcome = Cond 'IsTrespassingConditionData' @('RunOnType: Target') '' 0
+$intruder = Cond 'IsTrespassingConditionData' @('RunOnType: Target') '' 1
 function St([string]$op, [int]$v, [bool]$or = $false) { Cond-Stage $Q $op $v $or }
 function Between([int]$from, [int]$to) { (St 'GreaterThanOrEqualTo' $from) + (St 'LessThan' $to) }
 $open = (St 'LessThan' 50 $true) + (St 'GreaterThanOrEqualTo' 100)      # not while she works and decides
@@ -25,6 +28,7 @@ $open = (St 'LessThan' 50 $true) + (St 'GreaterThanOrEqualTo' 100)      # not wh
 function Line([string]$name, [string]$branch, [string]$prompt, [string[]]$text, [string]$conds = '', [string[]]$links = @(), $fragment = $null, [string]$flags = '') {
   # a voice file's name is proven only for topics of 15 letters or more
   $edid = "_THM_${name}Topic"; if ($edid.Length -lt 15) { $edid = "_THM_${name}PlayerTopic" }
+  if ($name -eq $branch) { $conds = $welcome + $conds }      # the topics a conversation starts from; one begun before closing time runs on
   $dir = Write-PlayerTopic $ID["${name}Topic"] $edid $prompt $ID["${branch}Branch"] $ID.Quest
   Write-Info $dir $ID["${name}Info"] (Info-Text $ID["${name}Info"] $text ($isIsra + $conds) 'Null' $flags @($links | ForEach-Object { $ID["${_}Topic"] }) $fragment)
 }
@@ -117,6 +121,11 @@ foreach ($rw in @(@('Sword', 'Summon Mystical Sword (Rank V).', '137981'), @('El
 # Her greetings: one Hello topic, conditions that exclude each other where the line is not Random.
 $hello = Write-BarkTopic $ID.Hello '_THM_IsraHello' $ID.Quest 'Misc' 'Hello' 'HELO'
 $prev = 'Null'
+# Spoken to by a trespasser: the first warning, borrowed with its recording, and Goodbye. In the shape of SureAI's 139D04.
+foreach ($c in @(@('HelloClosedA', 'TrespassA1', (St 'LessThan' 100)), @('HelloClosedB', 'TrespassB1', (St 'GreaterThanOrEqualTo' 100)))) {
+  Write-Info $hello $ID[$c[0]] ("FormKey: $(Fk $ID[$c[0]])`nFlags:`n  Flags:`n  - Goodbye`nPreviousDialog: $prev`nFavorLevel: None`nResponseData: $(Fk $ID[$c[1]])`nConditions:`n" + $isIsra + (Cond 'IsInDialogueWithPlayerConditionData' @() '' 1) + $intruder + $c[2])
+  $prev = Fk $ID[$c[0]]
+}
 foreach ($h in @(
   @('HelloFirst', 'The sign says closed. Most people take the hint.', 'SayOnce', (St 'LessThan' 10)),
   @('HelloBefore', "Back again. You didn't tell anyone, did you?", '', (St 'LessThan' 10)),
@@ -128,7 +137,21 @@ foreach ($h in @(
   @('HelloBroken', "I keep listening for him. Silly.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 1))),
   @('HelloReleased', "Mind the floor by the table. I'm still finding splinters of him.", 'Random', ((St 'GreaterThanOrEqualTo' 100) + (Cond-Global (Fk $ID.Fate) 2))),
   @('HelloSign', "The sign's down. I've had two customers. One of them was lost.", 'Random', (St 'GreaterThanOrEqualTo' 100)))) {
-  Write-Info $hello $ID[$h[0]] (Info-Text $ID[$h[0]] @($h[1]) ($isIsra + $h[3]) $prev $h[2]); $prev = Fk $ID[$h[0]]
+  Write-Info $hello $ID[$h[0]] (Info-Text $ID[$h[0]] @($h[1]) ($isIsra + $welcome + $h[3]) $prev $h[2]); $prev = Fk $ID[$h[0]]
+}
+
+# From 20 to 8 the shop is closed (_THM_ShopHours). A line for each of the engine's three warnings, in the shape of SureAI's
+# merchants (ForgottenStoriesMiscDialogue_Trespass 02EE83). No guards: she is the last person to call them.
+$tres = Write-BarkTopic $ID.Trespass '_THM_IsraTrespass' $ID.Quest 'Combat' 'Trespass' 'TRES'
+foreach ($w in @(
+  @('TrespassA1', "We're closed. This time I mean it.", 1, (St 'LessThan' 100)),
+  @('TrespassA2', "I can't call the guards, and we both know why. I'd have to think of something else.", 2, (St 'LessThan' 100)),
+  @('TrespassA3', 'Something else it is, then.', 3, (St 'LessThan' 100)),
+  @('TrespassB1', 'I open at eight. In the morning. Even for you.', 1, (St 'GreaterThanOrEqualTo' 100)),
+  @('TrespassB2', "I like you. I'd like you more on the other side of that door.", 2, (St 'GreaterThanOrEqualTo' 100)),
+  @('TrespassB3', 'I did ask. Twice.', 3, (St 'GreaterThanOrEqualTo' 100)))) {
+  $when = $intruder + (Cond 'GetTrespassWarningLevelConditionData' @() '' $w[2])
+  Write-Info $tres $ID[$w[0]] (Info-Text $ID[$w[0]] @($w[1]) ($isIsra + $when + $w[3]))
 }
 
 # The dictation: spoken with Say(), so its branch is neither top-level nor blocking.
@@ -170,7 +193,7 @@ $props = @{ IsraRef = Fk $ID.IsraRef; CorvanBase = Fk $ID.Corvan; Fortress = '03
   Target = $Q; Capture = '056AC6:Skyrim.esm'; Scream = '0EAEC6:Skyrim.esm' }
 for ($i = 1; $i -le 6; $i++) { $props["Line$i"] = Fk $ID["Line$i"] }
 $script = Read-Text (Join-Path $repo 'src\HollowMan\Scripts\source\_THM_HollowQuest.psc')
-foreach ($n in 'StoneRef', 'Stand', 'VisQuest') { if (-not $script.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$n], $ESP))) { throw "the script does not know $n" } }
+foreach ($n in 'StoneRef', 'Stand', 'VisQuest', 'ShopHours') { if (-not $script.Contains(('GetFormFromFile(0x{0:X3}, "{1}")' -f $ID[$n], $ESP))) { throw "the script does not know $n" } }
 $want = @([regex]::Matches($script, '(?m)^\w+ Property (\w+) Auto$') | ForEach-Object { $_.Groups[1].Value } | Sort-Object); $have = @($props.Keys | Sort-Object)
 if (($want -join ' ') -ne ($have -join ' ')) { throw "script properties '$($want -join ' ')' but the quest fills '$($have -join ' ')'" }
 $stages = @(

@@ -10,7 +10,8 @@
   toy ship (Corvan has one, and it matters), and The Butcher of Ark 5, which is a quest collectible.
   Nothing is moved, so whatever was standing on kept furniture still stands on it, and $FLOATING names
   the pieces whose support is gone.
-  Not carried: the navmesh (06 bakes a new one) and the owner (walking in is no trespass).
+  Not carried: the navmesh (06 bakes a new one) and his faction as the owner: it is hers now.
+  An owned PublicArea cell is no trespass; _THM_ShopHours (04) takes the flag away from 20 to 8.
   OUTPUT. Cell 800, exit door 801, refs 802.. in source order. Idempotent.
 #>
 . (Join-Path $PSScriptRoot 'thm-common.ps1')
@@ -63,7 +64,8 @@ $header = Cell-Header $src
 $header = Sub $header '^FormKey: 0CEB84:Skyrim\.esm$' "FormKey: $(Fk $ID.ShopCell)"
 $header = Sub $header '^EditorID: UndercityBarracks2Barnabas$' 'EditorID: _THM_IsraShop'
 $header = Sub $header '^Version2: \d+\n' ''
-$header = Sub $header '^Owner: 138246:Skyrim\.esm\n' ''
+$header = Sub $header '^Owner: 138246:Skyrim\.esm$' "Owner: $(Fk $ID.VendorFaction)"
+if ($header -notmatch '(?m)^- PublicArea$') { throw 'the source room is not public any more' }
 $header = Name-Block $header 'The Hollow Man'
 
 $iP = $src.IndexOf("`nPersistent:`n"); $all = @(Split-Refs $src.Substring($iP + 1))

@@ -101,6 +101,7 @@ $expect = @('000000', '0375C5', '0813CC', '0CC03C', '0CC03D', '0CC52D', '0CC545'
 if (($over -join ' ') -ne ($expect -join ' ')) { $fail += "overrides: $($over -join ' ')" }
 $shopText = Read-Text $shopFile
 if ($shopText -notmatch 'NavigationMeshes:' -or $shopText -notmatch 'NavigationDoorLink:') { $fail += 'the shop has no navmesh: run 06 last' }
-foreach ($k in 'StoneRef', 'Enchanter', 'IsraRef', 'ChestRef') { if (-not $shopText.Contains("FormKey: $(Fk $ID[$k])")) { $fail += "$k is missing from the shop" } }
+foreach ($k in 'StoneRef', 'Enchanter', 'IsraRef', 'ChestRef', 'ShopHours') { if (-not $shopText.Contains("FormKey: $(Fk $ID[$k])")) { $fail += "$k is missing from the shop" } }
+if (-not $shopText.Contains("`nOwner: $(Fk $ID.VendorFaction)`n") -or $shopText -notmatch '(?m)^- PublicArea$' -or -not $shopText.Contains('- Name: _THM_ShopHours')) { $fail += 'the shop needs an owner, PublicArea and _THM_ShopHours, or nobody can trespass at night' }
 if ($fail.Count) { $fail | ForEach-Object { "FAIL  $_" }; throw "$($fail.Count) check(s) failed" }
 "ok: $($ours.Count) records of ours, $($over.Count) overrides, $($used.Count) FormKeys resolve, SEQ $($seqIds -join ' ')"

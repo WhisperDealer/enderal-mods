@@ -42,6 +42,10 @@ Conditions:
   ComparisonValue: 1
 - MutagenObjectType: ConditionFloat
   Data:
+    MutagenObjectType: IsTrespassingConditionData
+    RunOnType: Target
+- MutagenObjectType: ConditionFloat
+  Data:
     MutagenObjectType: GetStageConditionData
     Quest: 000B40:Master Tomes - The Hollow Man.esp
   ComparisonValue: 60

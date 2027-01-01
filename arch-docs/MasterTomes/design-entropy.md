@@ -57,6 +57,14 @@ script (`GetDistance`, `MoveTo`) while her package went to the new place. So a r
 **She has to be talked round** (user, 2026-12-27). The Global `_THM_IsraTrust` is 0 on arrival, when "What is this place?"
 is all there is to ask; 1 opens her shop; 2, set by opening the shop, brings up the question that starts the quest.
 
+**Opening hours** (user, 2027-01-01): from 20:00 to 8:00 the player is trespassing in her shop. The cell is owned by her vendor
+faction, and `_THM_ShopHours` on a marker in the shop (`A18`) calls `Cell.SetPublic` at each opening and closing. From stage 50 to
+100 the player is a guest at any hour, since the dictation moves the clock on by four hours. She has no crime faction, so no bounty
+is set up. Works in game (user, 2027-01-01). Her six trespass lines (`BD4`-`BDA`: the engine's three warnings, before and after
+her quest) never mention calling guards as a threat she could carry out. Voiced, and heard in game (user, 2027-01-01). Spoken to while the
+player trespasses, she gives the first warning again and ends the conversation (`BDB`, `BDC`), so the stone cannot be handed in at
+night either (user, 2027-01-01; works in game).
+
 **Stock:** 51 Entropy tomes below Master from the start (not Summon Cuthbert, the reward of "Cuthbert's Legacy", nor Summon Panda, found only in the Sun Temple's secret chest), each at its EditorID's level; the 12 Master tomes after the
 quest. The Mythical Summon Abomination is left a rare find. Apocalypse has 7 more Master Conjuration tomes and
 Triumvirate 3; patches would hang them on `_THM_Isra_CustomMerchandise` (`B03`).

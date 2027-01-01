@@ -4,6 +4,9 @@ A mod for Enderal: Forgotten Stories (Special Edition). Behind a stall that has 
 Undercity's marketplace, Isra Candlewick sells books on a forbidden art. She has a quest for you: *The Hollow
 Man*. Once you have helped her, she sells the Master-tier tomes of Entropy.
 
+The shop is open from 8 am to 8 pm. Be in there at night and you are trespassing, and she will
+neither trade nor talk.
+
 There is nothing to wait for: walk round the counter and through the door behind it. The quest leads to Fortress
 Rockwatch, whose enemies are level 25 to 50.
 

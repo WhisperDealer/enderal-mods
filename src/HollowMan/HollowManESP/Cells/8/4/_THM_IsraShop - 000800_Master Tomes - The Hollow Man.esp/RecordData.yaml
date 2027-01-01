@@ -28,6 +28,7 @@ Lighting:
   FogMax: 1
 WaterHeight: 0
 Location: 1032A3:Skyrim.esm
+Owner: 000B01:Master Tomes - The Hollow Man.esp
 AcousticSpace: 0C5B6B:Skyrim.esm
 Music: 0EEE2D:Skyrim.esm
 ImageSpace: 0CF93A:Skyrim.esm
@@ -479,6 +480,30 @@ Persistent:
   Base: 000B02:Master Tomes - The Hollow Man.esp
   Placement:
     Position: 177, 243, -130
+  MajorFlags:
+  - Persistent
+- MutagenObjectType: PlacedObject
+  FormKey: 000A18:Master Tomes - The Hollow Man.esp
+  MajorRecordFlagsRaw: 1024
+  EditorID: _THM_ShopHoursREF
+  SkyrimMajorRecordFlags:
+  - 0x400
+  VirtualMachineAdapter:
+    Scripts:
+    - Name: _THM_ShopHours
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: GameHour
+        Object: 000038:Skyrim.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: HollowQuest
+        Object: 000B40:Master Tomes - The Hollow Man.esp
+      - MutagenObjectType: ScriptObjectProperty
+        Name: Shop
+        Object: 000800:Master Tomes - The Hollow Man.esp
+  Base: 000034:Skyrim.esm
+  Placement:
+    Position: 177, 243, 2
   MajorFlags:
   - Persistent
 - MutagenObjectType: PlacedObject
