@@ -29,7 +29,7 @@ Press K to open the menu. The key and the popup are set in `Dragonborns Bestiary
 
 ## What is in it
 
-139 pages in 11 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
+139 pages in 10 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
 Bear) are pages inside it.
 
 | Category | Pages |
