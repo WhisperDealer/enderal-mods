@@ -63,7 +63,7 @@ faction, and `_THM_ShopHours` on a marker in the shop (`A18`) calls `Cell.SetPub
 is set up. Works in game (user, 2027-01-01). Her six trespass lines (`BD4`-`BDA`: the engine's three warnings, before and after
 her quest) never mention calling guards as a threat she could carry out. Voiced, and heard in game (user, 2027-01-01). Spoken to while the
 player trespasses, she gives the first warning again and ends the conversation (`BDB`, `BDC`), so the stone cannot be handed in at
-night either (user, 2027-01-01; not yet seen in game).
+night either (user, 2027-01-01; works in game).
 
 **Stock:** 51 Entropy tomes below Master from the start (not Summon Cuthbert, the reward of "Cuthbert's Legacy", nor Summon Panda, found only in the Sun Temple's secret chest), each at its EditorID's level; the 12 Master tomes after the
 quest. The Mythical Summon Abomination is left a rare find. Apocalypse has 7 more Master Conjuration tomes and
