@@ -687,11 +687,12 @@ Write-Info (Write-PlayerTopic $ID.ReaskTopic '_TWW_WallCopy_ReaskTopic' $reaskPr
 
 # ---------------------------------------------------------------- the quest's Hellos (one topic)
 $qHello = Write-BarkTopic $ID.QuestHello '_TWW_WallCopy_Hello' $q 'Misc' 'Hello' 'HELO'
+# Chained in FormID order, which is how they are stored: an info must follow the one it names. Their stages never overlap.
 Write-Info $qHello $ID.HelloAway (Info-Text $ID.HelloAway @($helloAway) ($isTalia + (& $stage 'GreaterThanOrEqualTo' 10) + (& $stage 'LessThan' 28)))
-Write-Info $qHello $ID.HelloFound (Info-Text $ID.HelloFound @($helloFound) ($isTalia + (& $stage 'GreaterThanOrEqualTo' 28) + (& $stage 'LessThan' 40)) (Fk $ID.HelloAway))
-Write-Info $qHello $ID.HelloReading (Info-Text $ID.HelloReading @($helloReading) ($isTalia + (& $stage '' 42)) (Fk $ID.HelloFound))
+Write-Info $qHello $ID.HelloDone (Info-Text $ID.HelloDone @($helloDone) ($isTalia + (& $stage '' 48)) (Fk $ID.HelloAway))
+Write-Info $qHello $ID.HelloReading (Info-Text $ID.HelloReading @($helloReading) ($isTalia + (& $stage '' 42)) (Fk $ID.HelloDone))
 Write-Info $qHello $ID.HelloReady (Info-Text $ID.HelloReady @($helloReady) ($isTalia + (& $stage '' 44)) (Fk $ID.HelloReading))
-Write-Info $qHello $ID.HelloDone (Info-Text $ID.HelloDone @($helloDone) ($isTalia + (& $stage '' 48)) (Fk $ID.HelloReady))
+Write-Info $qHello $ID.HelloFound (Info-Text $ID.HelloFound @($helloFound) ($isTalia + (& $stage 'GreaterThanOrEqualTo' 28) + (& $stage 'LessThan' 40)) (Fk $ID.HelloReady))
 
 # ---------------------------------------------------------------- the hand-in (stage 40)
 # "I've been to the monastery." -> "Maren is dead. ... She wrote you this." (she takes the letter
