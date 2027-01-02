@@ -13,6 +13,7 @@ class EventProcessor : public RE::BSTEventSink<RE::TESActivateEvent>,
                        public RE::BSTEventSink<RE::TESQuestStageEvent>,
                        public RE::BSTEventSink<RE::InputEvent*>,
                        public RE::BSTEventSink<SKSE::ModCallbackEvent>,
+                       public RE::BSTEventSink<RE::SpellsLearned::Event>,
                        public RE::BSTEventSink<RE::MenuOpenCloseEvent>{
 public:
     static EventProcessor* GetSingleton() {
@@ -34,9 +35,12 @@ public:
 
     RE::BSEventNotifyControl ProcessEvent(const SKSE::ModCallbackEvent* event,
                                           RE::BSTEventSource<SKSE::ModCallbackEvent>*) override;
+    RE::BSEventNotifyControl ProcessEvent(const RE::SpellsLearned::Event* event,
+                                          RE::BSTEventSource<RE::SpellsLearned::Event>*) override;
 
 private:
     void CountSummon(const std::string& variant);
+    void CountTransformation(const std::string& variant);
     void OnApparition(bool summoned);
     void ExamineAnimalInView();
     std::vector<std::string> unlockVariants(const std::unordered_set<std::string>& variants);

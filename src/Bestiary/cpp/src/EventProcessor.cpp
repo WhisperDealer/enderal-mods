@@ -106,7 +106,6 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESSpellCastEven
     logger::debug("Player cast {}", spell->GetName());
     auto addedVariants = getBestiaryKeywords(spell);
     for (const auto& variant : addedVariants) {
-        auto& data = BestiaryDataMap[variant];
         if (spell->GetSpellType() == RE::MagicSystem::SpellType::kSpell ||
             spell->GetSpellType() == RE::MagicSystem::SpellType::kScroll ||
             spell->GetSpellType() == RE::MagicSystem::SpellType::kEnchantment ||
@@ -114,11 +113,7 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::TESSpellCastEven
             CountSummon(variant);
         } else if (spell->GetSpellType() == RE::MagicSystem::SpellType::kPower ||
                    spell->GetSpellType() == RE::MagicSystem::SpellType::kLesserPower) {
-            data.transformations++;
-            logger::info("Incremented transformation count for {}: {}", variant, data.transformations);
-
-            SKSE::ModCallbackEvent modEvent("IncrementCounter", variant);
-            SKSE::GetModCallbackEventSource()->SendEvent(&modEvent);
+            CountTransformation(variant);
         }
     }
 
@@ -134,6 +129,32 @@ void EventProcessor::CountSummon(const std::string& variant) {
     SKSE::GetModCallbackEventSource()->SendEvent(&modEvent);
 }
 
+void EventProcessor::CountTransformation(const std::string& variant) {
+    auto& data = BestiaryDataMap[variant];
+    data.transformations++;
+    logger::info("Incremented transformation count for {}: {}", variant, data.transformations);
+
+    SKSE::ModCallbackEvent modEvent("IncrementCounter", variant);
+    SKSE::GetModCallbackEventSource()->SendEvent(&modEvent);
+}
+
+// Enderal: learning a summon (from its spell tome, which opens no book menu) unlocks the page of
+// what it summons, by the keyword on the spell. Only casting it counts as a summon.
+RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::SpellsLearned::Event* event,
+                                                      RE::BSTEventSource<RE::SpellsLearned::Event>*) {
+    if (event && event->spell) {
+        SKSE::GetTaskInterface()->AddTask([this, spell = event->spell] {
+            auto* player = RE::PlayerCharacter::GetSingleton();
+            if (player && player->HasSpell(spell)) {
+                for (const auto& variant : getBestiaryKeywords(spell)) {
+                    logger::info("Player learned {} and knows {}", spell->GetName(), variant);
+                }
+            }
+        });
+    }
+    return RE::BSEventNotifyControl::kContinue;
+}
+
 // Enderal: a Phasmalist's apparition is not summoned by a spell but placed by SureAI's script
 // (_00E_Phasmalist_NewApparitionAlias), which announces each one with these two mod events.
 RE::BSEventNotifyControl EventProcessor::ProcessEvent(const SKSE::ModCallbackEvent* event,
@@ -146,6 +167,15 @@ RE::BSEventNotifyControl EventProcessor::ProcessEvent(const SKSE::ModCallbackEve
     if (summoned || name == "Phasmalist_ApparationUnSummon") {
         // The event comes from a script thread.
         SKSE::GetTaskInterface()->AddTask([this, summoned] { OnApparition(summoned); });
+    } else if (name == "Theriantrophist_Transformed") {
+        // A Lycanthrope changes by drinking a potion whose script casts the wolf form
+        // (_00E_Theriantrophist_PlayerAsWerewolf); it sends this once the change is done.
+        SKSE::GetTaskInterface()->AddTask([this] {
+            logger::debug("Player took on the wolf form");
+            for (const auto& variant : unlockVariants({"LYCANTHROPE"})) {
+                CountTransformation(variant);
+            }
+        });
     }
     return RE::BSEventNotifyControl::kContinue;
 }

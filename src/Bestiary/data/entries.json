@@ -813,7 +813,13 @@
       "names": [
         "Lost One"
       ],
-      "render": "_08E_LostOne_Range0900"
+      "render": "_08E_LostOne_Range0900",
+      "kid": {
+        "Book": [
+          "_00E_BookThePath06Open",
+          "_00E_BookThePathClosed06"
+        ]
+      }
     },
     {
       "category": "undead",
@@ -906,7 +912,12 @@
       "names": [
         "Controlled Lost One"
       ],
-      "render": "_00E_MQ16_LostOne02"
+      "render": "_00E_MQ16_LostOne02",
+      "kid": {
+        "Book": [
+          "_00E_BookMagicDisciplinesEntropy"
+        ]
+      }
     },
     {
       "category": "undead",
@@ -1264,12 +1275,17 @@
       "creature": "ancestral spirit",
       "variant": "ea",
       "name": "EA",
-      "description": "Ea is a spirit of whom nothing is known but the name. It is found aboard a passenger ship that never reached its harbor.\n\nIt is far stronger than other ancestral spirits, and no less lonely.",
+      "description": "Sailors tell of a glowing woman on the north coast of Enderal, who leads ships onto the ice. They call her Ea, and say that she feeds on the souls of the drowned.\n\nShe is found aboard a passenger ship that never reached its harbor. No other ancestral spirit is nearly as strong.",
       "names": [
         "Ea"
       ],
       "render": "_60E_AhnengeistEa",
-      "unique": true
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_FS_NordwindExplorationNote"
+        ]
+      }
     },
     {
       "category": "spirits",
@@ -1426,6 +1442,9 @@
         ],
         "Enchantment": [
           "StaffEnchConjureOrbayer"
+        ],
+        "Book": [
+          "_00E_BookEncyArcanaMagic02"
         ]
       }
     },
@@ -1946,6 +1965,9 @@
       "kid": {
         "Enchantment": [
           "StaffEnchConjureVatyr"
+        ],
+        "Book": [
+          "_00E_BookLandscapesEnderal01"
         ]
       }
     },
@@ -1994,7 +2016,12 @@
       "names": [
         "Arp"
       ],
-      "render": "_17E_Arp03Scheutze_Range1500"
+      "render": "_17E_Arp03Scheutze_Range1500",
+      "kid": {
+        "Book": [
+          "_00E_BookTheGoldenHouse"
+        ]
+      }
     },
     {
       "category": "monsters",
@@ -2027,7 +2054,12 @@
       "names": [
         "Boneripper"
       ],
-      "render": "_45E_Boneripper"
+      "render": "_45E_Boneripper",
+      "kid": {
+        "Book": [
+          "_00E_BookLandscapesEnderal03"
+        ]
+      }
     },
     {
       "category": "monsters",
@@ -2125,6 +2157,24 @@
       ],
       "render": "_50E_CrystalWidow",
       "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "lycanthrope",
+      "variant": "lycanthrope",
+      "name": "LYCANTHROPE",
+      "description": "A lycanthrope can take on the form of a great wolf that walks upright. The change does not come by itself. It takes a potion called Wolf Blood, brewed from herbs and stranger things, and it lasts only as long as the potion does.\n\nIn wolf form a lycanthrope fights with claws and howls to frighten the weak. Further brews, the chymica, harden the hide or set the claws on fire.\n\nFor anyone else the potion is poison. Towns do not welcome wolves, and every draught feeds the Arcane Fever.",
+      "race": "_00E_Theriantrophist_PlayerWerewolfRace",
+      "kid": {
+        "Book": [
+          "_00E_Theriantrophist_DarkBloodRecipe1",
+          "_00E_Theriantrophist_DarkBloodRecipe2",
+          "_00E_Theriantrophist_DarkBloodRecipe3",
+          "_00E_Theriantrophist_DarkBloodRecipe4",
+          "_00E_Theriantrophist_DarkBloodRecipe5",
+          "_00E_Theriantrophist_DarkBloodRecipe6"
+        ]
+      }
     },
     {
       "category": "constructs",
@@ -2375,7 +2425,13 @@
       "names": [
         "Wild Mage"
       ],
-      "render": "_26E_Magier03_Range1000"
+      "render": "_26E_Magier03_Range1000",
+      "kid": {
+        "Book": [
+          "_00E_BookEncyArcanaMagic04",
+          "_00E_BookSkinnerAndWildMagic"
+        ]
+      }
     },
     {
       "category": "people",
@@ -2387,7 +2443,12 @@
         "Entropist",
         "Wild Witch"
       ],
-      "render": "_33E_UniEntropiemagier_Range1000"
+      "render": "_33E_UniEntropiemagier_Range1000",
+      "kid": {
+        "Book": [
+          "_00E_BookMagicDisciplinesEntropy"
+        ]
+      }
     },
     {
       "category": "people",
@@ -2472,7 +2533,12 @@
       "names": [
         "Skaragg Soldier"
       ],
-      "render": "_27E_SkaraggRanged01_Aggressive"
+      "render": "_27E_SkaraggRanged01_Aggressive",
+      "kid": {
+        "Book": [
+          "_00E_BookVynGeography"
+        ]
+      }
     },
     {
       "category": "people",
@@ -2484,7 +2550,12 @@
         "Skaragg Witcher"
       ],
       "render": "_30E_DerSkaraggHexer",
-      "unique": true
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_BookVynGeography"
+        ]
+      }
     },
     {
       "category": "people",
@@ -2974,7 +3045,12 @@
         "Blind Miner"
       ],
       "render": "_25E_NQ29_Boss_BlindMiner",
-      "unique": true
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_01"
+        ]
+      }
     },
     {
       "category": "legends",
@@ -2986,7 +3062,12 @@
         "Arveldhiin the Wanderer"
       ],
       "render": "_00E_NQ29_Boss_Arveldhiin",
-      "unique": true
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_02"
+        ]
+      }
     },
     {
       "category": "legends",
@@ -2998,7 +3079,12 @@
         "Ash Widow"
       ],
       "render": "_00E_NQ29_Boss_AshWidow",
-      "unique": true
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_03"
+        ]
+      }
     },
     {
       "category": "legends",
@@ -3010,7 +3096,12 @@
         "Steel Warden"
       ],
       "render": "_00E_NQ29_Boss_SteelWatcher",
-      "unique": true
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_05"
+        ]
+      }
     },
     {
       "category": "legends",
@@ -3022,7 +3113,12 @@
         "Triceratops"
       ],
       "render": "_00E_NQ29_Boss_Triceratops",
-      "unique": true
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_04"
+        ]
+      }
     },
     {
       "category": "story",

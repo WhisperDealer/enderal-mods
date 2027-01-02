@@ -86,6 +86,11 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
 - **`kid`**: `Spell`, `Scroll`, `Book` or `Enchantment` EditorIDs. Use the spells the player casts, not
   the `_NPC` / `_NPCRightHand` copies. A summoning staff is an `Enchantment` (`StaffEnchConjure...`).
   Apparitions have none: the DLL hears the mod event `Phasmalist_ApparationSummon`.
+  Map a `Book` only if it describes the creature, not if it just names it, and list every copy of it
+  (open and closed tomes are separate records). Spell tomes need no `Book` line: they open no book
+  menu, and the DLL reads the keyword off the spell when it is learned.
+- **`race`** in place of `names` and `render`: a form only the player takes (the Lycanthrope, counted
+  through the mod event `Theriantrophist_Transformed`). No SPID line, no loot.
 - **`"peaceful": true`** lets the player unlock the page by pressing Activate at a calm, living one
   (the game's activate event, and `ExamineAnimalInView` in the DLL for one slightly out of its reach).
 - **`also`**: EditorIDs of single creatures named otherwise (the dog Strietzl on the Dog page).

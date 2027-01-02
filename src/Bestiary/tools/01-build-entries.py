@@ -237,25 +237,33 @@ def main():
         if e['category'] not in categories:
             fail(f"{where}: category '{e['category']}' is not in the categories of entries.json")
 
+        # `race`: a form only the player takes (the Lycanthrope). No NPC has it, so it has no SPID
+        # line and no loot; the DLL unlocks it by id, and books can.
+        form = None
+        if 'race' in e:
+            form = next((r for r in data['races'].values() if r['EditorID'] == e['race']), None)
+            if not form or {'names', 'render', 'also', 'eids'} & set(e):
+                fail(f"{where}: 'race' must be a real race, and stands in place of names and render")
+
         # `also`: single creatures with a name of their own (a farmer's dog), by EditorID.
         also = {fk for fk, n in data['npcs'].items() if n['EditorID'] in e.get('also', [])}
         if len(also) != len(e.get('also', [])):
             fail(f"{where}: 'also' names an EditorID that does not exist")
-        named = [fk for fk in data['npcs'] if fk in also or full_name[fk] in e['names']
+        named = [fk for fk in data['npcs'] if fk in also or full_name[fk] in e.get('names', [])
                  and (not e.get('eids') or any(x.lower() in data['npcs'][fk]['EditorID'].lower()
                                                for x in e['eids']))]
-        absent = set(e['names']) - {full_name[fk] for fk in named}
+        absent = set(e.get('names', [])) - {full_name[fk] for fk in named}
         if absent:
             fail(f'{where}: no NPC is called {sorted(absent)}')
         # An NPC that is neither placed nor used by anything (a template, cut content) is left out.
         npcs = [fk for fk in named if met[fk]['placed'] or met[fk]['named']]
-        if not npcs:
+        if not npcs and not form:
             fail(f'{where}: none of its NPCs appears in the game')
         for fk in npcs:
             if fk in claimed:
                 fail(f"{where}: {data['npcs'][fk]['EditorID']} is also matched by {claimed[fk]}")
             claimed[fk] = where
-        if e['render'] not in {data['npcs'][fk]['EditorID'] for fk in named}:
+        if not form and e['render'] not in {data['npcs'][fk]['EditorID'] for fk in named}:
             fail(f"{where}: render NPC {e['render']} is not one of the entry's NPCs")
 
         try:
@@ -267,7 +275,7 @@ def main():
                 fail(f"{where}: loot icon '{icon}' ({item}) is not in bestiarymenu.swf")
         no_loot += not carried
 
-        resist, weak, split = entry_resists(data, npcs)
+        resist, weak, split = ([], [], []) if form else entry_resists(data, npcs)
         if split:
             unlike.append(f"{variant}: {'; '.join(split)}")
         for token in resist + weak:
@@ -280,7 +288,8 @@ def main():
             unique.add(where)
         if e.get('peaceful'):
             peaceful.add(where)
-        own[where], allowed[where] = set(npcs), set(named)
+        if not form:
+            own[where], allowed[where] = set(npcs), set(named)
         for kind, ids in (e.get('kid') or {}).items():
             for i in ids:
                 if i.lower() not in by_editor[kind]:

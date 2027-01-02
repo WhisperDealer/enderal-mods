@@ -53,10 +53,11 @@ spec.loader.exec_module(render_cell)
 TEX_RE = re.compile(rb'(?i)(?:data\\)?(textures\\[\x20-\x7e]+?\.dds)')
 
 
-def body_meshes(data, npc_fk):
-    """Archive-relative mesh paths of the armor addons that dress this NPC's race."""
-    race = records.resolved(data, npc_fk, 'Race')
-    skin = records.resolved(data, npc_fk, 'WornArmor') or data['races'][race]['Skin']
+def body_meshes(data, npc_fk, race=None):
+    """Archive-relative mesh paths of the armor addons that dress this NPC's race, or the race given."""
+    worn = None if race else records.resolved(data, npc_fk, 'WornArmor')
+    race = race or records.resolved(data, npc_fk, 'Race')
+    skin = worn or data['races'][race]['Skin']
     addons = [data['armor_addons'][a] for a in data['armors'][skin]['Armature']]
     fitting = [a for a in addons if race == a['Race'] or race in a['AdditionalRaces']]
     if not fitting:
@@ -107,8 +108,11 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = []
     for e in entries:
-        print(f"{e['variant']}: {e['render']}")
-        meshes = body_meshes(data, by_editor[e['render']])
+        print(f"{e['variant']}: {e.get('race') or e['render']}")
+        if 'race' in e:         # a form only the player takes
+            meshes = body_meshes(data, None, next(k for k, r in data['races'].items() if r['EditorID'] == e['race']))
+        else:
+            meshes = body_meshes(data, by_editor[e['render']])
         lost = render_cell.ensure_assets(tools, meshes, 'mesh')
         if lost:
             sys.exit(f"  mesh not found in any archive: {sorted(lost)}")

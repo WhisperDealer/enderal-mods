@@ -24,13 +24,12 @@ Press K to open the menu. The key and the popup are set in `Dragonborns Bestiary
 |---|---|
 | `interface/bestiarymenu.swf`, `bestiarywidget.swf`, `translations/`, `tweenoptions/`, `Dragonborns Bestiary.ini`, `Scripts/` | jpsteel's 1.6.0 files, unchanged |
 | `Dragonborns Bestiary.esp` (`BestiaryESP/`) | his plugin under its own name and FormIDs; plugin version 1.70, and the DLC masters dropped (no record used them) |
-| `SKSE/Plugins/DragonbornsBestiary.dll` | rebuilt from his source (`cpp/`, upstream commit in `cpp/UPSTREAM`) with three changes. It skips the files that only name a family in the list; it counts a boss's death when
-no killer is recorded; and one check is removed: it waits for Skyrim's intro quest `MQ101` to finish, and Enderal keeps that quest running for the whole game, so the menu never opened |
+| `SKSE/Plugins/DragonbornsBestiary.dll` | rebuilt from his source (`cpp/`, upstream commit in `cpp/UPSTREAM`) for Enderal. It skips the files that only name a family in the list; it counts a boss's death when no killer is recorded; summoning staves, apparitions, the Lycanthrope's wolf form, learned summons and a close look at an animal all unlock pages; and one check is removed: it waits for Skyrim's intro quest `MQ101` to finish, and Enderal keeps that quest running for the whole game, so the menu never opened |
 | Creature entries, pictures, SPID and KID files | new, for Enderal |
 
 ## What is in it
 
-250 pages in 12 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
+251 pages in 12 categories. A family (Bear) is one line in the menu; its members (Brown, Black and Ice
 Bear) are pages inside it.
 
 | Category | Pages |
@@ -42,22 +41,41 @@ Bear) are pages inside it.
 | Undead (37) | Lost One, Fleshless Lost One, Awoken Lost One, Withered Lost One, Decayed Lost One, Rotting Lost One, Plated Lost One, Grotesque Lost One, Controlled Lost One, Lost Fleshmaggot Sufferer, Lord of the Lost Ones, Servant, Krustis Darkhand, Sabat Darkhand, Mustok Darkhand, Enma Darkhand, Eschtak Darkhand, Maruk Darkhand, Modruk Darkhand, Zu-Sherath, Bandur, Gorgosch, Belosh the Searcher, Lost Mage, Lost Embalmer, Captain Plumb, Ulvar, Murath the Faceless, Miskahmur, Ishmartep, Lost Fire Mage, The Archivist, Sister Deyna, Sister Korrie, Sister Celea, The Manhunter, Lost One From the Wardrobe |
 | Spirits (25) | Ancestral Spirit, Ea, Yogosh, The Experimenter, Seducer, Specter, Crystal Specter, Ghostly Wolf, Ghostly Black Bear, Spirit Piglet Cuthbert, Wisp, Mighty Wisp, Magic Anomaly, Oorbâya, Rynéus, Spectral Apothecarius, Monk, Conjured Guardian, Echo of the Cleansing, Forsaken One, Ishyian Ghost, Aura Thief, Dohra Dal'Goldenford, Lost Wild Mage, Apparition |
 | Elementals (10) | Fire Elemental, Frost Elemental, Ice Elemental, Crystal Elemental, Mud Elemental, Soil Elemental, Elemental Ghost, Wood Elemental, Goldenforst Matriarch, Elemental Wolf |
-| Monsters (24) | Cave Troll, Frost Troll, Gnarldalf, Mugmug, Kartosh, Pakpak, Momog, Grodok, Vatyr, Vatyr Leader, Vadim, Sixhoof, Arp, Arp Shaman, Tomb Guardian, Boneripper, Boneshredder, Dragon, Perversion, Mutated Perversion, Burned Flesh, Flesh Construct, Abomination, Crystal Widow |
+| Monsters (25) | Cave Troll, Frost Troll, Gnarldalf, Mugmug, Kartosh, Pakpak, Momog, Grodok, Vatyr, Vatyr Leader, Vadim, Sixhoof, Arp, Arp Shaman, Tomb Guardian, Boneripper, Boneshredder, Dragon, Perversion, Mutated Perversion, Burned Flesh, Flesh Construct, Abomination, Crystal Widow, Lycanthrope |
 | Constructs (8) | Starling Spider, Starling Guardian, Starling Centurion, The Navigator, The Mechanist, Horst, Magic Construction, The Colossus |
 | People (63) | Highwayman, Vagrant, Marauder, Plunderer, Smuggler, Cutthroat, Desert Bandit, Poacher, Treasure Hunter, Runaway Prisoner, Mercenary, Kiléan Mercenary, Endralean Mercenary, Wild Mage, Entropist, Dustmixer, Nehrimese Soldier, Nehrimese Infiltrator, Nehrimese Scientist, Expedition Leader Melren, Commander Silvas, Skaragg Soldier, Skaragg Witcher, Sunborn One, Urtas, Possessed Person, Megran Ironford, Phasmalist Guardian, Redrick Borecut, Pyalas Nay'Darim, Bertulus the Ripper, Maulus Pawdance, Ora Millendance, Gagantua, Poldir, Ralaf Crocco, Leader Helene, Galgart, Kritos, Innkeeper Asire, Grupub the Bone Breaker, Leader Baldor, Kartis, Podrim, Esartira, Anthal, Gildaumier the Mad One, Nasina, Bodumir Shadowdance, Bethula, Bentelor, Thordem, Mogar Bitterstone, Malgor, Bordam, Kata Tannerdaughter, Simael Roth, Tamas Sha'Gar, The Twins, Gur Hal'Nan, Raga Shadowclaw, The Beast, Jakal's Soldier |
 | Legends (5) | The Blind Miner, Arveldhiin the Wanderer, The Ash Widow, The Steel Warden, Triceratops |
 | Story (16) | Riq, Sebald, Constantine Firespark, Adila Dal'Varek, Andrasta Braveblood, Mirell Hoofbeat, Silia Foxhand, Duncan, Yuslan Sha'Rim, Devra, Alyx, Mendelus Pennypouches, Dijaam Onêlys, Tharaêl Narys, Renegade Keeper, Daddy |
 
-Every page unlocks on a kill. The Mud Elemental also unlocks on casting Summon Mud Elemental; the
-other summons do not yet (WD-139). Until then the pages for creatures that exist only as summons
-(Ghostly Wolf, Ghostly Black Bear, Panda, Spirit Piglet Cuthbert, Apparition, Abomination) will
-hardly ever unlock.
+Pages unlock in these ways:
+
+- **Killing** the creature. Every page but the Lycanthrope's.
+- **Summoning** it, by spell, staff or talisman; the page counts how often. Learning the spell already
+  unlocks the page, without counting.
+- **Looking closely** at a peaceful animal: stand beside it, face it and press Activate.
+- **Turning into it**: the Lycanthrope page counts the changes into wolf form.
+- **Reading a book that describes it** (16 books and notes, and the six Wolf Blood recipes):
+
+| Book | Pages |
+|---|---|
+| Landscapes of Enderal: Farmers Coast | Vatyr |
+| Landscapes of Enderal: Powder Desert | Boneripper |
+| The Disciplines of Magic - Entropy | Entropist, Controlled Lost One |
+| Encyclopedia Arcana - Magic, Part II | Oorbâya |
+| Encyclopedia Arcana - Magic, Part IV; The Skinner and Wild Magic | Wild Mage |
+| The Golden House | Arp |
+| The Path, Tome 6: The Lost Ones (both copies) | Lost One |
+| Vyn - A Geographical Overview | Skaragg Soldier, Skaragg Witcher |
+| Written Paper (the note about Ea, north coast) | Ea |
+| Myths and Legends, five volumes | the Legend each is about |
+| Recipe: "Wolf Blood", all six | Lycanthrope |
+
+Books that only mention a creature are left out.
 
 Bosses, named enemies and the people of the story (110 of them) unlock on any death, by a companion, a
 summon or a fall, since they die only once. A body placed dead from the start does not count.
 
-Not covered yet: unlocking by summoning (WD-139) and unlocking harmless animals without killing them
-(WD-142). People have pages only if they are enemies: guards, Keepers and townsfolk
+People have pages only if they are enemies: guards, Keepers and townsfolk
 have none, and neither do companions and story characters the player never fights.
 
 **Only nine pages have pictures so far**; the rest carry a transparent placeholder (WD-150 to WD-161, one ticket per section).
@@ -83,6 +101,10 @@ py src/Bestiary/tools/02-render-creatures.py         # images, from Enderal's me
 - **Summoning** (`kid` in `entries.json`) puts the page's keyword on the player's summon spells and on
   the enchantments of the three summoning staves. An apparition has no such spell: the DLL listens
   for the mod event SureAI's script sends, and leaves out the Phasmalist's workbench.
+- **Spell tomes** open no book menu, so the DLL listens for the game's spell-learned event instead and
+  reads the same keyword off the spell. Books carry theirs through `Book` in `kid`.
+- **The Lycanthrope** has `race` in place of `names` and `render`: no NPC has that form, so the page has
+  no loot and no SPID line. The DLL counts SureAI's mod event `Theriantrophist_Transformed`.
 - **Peaceful animals** (`"peaceful": true`) unlock when the player presses Activate while looking at a
   living, calm one from close by. The game's own activate event does this too; the DLL's check also
   reaches an animal that is a little too far off for it. `also` adds single animals with a name of their own, by EditorID.
