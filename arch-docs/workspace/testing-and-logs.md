@@ -56,5 +56,9 @@ Two fields to read first, before the call stack:
 | `PLUGINS: Total: 0` | crashed **during** file loading — the data handler never populated. Suspect the plugin header/masters, not records |
 | `PLUGINS: Total: <n>` with a full list | plugins loaded fine; it is a content or runtime problem |
 
+**No `crash-*.log` at all?** Crash Logger does not catch every crash. Windows still writes
+`%LOCALAPPDATA%\CrashDumps\SkyrimSE.exe.<pid>.dmp` and an Application event naming the failing module;
+the `crash-dump` skill reads both. **[verified 2027-01-02]**
+
 The plugin list in a `.ess` save is a second, independent source for what the engine actually
 loaded — useful when the game will not start at all.

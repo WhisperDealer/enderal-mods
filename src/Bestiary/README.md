@@ -87,6 +87,7 @@ then:
 
 ```powershell
 py src/Bestiary/tools/01-build-entries.py --report   # JSON + INIs, checked against Enderal's records
+py src/Bestiary/tools/04-check-entries.py            # checks the result from the raw records
 py src/Bestiary/tools/02-render-creatures.py         # images, from Enderal's meshes in Blender
 ```
 

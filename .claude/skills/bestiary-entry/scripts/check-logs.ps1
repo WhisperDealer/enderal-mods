@@ -33,8 +33,15 @@ if (Test-Path -LiteralPath $bestiary) {
   $variants = @(Get-Content -LiteralPath $bestiary -Encoding UTF8 | Where-Object { $_ -match 'Added variant' })
   ""
   "== DragonbornsBestiary.log: $($variants.Count) variants found on disk"
+  # Unlocks the save already had prove nothing when they show up in the menu again.
+  $loads = @(Select-String -LiteralPath $bestiary -Pattern 'Deserializing BestiaryDataMap|Deserialized creature: (.+)$')
+  $had = @()
+  foreach ($l in $loads) {
+    if ($l.Line -match 'Deserialized creature: (.+)$') { $had += $Matches[1] } else { $had = @() }
+  }
+  "   already unlocked in the save last loaded: $(if ($had.Count) { $had -join ', ' } else { '(none)' })"
 }
-Show-Log -Name 'DragonbornsBestiary.log' -Pattern 'Player killed|Player cast|added to Bestiary|Incremented|Blocked|error|Failed' -Last 20 -NotPattern 'ccBGSSSE001_Crab_MQ4'
+Show-Log -Name 'DragonbornsBestiary.log' -Pattern 'Player (killed|cast|read|learned|activated|examined|summoned|took)|Examine:|added to Bestiary|Incremented|Blocked|error|Failed' -Last 30 -NotPattern 'ccBGSSSE001_Crab_MQ4'
 ""
 Show-Log -Name 'po3_KeywordItemDistributor.log' -Pattern 'INI|not loaded|skipped|added to|Bestiary' -Last 12
 ""

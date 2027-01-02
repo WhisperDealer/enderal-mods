@@ -17,9 +17,10 @@ Run every command from the repo root. README: `src/Bestiary/README.md`.
   Variants are pages inside it; the arrows beside the title (Q/R, LB/RB) appear only when two or
   more variants of that creature are unlocked **in the same save**. The "entry added" popup names
   the variant. This confuses people: a Coastal Deerstalker unlocking "Wolf" is correct.
-- A variant unlocks when the player kills an NPC, casts a spell or scroll, or reads a book that
-  carries the keyword `Bestiary<Variant>` (`snow wolf` -> `BestiarySnow Wolf`). SPID puts the
-  keyword on NPCs, KID on spells, scrolls and books.
+- A variant unlocks through the keyword `Bestiary<Variant>` (`snow wolf` -> `BestiarySnow Wolf`) on
+  what the player kills, looks at closely (peaceful animals), casts, learns or reads. SPID puts it on
+  NPCs; KID on spells, scrolls, staff enchantments and books. Two pages have no keyword to read and are
+  unlocked by name in the DLL: Apparition and Lycanthrope.
 - The DLL keys entries by variant id alone, so an id can be used once (`01` checks).
 - A family whose members have their own names (Bear: Brown, Black, Ice) has no variant with the
   family's id. Its list name goes in `"families"` in `entries.json`; `01` writes a `list_only` file,
@@ -117,6 +118,15 @@ py -I src/Bestiary/tools/02-render-creatures.py "<variant>"      # see the creat
 .claude/skills/mod-test-loop/scripts/deploy.ps1 -Release "The Dragonborn's Bestiary - Enderal Conversion"
 ```
 
+Then check the result a second way (5 seconds, shares no code with `01`'s matching):
+
+```
+py -I src/Bestiary/tools/04-check-entries.py
+```
+
+It fails on a wrong keyword, loot nobody carries, or a resistance with no ability behind it, and
+lists every sentence about what hurts a creature beside what was built: read that list.
+
 `--report` prints, per entry, the NPCs matched, the resistances read and the loot with
 its chances. Deploy fails if the game holds a file: the game must be closed. **SPID and KID read their
 files at game start**, so a changed filter needs a restart; a changed picture or text does not
@@ -130,6 +140,13 @@ Give the user console commands, with the FormID taken from the record (a `:Skyri
 - kill: `player.placeatme 0007B30B`
 - summon: `player.addspell 0011C382`, then cast it
 - everything at once, for looking only: `set rpgui_devmode to 1`
+
+- read: `player.additem <book FormID> 1`, then read it
+- wolf form: `player.addperk 07029BCD`, `player.additem 0702EE24 1`, drink it outside any town
+
+**Test with a page this save does not have yet.** `check-logs.ps1` lists the pages in the save last loaded.
+A Ghostly Wolf tome "worked" once only because that page was already there; the log held nothing, and
+the feature was broken. Learning also does nothing for a spell the character already knows.
 
 The user's test save is usually reloaded each time, so earlier unlocks are gone: to show variant
 arrows, both variants must be unlocked in one session. Say what is *built* and what is *seen in
@@ -149,6 +166,8 @@ shared with other modlists, so it prints their times). Read them in this order:
 | `skse64.log`: DragonbornsBestiary not "loaded correctly" | wrong DLL, or the mod is not enabled in MO2 |
 | Bestiary log: no `Added variant <NAME>` for the entry | its JSON is not where the DLL looks: wrong folder, or our mod loses to another in MO2 |
 | Bestiary log: `Blocked attempt to open Bestiary during intro quest` | the **original mod is enabled** and its DLL is winning; ours removes that lock (Enderal keeps `MQ101` running) |
+| Bestiary log: nothing at all for what the player did | the event never came, or does not say what the code expects: the `skse-plugin` skill |
+| The game crashed | the `crash-dump` skill, before blaming the last change |
 | Bestiary log: `Player killed X` but no `added to Bestiary` | the NPC has no keyword: go to the SPID log |
 | SPID log: `Distribution for ... (Base: <EditorID>)` then `Nothing` | no filter matched that EditorID |
 | SPID log: one actor gets **two** Bestiary keywords, or a kill raises two counters | a filter reached it through its template; the `ExclusiveGroup` line is missing or the file is stale |
@@ -163,6 +182,6 @@ The user's screenshots land in `<modlistRoot>/overwrite/Root/ScreenShotNNN.png`;
 - Display names come from the record's English `Name`, never from the EditorID.
 - One NPC belongs to one entry; `01` fails on an overlap.
 - A creature with no entry is silent by design. Do not call that a bug; add the entry.
-- The DLL is committed like a `.pex`. After any change under `cpp/`, run `cpp/build.cmd`, and
+- The DLL is committed like a `.pex`; how to change it is the `skse-plugin` skill. After any change under `cpp/`, run `cpp/build.cmd`, and
   `py -I src/Bestiary/tools/03-dll-provenance.py` before a commit.
 - Jira: epic WD-131. Note new findings on the ticket they belong to.

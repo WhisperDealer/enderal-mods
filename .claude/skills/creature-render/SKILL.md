@@ -25,6 +25,8 @@ Say which you have: *rendered* is not *seen in the menu*.
 1. The entry's `render` NPC -> its skin (`WornArmor`, else the race's `Skin`) -> the armor addons
    that list its race -> their mesh paths. Enderal's size-variant races are often missing from the
    addon's race list; then the skin's last addon is used and a note is printed.
+   An entry with `race` in place of `render` (the Lycanthrope, which only the player becomes) uses
+   that race's own skin.
 2. Blender imports the meshes with their armature, applies the entry's `pose`, frames the posed
    model, and renders 1440x1440 on a transparent background (EEVEE, three suns).
 3. The render is cropped to what was drawn, scaled into the 720 canvas with a margin, and placed
@@ -83,7 +85,7 @@ This is a hand-set pose. Each section of the bestiary has its own picture ticket
 | The creature sits **right of the diamond** | two causes: perspective draws the near side larger (fixed by the crop), and the menu draws the canvas 30 px right of and 18 px below the diamond's centre (fixed by `NUDGE`, measured on Basenderal at 1920x1080) |
 | Fur or hair looks thin or sorts badly | materials are switched to dithered alpha and two-sided; check nothing reset that |
 | "Snow Wolf" is grey | correct: the record uses the plain wolf skin. Render what the game shows, and do not describe a look the model does not have |
-| Parts missing (no head, no weapon) | only the skin's armor addons are rendered: no outfit, no weapons, no head parts for humanoids. Say so; humanoids need more work (WD-135) |
+| Parts missing (no head, no weapon) | only the skin's armor addons are rendered: no outfit, no weapons, no head parts for humanoids. Say so; humanoids need more work (WD-159, People) |
 | A creature made of effects renders as a plain shell | shaders and particles are not rendered; use an in-game screenshot cut out instead |
 
 ## Measuring where the menu draws the picture
@@ -98,4 +100,5 @@ Change `NUDGE` in `02-render-creatures.py`, with the measurement in its comment.
 
 - Never hand-edit a DDS; change `entries.json` or the tools and re-render.
 - After changing the renderer itself, re-render **every** entry so the set stays consistent.
-- The pictures are committed (about 0.5 MB each). Storage before the full roster is WD-147.
+- The pictures are committed (about 0.5 MB each). How to store the full set is WD-147. An entry with no picture
+  has a transparent 64x64 placeholder, and `01`'s last line counts them.

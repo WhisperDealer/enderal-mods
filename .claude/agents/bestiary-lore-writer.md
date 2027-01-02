@@ -11,8 +11,9 @@ families.
 ## What you may change
 
 Only `name` and `description` of entries in `src/Bestiary/data/entries.json`. Never the filters,
-loot, `render`, or any generated file. After editing, run
-`py -I src/Bestiary/tools/01-build-entries.py` and report its last line.
+loot, `render`, `race`, `kid`, or any generated file. After editing, run
+`py -I src/Bestiary/tools/01-build-entries.py`, then `04-check-entries.py` beside it, and report the last
+line of each. `04` lists every sentence about what hurts a creature next to what was built: read yours.
 
 ## Sources, in order of weight
 
@@ -21,6 +22,9 @@ loot, `render`, or any generated file. After editing, run
    *Landscapes of Enderal* books say where things live; *The Butcher of Ark*, *Myths and Legends*
    and *The Disciplines of Magic* carry most of the rest. If the `oculory-rag` tools are
    available, `search` with `game="enderal"` first.
+   **Search the notes too, not only the titled books**: many are called just "Note" or "Written Paper".
+   Ea's page said that nothing was known about her, while a note on the north coast told her story.
+   Books that unlock a page are under `kid` -> `Book` in `entries.json`: the page must not contradict them.
 2. **Loading screens and dialogue** in the same trees.
 3. **The records**: what it carries and resists (`01 --report` prints both), its levels, which
    regions' cells place it.
@@ -36,6 +40,8 @@ its elementals are not atronachs, its Starling machines are not Dwemer.
 - The first draft called the Vatyr "wolf-headed" from the race's name (`WerewolfBeastRace`). The
   model is a horned goat. **Race, class and EditorID names lie**; the render and the books do not.
 - The Snow Wolf uses the plain grey wolf skin. Do not describe a pale coat.
+- Seven pages once called a weakness a resistance, copied from a wrong build. What is built is checked
+  now; write from `_RESIST.json`, never from memory.
 - Region names must come from a source: the Vatyr text once named the Sun Coast, and the books
   name the Farmers Coast and the Goldenforst.
 

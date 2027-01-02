@@ -87,6 +87,9 @@ once and cost a test round: the user tested a stale build.
 ## 5. Tell the user what to test, and from which save
 
 - Name the exact steps and what they should see.
+- **Check that the test can fail.** If the save already holds what the test should produce (a page
+  unlocked, a spell known, an item owned), it passes whether or not the change works. Look in the log of the
+  last run for what the save holds, and choose something it does not.
 - Say whether they need an **older save**: a quest that is already running keeps its old aliases,
   script properties and package conditions in the save. Changes to a StartGameEnabled quest need
   a save from before the plugin was first loaded, or before the stage in question.
@@ -100,10 +103,16 @@ once and cost a test round: the user tested a stale build.
 .claude/skills/mod-test-loop/scripts/papyrus-log.ps1 -Tag SunfiresLight -ScriptPrefix _SFL_
 ```
 
+Read it **also when the user says it worked**, and match each step to a line. A step with no line was not
+shown to work: say so, and keep its ticket open.
+
 Put `Debug.Trace("[<Tag>] ...")` at every decision point of a scene script (current package, sit
 state, distance), so one test answers what the NPC actually did. Logging must be on in the **MO2
 profile's** `Enderal.ini` (`bEnableLogging=1`, `bEnableTrace=1`), and the log is in **Skyrim
 SE's** Documents folder. Both are in CLAUDE.md.
+
+A DLL writes its own log in `Documents\My Games\Skyrim Special Edition\SKSE`. If the DLL stayed silent,
+use the `skse-plugin` skill; if the game crashed, `crash-dump`.
 
 ## 7. Record what you learned
 
