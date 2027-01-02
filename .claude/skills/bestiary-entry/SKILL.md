@@ -87,7 +87,7 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
   the `_NPC` / `_NPCRightHand` copies. A summoning staff is an `Enchantment` (`StaffEnchConjure...`).
   Apparitions have none: the DLL hears the mod event `Phasmalist_ApparationSummon`.
 - **`"peaceful": true`** lets the player unlock the page by pressing Activate at a calm, living one
-  (`ExamineAnimalInView` in the DLL; most Enderal animals raise no activate event).
+  (the game's activate event, and `ExamineAnimalInView` in the DLL for one slightly out of its reach).
 - **`also`**: EditorIDs of single creatures named otherwise (the dog Strietzl on the Dog page).
 - **Loot is not typed in** (since WD-136). `loot.py` reads it from the death item, inventory and
   outfit through every leveled list. To change how an item is filed or iconed, edit `classify`,

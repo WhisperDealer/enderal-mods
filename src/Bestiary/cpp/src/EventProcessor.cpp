@@ -177,9 +177,9 @@ void EventProcessor::OnApparition(bool summoned) {
     }
 }
 
-// Enderal: of its animals only dogs and horses can be activated at all; a cow, a bird or a Myrad
-// gives no activate event. So the activate key, pressed while looking at one from close by, counts
-// as examining it. Which creatures are peaceful is the faction's business, as in the event above.
+// The activate event above needs the animal under the crosshair and within the game's short reach.
+// This also accepts one a little farther off (a bird that will not let anyone near): the activate
+// key, pressed while looking at it, counts as examining it. Which creatures are peaceful is the faction's business, as in the event above.
 void EventProcessor::ExamineAnimalInView() {
     constexpr float kReach = 350.0f;        // from the player to the animal's outline, in game units
     constexpr float kSmallest = 45.0f;      // a sparrow still needs a fair target
