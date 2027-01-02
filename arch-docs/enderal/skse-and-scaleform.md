@@ -287,3 +287,6 @@
   are placed at alpha 154, but the journal's ring shape has alpha 153 in its own fills and QJO's is
   opaque. Text fields also need the same `CSMSettings` (gridFit) to draw the same size.
   `swfpatch` has `frame_colors`, `frame_matrices` and `csm_settings` for this. [verified in game 2026-12-21]
+- **`RE::SpellsLearned::Event` does not say which spell.** `Actor::AddSpell` (AE id 38716) in 1.7.104
+  sends it with the field never written, so `event->spell` is stack junk. Use the event as a signal and
+  read the player's `addedSpells`. [verified 2027-01-02 from the disassembly, and a tome that did nothing]

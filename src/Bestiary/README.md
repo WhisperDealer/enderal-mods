@@ -101,8 +101,8 @@ py src/Bestiary/tools/02-render-creatures.py         # images, from Enderal's me
 - **Summoning** (`kid` in `entries.json`) puts the page's keyword on the player's summon spells and on
   the enchantments of the three summoning staves. An apparition has no such spell: the DLL listens
   for the mod event SureAI's script sends, and leaves out the Phasmalist's workbench.
-- **Spell tomes** open no book menu, so the DLL listens for the game's spell-learned event instead and
-  reads the same keyword off the spell. Books carry theirs through `Book` in `kid`.
+- **Spell tomes** open no book menu, so the DLL listens for the game's spell-learned event instead. That
+  event does not say which spell, so it reads the keywords of every spell the player has learned. Books carry theirs through `Book` in `kid`.
 - **The Lycanthrope** has `race` in place of `names` and `render`: no NPC has that form, so the page has
   no loot and no SPID line. The DLL counts SureAI's mod event `Theriantrophist_Transformed`.
 - **Peaceful animals** (`"peaceful": true`) unlock when the player presses Activate while looking at a

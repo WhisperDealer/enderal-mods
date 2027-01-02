@@ -88,7 +88,7 @@ Rebuild the cache with `--rebuild-cache` on `01` after the reference trees chang
   Apparitions have none: the DLL hears the mod event `Phasmalist_ApparationSummon`.
   Map a `Book` only if it describes the creature, not if it just names it, and list every copy of it
   (open and closed tomes are separate records). Spell tomes need no `Book` line: they open no book
-  menu, and the DLL reads the keyword off the spell when it is learned.
+  menu, and the DLL reads the keywords of the player's learned spells whenever one is learned.
 - **`race`** in place of `names` and `render`: a form only the player takes (the Lycanthrope, counted
   through the mod event `Theriantrophist_Transformed`). No SPID line, no loot.
 - **`"peaceful": true`** lets the player unlock the page by pressing Activate at a calm, living one

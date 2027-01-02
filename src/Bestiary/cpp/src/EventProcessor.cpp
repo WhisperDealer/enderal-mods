@@ -140,18 +140,23 @@ void EventProcessor::CountTransformation(const std::string& variant) {
 
 // Enderal: learning a summon (from its spell tome, which opens no book menu) unlocks the page of
 // what it summons, by the keyword on the spell. Only casting it counts as a summon.
-RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::SpellsLearned::Event* event,
+// The event says that the player learned a spell, not which: Actor::AddSpell in 1.7.104 sends it
+// without ever filling in the spell. Never read event->spell; look through the learned spells.
+RE::BSEventNotifyControl EventProcessor::ProcessEvent(const RE::SpellsLearned::Event*,
                                                       RE::BSTEventSource<RE::SpellsLearned::Event>*) {
-    if (event && event->spell) {
-        SKSE::GetTaskInterface()->AddTask([this, spell = event->spell] {
-            auto* player = RE::PlayerCharacter::GetSingleton();
-            if (player && player->HasSpell(spell)) {
-                for (const auto& variant : getBestiaryKeywords(spell)) {
-                    logger::info("Player learned {} and knows {}", spell->GetName(), variant);
-                }
+    SKSE::GetTaskInterface()->AddTask([this] {
+        auto* player = RE::PlayerCharacter::GetSingleton();
+        if (!player) {
+            return;
+        }
+        const auto& learned = player->GetActorRuntimeData().addedSpells;
+        logger::debug("Player learned a spell and has {}", learned.size());
+        for (auto* spell : learned) {
+            if (spell) {
+                getBestiaryKeywords(spell);
             }
-        });
-    }
+        }
+    });
     return RE::BSEventNotifyControl::kContinue;
 }
 
