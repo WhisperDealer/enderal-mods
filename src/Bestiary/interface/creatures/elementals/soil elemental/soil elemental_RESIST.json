@@ -1,0 +1,22 @@
+{
+  "resistance": {
+    "r&w": [
+      "immune shock"
+    ],
+    "kye2": [
+      "immune shock"
+    ],
+    "req": [
+      "immune shock"
+    ],
+    "vanilla": [
+      "immune shock"
+    ]
+  },
+  "weakness": {
+    "r&w": [],
+    "kye2": [],
+    "req": [],
+    "vanilla": []
+  }
+}

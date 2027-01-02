@@ -1,0 +1,30 @@
+{
+  "resistance": {
+    "r&w": [
+      "immune poison"
+    ],
+    "kye2": [
+      "immune poison"
+    ],
+    "req": [
+      "immune poison"
+    ],
+    "vanilla": [
+      "immune poison"
+    ]
+  },
+  "weakness": {
+    "r&w": [
+      "silver"
+    ],
+    "kye2": [
+      "silver"
+    ],
+    "req": [
+      "silver"
+    ],
+    "vanilla": [
+      "silver"
+    ]
+  }
+}

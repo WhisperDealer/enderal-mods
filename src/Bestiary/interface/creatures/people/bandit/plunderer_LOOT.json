@@ -1,0 +1,28 @@
+{
+  "loot": [
+    [
+      "food",
+      "food"
+    ],
+    [
+      "weapons",
+      "slash"
+    ],
+    [
+      "armor",
+      "armor"
+    ],
+    [
+      "reinforced leather shield",
+      "shield"
+    ],
+    [
+      "steel arrow",
+      "pierce"
+    ],
+    [
+      "torches",
+      "fire"
+    ]
+  ]
+}

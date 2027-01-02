@@ -1,0 +1,16 @@
+{
+  "categories": {
+    "animals": "animals",
+    "beasts": "beasts",
+    "aquatic": "aquatic",
+    "insectoids": "insectoids",
+    "undead": "undead",
+    "spirits": "spirits",
+    "elementals": "elementals",
+    "monsters": "monsters",
+    "constructs": "constructs",
+    "people": "people",
+    "legends": "legends",
+    "story": "story"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "resistance": {
+    "r&w": [
+      "immune frost",
+      "magic"
+    ],
+    "kye2": [
+      "immune frost",
+      "magic"
+    ],
+    "req": [
+      "immune frost",
+      "magic"
+    ],
+    "vanilla": [
+      "immune frost",
+      "magic"
+    ]
+  },
+  "weakness": {
+    "r&w": [
+      "fire"
+    ],
+    "kye2": [
+      "fire"
+    ],
+    "req": [
+      "fire"
+    ],
+    "vanilla": [
+      "fire"
+    ]
+  }
+}

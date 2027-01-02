@@ -12,6 +12,11 @@
   `Data/SKSE/Plugins/fs_src.zip` (CMake + FetchContent at a pinned commit, no vcpkg, static CRT).
   `src/QuestJournalOverhaul/cpp/` is that pattern with nlohmann-json added. Build with `cpp/build.cmd`
   (VS 2026 + CMake are installed); the first configure fetches everything and takes a few minutes.
+- **Build with `ENABLE_SKYRIM_VR ON`, as EnderalSE.dll does.** With it OFF, this CommonLibSSE-GG calls
+  `Actor`'s and `TESObjectREFR`'s virtual functions past slot 0x90 by position in the header, and the
+  header has one entry too many: `IsDead()` and `IsInFaction()` ran their neighbours and answered
+  *true for every actor* (Bestiary, seen in the log 2027-01-01). Nothing warns or crashes. With VR ON
+  each call looks up its slot for the running game. Distrust a flat build whose test "always passes".
 - **Read `fs_src.zip` before writing a hook.** EnderalSE.dll already patches the journal: its
   `StayAtSystemPage` is the same `JournalMenu` vfunc 0x1/0x4 hook that "Stay at System Page NG"-style
   mods (QJO included) carry, so drop theirs. Its `DialogueMenuPatch::OpenJournal` records
@@ -282,3 +287,6 @@
   are placed at alpha 154, but the journal's ring shape has alpha 153 in its own fills and QJO's is
   opaque. Text fields also need the same `CSMSettings` (gridFit) to draw the same size.
   `swfpatch` has `frame_colors`, `frame_matrices` and `csm_settings` for this. [verified in game 2026-12-21]
+- **`RE::SpellsLearned::Event` does not say which spell.** `Actor::AddSpell` (AE id 38716) in 1.7.104
+  sends it with the field never written, so `event->spell` is stack junk. Use the event as a signal and
+  read the player's `addedSpells`. [verified 2027-01-02 from the disassembly, and a tome that did nothing]

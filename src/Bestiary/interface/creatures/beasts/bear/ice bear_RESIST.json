@@ -1,0 +1,22 @@
+{
+  "resistance": {
+    "r&w": [
+      "frost"
+    ],
+    "kye2": [
+      "frost"
+    ],
+    "req": [
+      "frost"
+    ],
+    "vanilla": [
+      "frost"
+    ]
+  },
+  "weakness": {
+    "r&w": [],
+    "kye2": [],
+    "req": [],
+    "vanilla": []
+  }
+}

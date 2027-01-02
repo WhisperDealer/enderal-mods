@@ -1,0 +1,36 @@
+{
+  "loot": [
+    [
+      "skull",
+      "skull"
+    ],
+    [
+      "ingredients",
+      "ingredient"
+    ],
+    [
+      "weapons",
+      "slash"
+    ],
+    [
+      "armor",
+      "armor"
+    ],
+    [
+      "shields",
+      "shield"
+    ],
+    [
+      "steel arrow",
+      "pierce"
+    ],
+    [
+      "lockpicks",
+      "key"
+    ],
+    [
+      "torches",
+      "fire"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "loot": [
+    [
+      "myrad heart",
+      "ingredient"
+    ],
+    [
+      "song of the winter",
+      "amulet"
+    ],
+    [
+      "fur of a black myrad",
+      "hideblack"
+    ],
+    [
+      "ingredients",
+      "ingredient"
+    ],
+    [
+      "pennies",
+      "gold"
+    ],
+    [
+      "weapons",
+      "slash"
+    ],
+    [
+      "ore and ingots",
+      "ore"
+    ],
+    [
+      "potions",
+      "potionhealth"
+    ]
+  ]
+}

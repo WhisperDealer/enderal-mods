@@ -1,0 +1,36 @@
+{
+  "loot": [
+    [
+      "food",
+      "food"
+    ],
+    [
+      "ingredients",
+      "ingredient"
+    ],
+    [
+      "pennies",
+      "gold"
+    ],
+    [
+      "weapons",
+      "slash"
+    ],
+    [
+      "staff of lightning",
+      "staff"
+    ],
+    [
+      "armor",
+      "armor"
+    ],
+    [
+      "leather shield",
+      "shield"
+    ],
+    [
+      "learning book: heavy armor, adept",
+      "book"
+    ]
+  ]
+}

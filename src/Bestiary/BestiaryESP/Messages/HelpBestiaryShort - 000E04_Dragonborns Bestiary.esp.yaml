@@ -1,0 +1,11 @@
+FormKey: 000E04:Dragonborns Bestiary.esp
+EditorID: HelpBestiaryShort
+Description:
+  TargetLanguage: English
+  Value: The Bestiary lists the creatures you have discovered. Select a category, then select a creature to learn about it. A diamond marks an unread entry. Use the arrows beside the variant names to view other variants.
+Name:
+  TargetLanguage: English
+  Value: Bestiary
+INAM: 0x00000000
+Flags:
+- MessageBox

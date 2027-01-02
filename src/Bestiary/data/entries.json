@@ -1,0 +1,3323 @@
+{
+  "categories": {
+    "animals": "animals",
+    "beasts": "beasts",
+    "aquatic": "aquatic",
+    "insectoids": "insectoids",
+    "undead": "undead",
+    "spirits": "spirits",
+    "elementals": "elementals",
+    "monsters": "monsters",
+    "constructs": "constructs",
+    "people": "people",
+    "legends": "legends",
+    "story": "story"
+  },
+  "families": {
+    "deer": "DEER",
+    "bird": "BIRD",
+    "bear": "BEAR",
+    "deerstalker": "DEERSTALKER",
+    "crab": "CRAB",
+    "crawler": "CRAWLER",
+    "spider": "SPIDER",
+    "ghost": "GHOST",
+    "troll": "TROLL",
+    "bandit": "BANDIT",
+    "mage": "MAGE",
+    "nehrimese": "NEHRIMESE",
+    "skaragg": "SKARAGG",
+    "sunborn": "SUNBORN",
+    "possessed": "POSSESSED",
+    "ghostly animal": "GHOSTLY ANIMAL",
+    "myths and legends": "MYTHS AND LEGENDS",
+    "darkhand": "DARKHAND",
+    "revenant": "REVENANT",
+    "outlaw": "OUTLAW",
+    "bandit leader": "BANDIT LEADER",
+    "renegade mage": "RENEGADE MAGE",
+    "pit fighter": "PIT FIGHTER",
+    "jakal": "JAKAL'S ARMY"
+  },
+  "entries": [
+    {
+      "category": "animals",
+      "creature": "deer",
+      "variant": "stag",
+      "name": "STAG",
+      "description": "Stags graze in the woods and meadows of Enderal, most of all in the Heartland. They are shy, and will be gone at the first careless step.\n\nFor anyone with a bow and an empty purse they are a blessing. The meat needs only a fire and a pinch of salt, and a merchant will take the pelt and antlers.",
+      "names": [
+        "Stag"
+      ],
+      "render": "_00E_Hirsch",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "deer",
+      "variant": "elk",
+      "name": "ELK",
+      "description": "The elk is the largest of Enderal's deer, and the rarest. Many hunters go years between one sighting and the next.\n\nIt gives the same meat, pelt and antlers as the common stag.",
+      "names": [
+        "Elk"
+      ],
+      "render": "_00E_Elch",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "rabbit",
+      "variant": "rabbit",
+      "name": "RABBIT",
+      "description": "Rabbits live wherever there is grass to eat and a hole to hide in, on farmland and in the wild alike.\n\nThey are quick and hard to hit, and there is little on them for the trouble. Some people carry the foot for luck.",
+      "names": [
+        "Rabbit"
+      ],
+      "render": "_00E_Hase",
+      "also": [
+        "_00E_Flusshaim_HaseZarasutra"
+      ],
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "fox",
+      "variant": "fox",
+      "name": "FOX",
+      "description": "Foxes keep to the edges of Enderal's woods and fields, hunting small animals and the odd chicken. They want nothing to do with people and run when they see one.\n\nTrappers hunt them for their pelts.",
+      "names": [
+        "Fox"
+      ],
+      "render": "_02E_Fuchs",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "fox",
+      "variant": "snow fox",
+      "name": "SNOW FOX",
+      "description": "The snow fox lives in the cold heights of Enderal, where few other small hunters can find a living.\n\nLike its cousin of the lowlands it is harmless to people, and is hunted only for its pelt.",
+      "names": [
+        "Snow Fox"
+      ],
+      "render": "_10E_Fuchs",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "fox",
+      "variant": "rabid fox",
+      "name": "RABID FOX",
+      "description": "A healthy fox runs from people. A rabid one does not. It has lost its fear along with its wits, and will go for the legs of anyone who comes near.\n\nIt is a small animal and soon dealt with, but farmers on the Farmers Coast are quick to put one down when it is seen.",
+      "names": [
+        "Rabid Fox"
+      ],
+      "render": "_04E_TollwuetigerFuchs"
+    },
+    {
+      "category": "animals",
+      "creature": "goat",
+      "variant": "goat",
+      "name": "GOAT",
+      "description": "Goats are kept on farms across Enderal, and wild ones climb the hills and mountains. They ask for little and stand the cold well.\n\nThey give meat and skins, and do no harm to anyone who leaves them in peace.",
+      "names": [
+        "Goat"
+      ],
+      "render": "_00E_GoatDomestic",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "cow",
+      "variant": "cow",
+      "name": "COW",
+      "description": "Cows are raised on the fields of the Suncoast and the farms of the Heartland. They give the Endraleans meat, milk and hide.\n\nEvery cow belongs to someone, and farmers remember faces.",
+      "names": [
+        "Cow"
+      ],
+      "render": "_00E_Cow",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "pig",
+      "variant": "pig",
+      "name": "PIG",
+      "description": "Pigs and their piglets are a common sight on Endralean farms, and even behind the walls of Ark. They eat whatever the household leaves over.\n\nThey are harmless, and worth most to the people who own them.",
+      "names": [
+        "Pig",
+        "Piglet"
+      ],
+      "render": "_00E_Ark_Pig",
+      "also": [
+        "_00E_Affinity_Message_Actor_01",
+        "_00E_Affinity_Message_Actor_02",
+        "_00E_FS_NQ07_Alfons",
+        "_00E_FS_NQ07_Egberta",
+        "_00E_FS_NQ07_Manfred"
+      ],
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "chicken",
+      "variant": "chicken",
+      "name": "CHICKEN",
+      "description": "Hardly a farm or market in Enderal is without its chickens and chicks. They are kept for their eggs and their meat.\n\nNo traveler was ever in danger from one. The farmer is another matter.",
+      "names": [
+        "Chicken",
+        "Chick"
+      ],
+      "render": "_00E_Chicken",
+      "also": [
+        "_00E_Flusshaim_ChickenElfriede"
+      ],
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "horse",
+      "variant": "horse",
+      "name": "HORSE",
+      "description": "Horses carry riders and goods along Enderal's roads. They can be bought for a small price in front of Ark's gates, and shorten a journey considerably.\n\nA good horse is a companion first and a beast of burden second.",
+      "names": [
+        "Horse",
+        "Wild Horse"
+      ],
+      "render": "CapitalCityGuardHorse02",
+      "also": [
+        "_00E_NQ06Bonni"
+      ],
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "horse",
+      "variant": "donkey",
+      "name": "DONKEY",
+      "description": "The donkey is the poor man's horse: slower, more stubborn, and far cheaper to feed. Peddlers and farmers rely on them to carry loads over roads that would trouble a cart.",
+      "names": [
+        "Donkey",
+        "Burro"
+      ],
+      "render": "_00E_Donkey",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "dog",
+      "variant": "dog",
+      "name": "DOG",
+      "description": "Many Endraleans keep dogs, as shepherds, as comrades for the hunt, or simply as loyal companions. They guard farms and mills, and greet strangers with more noise than malice.",
+      "names": [
+        "Dog"
+      ],
+      "render": "_00E_Dog",
+      "also": [
+        "_00E_Bauernkueste_HundBruna",
+        "_00E_Bauernkueste_HundRufus",
+        "_00E_Bauernkueste_HundSep",
+        "_00E_Flusshaim_Dog",
+        "_00E_HundBelloFlee",
+        "_00E_HundSandbox",
+        "_00E_MQ11c_DogThorus"
+      ],
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "sparrow",
+      "name": "SPARROW",
+      "description": "Sparrows are the most common of Enderal's small birds. They gather around farms, mills and city walls, wherever there is grain to steal.",
+      "names": [
+        "Sparrow"
+      ],
+      "render": "_00E_Bird_Sparrow01",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "firefinch",
+      "name": "FIREFINCH",
+      "description": "The firefinch is a small bird found in many parts of Enderal, seen more often in flight than at rest.",
+      "names": [
+        "Firefinch"
+      ],
+      "render": "_00E_Bird_Firefinch",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "pheasant",
+      "name": "PHEASANT",
+      "description": "Pheasants keep to the meadows and light woods of the Heartland. They would sooner run than fly, and their meat is a welcome change from venison.",
+      "names": [
+        "Pheasant"
+      ],
+      "render": "_00E_Bird_Pheasant",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "seagull",
+      "name": "SEAGULL",
+      "description": "Seagulls circle every harbor and beach in Enderal. Fishermen curse them as thieves, and sailors are glad of them, for they mean that land is near.",
+      "names": [
+        "Seagull"
+      ],
+      "render": "_00E_Bird_Seagull",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "kingfisher",
+      "name": "KINGFISHER",
+      "description": "The kingfisher waits above still or slow water and dives for small fish. Most are seen along the southern coast.",
+      "names": [
+        "Kingfisher"
+      ],
+      "render": "_00E_Bird_Kingfisher",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "oystercatcher",
+      "name": "OYSTERCATCHER",
+      "description": "A bird of the shoreline, the oystercatcher walks the beach at the water's edge in search of shellfish.",
+      "names": [
+        "Oystercatcher"
+      ],
+      "render": "_00E_Bird_Ooystercatcher",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "magpie",
+      "name": "MAGPIE",
+      "description": "Magpies are clever, noisy birds found near roads and crossroads. Folk say they will carry off anything that shines.",
+      "names": [
+        "Magpie"
+      ],
+      "render": "_00E_Bird_Magpie",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "crow",
+      "name": "CROW",
+      "description": "Crows live close to people, and in Ark they are at home on the roofs of the poorer streets. They eat what others throw away.",
+      "names": [
+        "Crow"
+      ],
+      "render": "_00E_Bird_Crow",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "raven",
+      "name": "RAVEN",
+      "description": "Ravens are larger than crows and keep more to themselves. They are known in the lake country and around lonely mills.",
+      "names": [
+        "Raven"
+      ],
+      "render": "_00E_Bird_Raven",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "pigeon",
+      "name": "PIGEON",
+      "description": "Pigeons nest on roofs and in towers, and are found in villages as well as in the wild. Their feathers are of some use.",
+      "names": [
+        "Pigeon"
+      ],
+      "render": "_00E_Bird_PidgeonTaube03",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "bird",
+      "variant": "wood grouse",
+      "name": "WOOD GROUSE",
+      "description": "The wood grouse is a shy bird of the forest floor and seldom shows itself. Its meat is much like a pheasant's.",
+      "names": [
+        "Wood Grouse"
+      ],
+      "render": "_00E_Bird_GrouseSemicolor",
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "myrad",
+      "variant": "myrad",
+      "name": "MYRAD",
+      "description": "Myrads are great winged animals that carry travelers across Enderal. Keepers look after them in high towers, and for a few pennies anyone may fly with them, faster and more safely than by any road.\n\nTo many people they are a symbol of freedom from all earthly concerns.",
+      "names": [
+        "Myrad"
+      ],
+      "render": "_00E_Ark_Myrad_0",
+      "also": [
+        "_00E_Ark_Myrad_Berylo"
+      ],
+      "peaceful": true
+    },
+    {
+      "category": "animals",
+      "creature": "myrad",
+      "variant": "black myrad",
+      "name": "BLACK MYRAD",
+      "description": "Black Myrads are few, and the tame ones carry the rich and their couriers for a fortune. This one has never carried anybody.\n\nA wild Black Myrad is among the most dangerous animals on Vyn. It comes from above, and there is nowhere to hide on open ground.",
+      "names": [
+        "Black Myrad"
+      ],
+      "render": "_00E_Wild_Myrad",
+      "unique": true
+    },
+    {
+      "category": "animals",
+      "creature": "myrad",
+      "variant": "ygnrok",
+      "name": "Y'GNROK",
+      "description": "Several supply ships were attacked and destroyed off Duneville by a wild myrad. The people there believe it to be the legendary predator Y'gnrok, born again.\n\nWhether or not that is true, there is a bounty of 500 pennies on its head.",
+      "names": [
+        "Y'gnrok"
+      ],
+      "render": "_50E_NQBounty03_03_Myrad",
+      "unique": true
+    },
+    {
+      "category": "beasts",
+      "creature": "wolf",
+      "variant": "wolf",
+      "name": "WOLF",
+      "description": "Wolves hunt across most of Enderal. A lone wolf will think twice about a well-armed traveler. A pack will not, and where one wolf is seen there are usually others close by.\n\nThey have grown unusually aggressive of late. Some arcanists blame the same illness that has driven people mad.\n\nHunters take the pelt, the claws and the meat.",
+      "names": [
+        "Wolf"
+      ],
+      "render": "_10E_Wolf"
+    },
+    {
+      "category": "beasts",
+      "creature": "wolf",
+      "variant": "starving wolf",
+      "name": "STARVING WOLF",
+      "description": "Starving wolves roam the hills and roads of the Suncoast. Hunger has weakened them, but it has also cost them their caution, and they attack whatever crosses their path.\n\nOne of them is no great danger. They seldom come as one.",
+      "names": [
+        "Starving Wolf"
+      ],
+      "render": "_05E_HungrigerWolf"
+    },
+    {
+      "category": "beasts",
+      "creature": "wolf",
+      "variant": "snow wolf",
+      "name": "SNOW WOLF",
+      "description": "Snow wolves live in Enderal's frozen north, among the mountains and the ice.\n\nThey are larger and far stronger than the wolves of the lowlands, and the cold that slows a traveler does nothing to slow them. Those who cross the mountains are advised to keep a fire burning and their weapons within reach.",
+      "names": [
+        "Snow Wolf",
+        "Young Snow Wolf"
+      ],
+      "render": "_35E_Schneewolf"
+    },
+    {
+      "category": "beasts",
+      "creature": "wolf",
+      "variant": "coastal deerstalker",
+      "name": "COASTAL DEERSTALKER",
+      "description": "The coastal deerstalker is a small wolf of Enderal's shores, and often the first predator a newcomer to the island meets.\n\nIt is lighter and weaker than the wolves of the inland woods, and one alone is little threat to anyone with a weapon in hand. They seldom hunt alone.\n\nIt yields the same pelt, claws and meat as its larger kin.",
+      "names": [
+        "Coastal Deerstalker"
+      ],
+      "render": "_03E_Coastprawler"
+    },
+    {
+      "category": "beasts",
+      "creature": "bear",
+      "variant": "brown bear",
+      "name": "BROWN BEAR",
+      "description": "Brown bears live in Enderal's forests and hills, and in the caves they take as dens. A bear will not tolerate anyone near its den or its kill, and can outrun a man over short ground.\n\nYoung bears are a fair fight for a prepared traveler. A full-grown one is not.\n\nThe pelt and claws fetch a good price.",
+      "names": [
+        "Brown Bear",
+        "Young Brown Bear",
+        "Powerful Brown Bear"
+      ],
+      "render": "_26E_Braunbaer"
+    },
+    {
+      "category": "beasts",
+      "creature": "bear",
+      "variant": "black bear",
+      "name": "BLACK BEAR",
+      "description": "The black bear is smaller than the brown, and found mostly in the woods of the Heartland. It is no less ready to fight when it is surprised.\n\nCaves that look empty are best entered with care. Its dark pelt is valued by merchants.",
+      "names": [
+        "Black Bear",
+        "Young Black Bear"
+      ],
+      "render": "_07E_JungerSchwarzbr"
+    },
+    {
+      "category": "beasts",
+      "creature": "bear",
+      "variant": "panda",
+      "name": "PANDA",
+      "description": "No panda has ever been seen in the wild in Enderal. The only ones known are called up by magic, and stay no longer than the spell that brought them.\n\nIt is hard to take one seriously. That lasts until it fights, for it has all the strength of a bear.",
+      "names": [
+        "Panda"
+      ],
+      "render": "_30E_FS_SummonablePanda_Player",
+      "kid": {
+        "Spell": [
+          "_30E_FS_SummonPandaSP"
+        ]
+      }
+    },
+    {
+      "category": "beasts",
+      "creature": "bear",
+      "variant": "ice bear",
+      "name": "ICE BEAR",
+      "description": "The ice bear rules the snowfields and frozen passes of Enderal's north. It is the strongest of the island's bears, and the cold does nothing to slow it.\n\nThose who must cross its hunting grounds should do so in company. Its pelt is worth the danger only to the very skilled.",
+      "names": [
+        "Ice Bear"
+      ],
+      "render": "_45E_Eisbaer"
+    },
+    {
+      "category": "beasts",
+      "creature": "deerstalker",
+      "variant": "mountain deerstalker",
+      "name": "MOUNTAIN DEERSTALKER",
+      "description": "The mountain deerstalker is a great cat of Enderal's passes and high slopes. It shares a name with the small wolf of the coast, but nothing else.\n\nIt stalks its prey unseen and strikes at close range. Pelt and teeth can both be sold.",
+      "names": [
+        "Mountain Deerstalker",
+        "Young Mountain Deerstalker"
+      ],
+      "render": "_30E_Gebirgspirscher"
+    },
+    {
+      "category": "beasts",
+      "creature": "deerstalker",
+      "variant": "shadow deerstalker",
+      "name": "SHADOW DEERSTALKER",
+      "description": "The shadow deerstalker is a rare hunting cat, a near relative of the mountain deerstalker. Few people see it before it attacks.\n\nIt relies on surprise and speed. Whoever survives its first leap has survived the worst of it.",
+      "names": [
+        "Shadow Deerstalker"
+      ],
+      "render": "_22E_Schattenpirscher"
+    },
+    {
+      "category": "beasts",
+      "creature": "lion",
+      "variant": "lion",
+      "name": "LION",
+      "description": "Lions are among the strongest of Enderal's great cats. They fear nothing that walks on two legs, and do not give way to travelers.\n\nWhere a lion is found, lionesses are seldom far.",
+      "names": [
+        "Lion"
+      ],
+      "render": "_31E_Lion"
+    },
+    {
+      "category": "beasts",
+      "creature": "lion",
+      "variant": "lioness",
+      "name": "LIONESS",
+      "description": "The lioness is a little smaller than the lion, and every bit as dangerous. She is fast, patient, and rarely hunts without help close by.",
+      "names": [
+        "Lioness"
+      ],
+      "render": "_25E_Lioness"
+    },
+    {
+      "category": "beasts",
+      "creature": "leopard",
+      "variant": "leopard",
+      "name": "LEOPARD",
+      "description": "The leopard is the most powerful of Enderal's spotted hunters, and a loner. It closes the distance to its prey in a few bounds.\n\nA shield is of more use against it than a bow.",
+      "names": [
+        "Leopard"
+      ],
+      "render": "_36E_Leopard"
+    },
+    {
+      "category": "beasts",
+      "creature": "leopard",
+      "variant": "panther",
+      "name": "PANTHER",
+      "description": "Panthers are close kin to the leopard, and far more common. They hunt in the undergrowth, where they are easily overlooked.\n\nTravelers are advised to listen as much as look.",
+      "names": [
+        "Panther"
+      ],
+      "render": "_27E_Panther"
+    },
+    {
+      "category": "beasts",
+      "creature": "tiger",
+      "variant": "tiger",
+      "name": "TIGER",
+      "description": "The tiger is a rare and mighty cat. It hunts alone, and it defends its ground against all comers, people included.\n\nIts pelt is prized, and has cost more than one hunter his life.",
+      "names": [
+        "Tiger"
+      ],
+      "render": "_31E_Tiger"
+    },
+    {
+      "category": "beasts",
+      "creature": "four tusk",
+      "variant": "four tusk",
+      "name": "FOUR TUSK",
+      "description": "The Four Tusk is the largest animal on Enderal's land. It is peaceful for as long as it is left alone, and the ground shakes when it is not.\n\nOnly a fool hunts one by himself. The ivory of its tusks commands a high price.",
+      "names": [
+        "Four Tusk",
+        "Old Fourtusk"
+      ],
+      "render": "_55E_AltesMammuth"
+    },
+    {
+      "category": "beasts",
+      "creature": "tyarge",
+      "variant": "tyarge",
+      "name": "TYARGE",
+      "description": "Tyarges are strong, aggressive beasts that live in the overgrown parts of the Powder Desert, where palms and thick brush hide them well.\n\nCold troubles them little, but they shy from fire. The old ones are the worst. The fat is used in alchemy, and the pelt is sold.",
+      "names": [
+        "Tyarge",
+        "Old Tyarge"
+      ],
+      "render": "_35E_JungleTyarge"
+    },
+    {
+      "category": "beasts",
+      "creature": "steppe crusher",
+      "variant": "steppe crusher",
+      "name": "STEPPE CRUSHER",
+      "description": "The steppe crusher is a heavy grazing animal of Enderal's dry southern lands. It does not go looking for a fight.\n\nIt does not run from one either. Those who wound a steppe crusher soon learn where its name comes from.",
+      "names": [
+        "Steppe Crusher"
+      ],
+      "render": "_25E_Steppecrusher"
+    },
+    {
+      "category": "beasts",
+      "creature": "glacier hound",
+      "variant": "glacier hound",
+      "name": "GLACIER HOUND",
+      "description": "Glacier hounds live in the northern mountains of Enderal. They are heavy, thick-skinned animals, and will defend themselves fiercely.\n\nSo few of them are left that the Order has forbidden hunting them. Their tusks and meat are traded all the same.",
+      "names": [
+        "Glacier Hound"
+      ],
+      "render": "_55E_Gletscherhund"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "rat",
+      "name": "RAT",
+      "description": "Rats live in cellars, ruins and holds all over Enderal. They are a nuisance rather than a danger, and worse for the grain than for the people.",
+      "names": [
+        "Rat"
+      ],
+      "render": "_01E_Ratte"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "pit rat",
+      "name": "PIT RAT",
+      "description": "Pit rats live in caves, mines and old tunnels, where they grow larger than their cousins in the towns. A full-grown one will bite anything that corners it.\n\nMiners count them among the lesser evils below ground.",
+      "names": [
+        "Pit Rat",
+        "Fully-Grown Rat"
+      ],
+      "render": "_05E_Grubenratte"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "sewer rat",
+      "name": "SEWER RAT",
+      "description": "The sewer rat is at home beneath Ark, in the drains and the alleys of the Undercity. It is small, filthy and everywhere.",
+      "names": [
+        "Sewer Rat"
+      ],
+      "render": "_01E_UndercityRatte"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "desert rat",
+      "name": "DESERT RAT",
+      "description": "The desert rat has made itself at home in the dry and abandoned places of the south. It lives in empty houses and cellars, on whatever their owners left behind.",
+      "names": [
+        "Desert Rat"
+      ],
+      "render": "_15E_DesertRat"
+    },
+    {
+      "category": "beasts",
+      "creature": "rat",
+      "variant": "mad rat",
+      "name": "MAD RAT",
+      "description": "Something has driven these rats mad. They are large, they feel no fear, and they attack in numbers.\n\nThey are found in barns, cellars and ruins in many parts of Enderal. Anyone who hears scratching behind a door should have a weapon ready before opening it.",
+      "names": [
+        "Mad Rat"
+      ],
+      "render": "_15E_Muratte"
+    },
+    {
+      "category": "aquatic",
+      "creature": "crab",
+      "variant": "river crab",
+      "name": "RIVER CRAB",
+      "description": "River crabs live by lakes, seashores and big rivers. They pose almost no risk, though they will pinch if stepped on.\n\nThe shell is used by alchemists.",
+      "names": [
+        "River Crab"
+      ],
+      "render": "_03E_Crab"
+    },
+    {
+      "category": "aquatic",
+      "creature": "crab",
+      "variant": "king crab",
+      "name": "KING CRAB",
+      "description": "The king crab is the enormous relative of the river crab, and shares its shores. Many people who knew only the small ones have died between its pincers.\n\nIts shell turns aside a careless blow. It is best fought on dry land.",
+      "names": [
+        "King Crab",
+        "Imposing King Crab"
+      ],
+      "render": "_08E_KingscrabNormal"
+    },
+    {
+      "category": "aquatic",
+      "creature": "bonefish",
+      "variant": "bonefish",
+      "name": "BONEFISH",
+      "description": "Bonefish hunt in the dark water of caves and flooded ruins. They are quick and have a taste for flesh, and a swimmer is an easy meal.\n\nNow and then a gem is found in the belly of one. It is better not to ask how it came there.",
+      "names": [
+        "Bonefish"
+      ],
+      "render": "_15E_Bonefish"
+    },
+    {
+      "category": "aquatic",
+      "creature": "gareasnake",
+      "variant": "gareasnake",
+      "name": "GAREASNAKE",
+      "description": "The gareasnake is a large hunter of deep water, and is seldom seen. Most who meet one are swimming at the time, and do not get the chance to describe it.\n\nIf the water moves against the current, get out of it.",
+      "names": [
+        "Gareasnake"
+      ],
+      "render": "_30E_Underwaterbeast"
+    },
+    {
+      "category": "insectoids",
+      "creature": "crawler",
+      "variant": "moss crawler",
+      "name": "MOSS CRAWLER",
+      "description": "Moss crawlers are large spiders that nest in the damp woods and caves of Enderal's milder regions. Their young are the size of a dog. The mothers are the size of a cart.\n\nA moss crawler spits its venom from a distance before it closes in, and a nest is rarely home to just one.\n\nThe venom can be collected from the body.",
+      "names": [
+        "Moss Crawler",
+        "Young Moss Crawler",
+        "Large Moss Crawler",
+        "Moss Crawler Mother",
+        "Mighty Moss Crawler"
+      ],
+      "render": "_05E_Mooskrabbler"
+    },
+    {
+      "category": "insectoids",
+      "creature": "crawler",
+      "variant": "frost crawler",
+      "name": "FROST CRAWLER",
+      "description": "Frost crawlers are the moss crawler's kin in the cold north. They nest in mountain caves, mines and frozen passes.\n\nThey are stronger than their cousins of the lowlands, and the mothers are larger than a horse and cart. Nobody should enter such a nest alone.",
+      "names": [
+        "Frost Crawler",
+        "Frost Crawler Mother"
+      ],
+      "render": "_50E_FrostSpiderGiant"
+    },
+    {
+      "category": "insectoids",
+      "creature": "spider",
+      "variant": "tunnel spider",
+      "name": "TUNNEL SPIDER",
+      "description": "Tunnel spiders live below ground, in mines, caves and the passages of old ruins. They feel the steps of an intruder long before they can be seen.\n\nEach nest has a queen, larger and more venomous than the rest.",
+      "names": [
+        "Tunnel Spider",
+        "Tunnel Spider Queen",
+        "Spider"
+      ],
+      "render": "_05E_Tunnelspider"
+    },
+    {
+      "category": "insectoids",
+      "creature": "spider",
+      "variant": "sand spider",
+      "name": "SAND SPIDER",
+      "description": "Sand spiders live in the ruins and pits of the Powder Desert. They are smaller than the desert spider, and come in greater numbers.\n\nTheir eggs are collected by alchemists, usually in a hurry.",
+      "names": [
+        "Sand Spider"
+      ],
+      "render": "_30E_DesertSpiderSmall"
+    },
+    {
+      "category": "insectoids",
+      "creature": "spider",
+      "variant": "desert spider",
+      "name": "DESERT SPIDER",
+      "description": "The desert spider shelters from the sun in caves, cellars and abandoned houses in the south. It waits there for whatever comes in out of the heat.\n\nThe queens grow to a monstrous size and rarely leave the nest.",
+      "names": [
+        "Desert Spider",
+        "Desert Spider Queen"
+      ],
+      "render": "_30E_DesertSpider"
+    },
+    {
+      "category": "insectoids",
+      "creature": "spider",
+      "variant": "princess aisolon",
+      "name": "PRINCESS AÏSOLÔN",
+      "description": "In the hall of a princess beneath the Undercity sits a spider of monstrous size. Those who found her gave her the name of the place, Aïsolôn, and not entirely as a joke.\n\nShe holds court there, and everyone who comes is invited to stay.",
+      "names": [
+        "Princess Aïsolôn"
+      ],
+      "render": "_20E_UndercityPrincessAisolon",
+      "unique": true
+    },
+    {
+      "category": "insectoids",
+      "creature": "pus beetle",
+      "variant": "pus beetle",
+      "name": "PUS BEETLE",
+      "description": "Pus beetles are mainly found in the Powder Desert, but they also live in old ruins and tombs. They do not look very imposing.\n\nMany reckless treasure hunters have succumbed to their poison. Poison, in turn, is of little use against them.",
+      "names": [
+        "Pus Beetle",
+        "Abortive Pus Beetle"
+      ],
+      "render": "_31E_Pusbug"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "lost one",
+      "name": "LOST ONE",
+      "description": "Lost Ones are the dead who walk. They haunt crypts, ruins and forgotten places throughout Enderal, and they attack the living on sight.\n\nSome are raised on purpose. Entropists are known to fill a corpse with artificial life and bind it to their will. The faithful say that becoming a Lost One is the fate of those who strayed from their Path, and that the blade is a mercy to them.\n\nLost Ones carry whatever they were buried with. Cold troubles them little, and poison not at all.",
+      "names": [
+        "Lost One"
+      ],
+      "render": "_08E_LostOne_Range0900",
+      "kid": {
+        "Book": [
+          "_00E_BookThePath06Open",
+          "_00E_BookThePathClosed06"
+        ]
+      }
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "fleshless lost one",
+      "name": "FLESHLESS LOST ONE",
+      "description": "Nothing is left of these dead but bones and the magic that holds them upright. They are the most common of the Lost Ones, and the frailest.\n\nThey still know how to hold a blade or draw a bow. Poison has nothing in them to work on.",
+      "names": [
+        "Fleshless Lost One"
+      ],
+      "render": "_02E_Skelett_Range1200",
+      "kid": {
+        "Spell": [
+          "_07E_SpellSummonSkeleton"
+        ]
+      }
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "awoken lost one",
+      "name": "AWOKEN LOST ONE",
+      "description": "Some of the fleshless dead are stronger than others. People call these the Awoken. They move with more purpose, and have not forgotten how to fight.\n\nThey are met in tombs and crypts all over Enderal, often several at once.",
+      "names": [
+        "Awoken Lost One"
+      ],
+      "render": "_25E_SkelettBogen_Range1200"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "withered lost one",
+      "name": "WITHERED LOST ONE",
+      "description": "These dead have dried out instead of rotting. They are found in the tombs and houses of the south and in old caves.\n\nFrost does them little harm, and poison none.",
+      "names": [
+        "Withered Lost One"
+      ],
+      "render": "_30E_LostOneDesert01"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "decayed lost one",
+      "name": "DECAYED LOST ONE",
+      "description": "The decayed Lost Ones have been dead for a long time, and it shows. They haunt forts, monasteries and ruins, many of them in and around the Goldenforst.\n\nThey are tougher than their state suggests.",
+      "names": [
+        "Decayed Lost One"
+      ],
+      "render": "_25E_Skelett03_Aggressive"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "rotting lost one",
+      "name": "ROTTING LOST ONE",
+      "description": "A rotting Lost One is announced by its smell. Flesh still clings to it, and with the flesh some of the strength it had in life.\n\nThey are met in tombs, and in the sewers and cellars beneath abandoned places.",
+      "names": [
+        "Rotting Lost One"
+      ],
+      "render": "_30E_LostOneDesert_Range1200"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "plated lost one",
+      "name": "PLATED LOST ONE",
+      "description": "Some of the dead were buried in their armor, and rise in it. The steel is old, but it still turns a blade.\n\nHeavy weapons serve better against them than light ones.",
+      "names": [
+        "Plated Lost One"
+      ],
+      "render": "_17E_LostOneBlackVer6_Aggressive"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "grotesque lost one",
+      "name": "GROTESQUE LOST ONE",
+      "description": "Now and then the dead come back as something that was never one man. The grotesque Lost One is a towering mass of dead flesh, and every blow it lands can break bones.\n\nIt is slow. That is the only good thing to be said about it.",
+      "names": [
+        "Grotesque Lost One"
+      ],
+      "render": "_50E_LostOneGiant"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "controlled lost one",
+      "name": "CONTROLLED LOST ONE",
+      "description": "Most Lost Ones are mindless. These move as if someone else did their thinking for them, side by side and without hesitation.\n\nWhoever sees the dead keep ranks should wonder who gives the orders.",
+      "names": [
+        "Controlled Lost One"
+      ],
+      "render": "_00E_MQ16_LostOne02",
+      "kid": {
+        "Book": [
+          "_00E_BookMagicDisciplinesEntropy"
+        ]
+      }
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "lost fleshmaggot sufferer",
+      "name": "LOST FLESHMAGGOT SUFFERER",
+      "description": "Fleshmaggots are the scourge of the Undercity. They eat the sick alive, and there is little even the Apothecarii can do against them.\n\nThese are the ones for whom death was not the end. Those who knew them would not do so now.",
+      "names": [
+        "Lost Fleshmaggot Sufferer"
+      ],
+      "render": "_35E_LostOne_Rhalata_03"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "lord of the lost ones",
+      "name": "LORD OF THE LOST ONES",
+      "description": "Where many Lost Ones gather, one of them is often far stronger than the rest. The others seem to follow it, though nobody can say why.\n\nSuch a lord is a match for a whole party of adventurers. It is often found beside the riches of the grave it came from.",
+      "names": [
+        "Lord of the Lost Ones"
+      ],
+      "render": "_30E_LostOneLord_Range1200"
+    },
+    {
+      "category": "undead",
+      "creature": "lost one",
+      "variant": "servant",
+      "name": "SERVANT",
+      "description": "These dead still wear the clothes of a great house and go about its halls as if their service had never ended.\n\nSome do not seem to notice the living at first. It is a mistake to rely on that.",
+      "names": [
+        "Servant",
+        ""
+      ],
+      "eids": [
+        "DalGalarDeadServant"
+      ],
+      "render": "25E_DalGalarDeadServant_SC08_05"
+    },
+    {
+      "category": "undead",
+      "creature": "darkhand",
+      "variant": "krustis darkhand",
+      "name": "KRUSTIS DARKHAND",
+      "description": "The Darkhands were a family of necromancers, and not one of them stayed in the grave. Krustis lies in the crypt beneath Ark, closer to the living than any of the others.\n\nHe is the weakest of them. That is not saying much.",
+      "names": [
+        "Krustis Darkhand"
+      ],
+      "render": "_19E_Boss_KurstisDunkelhand",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "darkhand",
+      "variant": "sabat darkhand",
+      "name": "SABAT DARKHAND",
+      "description": "Sabat Darkhand made the abandoned monastery of Westgard his own. The brothers who once prayed there now serve him.\n\nHis staff hurls fire, and he does not mind what else burns.",
+      "names": [
+        "Sabat Darkhand"
+      ],
+      "render": "_33E_Boss_SabatDunkelhand",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "darkhand",
+      "variant": "mustok darkhand",
+      "name": "MUSTOK DARKHAND",
+      "description": "Mustok Darkhand was buried in the Powder Desert, in a sand pit that hardly anyone would look at twice.\n\nThat may have been the intention. The spiders do not disturb him, and he throws fire at everyone else.",
+      "names": [
+        "Mustok Darkhand"
+      ],
+      "render": "_38E_Boss_MustokDunkelhand",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "darkhand",
+      "variant": "enma darkhand",
+      "name": "ENMA DARKHAND",
+      "description": "Enma Darkhand sits in the throne room of Old Askamahn, among the dead of a far older people.\n\nNobody offered the throne. It was taken, and it is defended with walls of magic.",
+      "names": [
+        "Enma Darkhand"
+      ],
+      "render": "_38E_Boss_EnmaDunkelhand",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "darkhand",
+      "variant": "eschtak darkhand",
+      "name": "ESCHTAK DARKHAND",
+      "description": "Eschtak Darkhand keeps to the open more than his kin do. Travelers have met him far from any tomb.\n\nHe fights from a distance, with fire. It is best not to give him one.",
+      "names": [
+        "Eschtak Darkhand"
+      ],
+      "render": "_37E_Boss_EschtakDunkelhand",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "darkhand",
+      "variant": "maruk darkhand",
+      "name": "MARUK DARKHAND",
+      "description": "Maruk Darkhand rests in a tomb behind a grotto on the coast, where one has to dive to reach him. Most treasure hunters give up before that.\n\nHe can call creatures to his aid that no sane mage would touch.",
+      "names": [
+        "Maruk Darkhand"
+      ],
+      "render": "_37E_Boss_MarukDunkelhand",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "darkhand",
+      "variant": "modruk darkhand",
+      "name": "MODRUK DARKHAND",
+      "description": "Modruk is the last and by far the mightiest of the Darkhands. He waits at the bottom of Deep Diggers' Hollow, where the miners dug further than they should have.\n\nAll that his family knew of death, he has made his own.",
+      "names": [
+        "Modruk Darkhand"
+      ],
+      "render": "_58E_Boss_ModrukDunkelhand",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "zu-sherath",
+      "name": "ZU-SHERATH",
+      "description": "Zu-Sherath was the master of Old Sherath, and is buried in its assembly chambers. He has outlasted his city, his people and his own flesh.\n\nHis staff is as old as he is, and has not grown any weaker.",
+      "names": [
+        "Zu-Sherath"
+      ],
+      "render": "_10E_Boss_ZuSherath",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "bandur",
+      "name": "BANDUR",
+      "description": "Bandur stands guard in the upper halls of Old Sherath. In life he must have been a strong man. He still swings his battleaxe as if he were.\n\nAdventurers new to the trade have often met their end here.",
+      "names": [
+        "Bandur"
+      ],
+      "render": "_06E_UniBandur",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "gorgosch",
+      "name": "GORGOSCH",
+      "description": "Gorgosch is an old warrior who rose with sword and shield in hand. The blade burns, and he does not seem to notice.\n\nHe is slow to wake, and hard to put back to sleep.",
+      "names": [
+        "Gorgosch"
+      ],
+      "render": "_12E_UniGorgosch",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "belosh the searcher",
+      "name": "BELOSH THE SEARCHER",
+      "description": "Belosh came to Clearwater Cave to look for something, and died before he found it. Death has not made him give up.\n\nNobody knows what it was. He suspects everyone of having taken it.",
+      "names": [
+        "Belosh the Searcher"
+      ],
+      "render": "_05E_UniBelosch",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "lost mage",
+      "name": "LOST MAGE",
+      "description": "The Lost Mage lies in the family crypt of the Keldrons, though he was not one of them. He kept his staff and his temper.\n\nFew Lost Ones can still work magic. He is a warning of what that means.",
+      "names": [
+        "Lost Mage"
+      ],
+      "render": "_07E_UniVerlorenerMagier",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "lost embalmer",
+      "name": "LOST EMBALMER",
+      "description": "In Old Dolesch the dead were once prepared for their last journey. The man who prepared them never went on it himself.\n\nHe still receives new bodies, and is not particular about how they come to him.",
+      "names": [
+        "Lost Embalmer"
+      ],
+      "render": "_16E_UniLostOneEinbalsamierer",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "captain plumb",
+      "name": "CAPTAIN PLUMB",
+      "description": "Captain Plumb landed on Enderal's coast with a band of marauders and raided the Ice Breaker Station. The workers died, and so did he.\n\nHe has risen since, and is on the way back to his ship. The Ark Guard has put up a second bounty for his second death.",
+      "names": [
+        "Captain Plumb"
+      ],
+      "render": "_25E_NQBounty04_KptnBlei",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "ulvar",
+      "name": "ULVAR",
+      "description": "This dead man in the halls of Keltyzar shares his name with many a living one. He was a swordsman, and a good one.\n\nHe has had a long time to practice.",
+      "names": [
+        "Ulvar"
+      ],
+      "render": "_32E_UniUlvar",
+      "unique": true,
+      "eids": [
+        "UniUlvar"
+      ]
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "murath the faceless",
+      "name": "MURATH THE FACELESS",
+      "description": "Murath died forgotten, in a house that was called a refuge. He has no face left that anyone could remember him by.\n\nHe has not forgotten anyone.",
+      "names": [
+        "Murath the Faceless"
+      ],
+      "render": "_25E_LostOneBoss02Template",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "miskahmur",
+      "name": "MISKAHMUR",
+      "description": "Miskahmur is lord over the dead of Old Miskahmur. Scholars have sent more than one expedition to the ruin, and he has added most of them to his following.\n\nFrost does him little harm, and poison none.",
+      "names": [
+        "Miskahmur"
+      ],
+      "render": "_36E_LostOneLord_Miskamuhr",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "ishmartep",
+      "name": "ISHMARTEP",
+      "description": "Ishmartep was laid to rest in the burial halls of the ruin that bears his name, with guardians to watch over his sleep.\n\nAnyone who has reached him has come past all of them. He rises to see who it is.",
+      "names": [
+        "Ishmartep"
+      ],
+      "render": "_43E_Ishmartep",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "lost fire mage",
+      "name": "LOST FIRE MAGE",
+      "description": "In the Grave Caves beneath the desert burns a fire that nobody feeds. The mage who lit it is long dead and still stands beside it.\n\nHe remembers one school of magic only, and nothing of its dangers.",
+      "names": [
+        "Lost Fire Mage"
+      ],
+      "render": "_40E_DerVerloreneFeuermagier",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "the archivist",
+      "name": "THE ARCHIVIST",
+      "description": "The Archivist kept the records of the abbey in Thalgard. He keeps them still, in the basement, where no light has fallen since the Sunfire.\n\nHe knows what was done there. He will not have it read.",
+      "names": [
+        "Archivist"
+      ],
+      "render": "_45E_UniDerArchivator",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "sister deyna",
+      "name": "SISTER DEYNA",
+      "description": "Deyna was a young Sister in a small community on a lonely island, and in love. Her diary tells of her doubts.\n\nShe had reason for them. She deserved a better end, and may yet be given one.",
+      "names": [
+        "Sister Deyna"
+      ],
+      "render": "_00E_NQ07_SisterDeyna",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "sister korrie",
+      "name": "SISTER KORRIE",
+      "description": "Korrie was the healer of a small community on a lonely island. She saw that something was wrong before most of the others did.\n\nIt did not save her. She wears her locket to this day.",
+      "names": [
+        "Sister Korrie"
+      ],
+      "render": "_00E_NQ07_SisterKorrie",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "sister cedea",
+      "name": "SISTER CELEA",
+      "description": "She looked after the dead in the vault of Duneville, until her behavior changed. First bodies were defiled, and then a miner was murdered.\n\nThe watchdogs of Duneville have put 300 pennies on her head. They speak of the Red Madness, and hope that it was only that.",
+      "names": [
+        "Sister Celea"
+      ],
+      "render": "_30E_NQBounty03_01_SisterCedea",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "the manhunter",
+      "name": "THE MANHUNTER",
+      "description": "The Manhunter is a grotesque Lost One on the shores of Enderal's east coast. It has killed more than half a dozen plantation workers, and earned its name.\n\nThere is a bounty of 400 pennies on it. Nobody has asked for it to be brought back alive.",
+      "names": [
+        "The Manhunter"
+      ],
+      "render": "_40E_NQBounty03_02_Giant",
+      "unique": true
+    },
+    {
+      "category": "undead",
+      "creature": "revenant",
+      "variant": "lost one from the wardrobe",
+      "name": "LOST ONE FROM THE WARDROBE",
+      "description": "Every child knows that there is nothing in the wardrobe. In one cellar of the Undercity every child would be wrong.\n\nHow it got in there is unknown. It was in a hurry to get out.",
+      "names": [
+        "Lost One from the Wardrobe"
+      ],
+      "render": "_00E_UndercityLostOneBlack",
+      "unique": true
+    },
+    {
+      "category": "spirits",
+      "creature": "ancestral spirit",
+      "variant": "ancestral spirit",
+      "name": "ANCESTRAL SPIRIT",
+      "description": "An ancestral spirit is a soul that did not pass on. They linger in tombs and burial grounds, and guard them against the living.\n\nMagic does less to them than it should, though poison, strangely, does more. They are feared more than any Lost One, and with good reason.",
+      "names": [
+        "Ancestral Spirit"
+      ],
+      "render": "_25E_Ahnengeist"
+    },
+    {
+      "category": "spirits",
+      "creature": "ancestral spirit",
+      "variant": "ea",
+      "name": "EA",
+      "description": "Sailors tell of a glowing woman on the north coast of Enderal, who leads ships onto the ice. They call her Ea, and say that she feeds on the souls of the drowned.\n\nShe is found aboard a passenger ship that never reached its harbor. No other ancestral spirit is nearly as strong.",
+      "names": [
+        "Ea"
+      ],
+      "render": "_60E_AhnengeistEa",
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_FS_NordwindExplorationNote"
+        ]
+      }
+    },
+    {
+      "category": "spirits",
+      "creature": "ancestral spirit",
+      "variant": "yogosh",
+      "name": "YOGOSH",
+      "description": "Old Yogosh once supplied the dry lands of eastern Enderal with water. The spirit in its depths bears the name of the place, or the place bears his.\n\nHe has guarded it for an age, and does not care that the water has long since run out.",
+      "names": [
+        "Yogosh"
+      ],
+      "render": "_38E_UniYogosh",
+      "unique": true
+    },
+    {
+      "category": "spirits",
+      "creature": "ancestral spirit",
+      "variant": "the experimenter",
+      "name": "THE EXPERIMENTER",
+      "description": "At Fortress Rockwatch somebody carried out experiments that should never have been begun. He did not let his own death put an end to them.\n\nHe is still looking for subjects.",
+      "names": [
+        "The Experimenter"
+      ],
+      "render": "_70E_Experimentator",
+      "unique": true
+    },
+    {
+      "category": "spirits",
+      "creature": "seducer",
+      "variant": "seducer",
+      "name": "SEDUCER",
+      "description": "The Seducers are pale spirits that drift through the dark and draw near to the living. Alone they are weak, and a single blow will scatter one.\n\nThey are rarely alone.",
+      "names": [
+        "Seducer"
+      ],
+      "render": "_00E_MQ05Ghost"
+    },
+    {
+      "category": "spirits",
+      "creature": "specter",
+      "variant": "specter",
+      "name": "SPECTER",
+      "description": "Specters are creatures of magic, without flesh or bone. They are rare, and little is known of them beyond the fact that they are hostile.\n\nSpells lose some of their force against them. Poison, for reasons no scholar has explained, does not.",
+      "names": [
+        "Specter"
+      ],
+      "render": "_30E_Schemen"
+    },
+    {
+      "category": "spirits",
+      "creature": "specter",
+      "variant": "crystal specter",
+      "name": "CRYSTAL SPECTER",
+      "description": "The crystal specter is a cold, glittering thing that flies at its victims in narrow circles. They gather in places where magic has soaked into the stone.\n\nFrost cannot harm them. Fire can, and does.",
+      "names": [
+        "Crystal Specter"
+      ],
+      "render": "_30E_Kristallgeist"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghostly animal",
+      "variant": "ghostly wolf",
+      "name": "GHOSTLY WOLF",
+      "description": "Entropists know how to conjure magical anomalies in the shape of animals, and the ghostly wolf is the first that most of them learn to call.\n\nIt is no stronger than a young wolf and fades after a short time. Until then it is loyal, which cannot be said of every ally.",
+      "names": [
+        "Ghostly Wolf"
+      ],
+      "render": "_05E_SummonableGhostlyWolf_Player",
+      "kid": {
+        "Spell": [
+          "_05E_SpellSummonGhostlyWolf"
+        ]
+      }
+    },
+    {
+      "category": "spirits",
+      "creature": "ghostly animal",
+      "variant": "ghostly black bear",
+      "name": "GHOSTLY BLACK BEAR",
+      "description": "The ghostly black bear is an ethereal creature in the likeness of a bear. It takes more skill to call than the ghostly wolf, and is a good deal harder to bring down.\n\nIt stands between its master and the enemy for as long as the spell holds.",
+      "names": [
+        "Ghostly Black Bear"
+      ],
+      "render": "_08E_SummonableGhostlyBlackBear_Player",
+      "kid": {
+        "Spell": [
+          "_08E_SpellSummonGhostlyBlackBear"
+        ]
+      }
+    },
+    {
+      "category": "spirits",
+      "creature": "ghostly animal",
+      "variant": "spirit piglet cuthbert",
+      "name": "SPIRIT PIGLET CUTHBERT",
+      "description": "Cuthbert was a teacup pig. He died, and has not let that stop him.\n\nAs a spirit he is a deadly fighter, which nobody who knew him in life would have guessed. He comes when he is called, and leaves when he is bored.",
+      "names": [
+        "Spirit Piglet Cuthbert"
+      ],
+      "render": "_25E_Summonable_SpiritPiglet_Player",
+      "kid": {
+        "Spell": [
+          "_00E_FS_SummonSpiritPigletSP"
+        ]
+      }
+    },
+    {
+      "category": "spirits",
+      "creature": "wisp",
+      "variant": "wisp",
+      "name": "WISP",
+      "description": "Wisps are small lights that hover over graves, ruins and quiet clearings. Travelers have followed them in the belief that they were lanterns.\n\nUp close they drain and burn. What remains of one is a pinch of mana salt.",
+      "names": [
+        "Wisp"
+      ],
+      "render": "_20E_IrrlichtGrouped"
+    },
+    {
+      "category": "spirits",
+      "creature": "wisp",
+      "variant": "mighty wisp",
+      "name": "MIGHTY WISP",
+      "description": "The mighty wisp is larger and brighter than the common kind. It is most often met in tombs and old monasteries, and in the company of the dead.\n\nIt shocks from a distance, and there is little in it for a blade to hit.",
+      "names": [
+        "Mighty Wisp"
+      ],
+      "render": "_30E_AnomalitaetGrouped"
+    },
+    {
+      "category": "spirits",
+      "creature": "magic anomaly",
+      "variant": "magic anomaly",
+      "name": "MAGIC ANOMALY",
+      "description": "Where magic is worked carelessly, or has lain too long in one place, it can take on a shape of its own. Scholars call the result a magic anomaly.\n\nIt has no will that anyone could reason with. It lashes out at everything near it until it is dispersed.",
+      "names": [
+        "Magic Anomaly"
+      ],
+      "render": "_00E_MQ11a_DalGalarMagicAnomaly"
+    },
+    {
+      "category": "spirits",
+      "creature": "oorbaya",
+      "variant": "oorbaya",
+      "name": "OORBÂYA",
+      "description": "A mage who pays no heed to his Arcane Fever succumbs to it in the end. In the worst case he is transformed into an abominable creature, the Oorbâya. In the vernacular this fate is called the Blue Death.\n\nNothing of the person remains. It is outrageously strong, and impossible to predict.",
+      "names": [
+        "Oorbâya"
+      ],
+      "render": "_30E_Oorbaya_Undead",
+      "kid": {
+        "Spell": [
+          "_30E_SpellSummonOorbaya",
+          "_50E_SpellSummonOorbaya"
+        ],
+        "Enchantment": [
+          "StaffEnchConjureOrbayer"
+        ],
+        "Book": [
+          "_00E_BookEncyArcanaMagic02"
+        ]
+      }
+    },
+    {
+      "category": "spirits",
+      "creature": "oorbaya",
+      "variant": "ryneus",
+      "name": "RYNÉUS",
+      "description": "Rynéus was a foundling from Silvergrove, a gentle and trusting boy with a gift he did not understand.\n\nIt is hard to recognize him in what he became. Spells lose some of their force against it.",
+      "names": [
+        "Rynéus"
+      ],
+      "render": "_30E_MQ11c_RyneusOorbaya",
+      "unique": true,
+      "eids": [
+        "RyneusOorbaya"
+      ]
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "spectral apothecarius",
+      "name": "SPECTRAL APOTHECARIUS",
+      "description": "These are the shades of apothecarii who never left their place of work. They still walk between their tables, and they still have hands for the knife and the flask.\n\nThey do not know the living as patients any longer.",
+      "names": [
+        "Spectral Apothecarius"
+      ],
+      "render": "_23E_VerlorenerApotekarius02_Range1200"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "monk",
+      "name": "MONK",
+      "description": "The brothers of the old monastery in Thalgard are long dead, and still keep to its halls. They go about in silence until they are disturbed.\n\nEven the most hardened adventurers avoid Thalgard. The monks are one reason.",
+      "names": [
+        "Monk"
+      ],
+      "render": "_40E_MoenchGeist01"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "conjured guardian",
+      "name": "CONJURED GUARDIAN",
+      "description": "Conjured guardians were bound to a place by magic, to keep intruders out. Those who called them are mostly dead, and the guardians keep their posts.\n\nThey are found in tombs and ruins throughout Enderal. Poison is useless against them.",
+      "names": [
+        "Conjured Guardian"
+      ],
+      "render": "_30E_SkelettGhost_Range1200"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "echo of the cleansing",
+      "name": "ECHO OF THE CLEANSING",
+      "description": "An echo is what remains when something terrible has happened in a place. These have the shape of people, and none of their warmth.\n\nThey can strike the living all the same, with blade and bow.",
+      "names": [
+        "Echo of the Cleansing"
+      ],
+      "render": "_00E_MQ16_HighOne_Ghost_01"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "forsaken one",
+      "name": "FORSAKEN ONE",
+      "description": "The Forsaken Ones are restless dead, old people in life, who were left behind below ground and never found their way out.\n\nThey are weak, and more to be pitied than feared. They attack nonetheless.",
+      "names": [
+        "Forsaken One"
+      ],
+      "render": "_04E_UniVerlassenerBraunfelsenstollen"
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "ishyian ghost",
+      "name": "ISHYIAN GHOST",
+      "description": "Of the Ishyians little is left but ruins and riddles. This ghost is a third thing, and remembers what the other two mean.\n\nIt does not share what it knows. It wields powerful magic, and wishes to be left alone.",
+      "names": [
+        "Ishyian Ghost"
+      ],
+      "render": "_00E_NQ22_IshyianSpirit",
+      "unique": true
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "aura thief",
+      "name": "AURA THIEF",
+      "description": "The Aura Thief haunts Clearwater Cave near Riverville. It feeds on the strength of the living and stores it in a soul gem.\n\nIts victims are found pale and cold, without a wound.",
+      "names": [
+        "Aura Thief"
+      ],
+      "render": "_00E_NQ03_Aurathief",
+      "unique": true
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "dohra dalgoldenford",
+      "name": "DOHRA DAL'GOLDENFORD",
+      "description": "Dohra was a lady of Castle Golden Ford. The castle has fallen into ruin around her, and she still receives guests in the keep.\n\nNone of them have been known to leave. Poison does nothing to her.",
+      "names": [
+        "Dohra Dal'Goldenford"
+      ],
+      "render": "_05E_UniDohraDalGoldfurt",
+      "unique": true
+    },
+    {
+      "category": "spirits",
+      "creature": "ghost",
+      "variant": "lost wild mage",
+      "name": "LOST WILD MAGE",
+      "description": "An old mage died in the mountains, and did not notice. He still guards the pass where it happened.\n\nHe has forgotten most of his spells, and remembers the unpleasant ones.",
+      "names": [
+        "Lost Wild Mage"
+      ],
+      "render": "_06E_UniPassmagier",
+      "unique": true
+    },
+    {
+      "category": "spirits",
+      "creature": "apparition",
+      "variant": "apparition",
+      "name": "APPARITION",
+      "description": "Phasmalists find the souls of the dead, bind them to a talisman, and call them back as apparitions. Warriors, archers and mages have been raised in this way, and each remembers how to fight.\n\nAn apparition grows with its master, and can be given weapons, armor and even spells of its own. Most people find the practice unsettling.",
+      "names": [
+        "Yera Shadowsong",
+        "Pyrean Scout",
+        "Frostbitten Ranger",
+        "Aeterna Ambassador",
+        "Nameless Soul",
+        "Unlucky Vagrant",
+        "Samael Dal'Litzu",
+        "Perished Rhalâim",
+        "Kilana Hammerblow",
+        "Petrified One",
+        "Rugar Oneeye",
+        "Lucius the Jaw",
+        "Burned Keeper",
+        "Zar'Ah",
+        "Tormented Soul",
+        "Darijus Dal'Grin",
+        "Marius Dal'Goldenford",
+        "Denna Frostheart",
+        "Simael the Researcher",
+        "Starling Navigator",
+        "Loram Waterblade"
+      ],
+      "eids": [
+        "Phasmalist_Apparation"
+      ],
+      "render": "_23E_Phasmalist_Apparation_Warrior_Tier3"
+    },
+    {
+      "category": "elementals",
+      "creature": "fire elemental",
+      "variant": "fire elemental",
+      "name": "FIRE ELEMENTAL",
+      "description": "Elementals emerge in places with much magical energy. The fire elemental is a living flame, quick, graceful and eager to burn.\n\nEntropists call them as servants. Fire cannot harm them, but frost bites deep.\n\nThey leave behind fire salts.",
+      "names": [
+        "Fire Elemental"
+      ],
+      "render": "_40E_FireElemental",
+      "kid": {
+        "Spell": [
+          "_16E_SpellSummonFireElemental",
+          "_39E_SpellSummonFireElemental"
+        ],
+        "Enchantment": [
+          "StaffEnchConjureAtronachFlame"
+        ]
+      }
+    },
+    {
+      "category": "elementals",
+      "creature": "frost elemental",
+      "variant": "frost elemental",
+      "name": "FROST ELEMENTAL",
+      "description": "The frost elemental is a mass of ice moved by magic. It is slow, but a blow from it can throw a grown man across a room, and the cold around it saps the strength.\n\nFrost is useless against it. Its remains yield frost salts.",
+      "names": [
+        "Frost Elemental",
+        "Weak Frost Elemental"
+      ],
+      "render": "_48E_FrostElemental_StarlingBot"
+    },
+    {
+      "category": "elementals",
+      "creature": "frost elemental",
+      "variant": "ice elemental",
+      "name": "ICE ELEMENTAL",
+      "description": "Ice elementals are the lesser kin of the frost elemental. They are found in caves and ruins, and in the service of mages who wanted a guard that does not sleep.\n\nFrost does them no harm at all.",
+      "names": [
+        "Ice Elemental"
+      ],
+      "render": "_32E_IceElemental_Bandit",
+      "kid": {
+        "Spell": [
+          "_12E_SpellSummonIceElemental",
+          "_36E_SpellSummonIceElemental"
+        ]
+      }
+    },
+    {
+      "category": "elementals",
+      "creature": "frost elemental",
+      "variant": "crystal elemental",
+      "name": "CRYSTAL ELEMENTAL",
+      "description": "A crystal elemental is rarer and harder than one of ice. Few have been seen, all of them in places with a great deal of magic.\n\nFrost does not harm it, and most spells lose some of their force. Fire is the better choice.",
+      "names": [
+        "Crystal Elemental"
+      ],
+      "render": "_20E_CrystallElemental"
+    },
+    {
+      "category": "elementals",
+      "creature": "mud elemental",
+      "variant": "mud elemental",
+      "name": "MUD ELEMENTAL",
+      "description": "A mud elemental is earth and stone given a body and a will by magic. It has no life of its own: something made it, or called it.\n\nEntropists summon them as guardians, and the ones found standing in caves and ruins were left there by someone. They are slow and immensely strong, and they feel neither pain nor fear.\n\nWhat remains of one is of use to alchemists.",
+      "kid": {
+        "Spell": [
+          "_10E_SpellSummonMudElemental",
+          "_33E_SpellSummonMudElemental"
+        ]
+      },
+      "names": [
+        "Mud Elemental",
+        "Powerful Mud Elemental"
+      ],
+      "render": "_15E_MudElemental",
+      "shot": {
+        "azimuth": -25,
+        "elevation": 6
+      },
+      "pose": [
+        [
+          "NPC Spine",
+          "x",
+          -22
+        ],
+        [
+          "NPC Spine1",
+          "x",
+          -16
+        ],
+        [
+          "NPC Spine2",
+          "x",
+          -10
+        ],
+        [
+          "NPC Head",
+          "x",
+          30
+        ],
+        [
+          "NPC UpperArm.R",
+          "y",
+          82
+        ],
+        [
+          "NPC UpperArm.L",
+          "y",
+          -82
+        ],
+        [
+          "NPC UpperArm.R",
+          "x",
+          -30
+        ],
+        [
+          "NPC UpperArm.L",
+          "x",
+          -30
+        ],
+        [
+          "NPC Forearm.R",
+          "x",
+          18
+        ],
+        [
+          "NPC Forearm.L",
+          "x",
+          18
+        ],
+        [
+          "NPC Thigh.R",
+          "x",
+          28
+        ],
+        [
+          "NPC Thigh.L",
+          "x",
+          28
+        ],
+        [
+          "NPC Calf.R",
+          "x",
+          -40
+        ],
+        [
+          "NPC Calf.L",
+          "x",
+          -40
+        ],
+        [
+          "NPC Foot.R",
+          "x",
+          12
+        ],
+        [
+          "NPC Foot.L",
+          "x",
+          12
+        ]
+      ]
+    },
+    {
+      "category": "elementals",
+      "creature": "soil elemental",
+      "variant": "soil elemental",
+      "name": "SOIL ELEMENTAL",
+      "description": "The soil elemental is a storm of earth and stone held together by magic. It strikes from a distance with lightning, and crushes what comes close.\n\nLightning does nothing to it. Its remains yield void salts and mana salt.",
+      "names": [
+        "Soil Elemental"
+      ],
+      "render": "_35E_SoilElemental",
+      "kid": {
+        "Spell": [
+          "_20E_SpellSummonSoilElemental",
+          "_43E_SpellSummonSoilElemental"
+        ]
+      }
+    },
+    {
+      "category": "elementals",
+      "creature": "soil elemental",
+      "variant": "elemental ghost",
+      "name": "ELEMENTAL GHOST",
+      "description": "In the monastery of Thalgard there are elementals that seem as dead as the monks. They have the shape of a soil elemental, and have taken on something of the ghosts around them.\n\nThey are as strong as ever. Lightning does nothing to them.",
+      "names": [
+        "Elemental Ghost"
+      ],
+      "render": "_43E_ElementGhost_Undead"
+    },
+    {
+      "category": "elementals",
+      "creature": "wood elemental",
+      "variant": "wood elemental",
+      "name": "WOOD ELEMENTAL",
+      "description": "The wood elemental is the forest itself given a will. Standing still, it is easily taken for a stump or a young tree.\n\nIt is at home in the deep woods, and does not care for visitors. The taproot at its heart is sought by alchemists.",
+      "names": [
+        "Wood Elemental"
+      ],
+      "render": "_26E_ForestElemental"
+    },
+    {
+      "category": "elementals",
+      "creature": "wood elemental",
+      "variant": "goldenforst matriarch",
+      "name": "GOLDENFORST MATRIARCH",
+      "description": "The matriarch is the oldest and strongest of the wood elementals. She is found in the Goldenforst, among trees that carry their autumn leaves all year long.\n\nShe is seldom alone for long once a fight begins. Woodcutters leave her groves standing.",
+      "names": [
+        "Goldenforst Matriarch"
+      ],
+      "render": "_35E_Goldenforstmatronarch"
+    },
+    {
+      "category": "elementals",
+      "creature": "elemental wolf",
+      "variant": "elemental wolf",
+      "name": "ELEMENTAL WOLF",
+      "description": "The elemental wolf is a wolf in shape only. It is made of fire and magic, and is called by Entropists or born where magical energy gathers.\n\nIt hunts as a living wolf would, and burns what it catches. Fire does nothing to it.",
+      "names": [
+        "Elemental Wolf"
+      ],
+      "render": "_30E_ElementalWolf_Bandit",
+      "kid": {
+        "Spell": [
+          "_24E_SpellSummonElementalWolf"
+        ]
+      }
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "cave troll",
+      "name": "CAVE TROLL",
+      "description": "Cave trolls are hulking, three-eyed brutes that make their homes in caves and ruins all over Enderal. They are not clever, a fact the people of Enderal have turned into a good many sayings, but they do not need to be.\n\nA troll's wounds close while it fights. A long, careful battle favors the troll, and those who hunt them try to end things quickly.\n\nThe fat of a troll is used in alchemy.",
+      "names": [
+        "Cave Troll",
+        "Guarding Cave Troll"
+      ],
+      "render": "_15E_Hoehlentroll",
+      "pose": [
+        [
+          "NPC Spine1",
+          "x",
+          -12
+        ],
+        [
+          "NPC UpperArm.R",
+          "y",
+          58
+        ],
+        [
+          "NPC UpperArm.L",
+          "y",
+          -58
+        ],
+        [
+          "NPC Forearm.R",
+          "x",
+          28
+        ],
+        [
+          "NPC Forearm.L",
+          "x",
+          28
+        ]
+      ]
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "frost troll",
+      "name": "FROST TROLL",
+      "description": "Frost trolls live in the mountains and ice caves of the north. They are larger and stronger than cave trolls, and no cleverer.\n\nTheir wounds close while they fight, so a long battle favors the troll. Frost does little to them. Fire does a great deal.",
+      "names": [
+        "Frost Troll"
+      ],
+      "render": "_50E_Eistroll_Range1500"
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "gnarldalf",
+      "name": "GNARLDALF",
+      "description": "Gnarldalf is a troll from the King's Bay near Ark. He comes out around midnight, and has developed a taste for donkeys.\n\nThe stables at Ark's gates would pay well to be rid of him.",
+      "names": [
+        "Gnarldalf"
+      ],
+      "render": "_00E_NQ06Gnarldalf",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "mugmug",
+      "name": "MUGMUG",
+      "description": "Mugmug is the white troll that leads the herd in the Shimmering Grove near Riverville. The Ark Guard has put a bounty on him.\n\nHe is still small for a frost troll, and already knows how to make others do the work.",
+      "names": [
+        "Mugmug"
+      ],
+      "render": "_03E_NQ_Bounty01_Mugmug",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "kartosh",
+      "name": "KARTOSH",
+      "description": "Kartosh is a frost troll known by name, which is never a good sign. People only name the ones that keep coming back.\n\nHis teeth are said to be worth something to the right buyer.",
+      "names": [
+        "Kartosh"
+      ],
+      "render": "_13E_UniKartosh",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "pakpak",
+      "name": "PAKPAK",
+      "description": "Pakpak was bred by renegade apothecarii in the Grimlight Gallery, who meant to set him on the farmers of Enderal. There is a bounty on his head.\n\nHe is stronger than any cave troll has a right to be. His breeders may have been the first to find out.",
+      "names": [
+        "Pakpak"
+      ],
+      "render": "_20E_NQBounty04_Pakpak",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "momog",
+      "name": "MOMOG",
+      "description": "Momog lives in the supply shaft of Deep Diggers' Hollow, far below the northern mountains. Whoever went down there for supplies did not come back with them.\n\nHe is among the largest frost trolls ever seen.",
+      "names": [
+        "Momog"
+      ],
+      "render": "_60E_EistrollMomog",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "troll",
+      "variant": "grodok",
+      "name": "GRODOK",
+      "description": "Grodok is the giant among the trolls of Fortress Rockwatch, and perhaps of all Enderal. Bones lie wherever he has slept.\n\nFew of those who met him had time to be impressed.",
+      "names": [
+        "Grodok"
+      ],
+      "render": "_70E_EistrollGrodrok",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "vatyr",
+      "variant": "vatyr",
+      "name": "VATYR",
+      "description": "The Vatyr are horned, goat-headed beasts that walk upright and live in packs. Their growl carries a long way, and few who have heard it mistake it for anything else.\n\nThey are most numerous in the wild parts of the Farmers Coast and the Goldenforst, where they have grown bold enough to threaten farms and work camps. A pack usually gathers around a leader, larger and stronger than the rest.\n\nIn Enderal a Vatyr is the very picture of something wild and witless. To call a man the son of one is an insult.",
+      "names": [
+        "Vatyr"
+      ],
+      "render": "_11E_Vatyr",
+      "kid": {
+        "Enchantment": [
+          "StaffEnchConjureVatyr"
+        ],
+        "Book": [
+          "_00E_BookLandscapesEnderal01"
+        ]
+      }
+    },
+    {
+      "category": "monsters",
+      "creature": "vatyr",
+      "variant": "vatyr leader",
+      "name": "VATYR LEADER",
+      "description": "Where many Vatyrs live together, the largest and strongest leads. It has won that place in blood, and will defend it in the same way.\n\nIt hoards whatever shines. Farmers who are troubled by a pack are advised to send someone for the leader first.",
+      "names": [
+        "Vatyr Leader",
+        "Vatyr Leader in the Haystacks"
+      ],
+      "render": "_35E_VatyrVaBoss"
+    },
+    {
+      "category": "monsters",
+      "creature": "vatyr",
+      "variant": "vadim",
+      "name": "VADIM",
+      "description": "Vadim is the Vatyr who rules the pack in Lightbreach Mine. He is larger than any of his followers, and has lost none of his ferocity underground.\n\nSomeone must have given him his name. They are no longer there to ask.",
+      "names": [
+        "Vadim"
+      ],
+      "render": "_12E_UniBossVadim",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "vatyr",
+      "variant": "sixhoof",
+      "name": "SIXHOOF",
+      "description": "Sixhoof hides in the Dark Valley, and attacks travelers on their way to the Frostcliff Tavern time and again. The bounty contract calls him especially evil and cunning.\n\nFor a Vatyr, the second is rarer than the first.",
+      "names": [
+        "Sixhoof"
+      ],
+      "render": "_30E_NQBounty04_Sechshuf",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "arp",
+      "variant": "arp",
+      "name": "ARP",
+      "description": "The Arps are pale, stunted creatures that live in caves, ruins and abandoned villages. According to legend, the first of them were a young Endralean couple who strayed from the righteous path.\n\nThey hunt in groups and use simple weapons, and darkness does not hinder them at all.",
+      "names": [
+        "Arp"
+      ],
+      "render": "_17E_Arp03Scheutze_Range1500",
+      "kid": {
+        "Book": [
+          "_00E_BookTheGoldenHouse"
+        ]
+      }
+    },
+    {
+      "category": "monsters",
+      "creature": "arp",
+      "variant": "arp shaman",
+      "name": "ARP SHAMAN",
+      "description": "A few Arps have a gift for magic, and the others follow them. What they know of it is crude, but it kills as well as anything taught at the Sun Temple.\n\nIt is wise to deal with the shaman before the rest.",
+      "names": [
+        "Arp Shaman"
+      ],
+      "render": "_18E_ArpSchamane_Aggressive"
+    },
+    {
+      "category": "monsters",
+      "creature": "arp",
+      "variant": "tomb guardian",
+      "name": "TOMB GUARDIAN",
+      "description": "The tomb guardians haunt the old tombs beneath the southern desert. They have the build of an Arp, but they are far stronger, and nobody has seen one outside its tomb.\n\nWhoever disturbs the dead there will have to answer to them.",
+      "names": [
+        "Tomb Guardian"
+      ],
+      "render": "_40E_Arp"
+    },
+    {
+      "category": "monsters",
+      "creature": "boneripper",
+      "variant": "boneripper",
+      "name": "BONERIPPER",
+      "description": "Bonerippers are the terror of the Powder Desert. By day they keep to their caves. When it grows dark they come out and hunt everything that moves, and even hardened nomads fear them.\n\nThey are fast and immensely strong, and a door will not stop one. Fire does less to them than one would hope.",
+      "names": [
+        "Boneripper"
+      ],
+      "render": "_45E_Boneripper",
+      "kid": {
+        "Book": [
+          "_00E_BookLandscapesEnderal03"
+        ]
+      }
+    },
+    {
+      "category": "monsters",
+      "creature": "boneripper",
+      "variant": "boneshredder",
+      "name": "BONESHREDDER",
+      "description": "The boneshredder is a smaller relative of the boneripper. What it lacks in size it makes up for in speed.\n\nIt has been seen on an island off the coast, where it has little else to eat.",
+      "names": [
+        "Boneshredder"
+      ],
+      "render": "_15E_BoneripperBoss"
+    },
+    {
+      "category": "monsters",
+      "creature": "dragon",
+      "variant": "dragon",
+      "name": "DRAGON",
+      "description": "According to legend, gigantic lizard-like creatures linger in the Frostcliff Mountains. In the vernacular they are called dragons.\n\nMost scholars would call it a tale, had there not been a few survivors. They agree on the wings, the fire and the noise, and that they ran.",
+      "names": [
+        "Dragon"
+      ],
+      "render": "_35E_Dragon"
+    },
+    {
+      "category": "monsters",
+      "creature": "perversion",
+      "variant": "perversion",
+      "name": "PERVERSION",
+      "description": "There is no proper name for these creatures. They are flesh that has been put together wrongly, and they still walk.\n\nPoison does nothing to them, and frost does little. Whoever made them did not do it out of kindness.",
+      "names": [
+        "Perversion"
+      ],
+      "render": "_45E_FS_NQR05_Perversion_Ambush",
+      "any_killer": true
+    },
+    {
+      "category": "monsters",
+      "creature": "perversion",
+      "variant": "mutated perversion",
+      "name": "MUTATED PERVERSION",
+      "description": "This one was given more flesh than the others, and more pain with it. It waits in the depths of an old temple.\n\nIt is larger and stronger than any other of its kind.",
+      "names": [
+        "Mutated Perversion"
+      ],
+      "render": "_50E_FS_NQR05_GreaterPerversion",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "perversion",
+      "variant": "burned flesh",
+      "name": "BURNED FLESH",
+      "description": "Once this may have been a person, or several. What is left has been through fire, and has not been allowed to die of it.\n\nIt carries a hammer, and knows what it is for.",
+      "names": [
+        "Burned Flesh"
+      ],
+      "render": "_00E_FS_NQR05_Abnormality",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "flesh construct",
+      "variant": "flesh construct",
+      "name": "FLESH CONSTRUCT",
+      "description": "A flesh construct is a body without a soul, made to fight and for nothing else. It feels neither fear nor pain, and there are always more.\n\nIt falls as easily as any man. The danger lies in their number.",
+      "names": [
+        "Flesh Construct"
+      ],
+      "render": "_00E_MQ17_FinalFight_FleshConstruct"
+    },
+    {
+      "category": "monsters",
+      "creature": "abomination",
+      "variant": "abomination",
+      "name": "ABOMINATION",
+      "description": "The abomination does not belong in this world. It is called into it by one of the most powerful spells known, and only the greatest Entropists could hope to command it.\n\nNobody can say where it is when it is not here. It is generally agreed that this is for the best.",
+      "names": [
+        "Abomination"
+      ],
+      "render": "_60E_FS_Summonable_Abnormality_Player",
+      "kid": {
+        "Spell": [
+          "_60E_FS_Mystical_SummonAtrocity"
+        ]
+      }
+    },
+    {
+      "category": "monsters",
+      "creature": "crystal widow",
+      "variant": "crystal widow",
+      "name": "CRYSTAL WIDOW",
+      "description": "The Crystal Widow is a creature of living crystal, and as far as anyone knows the only one of her kind.\n\nNobody can say whether she grew or was made. She does not welcome the question.",
+      "names": [
+        "Crystal Widow"
+      ],
+      "render": "_50E_CrystalWidow",
+      "unique": true
+    },
+    {
+      "category": "monsters",
+      "creature": "lycanthrope",
+      "variant": "lycanthrope",
+      "name": "LYCANTHROPE",
+      "description": "A lycanthrope can take on the form of a great wolf that walks upright. The change does not come by itself. It takes a potion called Wolf Blood, brewed from herbs and stranger things, and it lasts only as long as the potion does.\n\nIn wolf form a lycanthrope fights with claws and howls to frighten the weak. Further brews, the chymica, harden the hide or set the claws on fire.\n\nFor anyone else the potion is poison. Towns do not welcome wolves, and every draught feeds the Arcane Fever.",
+      "race": "_00E_Theriantrophist_PlayerWerewolfRace",
+      "kid": {
+        "Book": [
+          "_00E_Theriantrophist_DarkBloodRecipe1",
+          "_00E_Theriantrophist_DarkBloodRecipe2",
+          "_00E_Theriantrophist_DarkBloodRecipe3",
+          "_00E_Theriantrophist_DarkBloodRecipe4",
+          "_00E_Theriantrophist_DarkBloodRecipe5",
+          "_00E_Theriantrophist_DarkBloodRecipe6"
+        ]
+      }
+    },
+    {
+      "category": "constructs",
+      "creature": "starling spider",
+      "variant": "starling spider",
+      "name": "STARLING SPIDER",
+      "description": "Starling spiders are small machines that were built to mend larger ones. The Starlings are long gone from their ruins, and the spiders still carry out their work.\n\nThey treat visitors as damage. Poison and frost do nothing to metal, and spells lose some of their force.",
+      "names": [
+        "Starling Spider"
+      ],
+      "render": "_35E_Sternlingsspinne"
+    },
+    {
+      "category": "constructs",
+      "creature": "starling guardian",
+      "variant": "starling guardian",
+      "name": "STARLING GUARDIAN",
+      "description": "The Starlings left guardians behind to watch over their halls. They wait folded up in the walls, and unfold with astonishing speed when a stranger enters.\n\nThey strike with blade and bolt. Poison and frost do nothing to them.",
+      "names": [
+        "Starling Guardian"
+      ],
+      "render": "_45E_Sternlingswaechter"
+    },
+    {
+      "category": "constructs",
+      "creature": "starling centurion",
+      "variant": "starling centurion",
+      "name": "STARLING CENTURION",
+      "description": "The centurion is the greatest of the Starling machines to be found in any number. It stands as tall as a house, and guards what its makers thought most valuable.\n\nOne blow can end a fight. Poison and frost do nothing to it, but the parts inside are worth a great deal.",
+      "names": [
+        "Starling Centurion",
+        "Mighty Starling Centurion"
+      ],
+      "render": "_50E_Sternlingszenturio"
+    },
+    {
+      "category": "constructs",
+      "creature": "starling centurion",
+      "variant": "the navigator",
+      "name": "THE NAVIGATOR",
+      "description": "The Navigator stands watch in the navigation room of the lost ship Agnod. Its crew is long gone, and it has not left its post.\n\nIt is stronger than any other centurion yet found. Poison and frost do nothing to it.",
+      "names": [
+        "Navigator"
+      ],
+      "render": "_63E_UniDerNavigator",
+      "unique": true
+    },
+    {
+      "category": "constructs",
+      "creature": "starling centurion",
+      "variant": "the mechanist",
+      "name": "THE MECHANIST",
+      "description": "The Mechanist keeps the generator of the Agnod running, and has done so for longer than anyone can say.\n\nIt tolerates no interference with its work. Poison and frost do nothing to it.",
+      "names": [
+        "The Mechanist"
+      ],
+      "render": "_60E_SternlingszenturioDerMechanist",
+      "unique": true
+    },
+    {
+      "category": "constructs",
+      "creature": "starling centurion",
+      "variant": "horst",
+      "name": "HORST",
+      "description": "Horst stood in a workshop in Ark, and was the pride of the scholars who had put him back together. He was never meant to fight anyone.\n\nThere was more in him at the end than gears.",
+      "names": [
+        "Horst (Pahtira)"
+      ],
+      "render": "_00E_PahtiraZenturio",
+      "unique": true
+    },
+    {
+      "category": "constructs",
+      "creature": "magic construction",
+      "variant": "magic construction",
+      "name": "MAGIC CONSTRUCTION",
+      "description": "A magic construction is a giant put together by mages, to guard or to fight. It knows no exhaustion, and does what it was made to do until it falls apart.\n\nThey have been seen in the service of wild mages in the mountains.",
+      "names": [
+        "Magic Construction"
+      ],
+      "render": "_50E_Boss_Colossus"
+    },
+    {
+      "category": "constructs",
+      "creature": "magic construction",
+      "variant": "the colossus",
+      "name": "THE COLOSSUS",
+      "description": "The Colossus is the greatest of the giants that were ever put together by magic. It stands near Fortress Rockwatch, and the others look small beside it.\n\nNobody knows an enemy for whom so much strength would have been needed.",
+      "names": [
+        "The Colossus"
+      ],
+      "render": "_70E_Boss_UniColossus",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "highwayman",
+      "name": "HIGHWAYMAN",
+      "description": "Highwaymen and highwaywomen wait along Enderal's roads, in ruins, and in old watchtowers. Many took to the life out of need, and stayed for the money.\n\nThey look for easy prey. Someone who travels armed and in company is often left alone.",
+      "names": [
+        "Highwayman",
+        "Highwaywoman",
+        "Bandit"
+      ],
+      "render": "_05E_Bandit03Ranged_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "vagrant",
+      "name": "VAGRANT",
+      "description": "Not everyone on the road has somewhere to go. Vagrants live in abandoned mines, forts and monasteries, and take what they need from those who pass.\n\nThey are tougher than common highwaymen. Hunger and bad winters have seen to that.",
+      "names": [
+        "Vagrant"
+      ],
+      "render": "_20E_Bandit08Ranged_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "marauder",
+      "name": "MARAUDER",
+      "description": "Marauders are robbers by trade. They are well armed, know their business, and hold whole mines and fortresses against all comers.\n\nThe law knows one answer to them, and it is a rope. They know it too, and do not surrender.",
+      "names": [
+        "Marauder",
+        "Innkeeper"
+      ],
+      "render": "_20E_Bandit09Ranged_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "plunderer",
+      "name": "PLUNDERER",
+      "description": "When order breaks down, plunderers are the first to profit. They go where others have fled, and carry off what was left behind.\n\nThey kill anyone who disturbs them. It is less trouble than talking.",
+      "names": [
+        "Plunderer"
+      ],
+      "render": "_30E_MQ15_Plunderer01"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "smuggler",
+      "name": "SMUGGLER",
+      "description": "Smugglers bring goods past the eyes of the Order and the Golden Sickle, and prefer hidden coves and desert camps to harbors.\n\nThey do not look for trouble. Anyone who finds their camp is trouble.",
+      "names": [
+        "Smuggler"
+      ],
+      "render": "_30E_BanditDessert04Smuggler_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "cutthroat",
+      "name": "CUTTHROAT",
+      "description": "The cutthroat kills for money, and is good at it. Most of them come from the Undercity, where there is no shortage of work.\n\nThey are far more skilled than the robbers on the roads, and ought not to be mistaken for them.",
+      "names": [
+        "Cutthroat"
+      ],
+      "render": "_40E_FS_Mine_Bandit_01"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "desert bandit",
+      "name": "DESERT BANDIT",
+      "description": "The bandits of the Powder Desert prey on caravans and lone travelers. They know every well and every shaded place, and wait where people must stop.\n\nThe desert has hardened them, and it hides what they leave behind.",
+      "names": [
+        "Desert Bandit"
+      ],
+      "render": "_00E_FS_NQ02_SC16_Bandit1"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "poacher",
+      "name": "POACHER",
+      "description": "Poachers hunt where and what they should not, and do not like to be seen at it.\n\nThey are decent shots, and a witness is one more thing that can be made to disappear in the woods.",
+      "names": [
+        "Poacher"
+      ],
+      "render": "_07E_Hunter01"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "treasure hunter",
+      "name": "TREASURE HUNTER",
+      "description": "Enderal is full of old ruins, and of people who hope to grow rich in them. Most treasure hunters find only dust, and some of them find it in one another's company.\n\nOne who thinks he is close to a discovery will not share it.",
+      "names": [
+        "Treasure Hunter"
+      ],
+      "render": "_03E_Schatzsucher"
+    },
+    {
+      "category": "people",
+      "creature": "bandit",
+      "variant": "runaway prisoner",
+      "name": "RUNAWAY PRISONER",
+      "description": "These men and women escaped from forced labor, and have nothing to lose. They hide in caves and camps in the wild, armed with whatever they could carry off.\n\nThey take every stranger for someone sent to bring them back.",
+      "names": [
+        "Runaway Prisoner"
+      ],
+      "render": "_05E_Sklave02"
+    },
+    {
+      "category": "people",
+      "creature": "mercenary",
+      "variant": "mercenary",
+      "name": "MERCENARY",
+      "description": "A mercenary fights for whoever pays. Some guard merchants and expeditions. Others do work that nobody would put in a contract.\n\nThey are trained and well equipped, and most are not fond of dying for somebody else's money.",
+      "names": [
+        "Mercenary",
+        "Mercenary Leader"
+      ],
+      "render": "_25E_Soeldner01Patrol"
+    },
+    {
+      "category": "people",
+      "creature": "mercenary",
+      "variant": "kilean mercenary",
+      "name": "KILÉAN MERCENARY",
+      "description": "Kilé is a belt of 77 tropical islands in a distant sea, and its people are seen in Enderal mostly as sailors and hired swords.\n\nA band of Kiléan mercenaries keeps together, far from home, and asks few questions about the work.",
+      "names": [
+        "Kiléan Mercenary"
+      ],
+      "render": "_00E_MQ11a_SC20_Mercenary01"
+    },
+    {
+      "category": "people",
+      "creature": "mercenary",
+      "variant": "endralean mercenary",
+      "name": "ENDRALEAN MERCENARY",
+      "description": "Endraleans who sell their sword do so in their own country, and know it well. Some were soldiers once, and some were turned away by the Order.\n\nThey fight with blade and spell alike, in small, practiced groups.",
+      "names": [
+        "Endralean Mercenary"
+      ],
+      "render": "_00E_NQ_G_06_MercenaryEnderalean_Mage"
+    },
+    {
+      "category": "people",
+      "creature": "mage",
+      "variant": "wild mage",
+      "name": "WILD MAGE",
+      "description": "In Enderal, anyone who has the gift and refuses the training of the Order is a wild mage in the eyes of the law, and therefore a Pathless criminal. Many have little choice but to hide.\n\nThey use fire, frost and lightning without restraint. Most were never taught to control the Arcane Fever, and it will have them in the end.",
+      "names": [
+        "Wild Mage"
+      ],
+      "render": "_26E_Magier03_Range1000",
+      "kid": {
+        "Book": [
+          "_00E_BookEncyArcanaMagic04",
+          "_00E_BookSkinnerAndWildMagic"
+        ]
+      }
+    },
+    {
+      "category": "people",
+      "creature": "mage",
+      "variant": "entropist",
+      "name": "ENTROPIST",
+      "description": "Entropists practice the forbidden school of magic. They bring death out of other realities into ours, raise the dead as servants, and call elementals to their side.\n\nThey hide in mines, ruins and lonely houses, for the Order hunts them. Not a few die of their own magic first.",
+      "names": [
+        "Entropist",
+        "Wild Witch"
+      ],
+      "render": "_33E_UniEntropiemagier_Range1000",
+      "kid": {
+        "Book": [
+          "_00E_BookMagicDisciplinesEntropy"
+        ]
+      }
+    },
+    {
+      "category": "people",
+      "creature": "mage",
+      "variant": "dustmixer",
+      "name": "DUSTMIXER",
+      "description": "Glimmercapdust brings happiness in small doses, and ruin after the first. Making it is forbidden in Enderal, and very profitable.\n\nDustmixers work in caves and cellars, often for the Rhalâta. They guard their kitchens well, and they do not let witnesses leave.",
+      "names": [
+        "Dustmixer",
+        "Rhalâta Dustmixer"
+      ],
+      "render": "_05E_Dustmixer01"
+    },
+    {
+      "category": "people",
+      "creature": "nehrimese",
+      "variant": "nehrimese soldier",
+      "name": "NEHRIMESE SOLDIER",
+      "description": "Soldiers from Nehrim, the great continent to the south-west, have come ashore in Enderal. They roam the land and build outposts, and have no business here that they care to explain.\n\nThey are well drilled and well armed, and fight as a unit. Archers and mages support the line.",
+      "names": [
+        "Nehrimese Soldier",
+        "Nehrimese Officer",
+        "Nehrimese Archer",
+        "Nehrimese Mage",
+        "Nehrimese Battlemage"
+      ],
+      "render": "_40E_NehrimesianSoldier03Bow_Aggressive"
+    },
+    {
+      "category": "people",
+      "creature": "nehrimese",
+      "variant": "nehrimese infiltrator",
+      "name": "NEHRIMESE INFILTRATOR",
+      "description": "Not every Nehrimese soldier wears his colors openly. The infiltrators come ahead of the rest, in small groups, to open doors from within.\n\nThey are quick and quiet, and seldom leave anyone behind who could raise the alarm.",
+      "names": [
+        "Nehrimese Infiltrator",
+        "Nehrimese Assassin"
+      ],
+      "render": "_00E_MQ12b_SC4_NehrimeseInfiltrator03"
+    },
+    {
+      "category": "people",
+      "creature": "nehrimese",
+      "variant": "nehrimese scientist",
+      "name": "NEHRIMESE SCIENTIST",
+      "description": "Nehrim has sent scholars along with its soldiers. They dig in old ruins, and are under orders to find something before anyone else does.\n\nThey are mages of great skill. A pen in the hand does not make them harmless.",
+      "names": [
+        "Nehrimese Scientist"
+      ],
+      "render": "_29E_UniWissenschaftler"
+    },
+    {
+      "category": "people",
+      "creature": "nehrimese",
+      "variant": "expedition leader melren",
+      "name": "EXPEDITION LEADER MELREN",
+      "description": "Melren leads the Nehrimese expedition to Old Iniath, and has driven his people deeper into the ice than any sensible man would.\n\nHe found something worth the losses, or so he tells himself. He will not let it go.",
+      "names": [
+        "Expedition Leader Melren"
+      ],
+      "render": "_65E_UniExpeditionsleiterMelren",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "nehrimese",
+      "variant": "commander silvas",
+      "name": "COMMANDER SILVAS",
+      "description": "Commander Silvas leads a detachment of the Nehrimese army, and is a battlemage besides. His orders are to break through, and he has never failed to carry out an order.\n\nHe stands in the first line, where his soldiers can see him.",
+      "names": [
+        "Commander Silvas"
+      ],
+      "unique": true,
+      "render": "_00E_MQ12b_SC5_NehrimeseBattlemage"
+    },
+    {
+      "category": "people",
+      "creature": "skaragg",
+      "variant": "skaragg soldier",
+      "name": "SKARAGG SOLDIER",
+      "description": "The Skaragg come from harsh, rocky islands beyond the civilized world, where three tribes are forever at war. In Enderal they are known as raiders, and their culture is called barbaric and bloodthirsty.\n\nThey neither ask for mercy nor show it.",
+      "names": [
+        "Skaragg Soldier"
+      ],
+      "render": "_27E_SkaraggRanged01_Aggressive",
+      "kid": {
+        "Book": [
+          "_00E_BookVynGeography"
+        ]
+      }
+    },
+    {
+      "category": "people",
+      "creature": "skaragg",
+      "variant": "skaragg witcher",
+      "name": "SKARAGG WITCHER",
+      "description": "The Skaragg follow those who can speak with the dead, and wild magic is no crime among them. Their witcher in the Lightgrove gives the orders.\n\nThe warriors fear him more than they fear their enemies.",
+      "names": [
+        "Skaragg Witcher"
+      ],
+      "render": "_30E_DerSkaraggHexer",
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_BookVynGeography"
+        ]
+      }
+    },
+    {
+      "category": "people",
+      "creature": "sunborn",
+      "variant": "sunborn one",
+      "name": "SUNBORN ONE",
+      "description": "The Sunborn are the descendants of those who survived the Sunfire. They live in the ruins of Thalgard, disfigured and forgotten, and to the Order they are little more than savages.\n\nThey regard every outsider as an enemy. Wise travelers do not enter Thalgard at all.",
+      "names": [
+        "Sunborn One"
+      ],
+      "render": "_45E_Sunborn01Mage"
+    },
+    {
+      "category": "people",
+      "creature": "sunborn",
+      "variant": "urtas",
+      "name": "URTAS",
+      "description": "Urtas is the strongest of the Sunborn, and sits in the old myrad hall of Thalgard. His people live by his word.\n\nHe has never seen a stranger come with good intentions. He has stopped waiting for one.",
+      "names": [
+        "Urtas"
+      ],
+      "render": "_55E_Urtas",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "possessed",
+      "variant": "possessed person",
+      "name": "POSSESSED PERSON",
+      "description": "Over the last two years a strange sickness has plagued Enderal. It makes peaceful people commit senseless acts of violence, and is known as the Red Madness.\n\nThe afflicted attack whoever is near, neighbors and family included. There is no reasoning with them, and no cure is known.",
+      "names": [
+        "Possessed Person"
+      ],
+      "render": "_01E_Besessene"
+    },
+    {
+      "category": "people",
+      "creature": "possessed",
+      "variant": "megran ironford",
+      "name": "MEGRAN IRONFORD",
+      "description": "Megran Ironford is one of those whom the Red Madness took. He hides in the sewer beneath the Powder Cliff.\n\nNow and then he seems to know what he has done. It does not last.",
+      "names": [
+        "Megran Ironford"
+      ],
+      "render": "_38E_MegranEisenfurth",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "phasmalist guardian",
+      "variant": "phasmalist guardian",
+      "name": "PHASMALIST GUARDIAN",
+      "description": "A phasmalist binds the souls of the dead to talismans and calls them as apparitions. The strongest can set such spirits to guard a place.\n\nThese guardians are warriors still, and do not tire. Where they stand watch, somebody has something to hide.",
+      "names": [
+        "Phasmalist Guardian"
+      ],
+      "render": "_00E_FS_NQ02_Phasmalist"
+    },
+    {
+      "category": "people",
+      "creature": "outlaw",
+      "variant": "redrick borecut",
+      "name": "REDRICK BORECUT",
+      "description": "Redrick Borecut is wanted in Riverville for several cases of robbery and fraud. He hides in a cave not far from the town.\n\nAs outlaws go he is a small one. That makes him cheap, not harmless.",
+      "names": [
+        "Redrick Borecut"
+      ],
+      "render": "_00E_NQ_Bounty01_Redrick",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "outlaw",
+      "variant": "pyalas naydarim",
+      "name": "PYALAS NAY'DARIM",
+      "description": "Pyalas Nay'Darim is a smuggler from Qyra, a sturdy man with a braided black beard. He robbed and murdered a man in the harbor of Ark.\n\nHe is believed to be hiding on the coast near Riverville.",
+      "names": [
+        "Pyalas Nay'Darim"
+      ],
+      "render": "_00E_NQ_Bounty01_Pyalas",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "outlaw",
+      "variant": "bertulus the ripper",
+      "name": "BERTULUS THE RIPPER",
+      "description": "Bertulus is a wild mage, wanted for sacrilege and for trading in Glimmerdust. He is said to hold his drink, and to be extremely dangerous.\n\nHe has found shelter with other wild mages in the Heartland.",
+      "names": [
+        "Bertulus the Ripper"
+      ],
+      "render": "_08E_NQBounty02_Bertulus",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "outlaw",
+      "variant": "maulus pawdance",
+      "name": "MAULUS PAWDANCE",
+      "description": "Maulus Pawdance, called the Strangler, came to Ark as a stowaway on a ship from Nehrim. When he was found he overpowered the captain, and killed three recruits of the guard on his way through the city.\n\nHe has gone to ground in the Undercity.",
+      "names": [
+        "Maulus \"The Strangler\" Pawdance"
+      ],
+      "render": "_10E_NQBounty02_MaulusPfotentanz",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "outlaw",
+      "variant": "ora millendance",
+      "name": "ORA MILLENDANCE",
+      "description": "Ora Millendance steals cattle, which is common enough. She sacrifices it at night, which is not.\n\nShe is thought to be hiding near the old lighthouse on the Farmers Coast. The contract warns of wild magic.",
+      "names": [
+        "Ora Millendance"
+      ],
+      "render": "_14E_NQBounty03_OraMillentanz",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "outlaw",
+      "variant": "gagantua",
+      "name": "GAGANTUA",
+      "description": "Gagantua was once a pupil of Firespark at the Sun Temple, and devoted herself to summoning elementals. She has since made herself a wild mage, and an enemy of the Order.\n\nShe hides on a slope of the Frostcliff Mountains, and is not alone there.",
+      "names": [
+        "Gagantua"
+      ],
+      "render": "_34E_NQBounty05_Gagantua",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "outlaw",
+      "variant": "poldir",
+      "name": "POLDIR",
+      "description": "Poldir stole corpses from the graveyard of Ark, and several citizens saw him do it. He is a necromancer, and he had plans for them.\n\nHe lives in the Hermit Cave on the coast of the Goldenforst. Despite its name, it is well populated.",
+      "names": [
+        "Poldir"
+      ],
+      "render": "_40E_NQBounty06_Poldir",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "outlaw",
+      "variant": "ralaf crocco",
+      "name": "RALAF CROCCO",
+      "description": "Ralaf Crocco has been infamous in Enderal for years. His brigands lay siege to the great trade routes, and the Order has yet to crush them.\n\nHe is rumored to have been seen in the Tar Pit. The price on his head is the highest in Ark.",
+      "names": [
+        "Ralaf Crocco"
+      ],
+      "render": "_50E_NQBounty02_RalafCrocco",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "leader helene",
+      "name": "LEADER HELENE",
+      "description": "Helene leads the highwaymen in the grotto at the crossroads. Anyone who travels the Suncoast passes her door sooner or later.\n\nShe carries a battleaxe that bites with frost.",
+      "names": [
+        "Leader Helene"
+      ],
+      "render": "_06E_UNIBanditHelene",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "galgart",
+      "name": "GALGART",
+      "description": "Galgart is the head of a band that has settled in an old pirates' refuge, and lives in the only cabin there.\n\nHe did not get it by asking nicely.",
+      "names": [
+        "Galgart"
+      ],
+      "render": "_05E_BanditBossGalgart",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "kritos",
+      "name": "KRITOS",
+      "description": "Kritos has gathered bandits and runaways in a rock shelter in the Heartland. He had his eye on more than purses. His people write of expeditions into the ice.\n\nHe did not mean to come along for the dangerous part.",
+      "names": [
+        "Kritos"
+      ],
+      "render": "_09E_UNIKritos",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "innkeeper asire",
+      "name": "INNKEEPER ASIRE",
+      "description": "Asire keeps the inn at the Old Borderwatch. It has a good many guests and no honest ones.\n\nTravelers who mistake it for an ordinary tavern pay for the night with everything they have.",
+      "names": [
+        "Innkeeper Asire"
+      ],
+      "render": "_12E_UniWirtinAsire",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "grupub the bone breaker",
+      "name": "GRUPUB THE BONE BREAKER",
+      "description": "Grupub commands the bandits in the ruins of Dal'Valstaag. His own men call him a fool behind his back. He once complained that some of them had been reading books.\n\nHe breaks bones better than he leads.",
+      "names": [
+        "Grupub the Bone Breaker"
+      ],
+      "render": "_14E_UniGrupub",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "leader baldor",
+      "name": "LEADER BALDOR",
+      "description": "Baldor and his marauders hold the mine at the Throatstone Manufactory. The work there has stopped, and the business has not.\n\nHe is an experienced fighter and expects no mercy.",
+      "names": [
+        "Leader Baldor"
+      ],
+      "render": "_27E_UniAnfuehrerBaldor",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "kartis",
+      "name": "KARTIS",
+      "description": "Kartis leads a band at Fortress Wellwatch, where the soldiers once protected the powder transports. He relieves travelers of the same goods today.\n\nHe fights behind a shield, with an enchanted axe.",
+      "names": [
+        "Kartis"
+      ],
+      "render": "_33E_BanditKartis",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "podrim",
+      "name": "PODRIM",
+      "description": "Podrim is captain of the pirates in a grotto on the coast. There is no ship to be seen, and his men prefer not to mention it.\n\nWhat he could not take at sea, he takes on land.",
+      "names": [
+        "Podrim"
+      ],
+      "render": "_33E_BanditPodrim",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "bandit leader",
+      "variant": "esartira",
+      "name": "ESARTIRA",
+      "description": "Esartira has made her camp beneath the fortress in the Goldenforst, in the grave of a princess of the house Dal'Marak. She has no respect for the dead, and little for the living.\n\nShe is a fine archer, and better with the sword.",
+      "names": [
+        "Esartira"
+      ],
+      "render": "_35E_EsartiraGoldenforst",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "anthal",
+      "name": "ANTHAL",
+      "description": "Anthal hides in Brownrock Cave, where the dead of an old mine give him plenty to work with.\n\nHe prefers to let them do the fighting, and raises them again when they fall.",
+      "names": [
+        "Anthal"
+      ],
+      "render": "_14E_Anthal",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "gildaumier the mad one",
+      "name": "GILDAUMIER THE MAD ONE",
+      "description": "Gildaumier was a learned brother at Castle Ad'Balor, and the first there to speak of a Red Madness. Soon he spoke of nothing else, and said that something had to be done.\n\nHe did it. He is the only one of the brothers who is still there.",
+      "names": [
+        "Gildaumier the Mad One"
+      ],
+      "render": "_08E_BossAdBalor",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "nasina",
+      "name": "NASINA",
+      "description": "Nasina leads a circle of Entropists in the Ruin of Thur. Shepherds keep their animals far from it at night.\n\nShe fights with an axe when her magic runs out. It seldom does.",
+      "names": [
+        "Nasina"
+      ],
+      "render": "_14E_UniNasina",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "bodumir shadowdance",
+      "name": "BODUMIR SHADOWDANCE",
+      "description": "Bodumir Shadowdance lives in an old house deep in the forest, and knows more of Entropy than any living man should.\n\nHe does not get many visitors, and has kept the ones he had.",
+      "names": [
+        "Bodumir Shadowdance"
+      ],
+      "render": "_22E_UniBodumirSchattentanz",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "bethula",
+      "name": "BETHULA",
+      "description": "Bethula has taken over a guardhouse on a mountain pass. There are no guards in it anymore.\n\nShe is a powerful wild mage, and demands a toll that nobody can pay.",
+      "names": [
+        "Bethula"
+      ],
+      "render": "_26E_UniMagier01Bethula",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "bentelor",
+      "name": "BENTELOR",
+      "description": "Bentelor is a wild mage of Half-Aeterna blood, and the head of a small group of his kind. The Order has hunted him for years.\n\nHe no longer runs from it.",
+      "names": [
+        "Bentelor"
+      ],
+      "render": "_30E_UniBentelor",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "thordem",
+      "name": "THORDEM",
+      "description": "Thordem works in the Fogmine, where the mist hides what he does. He sends his dead servants out for anything he needs.\n\nHe can call a fallen servant back to its feet in the middle of a fight.",
+      "names": [
+        "Entropist Thordem"
+      ],
+      "render": "_28E_UniEntropiemagier",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "mogar bitterstone",
+      "name": "MOGAR BITTERSTONE",
+      "description": "Mogar Bitterstone came to the Kynea Grotto for the relics of the Starlings, and stayed for the power in them.\n\nHe is a master of fire, and no longer shares his finds with anyone.",
+      "names": [
+        "Mogar Bitterstone"
+      ],
+      "render": "_40E_UniMogarBitterfels",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "malgor",
+      "name": "MALGOR",
+      "description": "Malgor rules the wild mages who have occupied the Powder Mines. He sits in the Sulfur Stillhouse, in the middle of enough powder to send half the desert into the sky.\n\nHe uses fire all the same.",
+      "names": [
+        "Malgor"
+      ],
+      "render": "_35E_UniMalgor",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "renegade mage",
+      "variant": "bordam",
+      "name": "BORDAM",
+      "description": "Bordam is one of the strongest wild mages in Enderal, and has withdrawn far from any settlement. He has no lack of company. He can make his own.\n\nVery few people have reason to go that far. Fewer have come back.",
+      "names": [
+        "Bordam"
+      ],
+      "render": "_60E_UniBordam",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "pit fighter",
+      "variant": "kata tannerdaughter",
+      "name": "KATA TANNERDAUGHTER",
+      "description": "The Dust Pit in the Undercity stages fights to the death, and never lacks for fighters. Kata is a tanner's daughter who thought anything better than the smell.\n\nShe is quick behind her shield, and still new enough to believe in luck.",
+      "names": [
+        "Kata Tannerdaughter"
+      ],
+      "render": "_15E_NQR01_Battle01_Enemy01",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "pit fighter",
+      "variant": "simael roth",
+      "name": "SIMAEL ROTH",
+      "description": "Simael Roth fights in the Dust Pit with a bow, which the crowd considers cowardly. He considers it clever.\n\nHis arrows burn. He needs room, and the Pit does not have much.",
+      "names": [
+        "Simael Roth"
+      ],
+      "render": "_15E_NQR01_Battle01_Enemy02",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "pit fighter",
+      "variant": "tamas shagar",
+      "name": "TAMAS SHA'GAR",
+      "description": "Tamas Sha'Gar carries a warhammer into the Dust Pit, and usually needs only one blow.\n\nWhen it misses, he needs a moment before the next. His opponents have learned to live for that moment.",
+      "names": [
+        "Tamas Sha'Gar"
+      ],
+      "render": "_15E_NQR01_Battle01_Enemy03",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "pit fighter",
+      "variant": "the twins",
+      "name": "THE TWINS",
+      "description": "The Twins enter the Dust Pit together and have always left it together. Nobody has ever paid for two tickets to see one of them fight alone.\n\nEach of them knows where the other stands without looking.",
+      "names": [
+        "The Twins"
+      ],
+      "render": "_25E_NQR01_Battle02_Enemy01",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "pit fighter",
+      "variant": "gur halnan",
+      "name": "GUR HAL'NAN",
+      "description": "Gur Hal'Nan is a veteran of the Dust Pit. He has survived more fights than most fighters have seen.\n\nHe takes his time. He has learned that the others get tired first.",
+      "names": [
+        "Gur Hal'Nan"
+      ],
+      "render": "_35E_NQR01_Battle03_Enemy01",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "pit fighter",
+      "variant": "raga shadowclaw",
+      "name": "RAGA SHADOWCLAW",
+      "description": "Raga Shadowclaw fights with an axe in each hand, and was unbeaten in the Dust Pit for a long time.\n\nShe smiles when she enters the ring. Her opponents have mostly stopped by then.",
+      "names": [
+        "Raga Shadowclaw"
+      ],
+      "render": "_40E_NQR01_Battle04_Enemy",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "pit fighter",
+      "variant": "the beast",
+      "name": "THE BEAST",
+      "description": "The master of the Dust Pit keeps the Beast for the last fight of the evening. Nobody says where it came from.\n\nIt was never a man, or it has not been one for a long time. The crowd loves it.",
+      "names": [
+        "The Beast"
+      ],
+      "render": "_45E_NQR01_Battle05_Enemy",
+      "unique": true
+    },
+    {
+      "category": "people",
+      "creature": "jakal",
+      "variant": "jakals soldier",
+      "name": "JAKAL'S SOLDIER",
+      "description": "Jakal was a general of the Pyrean Age, and his army is as dead as the Pyreans are. Only in dreams and visions does it still march.\n\nA dream cannot kill, people say. The people who say it have not been in this one.",
+      "names": [
+        "Jakal's Soldier",
+        "Jakal's Archer",
+        "Jakal's Battlemage"
+      ],
+      "render": "_00E_MQ07a_Enemy_Footman"
+    },
+    {
+      "category": "legends",
+      "creature": "myths and legends",
+      "variant": "the blind miner",
+      "name": "THE BLIND MINER",
+      "description": "In the year 6342 a rockfall buried fifteen miners alive beneath Ark. One by one they lost their minds, all but their foreman, who went on searching for a way out.\n\nHe is searching still. Bloody rags hide his eyes, and where his face should be there is only a maw of sharp teeth. Many a careless worker has lost his life to him in the old shafts.",
+      "names": [
+        "Blind Miner"
+      ],
+      "render": "_25E_NQ29_Boss_BlindMiner",
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_01"
+        ]
+      }
+    },
+    {
+      "category": "legends",
+      "creature": "myths and legends",
+      "variant": "arveldhiin the wanderer",
+      "name": "ARVELDHIIN THE WANDERER",
+      "description": "Arveldhiin was a murderer without scruple, whose gang spared nobody, not even children. Malphas himself is said to have punished him, and joined him to a wolf-like beast that he has to fight in his own mind forever.\n\nThe old tales say that he longs for death, and that every weapon has failed on his black pelt. They also say that he fears fire.",
+      "names": [
+        "Arveldhiin the Wanderer"
+      ],
+      "render": "_00E_NQ29_Boss_Arveldhiin",
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_02"
+        ]
+      }
+    },
+    {
+      "category": "legends",
+      "creature": "myths and legends",
+      "variant": "the ash widow",
+      "name": "THE ASH WIDOW",
+      "description": "In life she was a wise and cheerful young woman, bound to a cruel man of high birth. She died in flames beside a servant with wild magic in his blood, and her wish for revenge joined with his power.\n\nWhat rose from the ashes is one of the most terrible spirits in Enderal. Fire is her element, and cannot harm her.",
+      "names": [
+        "Ash Widow"
+      ],
+      "render": "_00E_NQ29_Boss_AshWidow",
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_03"
+        ]
+      }
+    },
+    {
+      "category": "legends",
+      "creature": "myths and legends",
+      "variant": "the steel warden",
+      "name": "THE STEEL WARDEN",
+      "description": "The Steel Warden is said to have been Ibraêl Râthu, a loyal follower of Arcanist Dal'Marak, who raised his axe against his master to prevent a catastrophe. A curse was waiting for him under the blanket.\n\nHe has walked the ruins of Thalgard ever since, twice the height of a man. Neither fire and ice nor poison can harm him, and the best blades barely pierce his armor.",
+      "names": [
+        "Steel Warden"
+      ],
+      "render": "_00E_NQ29_Boss_SteelWatcher",
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_05"
+        ]
+      }
+    },
+    {
+      "category": "legends",
+      "creature": "myths and legends",
+      "variant": "triceratops",
+      "name": "TRICERATOPS",
+      "description": "A wild mage in the Powder Desert once learned to call animals from other realities. When great cats and strange birds began to bore him, he reached further, into a world whose time ran apart from ours.\n\nThe beast that answered is a green lizard as vast as a battering ram, with menacing horns. Mothers in Duneville tell their children of it, as the Mountain in the Desert. Fire and poison do nothing to it.",
+      "names": [
+        "Triceratops"
+      ],
+      "render": "_00E_NQ29_Boss_Triceratops",
+      "unique": true,
+      "kid": {
+        "Book": [
+          "_00E_NQ29_MythsAndLegends_Volume_04"
+        ]
+      }
+    },
+    {
+      "category": "story",
+      "creature": "riq",
+      "variant": "riq",
+      "name": "RIQ",
+      "description": "Riq is a sailor on a ship bound for Enderal, and no friend of stowaways. He does as he is told, and does not ask what becomes of them.",
+      "names": [
+        "Riq"
+      ],
+      "unique": true,
+      "render": "_00E_MQP02_Riq"
+    },
+    {
+      "category": "story",
+      "creature": "sebald",
+      "variant": "sebald",
+      "name": "SEBALD",
+      "description": "Sebald sails on the same ship as Riq. Between the two of them they have thrown more than ballast overboard.",
+      "names": [
+        "Sebald"
+      ],
+      "unique": true,
+      "render": "_00E_MQP02_Sebald"
+    },
+    {
+      "category": "story",
+      "creature": "constantine firespark",
+      "variant": "constantine firespark",
+      "name": "CONSTANTINE FIRESPARK",
+      "description": "Constantine Firespark is an arcanist of the Order, a master of Elementalism with a short temper and a long memory. Many a mage in Enderal learned from him, Gagantua among them.\n\nHe is the last man one would want as an enemy.",
+      "names": [
+        "Constantine Firespark"
+      ],
+      "unique": true,
+      "render": "_00E_MC_Konstantin"
+    },
+    {
+      "category": "story",
+      "creature": "adila dalvarek",
+      "variant": "adila dalvarek",
+      "name": "ADILA DAL'VAREK",
+      "description": "Adila is the sister of Jespar Dal'Varek. They were close as children, and lost everything on the same day.\n\nShe did not forgive, and she did not forget. She believes that what she does is justice.",
+      "names": [
+        "Adila Dal'Varek"
+      ],
+      "unique": true,
+      "render": "_00E_MC_Adila"
+    },
+    {
+      "category": "story",
+      "creature": "andrasta braveblood",
+      "variant": "andrasta braveblood",
+      "name": "ANDRASTA BRAVEBLOOD",
+      "description": "Andrasta is a painter, and lives a quiet life. Those who have seen her portraits say that the eyes follow them through the room.\n\nShe has strict views on right and wrong, and a talent of which she does not speak.",
+      "names": [
+        "Andrasta Braveblood"
+      ],
+      "unique": true,
+      "render": "_00E_AndrastaTapferblutes"
+    },
+    {
+      "category": "story",
+      "creature": "mirell hoofbeat",
+      "variant": "mirell hoofbeat",
+      "name": "MIRELL HOOFBEAT",
+      "description": "Mirell is a farmer on the Farmers Coast, and would do anything for his daughter Bea. She has been ill for a long time.\n\nThere is no more dangerous man than a father who has run out of hope.",
+      "names": [
+        "Mirell Hoofbeat"
+      ],
+      "unique": true,
+      "render": "FS_NQ05_Mirell"
+    },
+    {
+      "category": "story",
+      "creature": "silia foxhand",
+      "variant": "silia foxhand",
+      "name": "SILIA FOXHAND",
+      "description": "Silia and her brother Milbert grew up in Foamville, where their parents were murdered. He became a merchant. She ended up in the Undercity, and found comfort in Glimmercapdust.\n\nHer brother does not speak well of her. He does not tell the whole story either.",
+      "names": [
+        "Silia Foxhand"
+      ],
+      "unique": true,
+      "render": "_00E_UndercitySilaFuchshand"
+    },
+    {
+      "category": "story",
+      "creature": "duncan",
+      "variant": "duncan",
+      "name": "DUNCAN",
+      "description": "Duncan is a capable man who minds his own business, and would like others to do the same.\n\nHe keeps a dagger within reach when he talks. He has found that talks can take a wrong turn.",
+      "names": [
+        "Duncan"
+      ],
+      "unique": true,
+      "render": "_00E_FS_NQ02_Dunkan"
+    },
+    {
+      "category": "story",
+      "creature": "yuslan sharim",
+      "variant": "yuslan sharim",
+      "name": "YUSLAN SHA'RIM",
+      "description": "Yuslan Sha'Rim is an arcanist from Qyra in the service of the Order. He is friendly, clever, and given to long looks out of the window.\n\nThere is something he has lost, and he has not accepted that it is gone.",
+      "names": [
+        "Yuslan Sha'Rim"
+      ],
+      "unique": true,
+      "render": "_00E_MC_Yuslan"
+    },
+    {
+      "category": "story",
+      "creature": "devra",
+      "variant": "devra",
+      "name": "DEVRA",
+      "description": "Devra carries a battleaxe, and her skin is as hard as stone. Blades slide off her, and a barrier protects her when she falls.\n\nShe is never far from Alyx. Whoever fights one of them fights both.",
+      "names": [
+        "Devra"
+      ],
+      "unique": true,
+      "render": "_00E_NQ_G_03_Devra"
+    },
+    {
+      "category": "story",
+      "creature": "alyx",
+      "variant": "alyx",
+      "name": "ALYX",
+      "description": "Alyx is the quicker of the two. He fights with daggers, and his skin turns away steel as Devra's does.\n\nHe guards her life more carefully than his own.",
+      "names": [
+        "Alyx"
+      ],
+      "unique": true,
+      "render": "_00E_NQ_G_03_Alyx"
+    },
+    {
+      "category": "story",
+      "creature": "mendelus pennypouches",
+      "variant": "mendelus pennypouches",
+      "name": "MENDELUS PENNYPOUCHES",
+      "description": "Mendelus is quartermaster of the Golden Sickle in Ark. He knows the price of everything, and has an errand for anyone who can hold a sword.\n\nA man who counts other people's money for a living has time to think about it.",
+      "names": [
+        "Mendelus Pennypouches"
+      ],
+      "unique": true,
+      "render": "_00E_CapitalCityMendelusVollerbeutel"
+    },
+    {
+      "category": "story",
+      "creature": "dijaam onelys",
+      "variant": "dijaam onelys",
+      "name": "DIJAAM ONÊLYS",
+      "description": "Dijaam comes from Kilé, and is as good with a blade as with words. She is charming, proud, and hard to see through.\n\nShe prefers to be on the side that wins. It is wise to ask which one that is.",
+      "names": [
+        "Dijaam Onêlys"
+      ],
+      "unique": true,
+      "render": "_00E_SC_Dijaam"
+    },
+    {
+      "category": "story",
+      "creature": "tharael narys",
+      "variant": "tharael narys",
+      "name": "THARAÊL NARYS",
+      "description": "Tharaêl served the Rhalâta from childhood, and was among the best of its killers. He has since turned away from it.\n\nHe moves faster than the eye can follow. He has settled many scores, and the longest one is still open.",
+      "names": [
+        "Tharaêl Narys"
+      ],
+      "unique": true,
+      "render": "_00E_SC_Tharael"
+    },
+    {
+      "category": "story",
+      "creature": "renegade keeper",
+      "variant": "renegade keeper",
+      "name": "RENEGADE KEEPER",
+      "description": "A Keeper swears an oath to the Order and to the Path. Most of them die before they would break it.\n\nNot all. Those who did were trained as well as the others, and know every stone of the Sun Temple.",
+      "names": [
+        "Keeper",
+        "Arcanist"
+      ],
+      "eids": [
+        "MQ14_SC04_Keeper",
+        "MQ14_SC04_Arcanist"
+      ],
+      "render": "_00E_MQ14_SC04_Keeper02"
+    },
+    {
+      "category": "story",
+      "creature": "daddy",
+      "variant": "daddy",
+      "name": "DADDY",
+      "description": "There are names that are spoken with love, and names that are spoken with fear. Now and then they are the same name.\n\nNothing else should be written here. Those who have met him know why.",
+      "names": [
+        "Daddy"
+      ],
+      "render": "_00E_FS_NQR05_FatherREF",
+      "unique": true,
+      "eids": [
+        "NQR05_FatherREF"
+      ]
+    }
+  ]
+}
